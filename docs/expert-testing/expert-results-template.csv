@@ -1,0 +1,35 @@
+﻿run_id,case_id,source_row_id,sample_id,tester,reviewer,test_datetime,app_and_dependency_hash_manifest,config_version_id,reference_source_and_condition,expected_behavior,actual_behavior,resolver_source,state_before,state_after,functional_verdict,scientific_verdict,reference_qc_verdict,screenshot_path,record_json_path,defect_id,notes
+,H01,,,,,,,,,不能保存/推进；恢复合法值后可保存,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H02,,,,,,,,,结构为乙醇；consistent=true；确认前 REGISTERED,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H03,,,,,,,,,乙醇；来源 syn_chemist / OPSIN；不是仅看到成功就算 OPSIN 通过,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H04,,,,,,,,,乙醇；来源 PubChem PUG REST,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H05,,,,,,,,,所有标识和 MW 均通过；仍需人工确认,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H06,,,,,,,,,E01；不能确认,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H07,,,,,,,,,E01；不能确认,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H08,,,,,,,,,E01；CAS 校验失败；不能确认,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H09,,,,,,,,,先 E01；编辑后旧结果失效；重算后通过,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H10,,,,,,,,,盐结构口径通过；错误母体口径失败；45.085 母体口径通过；母体 CCN,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H11,,,,,,,,,各来源单独有效，但异构体不一致；E01；不能确认,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H12,,,,,,,,,输出保留 13C；分子式/精确质量体现标记；不能等同未标记乙醇,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H13,,,,,,,,,可解析；保留原图和转录来源；仍需人眼核图；不计为 OCR 准确率,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H14,,,,,,,,,E01；不能确认,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H15,,,,,,,,,未配置时阻断并提供手工转录路径；OCR 识别准确性 NOT EVALUATED；已配置时逐项人工比图,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H16,,,,,,,,,不能成功保存/解析，提示缺少理由,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H17,,,,,,,,,三条都 E01，不能选择最大组分或伪造结构,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H18,,,,,,,,,缺确认条件时按钮禁用；确认后 STRUCTURE_CONFIRMED；原始登记锁定,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H19,,,,,,,,,C9H8O4；MW约180.159；mono_mass约180.042259；TPSA63.60；芳环1；[M+H]+约181.049535,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H20,,,,,,,,,有完整估算仍 ready_for_m2=false；合格审核后才 true；不等于 M2 已运行,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H21,,,,,,,,,多微观位点时 logD 留空并需复核；不能用一组微观 pKa 直接代替宏观常数,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H22,,,,,,,,,永久电荷的中性母体离子不应生成；不支持的预测应 E02/partial，不能宣称可交接,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H23,,,,,,,,,错误母体/缺来源失败；正确合同可保存并留来源和审核者；仅测流程，不作为科学值,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H24,,,,,,,,,Sample ID、输入、状态、历史、配置保持；导出字段齐全；不可把新建数据库当丢失数据,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,H25,,,,,,,,,B 的旧版本被拒绝，要求重载；不能静默覆盖,,,,,NOT RUN,NOT RUN,NOT RUN,,,,
+,MC-01,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,MC-02,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,MC-03,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,KW-01,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,CHI-01,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,VL-01,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,SM-02,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,SMRT-01,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS
+,SMRT-03,,,,,,,,,,,,,,NOT RUN,NOT RUN,NOT RUN,,,,每个 source_row_id 复制一行；不要仅记一个整体 PASS

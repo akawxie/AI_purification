@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-07T16:56:29.538196+00:00",
+  "version": "0.3.0",
+  "evidence": "synthetic only",
+  "sha256": {
+    "backend/purification/predictor.py": "22673a7ce277f47657c2b8ff3826c8c3846ebb1dd801789729b1ff70e0d1b60a",
+    "backend/purification/m3.py": "d04b50a07b149099bf425fe219fc2325cfe32b4ece30eb4191b63164b21d826c",
+    "backend/purification/m2.py": "750f97b90dc76fd9c0bdf1272af5d9da53f915f721c00ac029dc6f0f39f4b2ab",
+    "backend/purification/models.py": "1f48fc47b159130eb7167c118226843ebc75923b7a877824236e4ae516497d2f",
+    "backend/purification/bridge.py": "4feeb585789b124bbede1c5f3bc2bccc048f8382a45b4f6b4a1ef1220822e03c",
+    "backend/purification/__init__.py": "761117e224b498ddb81991c39b04cbe25ad8f2f9307c44b50062f7bc97e55f28",
+    "backend/purification/instrument_a.py": "e744ec743819ae43543941413c96f4570d9342f75755142acaa1900d6069442e",
+    "backend/purification/storage.py": "1754038280ebd02147f5dbe77c1a08f2326cc1a174cb7d0f9a815e014e4b067b",
+    "backend/purification/chemistry.py": "709f6cdf78427260e0919e026271c9a5fc5cb6a6bb7ae66be180c54eb9e11604",
+    "backend/purification/m3_service.py": "dbd808a5e7e042ef4b4955bb0628346401e2cac884340963e04a6966873dbe74",
+    "backend/purification/main.py": "07fba8635fc90e2eaf8565ffabb83949cc499131694766b4c373ff4a20a6912e",
+    "backend/tests/test_m3.py": "bb1c6d06e42dc4d6fadd11f755927e4f1bc8d2c84b50cfed0ffe3f3fbb88bc37",
+    "frontend/index.html": "436d2533ed95a9d3f36c1882813a122fc18cbef32f1ce61522aeb7e76bda56cb",
+    "frontend/styles.css": "b0982b7784df1d940fa7eba5ed64ef617aaf3b8deec6c1f74f856761da94de1c",
+    "frontend/app.js": "b9f420b44dfe0caed55665b86afd54d49c7f2b361606413ace3c84d4b6b0a607",
+    "config/m1.json": "5bd12644d705e9434d699b3c855a05fa8c1c1c1dadb12c687581ee71882492b8",
+    "evaluation/m3-v0.1/evaluate.py": "87925fd08602d42ff86952f611a5f6d77321d9e7d9184d3177a39712254e5af4"
+  }
+}

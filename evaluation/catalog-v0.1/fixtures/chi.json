@@ -1,0 +1,322 @@
+[
+  {
+    "id": "CHEMBL1649745",
+    "values": {
+      "2.0": [
+        2.43
+      ],
+      "10.5": [
+        2.2
+      ]
+    },
+    "smiles": "Cc1[nH]c(CO)c(-c2ccc(Oc3ccc(OC(F)(F)F)cc3)cc2)c(=O)c1Cl",
+    "activity_ids": [
+      6340428,
+      6340432
+    ],
+    "medians": {
+      "2.0": 2.43,
+      "10.5": 2.2
+    }
+  },
+  {
+    "id": "CHEMBL467584",
+    "values": {
+      "2.0": [
+        2.75
+      ],
+      "10.5": [
+        2.77
+      ]
+    },
+    "smiles": "Cc1[nH]c(C)c(-c2ccc(Oc3ccc(OC(F)(F)F)cc3)cc2)c(=O)c1Cl",
+    "activity_ids": [
+      6340429,
+      6340433
+    ],
+    "medians": {
+      "2.0": 2.75,
+      "10.5": 2.77
+    }
+  },
+  {
+    "id": "CHEMBL586213",
+    "values": {
+      "2.0": [
+        3.09
+      ],
+      "10.5": [
+        4.18
+      ]
+    },
+    "smiles": "COc1cc2c(cc1C(F)(F)F)N(C(=O)Nc1cc(OC(F)(F)F)cc(-c3cccnc3)c1)CC2",
+    "activity_ids": [
+      12102566,
+      12102564
+    ],
+    "medians": {
+      "2.0": 3.09,
+      "10.5": 4.18
+    }
+  },
+  {
+    "id": "CHEMBL3586771",
+    "values": {
+      "2.0": [
+        53.0
+      ],
+      "10.5": [
+        102.1
+      ]
+    },
+    "smiles": "CN(Cc1ccccc1)Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1",
+    "activity_ids": [
+      25998611,
+      25998637
+    ],
+    "medians": {
+      "2.0": 53.0,
+      "10.5": 102.1
+    }
+  },
+  {
+    "id": "CHEMBL5595332",
+    "values": {
+      "2.0": [
+        50.4
+      ],
+      "10.5": [
+        98.0
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1cccs1",
+    "activity_ids": [
+      25998612,
+      25998638
+    ],
+    "medians": {
+      "2.0": 50.4,
+      "10.5": 98.0
+    }
+  },
+  {
+    "id": "CHEMBL5568861",
+    "values": {
+      "2.0": [
+        47.2
+      ],
+      "10.5": [
+        85.1
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1ccco1",
+    "activity_ids": [
+      25998613,
+      25998639
+    ],
+    "medians": {
+      "2.0": 47.2,
+      "10.5": 85.1
+    }
+  },
+  {
+    "id": "CHEMBL5590122",
+    "values": {
+      "2.0": [
+        50.7
+      ],
+      "10.5": [
+        95.0
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1ccsc1",
+    "activity_ids": [
+      25998614,
+      25998640
+    ],
+    "medians": {
+      "2.0": 50.7,
+      "10.5": 95.0
+    }
+  },
+  {
+    "id": "CHEMBL5595836",
+    "values": {
+      "2.0": [
+        34.6
+      ],
+      "10.5": [
+        50.7
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1ncc[nH]1",
+    "activity_ids": [
+      25998615,
+      25998641
+    ],
+    "medians": {
+      "2.0": 34.6,
+      "10.5": 50.7
+    }
+  },
+  {
+    "id": "CHEMBL5574703",
+    "values": {
+      "2.0": [
+        42.7
+      ],
+      "10.5": [
+        76.1
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1nccs1",
+    "activity_ids": [
+      25998616,
+      25998642
+    ],
+    "medians": {
+      "2.0": 42.7,
+      "10.5": 76.1
+    }
+  },
+  {
+    "id": "CHEMBL5591982",
+    "values": {
+      "2.0": [
+        42.2
+      ],
+      "10.5": [
+        69.9
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1cscn1",
+    "activity_ids": [
+      25998617,
+      25998643
+    ],
+    "medians": {
+      "2.0": 42.2,
+      "10.5": 69.9
+    }
+  },
+  {
+    "id": "CHEMBL5565956",
+    "values": {
+      "2.0": [
+        32.9
+      ],
+      "10.5": [
+        70.9
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1cccnc1",
+    "activity_ids": [
+      25998618,
+      25998644
+    ],
+    "medians": {
+      "2.0": 32.9,
+      "10.5": 70.9
+    }
+  },
+  {
+    "id": "CHEMBL5569900",
+    "values": {
+      "2.0": [
+        32.3
+      ],
+      "10.5": [
+        72.0
+      ]
+    },
+    "smiles": "CN(Cc1ccncc1)Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1",
+    "activity_ids": [
+      25998619,
+      25998645
+    ],
+    "medians": {
+      "2.0": 32.3,
+      "10.5": 72.0
+    }
+  },
+  {
+    "id": "CHEMBL5563449",
+    "values": {
+      "2.0": [
+        35.9
+      ],
+      "10.5": [
+        61.4
+      ]
+    },
+    "smiles": "CN(Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1)Cc1cncnc1",
+    "activity_ids": [
+      25998620,
+      25998646
+    ],
+    "medians": {
+      "2.0": 35.9,
+      "10.5": 61.4
+    }
+  },
+  {
+    "id": "CHEMBL5563417",
+    "values": {
+      "2.0": [
+        53.7
+      ],
+      "10.5": [
+        97.8
+      ]
+    },
+    "smiles": "CN(CCc1cccs1)Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1",
+    "activity_ids": [
+      25998621,
+      25998647
+    ],
+    "medians": {
+      "2.0": 53.7,
+      "10.5": 97.8
+    }
+  },
+  {
+    "id": "CHEMBL5569594",
+    "values": {
+      "2.0": [
+        54.3
+      ],
+      "10.5": [
+        95.2
+      ]
+    },
+    "smiles": "CN(CCc1ccsc1)Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1",
+    "activity_ids": [
+      25998622,
+      25998648
+    ],
+    "medians": {
+      "2.0": 54.3,
+      "10.5": 95.2
+    }
+  },
+  {
+    "id": "CHEMBL5573115",
+    "values": {
+      "2.0": [
+        29.9
+      ],
+      "10.5": [
+        69.3
+      ]
+    },
+    "smiles": "CN(CCc1cccnc1)Cc1ccc(COc2ccc3c(CO)cc(=O)oc3c2)cc1",
+    "activity_ids": [
+      25998623,
+      25998649
+    ],
+    "medians": {
+      "2.0": 29.9,
+      "10.5": 69.3
+    }
+  }
+]

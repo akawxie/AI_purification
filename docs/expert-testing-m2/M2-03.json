@@ -1,0 +1,22 @@
+{
+  "parent_smiles": "CCO",
+  "engine_name": "SYNTHETIC SOFTWARE TEST ONLY",
+  "engine_version": "1",
+  "source_reference": "M2-03; not measured chemistry",
+  "entered_by": "REPLACE_WITH_TESTER",
+  "all_sites_reviewed": true,
+  "pka_sites": [
+    {
+      "type": "acid",
+      "value": 5,
+      "label": "synthetic contract fixture"
+    },
+    {
+      "type": "base",
+      "value": 6,
+      "label": "synthetic contract fixture"
+    }
+  ],
+  "logd_ph2_0": 2,
+  "logd_ph10_5": 3
+}

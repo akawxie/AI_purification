@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ethanol",
+    "url": "https://opsin.ch.cam.ac.uk/opsin/ethanol.smi",
+    "status": 301,
+    "location": "https://www.ebi.ac.uk/opsin/ws/ethanol.smi",
+    "body_prefix": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>301 Moved Permanently</title>\n</head><body>\n<h1>Moved Permanently</h1>\n<p>The document has moved <a href=\"https://www.ebi.ac.uk/o",
+    "utc": "2026-11-07T10:25:37.163703+00:00"
+  },
+  {
+    "name": "pyridine",
+    "url": "https://opsin.ch.cam.ac.uk/opsin/pyridine.smi",
+    "status": 301,
+    "location": "https://www.ebi.ac.uk/opsin/ws/pyridine.smi",
+    "body_prefix": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>301 Moved Permanently</title>\n</head><body>\n<h1>Moved Permanently</h1>\n<p>The document has moved <a href=\"https://www.ebi.ac.uk/o",
+    "utc": "2026-11-07T10:25:38.374354+00:00"
+  },
+  {
+    "name": "benzoic%20acid",
+    "url": "https://opsin.ch.cam.ac.uk/opsin/benzoic%20acid.smi",
+    "status": 301,
+    "location": "https://www.ebi.ac.uk/opsin/ws/benzoic%20acid.smi",
+    "body_prefix": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>301 Moved Permanently</title>\n</head><body>\n<h1>Moved Permanently</h1>\n<p>The document has moved <a href=\"https://www.ebi.ac.uk/o",
+    "utc": "2026-11-07T10:25:40.056717+00:00"
+  }
+]

@@ -1,0 +1,1371 @@
+[
+  {
+    "source_id": "120",
+    "changed": true,
+    "before": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-4029fff3c55a",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-b"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": -0.0066,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-b",
+          "matched_predicates": [],
+          "overlapping_rules": []
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-b",
+        "risk_label": "moderate",
+        "selected_logd": 0.3915,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 55.76,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-b: moderate retention risk. First C01; candidate order awaits the M3 failure type.",
+      "excluded_lines": [],
+      "candidate_order_deferred": true,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "after": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-8873cb782a34",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-a",
+        "CA-ACID"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [
+        {
+          "line": "M01",
+          "column_id": "C02",
+          "column_name": "Luna Omega Polar C18",
+          "rule_id": "CA-ACID",
+          "column_status": "original",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 1,
+          "activation": "Only after a compatible observed M3 failure"
+        }
+      ],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": -0.0066,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-a",
+          "matched_predicates": [
+            {
+              "field": "selected_logd",
+              "value": 0.3915,
+              "op": "lt",
+              "threshold": 0.5
+            }
+          ],
+          "overlapping_rules": [
+            "C-a"
+          ]
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-a",
+        "risk_label": "early",
+        "selected_logd": 0.3915,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 55.76,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-a: early retention risk. First C01; candidates C02.",
+      "excluded_lines": [],
+      "candidate_order_deferred": false,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "from_config_id": "CFG-4029fff3c55a",
+    "to_config_id": "CFG-8873cb782a34"
+  },
+  {
+    "source_id": "296",
+    "changed": true,
+    "before": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-4029fff3c55a",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-b"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": 1.3676,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-b",
+          "matched_predicates": [],
+          "overlapping_rules": []
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-b",
+        "risk_label": "moderate",
+        "selected_logd": 4.5503,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 54.37,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-b: moderate retention risk. First C01; candidate order awaits the M3 failure type.",
+      "excluded_lines": [],
+      "candidate_order_deferred": true,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "after": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-8873cb782a34",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-c",
+        "CC-ACID"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [
+        {
+          "line": "M01",
+          "column_id": "C04",
+          "column_name": "Kinetex C8",
+          "rule_id": "CC-ACID",
+          "column_status": "original",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 1,
+          "activation": "Only after a compatible observed M3 failure"
+        },
+        {
+          "line": "M01",
+          "column_id": "C03",
+          "column_name": "Kinetex Phenyl-Hexyl",
+          "rule_id": "CC-ACID",
+          "column_status": "to_confirm",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 2,
+          "activation": "Only after a compatible observed M3 failure"
+        }
+      ],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": 1.3676,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-c",
+          "matched_predicates": [
+            {
+              "field": "selected_logd",
+              "value": 4.5503,
+              "op": "gt",
+              "threshold": 4.5
+            }
+          ],
+          "overlapping_rules": [
+            "C-c"
+          ]
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-c",
+        "risk_label": "late",
+        "selected_logd": 4.5503,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 54.37,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-c: late retention risk. First C01; candidates C04, C03.",
+      "excluded_lines": [],
+      "candidate_order_deferred": false,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "from_config_id": "CFG-4029fff3c55a",
+    "to_config_id": "CFG-8873cb782a34"
+  },
+  {
+    "source_id": "297",
+    "changed": true,
+    "before": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-4029fff3c55a",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-b"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": -2.7581,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-b",
+          "matched_predicates": [],
+          "overlapping_rules": []
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-b",
+        "risk_label": "moderate",
+        "selected_logd": 0.2839,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 63.6,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-b: moderate retention risk. First C01; candidate order awaits the M3 failure type.",
+      "excluded_lines": [],
+      "candidate_order_deferred": true,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "after": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-8873cb782a34",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-a",
+        "CA-ACID"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [
+        {
+          "line": "M01",
+          "column_id": "C02",
+          "column_name": "Luna Omega Polar C18",
+          "rule_id": "CA-ACID",
+          "column_status": "original",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 1,
+          "activation": "Only after a compatible observed M3 failure"
+        }
+      ],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": -2.7581,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-a",
+          "matched_predicates": [
+            {
+              "field": "selected_logd",
+              "value": 0.2839,
+              "op": "lt",
+              "threshold": 0.5
+            }
+          ],
+          "overlapping_rules": [
+            "C-a"
+          ]
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-a",
+        "risk_label": "early",
+        "selected_logd": 0.2839,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 63.6,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-a: early retention risk. First C01; candidates C02.",
+      "excluded_lines": [],
+      "candidate_order_deferred": false,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "from_config_id": "CFG-4029fff3c55a",
+    "to_config_id": "CFG-8873cb782a34"
+  },
+  {
+    "source_id": "308",
+    "changed": true,
+    "before": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-4029fff3c55a",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-b"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": 3.0934,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-b",
+          "matched_predicates": [],
+          "overlapping_rules": []
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-b",
+        "risk_label": "moderate",
+        "selected_logd": 4.6559,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 74.68,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-b: moderate retention risk. First C01; candidate order awaits the M3 failure type.",
+      "excluded_lines": [],
+      "candidate_order_deferred": true,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "after": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-8873cb782a34",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L2",
+        "C-c",
+        "CC-ACID"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [
+        {
+          "line": "M01",
+          "column_id": "C04",
+          "column_name": "Kinetex C8",
+          "rule_id": "CC-ACID",
+          "column_status": "original",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 1,
+          "activation": "Only after a compatible observed M3 failure"
+        },
+        {
+          "line": "M01",
+          "column_id": "C03",
+          "column_name": "Kinetex Phenyl-Hexyl",
+          "rule_id": "CC-ACID",
+          "column_status": "to_confirm",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 2,
+          "activation": "Only after a compatible observed M3 failure"
+        }
+      ],
+      "trace": [
+        {
+          "rule_id": "L2",
+          "strongest_acid_pka": 3.0934,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": true,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-c",
+          "matched_predicates": [
+            {
+              "field": "selected_logd",
+              "value": 4.6559,
+              "op": "gt",
+              "threshold": 4.5
+            }
+          ],
+          "overlapping_rules": [
+            "C-c"
+          ]
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "acidic",
+        "line_rule": "L2",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-c",
+        "risk_label": "late",
+        "selected_logd": 4.6559,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 74.68,
+        "aromatic_rings": 0
+      },
+      "explanation": "L2: acidic; selected M01. C-c: late retention risk. First C01; candidates C04, C03.",
+      "excluded_lines": [],
+      "candidate_order_deferred": false,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "from_config_id": "CFG-4029fff3c55a",
+    "to_config_id": "CFG-8873cb782a34"
+  },
+  {
+    "source_id": "38",
+    "changed": true,
+    "before": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-4029fff3c55a",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L4",
+        "C-b"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [],
+      "trace": [
+        {
+          "rule_id": "L4",
+          "strongest_acid_pka": 10.1279,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": false,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-b",
+          "matched_predicates": [],
+          "overlapping_rules": []
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "neutral",
+        "line_rule": "L4",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-b",
+        "risk_label": "moderate",
+        "selected_logd": 4.6853,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 20.23,
+        "aromatic_rings": 1
+      },
+      "explanation": "L4: neutral; selected M01. C-b: moderate retention risk. First C01; candidate order awaits the M3 failure type.",
+      "excluded_lines": [],
+      "candidate_order_deferred": true,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "after": {
+      "module": "M2",
+      "engine_version": "m2-1.0",
+      "config_version_id": "CFG-8873cb782a34",
+      "status": "ready",
+      "next_action": "SELECT_FIRST_CONDITION",
+      "error_code": null,
+      "rule_ids": [
+        "L4",
+        "C-c",
+        "CC-ACID"
+      ],
+      "first_condition": {
+        "line": "M01",
+        "column_id": "C01",
+        "column_name": "Kinetex EVO C18",
+        "rule_id": "FIRST_COLUMN",
+        "column_status": "original",
+        "ph_range": [
+          1,
+          12
+        ],
+        "attempt_no": 1
+      },
+      "candidates": [
+        {
+          "line": "M01",
+          "column_id": "C04",
+          "column_name": "Kinetex C8",
+          "rule_id": "CC-ACID",
+          "column_status": "original",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 1,
+          "activation": "Only after a compatible observed M3 failure"
+        },
+        {
+          "line": "M01",
+          "column_id": "C03",
+          "column_name": "Kinetex Phenyl-Hexyl",
+          "rule_id": "CC-ACID",
+          "column_status": "to_confirm",
+          "ph_range": [
+            1.5,
+            8.5
+          ],
+          "rank": 2,
+          "activation": "Only after a compatible observed M3 failure"
+        }
+      ],
+      "trace": [
+        {
+          "rule_id": "L4",
+          "strongest_acid_pka": 10.1279,
+          "strongest_base_pka": null,
+          "acid_threshold": 5,
+          "base_threshold": 6,
+          "has_acid": false,
+          "has_base": false,
+          "chemical_line": "M01",
+          "selected_line": "M01"
+        },
+        {
+          "rule_id": "C-c",
+          "matched_predicates": [
+            {
+              "field": "selected_logd",
+              "value": 4.6853,
+              "op": "gt",
+              "threshold": 4.5
+            }
+          ],
+          "overlapping_rules": [
+            "C-c"
+          ]
+        }
+      ],
+      "warnings": [
+        "Unknown stability is not evidence of stability; verify compatibility before physical screening.",
+        "Risk labels and candidates are predictions, not observed retention or a guarantee of separation."
+      ],
+      "diagnostics": {
+        "compound_class": "neutral",
+        "line_rule": "L4",
+        "chemical_line": "M01",
+        "line": "M01",
+        "risk_rule": "C-c",
+        "risk_label": "late",
+        "selected_logd": 4.6853,
+        "logd_field": "logd_ph2_0",
+        "tpsa": 20.23,
+        "aromatic_rings": 1
+      },
+      "explanation": "L4: neutral; selected M01. C-c: late retention risk. First C01; candidates C04, C03.",
+      "excluded_lines": [],
+      "candidate_order_deferred": false,
+      "mobile_phase": {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      "method_reference": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "from_config_id": "CFG-4029fff3c55a",
+    "to_config_id": "CFG-8873cb782a34"
+  }
+]

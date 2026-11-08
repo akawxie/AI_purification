@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-07T10:32:54.668285+00:00",
+  "tested": 11,
+  "passed": 11,
+  "config_version": "CFG-1abade075226",
+  "files": {
+    "/Users/xiewenjun/Documents/coding/syn_chemist/backend/app/pipeline/naming.py": "5a57c219abc4c3f89c53f5d885e2352791f128e774280256016f8a96db3c5314",
+    "/Users/xiewenjun/Documents/coding/AI_purification/backend/purification/bridge.py": "2de8f599c88793440dd5b0796d33377741a272ab938c5ed6b8a47e0a8549a185",
+    "/Users/xiewenjun/Documents/coding/AI_purification/backend/tests/test_opsin_redirect.py": "6af75b91e929f5cb41a2bb5c15c16894260ad9d9719e1ea4893cc47b198ac48f",
+    "/Users/xiewenjun/Documents/coding/AI_purification/config/m1.json": "d232809722d3e088d4181419b4de88fcacae9d23f6d055293799339acc781f2b",
+    "/Users/xiewenjun/Documents/coding/AI_purification/evaluation/opsin-fix-v0.1/retest.py": "dd3e7f96c5882bca5f513ec134a53d97b8f81b0797a52121c1e34e0463494028"
+  }
+}

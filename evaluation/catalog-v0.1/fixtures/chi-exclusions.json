@@ -1,0 +1,234 @@
+[
+  {
+    "activity_id": 6381771,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 6381775,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 6381753,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 6381762,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 15069755,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 15069756,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 15069751,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 15069752,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 19170955,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 19170956,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 19170957,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 24342595,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 24342597,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 24924097,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 24924098,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 24924101,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 24924102,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29060501,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29060502,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29060503,
+    "type": "LogD",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29287817,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29287818,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29287819,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "activity_id": 29287820,
+    "type": "CHI",
+    "reason": "not raw absolute CHI at target pH with exact numerical value"
+  },
+  {
+    "id": "CHEMBL4214010",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4204781",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4216982",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4208176",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4203816",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4210315",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4214706",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4202516",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4206876",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4211246",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4203834",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4212572",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4208790",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4217591",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4213186",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4207849",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4206840",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4215645",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4206079",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4213914",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL274654",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL535",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL4203447",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL2018554",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL5410682",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL6096624",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL1324",
+    "reason": "no paired acidic/10.5 raw CHI"
+  },
+  {
+    "id": "CHEMBL953",
+    "reason": "no paired acidic/10.5 raw CHI"
+  }
+]

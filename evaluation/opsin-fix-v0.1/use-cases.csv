@@ -1,0 +1,12 @@
+case,name,baseline_consistent,resolved_via,consistent,identity_match,confirmation_http_status,pass
+basic-ethanol,ethanol,not in original catalog run,syn_chemist / OPSIN,True,True,not attempted,True
+basic-pyridine,pyridine,not in original catalog run,syn_chemist / OPSIN,True,True,not attempted,True
+basic-benzoic-acid,benzoic acid,not in original catalog run,syn_chemist / OPSIN,True,True,not attempted,True
+MC-02-1,"1,2,4-triazol-4-amine",True,syn_chemist / OPSIN,True,True,not attempted,True
+MC-02-28,[(Z)-(2-nitrophenyl)methylideneamino]urea,False,syn_chemist / OPSIN,True,True,not attempted,True
+MC-02-50,"3-[(Z)-(2-nitrophenyl)methylideneamino]-1,3-oxazolidin-2-one",False,syn_chemist / OPSIN,True,True,not attempted,True
+MC-02-61,"1-[(Z)-(2-nitrophenyl)methylideneamino]imidazolidine-2,4-dione",False,syn_chemist / OPSIN,True,True,not attempted,True
+MC-02-177,"11-methoxy-6,8,16,20-tetraoxapentacyclo[10.8.0.02,9.03,7.013,18]icosa-1,4,9,11,13(18)-pentaene-17,19-dione",False,syn_chemist / OPSIN,True,True,not attempted,True
+gate-agree,ethanol,not in original catalog run,syn_chemist / OPSIN,True,True,not attempted,True
+gate-structure-conflict,ethanol,not in original catalog run,syn_chemist / OPSIN,False,not applicable,409,True
+gate-mass-conflict,ethanol,not in original catalog run,syn_chemist / OPSIN,False,not applicable,409,True

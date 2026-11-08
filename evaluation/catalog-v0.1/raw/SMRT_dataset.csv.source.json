@@ -1,0 +1,8 @@
+{
+  "file": "raw/SMRT_dataset.csv",
+  "url": "https://ndownloader.figshare.com/files/18130628",
+  "final_url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/18130628/SMRT_dataset.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261107/auto/s3/aws4_request&X-Amz-Date=20261107T100351Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22SMRT_dataset.csv%22&response-content-type=text%2Fcsv&X-Amz-Signature=03797bc0138c8870b51c746f0d1ec63ca7e09b8ba5945415b2de29006f4ce5c5",
+  "bytes": 12607820,
+  "sha256": "900d5eaf98433e34cc56de12d28e8d7e7530d59b60337082a06be5de26a62211",
+  "retrieved_utc": "2026-11-07T10:03:57.778980+00:00"
+}

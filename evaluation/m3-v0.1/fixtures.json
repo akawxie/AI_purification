@@ -1,0 +1,2092 @@
+[
+  {
+    "case": "pass",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "pass"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-pass/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "ready_m4",
+      "rule": "SCREEN_PASS",
+      "reason": "Calculate focused gradient; verification may be skipped under SOP 4.6.",
+      "focused": {
+        "elution_B_pct": 41.9,
+        "start_B_pct": 31.9,
+        "end_B_pct": 51.9,
+        "duration_min": 5.6000000000000005,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 31.9
+          },
+          {
+            "t_min": 5.6000000000000005,
+            "B_pct": 51.9
+          },
+          {
+            "t_min": 5.7,
+            "B_pct": 95
+          },
+          {
+            "t_min": 6.54,
+            "B_pct": 95
+          }
+        ],
+        "dead_volume_mL": 0.42000000000000004,
+        "halvings": 0,
+        "timing": {
+          "dead_time_min": 0.28,
+          "dwell_volume_mL": 0.15,
+          "uv_ms_delay_min": 0.02
+        }
+      },
+      "screen_rt": 1.2
+    },
+    "synthetic": true
+  },
+  {
+    "case": "early",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "early"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 0.5,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 0.5,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 0.52,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-early/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "switch",
+      "rule": "F1",
+      "reason": "Use the next untried, pH-compatible condition.",
+      "condition": {
+        "column_id": "C02",
+        "line": "M01",
+        "column_name": "Luna Omega Polar C18"
+      }
+    },
+    "synthetic": true
+  },
+  {
+    "case": "late",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "late"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 2.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 2.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 2.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-late/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "switch",
+      "rule": "F2",
+      "reason": "Use the next untried, pH-compatible condition.",
+      "condition": {
+        "column_id": "C04",
+        "line": "M01",
+        "column_name": "Kinetex C8"
+      }
+    },
+    "synthetic": true
+  },
+  {
+    "case": "tailing",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "tailing"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 2.5,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 2.5,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-tailing/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "escalate",
+      "rule": "M3_NO_CANDIDATE",
+      "reason": "No untried compatible candidate is specified; manual review required.",
+      "error_code": "M3_NO_CANDIDATE"
+    },
+    "synthetic": true
+  },
+  {
+    "case": "fronting",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "fronting"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 0.3,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 0.3,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-fronting/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "reinject",
+      "rule": "F3_FRONT",
+      "reason": "Halve injection volume; if persistent review solvent strength and apply F3.",
+      "factor": 0.5
+    },
+    "synthetic": true
+  },
+  {
+    "case": "weak_uv",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "weak_uv"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 300.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 300.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-weak_uv/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "reinject",
+      "rule": "F4",
+      "reason": "Double injection volume once, within SOP 2\u20135\u00d7 range.",
+      "factor": 2
+    },
+    "synthetic": true
+  },
+  {
+    "case": "saturated",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "saturated"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 2500.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 2500.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-saturated/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "dilute",
+      "rule": "F6",
+      "reason": "Halve injection volume; does not consume a condition."
+    },
+    "synthetic": true
+  },
+  {
+    "case": "no_peak",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "no_peak"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": []
+        },
+        {
+          "channel": "UV220",
+          "peaks": []
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": false,
+          "rt_min": 1.22,
+          "intensity": 0
+        }
+      ],
+      "target_peak": null,
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-no_peak/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "wash",
+      "rule": "F5b",
+      "reason": "One 95% B, three-minute wash diagnosis; does not consume a screening condition."
+    },
+    "synthetic": true
+  },
+  {
+    "case": "void_peak",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "void_peak"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": []
+        },
+        {
+          "channel": "UV220",
+          "peaks": []
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 0.28,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": null,
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-void_peak/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "switch",
+      "rule": "F1",
+      "reason": "Use the next untried, pH-compatible condition.",
+      "condition": {
+        "column_id": "C02",
+        "line": "M01",
+        "column_name": "Luna Omega Polar C18"
+      }
+    },
+    "synthetic": true
+  },
+  {
+    "case": "ms_only",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "ms_only"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": []
+        },
+        {
+          "channel": "UV220",
+          "peaks": []
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": null,
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-ms_only/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "reinject",
+      "rule": "F4",
+      "reason": "Double injection volume once, within SOP 2\u20135\u00d7 range.",
+      "factor": 2
+    },
+    "synthetic": true
+  },
+  {
+    "case": "poor_resolution",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "poor_resolution"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 0.9,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            },
+            {
+              "peak_no": 2,
+              "rt_min": 1.22,
+              "area": 1234.0,
+              "area_pct": 15.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 0.9,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 0.9,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            },
+            {
+              "peak_no": 2,
+              "rt_min": 1.22,
+              "area": 1234.0,
+              "area_pct": 15.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 0.9,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-poor_resolution/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "verify",
+      "rule": "SCREEN_PASS",
+      "reason": "Calculate focused gradient; verification required.",
+      "focused": {
+        "elution_B_pct": 41.9,
+        "start_B_pct": 31.9,
+        "end_B_pct": 51.9,
+        "duration_min": 5.6000000000000005,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 31.9
+          },
+          {
+            "t_min": 5.6000000000000005,
+            "B_pct": 51.9
+          },
+          {
+            "t_min": 5.7,
+            "B_pct": 95
+          },
+          {
+            "t_min": 6.54,
+            "B_pct": 95
+          }
+        ],
+        "dead_volume_mL": 0.42000000000000004,
+        "halvings": 0,
+        "timing": {
+          "dead_time_min": 0.28,
+          "dwell_volume_mL": 0.15,
+          "uv_ms_delay_min": 0.02
+        }
+      },
+      "screen_rt": 1.2
+    },
+    "synthetic": true
+  },
+  {
+    "case": "no_rs",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "no_rs"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": null,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": null,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": {
+        "channel": "UV254",
+        "peak_no": 1,
+        "matched_by": "software"
+      },
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-no_rs/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "ready_m4",
+      "rule": "SCREEN_PASS",
+      "reason": "Calculate focused gradient; verification may be skipped under SOP 4.6.",
+      "focused": {
+        "elution_B_pct": 41.9,
+        "start_B_pct": 31.9,
+        "end_B_pct": 51.9,
+        "duration_min": 5.6000000000000005,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 31.9
+          },
+          {
+            "t_min": 5.6000000000000005,
+            "B_pct": 51.9
+          },
+          {
+            "t_min": 5.7,
+            "B_pct": 95
+          },
+          {
+            "t_min": 6.54,
+            "B_pct": 95
+          }
+        ],
+        "dead_volume_mL": 0.42000000000000004,
+        "halvings": 0,
+        "timing": {
+          "dead_time_min": 0.28,
+          "dwell_volume_mL": 0.15,
+          "uv_ms_delay_min": 0.02
+        }
+      },
+      "screen_rt": 1.2
+    },
+    "synthetic": true
+  },
+  {
+    "case": "ambiguous",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "ambiguous"
+    },
+    "result": {
+      "synthetic": true,
+      "peak_tables": [
+        {
+          "channel": "UV254",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            },
+            {
+              "peak_no": 2,
+              "rt_min": 1.22,
+              "area": 1234.0,
+              "area_pct": 15.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        },
+        {
+          "channel": "UV220",
+          "peaks": [
+            {
+              "peak_no": 1,
+              "rt_min": 1.2,
+              "area": 1234.0,
+              "area_pct": 85.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            },
+            {
+              "peak_no": 2,
+              "rt_min": 1.22,
+              "area": 1234.0,
+              "area_pct": 15.0,
+              "height_mAU": 800.0,
+              "width_min": 0.04,
+              "tailing": 1.1,
+              "tailing_type": "USP",
+              "rs_prev": 2.0,
+              "rs_next": null,
+              "ms_mz": [
+                181.05
+              ]
+            }
+          ]
+        }
+      ],
+      "eic": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos",
+          "found": true,
+          "rt_min": 1.22,
+          "intensity": 3100000.0
+        }
+      ],
+      "target_peak": null,
+      "raw_files": [
+        "mock://instrument-a/A-FIXTURE-ambiguous/result.json"
+      ],
+      "software": {
+        "name": "Synthetic Instrument A",
+        "version": "1.0"
+      }
+    },
+    "verdict": {
+      "action": "escalate",
+      "rule": "M3_DATA_REVIEW",
+      "reason": "Ambiguous or unpaired EIC/UV target; review delay and peak assignment.",
+      "error_code": "M3_DATA_REVIEW"
+    },
+    "synthetic": true
+  },
+  {
+    "case": "instrument_failure",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "instrument_failure"
+    },
+    "result": null,
+    "verdict": {
+      "action": "escalate",
+      "rule": "I-001"
+    },
+    "synthetic": true
+  },
+  {
+    "case": "cancelled",
+    "request": {
+      "request_id": "60000000-0000-4000-8000-000000000001",
+      "sample_id": "TEST",
+      "run_kind": "screening",
+      "attempt_no": 1,
+      "vial": {
+        "position": "A1",
+        "conc_mg_mL": 1,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C01",
+        "column": {
+          "name": "Kinetex EVO C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "mz": 181.05,
+          "adduct": "[M+H]+",
+          "polarity": "pos"
+        }
+      ],
+      "scenario": "cancelled"
+    },
+    "result": null,
+    "verdict": {
+      "action": "escalate",
+      "rule": "I-CANCELLED"
+    },
+    "synthetic": true
+  }
+]

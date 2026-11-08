@@ -1,0 +1,14 @@
+{
+  "processed": 100,
+  "total": 100,
+  "counts": {
+    "E02_REVIEW_REQUIRED": 82,
+    "ESTIMATED_REVIEW_REQUIRED": 18
+  },
+  "wall_seconds": 4.081769125012215,
+  "registration_seconds": 0.09746337722754106,
+  "complete": true,
+  "workers": 4,
+  "shard_size": 1000,
+  "human_confirmed": 0
+}

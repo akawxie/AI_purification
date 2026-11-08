@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purification · Sample & first conditions</title>
+  <meta name="description" content="Chromatography purification sample registration, structure verification and property review.">
+  <link rel="stylesheet" href="/styles.css?v=m3-method-layout-1"><script src="/app.js?v=m3-method-layout-1" defer></script>
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="Purification home"><span class="brand-mark">P<span>•</span></span><span>purification<span class="brand-sub">DECISION SYSTEM</span></span></a>
+    <div class="workspace-label"><span class="lab-icon">⌘</span><div>Lab workspace<small>Chromatography · v0.3</small></div><span class="online-dot"></span></div>
+    <p class="eyebrow nav-label">PURIFICATION WORKFLOW</p>
+    <nav aria-label="Modules">
+      <button type="button" id="nav-m1" class="module active"><span class="module-no">01</span><div>Sample registration<small>Structure & properties</small></div><span class="active-dot"></span></button>
+      <button type="button" id="nav-m2" class="module"><span class="module-no">02</span><div>First conditions<small>Line & column selection</small></div></button>
+      <button id="nav-m3" class="module" disabled><span class="module-no">03</span><div>Analytical screening<small>Mock Instrument A</small></div></button>
+      <button id="nav-m4" class="module" disabled><span class="module-no">04</span><div>Method transfer<small>Handoff review</small></div></button>
+      <div class="module future"><span class="module-no">05</span><div>Prep & purity<small>Collect & verify</small></div></div>
+      <div class="module future"><span class="module-no">06</span><div>Optimization<small>Evaluate & refine</small></div></div>
+      <div class="module future"><span class="module-no">07</span><div>Production & delivery<small>Lock, pool & deliver</small></div></div>
+    </nav>
+    <div class="rail-bottom"><div class="local-note"><span class="online-dot"></span> Local development workspace</div><small>M1–M3 available · Instrument A mock. M4–M7 planned.</small><button class="quiet full" id="history-button">◷ &nbsp; Saved samples</button></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div>Workspace <span class="slash">/</span> <strong>Purification setup</strong></div><div class="topbar-right"><span class="pill" id="connection">Connecting…</span><button id="mobile-history" class="quiet" aria-label="Saved samples">◷</button><button id="dictionary-button" class="quiet">Method dictionary</button><button id="config-button" class="quiet">Rule configuration</button><button id="new-button" class="quiet">＋ New sample</button><div class="avatar" title="Local operator">LC</div></div></header>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">M01 &nbsp; / &nbsp; EXPERIMENT SETUP</p><h1>Sample registration</h1><p class="subtitle">A clear starting point for your next purification.</p></div><button id="example-button" class="secondary">Load example <span>↗</span></button></div>
+      <div class="workflow-tabs"><span class="selected">▤ &nbsp; Task configuration</span><span class="muted">♧ &nbsp; Execution & verification <span class="small-tag">Not started</span></span></div>
+      <nav class="stepper" aria-label="Registration steps">
+        <button data-step="0" class="step active"><span class="step-number">1</span><span>Sample details<small>Define the starting material</small></span></button><span class="step-line"></span>
+        <button data-step="1" class="step" disabled><span class="step-number">2</span><span>Structure review<small>Resolve & check consistency</small></span></button><span class="step-line"></span>
+        <button data-step="2" class="step" disabled><span class="step-number">3</span><span>Property profile<small>Review the M1 output</small></span></button>
+        <span class="step-line"></span><button data-step="3" class="step" disabled><span class="step-number">4</span><span>First conditions<small>M2 · line & candidates</small></span></button>
+      </nav>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div class="content-grid">
+        <div id="primary-content">
+          <section id="registration-panel">
+            <form id="registration-form">
+              <section class="card">
+                <div class="card-heading"><div><span class="section-number">01</span><h2>Experiment objective</h2></div><span class="required-hint">* Required</span></div>
+                <label>Task name <span class="auto-tag">Auto-filled</span><input name="task_name" required maxlength="150"></label>
+                <div class="section-divider"></div>
+                <div class="section-intro"><div><h3>Identify your target compound</h3><p>Start with any one identifier. Add others if you want to cross-check.</p></div><span class="pill purple">At least one</span></div>
+                <label>Structure SMILES <span class="optional">or another identifier below</span><textarea name="smiles" rows="3" spellcheck="false" placeholder="Paste a SMILES string, e.g. CC(=O)Oc1ccccc1C(=O)O"></textarea></label>
+                <div class="field-pair">
+                  <label>Compound name <span class="optional">Optional</span><input name="name" maxlength="500" placeholder="Common or IUPAC name"><small class="field-help">Resolved using OPSIN / PubChem</small></label>
+                  <label>CAS number <span class="optional">Optional</span><input name="cas" placeholder="e.g. 50-78-2" maxlength="30"><small class="field-help">Format and check digit are validated</small></label>
+                </div>
+                <div class="field-pair mw-fields">
+                  <label>Molecular weight <span class="optional">Optional</span><div class="unit-input"><input name="molecular_weight" type="number" min="0.000001" step="any" placeholder="Calculated from structure"><span>Da</span></div></label>
+                  <label>Check weight against<select name="mass_basis"><option value="parent_average">Free parent · average MW</option><option value="parent_monoisotopic">Free parent · monoisotopic mass</option><option value="submitted_average">Submitted structure · average MW</option></select></label>
+                </div>
+                <div class="upload-box" id="drop-zone"><span class="upload-icon">⇧</span><div><strong>Add a structure image</strong><p>Drop an image, paste from clipboard, or <label class="file-link" for="image-file">browse files</label></p><small>PNG, JPG or WebP · up to 5 MB · at least 200 × 200 px</small></div><input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" class="visually-hidden"></div>
+                <div id="uploaded-image" hidden></div>
+                <details id="correction-details"><summary>Manually transcribe or correct an image</summary><p class="field-help">Use this if recognition is unavailable or incorrect. The original image stays attached for visual review.</p><label>SMILES transcribed from image<textarea name="image_correction" rows="2" spellcheck="false"></textarea></label><label>Correction reason<input name="image_correction_reason" maxlength="1000" placeholder="Describe the correction or transcription"></label></details>
+                <div class="info-strip"><span>⌁</span>Every supplied identifier must resolve to the same parent structure. A mismatch blocks confirmation.</div>
+              </section>
+              <section class="card">
+                <div class="card-heading"><div><span class="section-number">02</span><h2>Sample & delivery</h2></div><span class="pill">Registration</span></div>
+                <div class="field-pair"><label>Salt form <b>*</b><input name="salt_form" required maxlength="100" placeholder="Free form, HCl, TFA…"></label><label>Crude loading amount <b>*</b><div class="unit-input"><input name="crude_mg" type="number" required min="0.000001" step="any" placeholder="e.g. 100"><span>mg</span></div></label></div>
+                <div class="field-pair"><label>Dissolution solvent <b>*</b><input name="solvent" required maxlength="150" list="solvents" placeholder="Select or enter solvent"><datalist id="solvents"><option>DMSO</option><option>Methanol</option><option>Acetonitrile</option><option>Water</option></datalist></label><label>Concentration <b>*</b><div class="unit-input"><input name="conc_mg_mL" type="number" required min="0.000001" step="any" placeholder="e.g. 10"><span>mg/mL</span></div></label></div>
+                <div class="field-pair"><label>Target purity <b>*</b><div class="unit-input"><input name="target_purity_pct" type="number" required min="0.000001" max="100" step="any"><span>%</span></div></label><label>Delivery amount <b>*</b><div class="unit-input"><input name="deliver_mg" type="number" required min="0.000001" step="any" placeholder="e.g. 20"><span>mg</span></div></label></div>
+                <div class="section-divider"></div><h3>Stability assessment</h3><p class="field-help">Record known sensitivities. Unknown stays unknown for downstream review.</p>
+                <div class="stability-grid" id="stability-fields"></div>
+                <label>Sample notes <span class="optional">Optional</span><textarea name="notes" rows="2" maxlength="5000" placeholder="Solubility observations, handling notes, or additional context"></textarea></label>
+              </section>
+            </form>
+          </section>
+          <section id="review-panel" hidden></section>
+          <section id="properties-panel" hidden></section><section id="m2-panel" hidden></section>
+<section id="m3-panel" class="card" hidden><h2>Instrument A · Mock screening</h2><div id="m3-content"></div><p id="m3-message" role="status"></p></section>
+<section id="m4-panel" class="card" hidden></section>
+        </div>
+        <aside class="context-column">
+          <section class="card status-card"><span class="eyebrow">REGISTRATION STATUS</span><div class="status-icon" id="status-icon">⌁</div><h3 id="status-title">Start with your sample</h3><p id="status-copy">Provide a structure, name, CAS number, or image to begin.</p><div class="checklist"><div><span id="progress-input">○</span> Sample information</div><div><span id="progress-check">○</span> Input consistency</div><div><span id="progress-confirm">○</span> Structure confirmation</div><div><span id="progress-props">○</span> Property review</div></div></section>
+          <section class="card compact"><div class="aside-title"><span>◇</span><h3>One compound, one identity</h3></div><p>Only one structure input is needed. When you add more, we compare all of them before you can continue.</p><div class="mini-divider"></div><p>Properties and target ions use the <strong>free parent</strong>, with recognized counterions removed.</p></section>
+          <section class="trace-note"><span>◷</span><div><strong>Traceable by design</strong><p>Inputs, checks, confirmations, and calculator versions are saved with this sample.</p><code id="sample-id">Not saved yet</code></div></section>
+        </aside>
+      </div>
+    </main>
+    <footer class="actionbar"><div id="save-state"><span class="save-dot"></span> Unsaved registration</div><div class="actions"><button id="back-button" class="quiet" hidden>← Back to details</button><button id="save-button" class="secondary">Save registration</button><button id="export-record" class="secondary" hidden title="Download a JSON copy for review and archiving. M2 uses the saved record directly; no upload is needed.">Export record ↓</button><button id="primary-button" class="primary">Resolve & review <span>→</span></button></div></footer>
+  </div>
+  <dialog id="history-dialog"><div class="dialog-heading"><h2>Saved samples</h2><button class="quiet" id="close-history" aria-label="Close saved samples">✕</button></div><div id="history-list"></div></dialog>
+
+<dialog id="dictionary-dialog"><div class="dialog-heading"><h2>Column & mobile-phase dictionary</h2><button id="close-dictionary" class="quiet">Close</button></div><p>Publish a new configuration version for future samples. Existing samples and mock restarts keep their saved version. IDs are stable rule references; changing a label does not install hardware or validate a solvent recipe.</p><div id="dictionary-content"></div><label>Change reason<input id="dictionary-reason" maxlength="2000"></label><button id="dictionary-publish" class="primary">Publish dictionary version</button><p id="dictionary-message" role="status"></p></dialog>
+<dialog id="config-dialog"><div class="dialog-heading"><h2>Versioned M2 rules</h2><button class="quiet" id="close-config">Close</button></div>
+<p class="field-help">Publishing applies to new samples only. Existing samples retain their bound configuration. Use replay to inspect proposed differences.</p>
+<label>Configuration snapshot (JSON)<textarea id="config-json" rows="18" spellcheck="false"></textarea></label>
+<label>Published by<input id="config-author" maxlength="150"></label><label>Change reason<input id="config-reason" maxlength="2000"></label>
+<button id="publish-config" class="primary">Publish new configuration</button><p id="config-message" role="status"></p>
+<section class="card"><h2>Compare rule versions · advanced</h2><p class="field-help">Use this to evaluate rule changes, such as logD thresholds. Publish edits above before comparing; unsaved edits are not used.</p><p id="config-compare-context" class="field-help"></p><label>Alternative published configuration<select id="config-compare-target" disabled></select></label><button id="config-compare-button" class="secondary" disabled>Compare decisions</button><div id="config-compare-result" role="status"></div></section></dialog>
+</body>
+</html>

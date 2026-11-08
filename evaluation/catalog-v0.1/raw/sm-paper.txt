@@ -1,0 +1,2374 @@
+
+PAGE 1
+ 1     Influence of the acid-base ionization of drugs in their retention in reversed-
+
+ 2     phase liquid chromatography
+
+ 3
+ 4     Sara Soriano-Meseguer1, Elisabet Fuguet1,2, Adriana Port3, Martí Rosés1,*
+
+ 5
+ 6     1 Departament de Química Analítica i Institut de Biomedicina, Universitat de Barcelona,
+
+ 7     Martí i Franquès 1-11, 08028 Barcelona, Spain
+ 8     2 Serra Húnter Programme, Generalitat de Catalunya, 08002 Barcelona, Spain
+
+ 9     3 ESTEVE Pharmaceuticals, Drug Discovery and Preclinical Development, Parc
+
+10     Científic de Barcelona, Baldiri Reixac, 4-8, 08028 Barcelona, Spain
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19     *Address for correspondence:  Prof. Martí Rosés
+
+20                                           Departament de Química Analítica
+
+21                                           Universitat de Barcelona
+
+22                                           Martí i Franquès, 1-11
+
+23                                           E-08028-Barcelona
+
+24                                           Spain
+
+25                                           Tel. +34 93 403 92 75
+
+26                                           Fax +34 93 402 12 33
+
+27                                          e-mail: marti.roses@ub.edu
+
+
+
+                                                           1
+
+
+PAGE 2
+28     Abstract
+
+29     The effect of the ionization in the RP-HPLC retention of 66 acid-base compounds, most
+
+30     of them drugs of pharmaceutical interest, is studied. The retention time of the compounds
+31     can be related to the pH measured in the mobile phase (                     spH) through the sigmoidal
+                                                                                   w
+
+32     equations derived from distribution of the neutral and ionic forms of the drug into the
+
+33     stationary and mobile phases. Fitting of the obtained retention vs. pH profiles provides
+
+34     the retention times of the ionic and neutral forms and the pKa values of the drugs in the
+35     mobile phase (      spK  ).
+                          w    a
+36              The obtained spK         values are linearly correlated to the pKa values in water (wpK              )
+                                  w    a                                                                       w    a
+
+37     with two different correlations, one for neutral acids and another for neutral bases that
+
+38     reflect the different influence of the dielectric constant of the medium in ionization of acids
+
+39     and bases. The retention of the neutral species is well correlated to the octanol-water
+
+40     partition coefficient of the drugs as measure of the lipophilicity of the drug, which affects
+
+41     chromatographic retention. Also, the retention time of the ionized forms is related to the
+
+42     retention time of the neutral forms by two different linear correlations, one for anions and
+
+43     the other for cations. These last correlations point out the different retention behavior of
+
+44     anions and cations: anions are less retained than cations of the same lipophilicity, as
+
+45     measured by the octanol-water partition coefficient of the neutral form.
+
+46              The different retention behavior of anionic, cationic and neutral forms is confirmed
+
+47     by the hold-up times obtained from different approaches: pycnometry and retention times
+
+48     of  anionic  (KBr  and  KI)  and  neutral  (DMSO)  markers.  Hold-up  times  obtained  by
+
+49     pycnometric measurements agree with those obtained by retention of neutral markers
+
+50     (0.83-0.85  min),  whereas  hold-up  time  for  anions  is  mobile  phase pH                 dependent.  At
+
+51     acidic   pH   it  is  similar  to  the  hold-up  time  for  neutral  markers  (0.83  min),  but  then  it
+
+52     decreases with the increase of mobile phase pH to 0.65 min at pH 11. The decrease can
+
+53     be explained by the ionization of the silanols of the column and exclusion of anions by
+
+54     charge  repulsion.  Although  not  directly  measured,  the  obtained  retention  data  and
+
+
+                                                              2
+
+
+PAGE 3
+55     correlations indicate hold-up time for cations are similar or slightly lower than hold-up
+
+56     time for neutral compounds (0.77 – 0.83 min).
+
+57               The  model  proposed  and  the  correlations  obtained  can  be  very  useful  for  its
+
+58     implementation   in   retention   prediction   algorithms   for   optimization   of   separation
+
+59     purposes.
+
+60
+
+61     Keywords: Chromatographic retention; Retention models; Acid-base ionization; Hold-up
+
+62     time; Mobile phase pH
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                               3
+
+
+PAGE 4
+63     1. Introduction
+
+64     It is well-known that the retention of ionic species in reversed-phase high-performance
+
+65     liquid  chromatography  (RP-HPLC)  is  much  lower  than  the  retention  of  neutral  ones.
+
+66     Thus, the retention of ionizable compounds, i.e. compounds with acid-base properties,
+
+67     is strongly dependent on its degree of ionization [1–6], which in turn depends on the pKa
+
+68     of the compound and the pH of the mobile phase. The chromatographic retention of an
+
+69     analyte depends also on the concentration and type of organic modifier used, which in
+
+70     addition to the retention of the neutral and ionic species also modifies the proportion of
+
+71     these species because it modifies the pKa of the compound and the pH of the mobile
+
+72     phase. When an organic modifier is added to an aqueous buffer to prepare the mobile
+
+73     phase there is a change in the pKa of the buffer and consequently there is a variation in
+
+74     the  pH  of  the  hydroorganic  mixture.  The  pH of  the  mobile  phase  is  then  a  powerful
+
+75     optimization  parameter,  additional  to  mobile  phase  composition,  that  needs  to  be
+
+76     adequately measured and controlled by appropriate buffers.
+
+77              The correct measurement of pH in HPLC mobile phases and their influence on
+
+78     retention  of  ionizable  solutes  have  been  previously  studied  by  our  group [7–10]                and
+
+79     others [11–16]. It is clear the pH must be measured in the mobile phase in order to obtain
+
+80     good relationships between retention and pH. The pH electrode can be calibrated with
+81     buffers prepared in the same solvent composition used as mobile phase (spH)  or more
+                                                                                                   s
+82     easily with commercial aqueous buffers (spH). The two pH scales are related by means
+                                                          w
+
+83     of the  δ parameter, constant for each mobile phase composition and electrode system
+
+84     [17,18].  Measurement  of  pH  in  the  aqueous  buffer  before  mixing  it  with  the  organic
+85     modifier (wpH) does not provide the ionization degree of the solute in the mobile phase.
+                   w
+
+86              The  aim  of  this  work  is  to provide  a  systematic  study  about  the  influence  of
+
+87     ionization in retention for a wide range of acid-base compounds of different chemical
+
+88     nature: monoprotic and diprotic acids and bases, and amphoteric solutes, most of them
+
+89     drugs of pharmaceutical interest. The retention of the ionized species is specially studied
+
+
+                                                             4
+
+
+PAGE 5
+ 90     in order to determine its significance by comparison to the hold-up time of the column,
+
+ 91     which is also discussed.
+
+ 92
+
+ 93     2. Materials and methods
+
+ 94
+
+ 95     2.1. Instruments
+
+ 96     Chromatographic measurements were performed with an Agilent Technologies (Santa
+
+ 97     Clara,  CA,  USA)       1200  Series  instrument  equipped  with  G1312B  binary  pump  and
+
+ 98     G1367D  autoinjector.  In  general,  an  UHD  6540  Accurate-Mass  Q-TOF  detector  with
+
+ 99     electrospray  ionization  (ESI)  was  used  for  compound  detection  in  most  solutions.
+
+100     However,  a  G1315C  DAD  was  also  used  at  254  nm  for  detection  in  the  phosphate
+
+101     buffers. Instrument control and processing were performed by Masshunter software 4.0.
+
+102     A  100  mm,  4.6  mm  i.d,      2.6  µm  octadecylsilica  Kinetex  EVO  C18  analytical  column
+
+103     provided by Phenomenex (Torrance, CA, USA) with a core-shell Technology was used
+
+104     for all determinations. This material is stable within the pH range 1-12.
+
+105              pH  measurements  of  mobile  phase  were  done with  a  combined  Crison  5202
+
+106     electrode  in  a  Crison  2001  pH  meter  (Hach  Lange  Spain,  L’Hospitalet  de  Llobregat,
+
+107     Spain). The electrode system was calibrated with ordinary aqueous buffers of pH 4.01,
+
+108     7.00 and 9.21 (25 ºC).
+
+109
+
+110     2.2. Reagents
+
+111     Acetonitrile LCMS grade was purchased from Fluka Analytical VWR (West Chester, PA,
+
+112     USA) and water was purified by Milli-Q deionizing system from Millipore (Billerica, MA,
+
+113     USA) with a resistivity of 18.2 M cm. Reagents used to prepare the buffer solutions
+
+114     were sodium phosphate monobasic monohydrate (Sigma-Aldrich, ≥99.0%), formic acid
+
+115     (Scharlau, eluent additive for LC-MS), acetic acid (Fluka Analytical, eluent additive for
+
+116     LC-MS),  ethylendiamine  (Fluka  Analytical, ≥  99.5%)  and  25%  w/w  ammonia  solution
+
+117     Sharlau,  extrapur).  The  66  studied  acid-base          analytes  were  purchased  from  Sigma-
+
+                                                              5
+
+
+PAGE 6
+118     Aldrich (Steinheim, Germany), Fluka Analytical VWR (West Chester, PA, USA), Riedel-
+
+119     de Haën (Seelze, Germany), Merck (Darmstadt, Germany), Carlo Erba (Milano, Italy),
+
+120     Baker (Center Valley, PA, USA) or synthesized in ESTEVE (Barcelona, Spain).
+
+121
+
+122     2.3. Procedure
+
+123     The acid-base solutes of different chemical nature were injected in a HPLC system at 6
+
+124     different pH values, between 2 and 11, approximately (see Table 1 for the exact                         pH
+
+125     values in the different pH scales). The mobile phase composition was 40% acetonitrile
+
+126     and  60%  aqueous  buffer. The  appropriate  detection  mode  was  used  for  each  buffer
+
+127     solution. For mass spectrometry detection the pH range was restricted to 3-11 because
+128     only volatile buffers were compatible. At wpH 2.0, the detection was performed by UV
+                                                           w
+
+129     because a mixture of phosphoric acid and sodium dihydrogenphosphate at concentration
+
+130     50 mM was used as buffer. pH of this buffer was adjusted with diluted hydrochloric acid.
+131     Formic  acid,  acetic  acid  and  ammonia  solution  were  used  at wpH               3.0,  5.0  and  9.0,
+                                                                                        w
+132     respectively. Ethylendiamine was used at wpH 7.0 and 11.0. The buffer concentrations
+                                                            w
+133     at wpH 3.0, 5.0, 7.0, 9.0 and 11.0 were 10 mM and were adjusted by addition of diluted
+            w
+
+134     acetic acid or diluted ammonia. The            pH of the aqueous HPLC buffers was measured
+135     before and after mixing it with the organic modifier, obtaining the wpH and the spH values
+                                                                                      w               w
+
+136     of Table 1. All experiments were done at 25 ºC.
+137              Stock solutions of the compounds at 5 mg mL-1 were prepared by dissolving the
+
+138     appropriate weight or volume in methanol. A more diluted solution at 0.1 mg mL-1 was
+
+139     prepared by dissolving an aliquot of the previous stock solution in an ACN-H2O mixture
+140     (40:60). Isocratic conditions were used at flow rate of 1 mL min-1 and the injection volume
+
+141     was 10 µL. The hold-up times and extra-column times were measured by injections of
+
+142     aqueous solutions of potassium bromide, detected by UV at 200 nm, dimethyl sulfoxide,
+
+143     detected by ESI+, and potassium iodide, detected by  ESI-. The concentration of these
+
+
+
+
+                                                             6
+
+
+PAGE 7
+144      solutions was 0.1 mg mL-1. All results were the average of triplicate injections at each pH
+
+145      buffer (Table 1).
+
+146               To   measure   the   extra-column   times,   a   chromatographic   connection   with
+
+147      negligible hold-up volume was used.
+
+148               The pycnometry measurements were performed filling the column successively
+
+149      with pure water, methanol and acetonitrile at a constant temperature of 25 ºC. These
+150      solvents were pumped through the column at a constant flow rate of 1 mL min-1 for an
+
+151      hour. Immediately after, the pump was stopped, the inlet and outlet of the column were
+
+152      sealed with screw caps and the column was weighted. This process was repeated three
+
+153      times.
+
+154
+
+155      2.4. Data treatment
+
+156      The nonlinear regressions of experimental retention with the pH were performed using
+
+157      available commercial software TableCurve 3D 4.0.
+
+158
+
+159      3. Theory
+
+160      Chromatographic retention for acid-base analytes can be described as a function of the
+
+161      mobile phase pH and solute pKa             with a sigmoidal plot which has a pronounced jump
+
+162      around  the  analyte      pKa  [7,8,19].  The  derivation  of  the  function  comes  out from  the
+
+163      definition of the distribution constant (KC) which is the ratio of the overall concentrations
+
+164      of  the  compound  in  the  stationary  and  mobile  phases [7].  Since  concentrations  are
+
+165      difficult  to  measure  directly  in  HPLC,  the       equation  is  usually  developed  in  terms  of
+
+166      retention  factor (k),  which  is the ratio  of  the amounts  of  compound  in stationary  and
+
+167      mobile  phase. k      is  related  to  KC   through  the  phase  ratio, i.e. the  ratio  between  the
+
+168      volumes of stationary (VS) and mobile (VM) phases:
+169      K   = k VM                                                                                                  (1)
+           C     VS
+
+
+
+
+
+                                                               7
+
+
+PAGE 8
+170                VM (also called hold-up volume) can be directly calculated from the mobile phase
+
+171      flow  and  the  hold-up  time  (tM),          i.e.  the  retention  time  measured  for  an  unretained
+
+172      compound. However, the volume of stationary phase cannot be easily measured and
+
+173      then  conversion  of        k  to  KC   is  not  feasible.  Therefore,  commonly  HPLC  retention  is
+
+174      described in terms of retention factor, which in the case of an acid-base compound can
+
+175      be  given  as  the  sum  of  the  retention  factors  (ki)  of  all  acid-base  species  present  in
+
+176      solution averaged by the molar fraction of each species (αi), i.e.
+
+177      k = ∑kiαi                                                                                                          (2)
+
+178                k can be linearly related to the adjusted retention time (t'                   ) and to the retention
+                                                                                                R
+
+179      time (tR) of the compound through the hold-up time.
+
+               t'   t -t
+180      k =   R =   R  M                                                                                                    (3)
+               tM     tM
+
+181                The general equation relating retention to pH can be equally written in terms of
+
+182      retention factor, adjusted retention time (or volume) or simple retention time (or volume)
+
+183      [7]. Because in many instances the exact hold-up time is not known, or may be different
+
+184      for the different forms of the analyte [6], it seems most practical to write the equation in
+
+185      terms of retention time, which is the quantity directly measured. In this case the main
+
+186      equation can be written as:
+
+
+                 n           rpH-∑r  pKai
+               ∑r=0tRHn-rA10      i=0
+187      tR =       n     rpH-∑r  pKai                                                                                       (4)
+                   ∑r=010      i=0
+
+188                For a monoprotic solute, HA, Eq. (4) can be rewritten as:
+
+              tR   +tR 10(pH-pKa)
+189      tR=    HA    A                                                                                                     (5)
+                 1+10(pH-pKa)
+
+190      where tRHA and tRA represent the retention time of the protonated and the unprotonated
+
+191      forms of the solute, respectively (charges of the subscripted forms are omitted for
+
+192      simplicity).
+
+193                For a diprotic solute, H2A, Eq. (4) can be expressed as:
+
+
+               t     +t   10(pH-pKa1)+t    10(2pH-pKa1-pKa2)
+                RH2A   RHA              RA
+194      tR=              (pH-pK  )    (2pH-pK  -pK  )                                                                       (6)
+                     1+10       a1 +10        a1   a2
+
+                                                                   8
+
+
+PAGE 9
+195     where      tRH2A,  tRHA and     tRA   represent   the   retention   times   of   the   diprotonated,
+
+196     monoprotonated and unprotonated solute, respectively.
+
+197               Particular equations (5) and (6) are enough for all cases studied in this work which
+
+198     are  representative  of  almost  all  cases  encountered  in  RP-HPLC  acid-base  retention
+
+199     fundamental studies. Equation (5) can be applied to monoprotic acids and bases, being
+200     HA and A- or HA+ and A, respectively, the subscripted species. Similarly, equation (6)
+
+201     can be applied to diprotic acids (with H2A, HA- and A2- species) and diprotic bases (with
+
+202     H2A2+, HA+ and A species) and also to ampholytes (with H2A+, HA and A- species).
+
+203               It has been extensively probed that the fitting capability of these equations are
+
+204     guaranteed only when pH and pKa correspond to the true pH and pKa in the solvent used
+205     as particular mobile phase values (spH or             spH scale) [9–12,17,20,21].
+                                                    s        w
+
+206
+
+207     4. Results and discussion
+
+208
+
+209     4.1. Measurement of extra-column and hold-up times
+
+210     For practical reasons, usually, the hold-up volume includes the mobile phase volume in
+
+211     the column  but  also  in  the  injector,      detector  and  connections.  Thus,  when  the  same
+
+212     column is used in different HPLC systems, such as in this work where different detection
+
+213     systems were used, the hold-up times and retention factors cannot be directly compared.
+
+214     The extra-column time (text), which is the retention time contribution due to the injector,
+
+215     detector and connections, of each HPLC system has to be subtracted from all measured
+
+216     retention  times,  including  hold-up  time,  for  a  good  comparison.             For  this  reason,  the
+
+217     International  Union  of  Pure  and  Applied  Chemistry  (IUPAC)  proposes  to  calculate
+
+218     retention based on extra-column retention time correction [22].
+
+219               This approach has been followed in this work and thus all measured retention
+
+220     times refer to the column solely. The obtained extra-column time values were 0.048 min
+
+221     for UV detection and 0.249 min for MS detection.
+
+
+
+                                                              9
+
+
+PAGE 10
+222              There is not a clear definition of hold-up time or volume [22–25] IUPAC defines
+
+223     the hold-up volume (time) in column chromatography as “the volume of the mobile phase
+
+224     (or the corresponding time) required to elute a component the concentration of which in
+
+225     the stationary phase is negligible compared to that in the mobile phase. In other words,
+
+226     this component is not retained at all by the stationary phase. However, it has been shown
+
+227     that eluant molecules are adsorbed onto the bonded phase surface or support, forming
+
+228     a  stationary  layer  of    mobile  phase  components,  increasing  the  volume  of  stationary
+
+229     phase and thus decreasing the hold-up volume [24][. It is also known that for different
+
+230     kinds  of  molecules,  the  volume  of  stationary  phase  (adsorbed                  layer)  is  different.
+
+231     Molecular  exclusion  effect  and ionic          electrostatic   interactions  may  also  take       place.
+
+232     Therefore, there are several methods to measure hold-up time which lead to different
+
+233     results and someones among them have been tested in this work.
+
+234              Pycnometry is often used to determine the volume of mobile phase inside the
+
+235     column by weighting the column filled by two solvents of different density [24,25]. The
+
+236     results obtained for our column were 0.84±0.01 mL and 0.86±0.01 mL using the pairs
+
+237     of  solvents  water/methanol  and  water/acetonitrile,  respectively.  Density  values  of
+238     0.9971,  0.7866  and  0.7766          g  mL-1   at  25  ºC    were  used  for     water,  methanol  and
+
+239     acetonitrile, respectively [26,27]. Given the flow rate of 1 mL min-1 they would correspond
+
+240     to hold-up times of 0.84 and 0.86 min.
+
+241              Several unretained markers were also tested, depending on their suitability for
+
+242     detection  system.  KBr,  KI  and  DMSO  were  used  for  UV,  MS-ESI-                     and  MS-ESI+
+
+243     detection, respectively. Results are presented in Table 1 and Figure 1 for the studied
+
+244     buffers.
+
+245              The  results  show  that  the  neutral  marker  DMSO  gives  a  constant  value  of
+
+246     0.83±0.01 min, regardless of the buffer employed. This value is very similar to the ones
+
+247     obtained by pycnometry and we assume that it can be taken as the hold-up time for
+
+248     neutral compounds.
+
+
+
+                                                             10
+
+
+PAGE 11
+249               The ionic markers KBr and KI show a very similar behaviour of variation of the
+250      retention time with the pH of the buffer. At acidic            pH values (     spH < 4 or    wpH <3), the
+                                                                                       w              w
+
+251      retention time agrees with that obtained for DMSO, but later it decreases with the pH of
+
+252      the buffer. We attribute this behaviour to electronic repulsion between the anionic marker
+253      (Br- or I-) and the ionized silanols of the column. At acidic pH, silanols are protonated,
+
+254      there is no charge repulsion and the hold-up time is the same as the one of neutral
+
+255      markers. However, when pH increases, ionization of silanols and repulsion increase too
+
+256      and the hold-up time decreases           [28]. A similar behaviour was previously observed by
+
+257      comparison of the retention times of KBr and 2-nitrobenzoate [6].
+
+258               Therefore, we can expect the hold-up times (or available mobile phase volume)
+
+259      of the studied ionized acids to be lower that the hold-up time of the corresponding neutral
+
+260      species.
+
+261
+
+262      4.2 Variation of retention with the pH of the mobile phase
+
+263      The  obtained  results  are  presented  in  Table  2  (monoprotic  neutral  acids),  Table  3
+
+264      (monoprotic  neutral  bases -        or  cationic  acids -)  and  Table  4  (diprotic  compounds:  a
+
+265      diprotic  neutral  acid,  amphiprotic  acid-base  compounds,  and  diprotic  neutral  bases).
+
+266      Quite good statistics are obtained in most cases. The Tables also present literature data
+
+267      in water that can be related to the expected fitting parameters, i.e. octanol/water partition
+
+268      coefficient (log Po/w), an unspecific measure of compound polarity (or hydrophobicity)
+
+269      commonly related to retention parameters, and acid-base dissociation constant in water
+270      (wpK   ) which should be related to the obtained acid-base dissociation constant in the
+          w    a
+271      mobile  phase  (    spK   ).  Additionally,  the  Abraham  descriptor  of  solute  hydrogen  bond
+                            w    a
+
+272      acidity (A) is also presented because of its clear relationship with log k and log Po/w [29].
+
+273      Inside each table, the compounds are grouped according to dissociation group types
+
+274      because  the  expected  relation  between  water  and  mobile  phase  (40%  acetonitrile)
+
+
+
+
+                                                              11
+
+
+PAGE 12
+275      mainly depends of the acidic group type and solute charge                    [30]. Figures 2-4 present
+
+276      representative profiles of the acid-base drugs.
+
+277               Table 2 shows the fitting parameters obtained for monoprotic neutral acids by
+
+278      application  of  equation (5).  Compounds  have  been  divided  in  three  groups:  phenols,
+
+279      carboxylic acids, and other ones that do not have carboxylic nor phenolic group (two
+
+280      barbituric acids, 5-fluorouracil and warfarin). As expected for neutral acid dissociation
+281      [7], the obtained pKa values in the mobile phase (spK                 ) are higher (0.8-1.5 pKa units)
+                                                                         w    a
+282      than the pKa values in pure water (wpK              ). Also, in all cases the retention time of the
+                                                       w   a
+
+283      anions  is  much  lower  than  that  of  the  neutral  forms,  although  there  are  some  small
+
+284      differences depending on the type of compounds.
+
+285               The retention time of the neutral forms of the phenols goes from about 1 min for
+
+286      the most polar ones (log Po/w < 1) to more than 5 min for the most retained ones (thymol
+
+287      and capsaicin, log Po/w > 3). However, the retention time of ionic forms in all cases is the
+
+288      same than the hold-up time expected for anions at pH 11 (0.65±0.01, see Table 1). In
+
+289      fact, the retention time of phenolates could be calculated only for the most acidic phenols.
+290      We  have     not  enough  basic pH        data  to  calculate  retention  of  phenols  with       wpK    >  9
+                                                                                                           w    a
+
+291      appropriately,  but  in  all  cases  the  observed  retention-pH            profile  is  coherent  with  a
+
+292      retention time of 0.65 min for the phenolates. In these cases, the retention time of the
+
+293      anion was fixed to 0.65 min and the rest of parameters were estimated by fitting the tR
+294      data to   spH. Some representative profiles are presented in Figure 2A.
+                  w
+
+295               Three benzoic acid derivatives and some nonsteroidal anti-inflammatory drugs
+
+296      were studied as representative compounds of carboxylic acids. They are more retained
+
+297      than phenols, with retention times of the neutral forms going from about 1.3 min for the
+
+298      most polar ones (aspirin and benzoic acid, log Po/w < 2) to more than 7 min the most
+
+299      hydrophobic (diclofenac, indomethacin and ibuprofen, log Po/w ≥ 3.5). The retention time
+
+300      of the anionic forms is also higher than that of phenolates and thus, higher than that of
+
+301      the hold-up time for anions (0.65 min), although the most polar aspirin and benzoic acid
+
+
+                                                              12
+
+
+PAGE 13
+302      present retention time only slightly higher. The retention of the anions is clearly related
+
+303      to the retention of the neutral forms, although not quantitatively. As commented, aspirin
+
+304      and benzoic acid show the minimum retentions (0.68 min) and diclofenac, indomethacin,
+
+305      and ibuprofen the largest ones (about 0.9-1.0 min). Hence, the data shows that these
+
+306      anions are significantly retained in the column, probably as ion pairs. Figure 2B presents
+
+307      the profiles of several representative carboxylic acids.
+
+308               The last group of studied neutral acids (labeled as others in Table 2) is formed
+
+309      by  very  polar  compounds  (barbital,  phenobarbital  and  specially  5-fluorouracil)  and
+
+310      warfarin, which is less polar. The retention of the three most polar compounds is very
+
+311      low for both, the neutral (tR close to 1 min) and anionic form (not different from the hold-
+
+312      up time for anions). Retention of warfarin is larger for both neutral and anionic forms, as
+
+313      expected from the larger log Po/w value. The profiles of the four compounds are presented
+
+314      in Figure 2C.
+
+315               The results for neutral bases are given in Table 3 for pyridines and amines, and
+
+316      several  representative  profiles  are  presented  in  Figure  3A  for  pyridines  and  3B  for
+317      amines. Conversely to acids, the fitting pKa for bases in the mobile phase (spK                          ) are
+                                                                                                           w    a
+318      lower than the pKa values in water (wpK             ), as expected. The polarity range studied, as
+                                                       w    a
+
+319      measured by the log Po/w          value, goes from 0.15 for o-phenylenediamine, which show
+
+320      very low retention, to 3.95 for sufentanyl with the highest retention (16.52 min                      for the
+
+321      neutral form). Retention times of the cations are clearly larger than that of the hold-up
+
+322      time for anions (0.65 min). Retention time of protonated benzyl nicotinate, the least basic
+
+323      compound, could not be precisely determined because of the lack of retention data at
+324      spH values lower than the         spK    . In order to fit the data, the retention time of the cationic
+         w                                w    a
+
+325      form  has  been  fixed  to  0.83  min  (the  hold-up  time  of  the  neutral  compounds),  as  a
+
+326      consensus value, due to the high variability of retention times shown by cations.
+
+327               Several  diprotic  solutes  have  been  also  studied  and  the  results  presented  in
+
+328      Table  4  and  Figure  4.  The  studied  compounds  include  a  diprotic  neutral  acid  with  a
+
+
+                                                               13
+
+
+PAGE 14
+329      carboxylic and a phenolic group (4-hydroxyphenylacetic acid), four ampholytes with an
+
+330      amino or pyridino and a phenolic group, and four diprotic neutral bases. All of them are
+
+331      very or quite hydrophilic (log Po/w < 2) and the neutral forms are poorly retained (about 2
+
+332      min or less), with the exception of chloropheniramine. Retention of the ionic forms is
+
+333      even lower. Retention of the monocharged anions is in the range 0.63-0.77 min, i.e. close
+
+334      to the expected hold-up time for anions (0.65 min). Retention of the dicharged anion of
+
+335      4-hydroxyphenylacetic acid is in the same range (0.63 min) and slightly lower than that
+
+336      of  the  monocharged  anion  of  the  same  acid  (0.77  min).  This  fact  suggests  that  the
+
+337      exclusion from the stationary phase of the dicharged anions is slightly larger than that of
+
+338      only monocharged anions. Retention of monoprotonated cations is in the range 0.83-
+
+339      1.10  min  for  ampholytes  and  0.90-1.50  min  for  diprotic  bases.  The  retention  of  fully
+
+340      protonated diprotic neutral bases (dicharged) cannot be well estimated because of the
+
+341      lack of enough data at very low pH values, but the retention profiles are consistent with
+
+342      a retention value close to the hold-up time estimated for neutrals (see profiles in Figure
+
+343      4B). The profiles clearly show that retention of dicharged cations is slightly lower than
+344      that  of  monocharged  cations.          The  fitting   spK     obtained  are  quite  reasonable.  As
+                                                                 w    a
+345      expected, the fitting spK       values are in general higher for acid groups and lower for basic
+                                  w    a
+346      groups than the wpK        ones. Numeric exceptions are the values of the first pK              of 2-amino-
+                             w    a                                                                    a
+
+347      4-nitrophenol and ranitidine and the two pKa values of p-phenylenediamine, which show
+348      high uncertainties. Also, the value of the second spK                of 4-hydroxyphenylacetic acid is
+                                                                       w    a
+
+349      lower than the corresponding value in water, but the later value is an estimated value,
+
+350      not an experimental one.
+
+351
+
+352      4.3. Conjoint analysis of results
+
+353      From the results discussed above, some common trends for the different types of studied
+
+354      compounds are clear.
+
+
+
+
+                                                              14
+
+
+PAGE 15
+355               On one hand, it is evident that the pK             in the mobile phase (        spK  ) is related to
+                                                                   a                             w    a
+
+356      the pKa in  water (wpK        ),  but  it  increases  for  acid  groups  (loss  of hydrogen  ions)  and
+                                w    a
+357      decreases  for  basic  groups  (gain  of  hydrogen  ions).  Figure  5  plots  the               spK    values
+                                                                                                         w    a
+358      obtained from fitting equations (4)-(6) vs. the literature wpK                values. Two straight lines,
+                                                                                w    a
+
+359      one for acids and another for bases can be observed. The correlations obtained are
+
+360      presented in Eqs. (7) for neutral acids and (8) for neutral bases:
+
+361
+362      spK    = 0.978(±0.019)wpK          + 1.38(±0.14)                                                             (7)
+         w    a                     w    a
+
+
+           2
+363      R   = 0.9879      SD = 0.27          F = 2702
+
+364
+
+365      spK    = 0.938(±0.053)wpK         - 0.58(±0.38)                                                              (8)
+         w    a                     w    a
+
+
+           2
+366      R   = 0.9374      SD = 0.55          F = 314
+
+367
+
+368               The slope value of the correlation measures the ‘‘resolution of acid strength’’ for
+
+369      the compounds in the mobile phase solvent as regards to water (slope unity), i.e. the
+
+370      ability of the solvent to differentiate between the acidities of the compound’s set [31]. The
+
+371      two slopes are close to 1, which means that the specific solvation interactions of the
+
+372      compounds with the studied mobile phase (40% acetonitrile) are similar to those with
+
+373      water [30]. As expected, the intercepts are positive for neutral acids and negative for
+
+374      cationic acids (protonated neutral bases). The intercept of the correlation depends on
+
+375      the differences in basicities, dielectric constants, and specific solvation interactions of
+
+376      the solute (e.g. hydrogen bonding) between mobile phase and pure water [30]. Dielectric
+
+377      constant  interactions  are  only  significant  for  dissociation  of  neutral  or  anionic  acids
+
+378      because  of  the  change  in  charges  of  the  dissociation  process:  a  neutral  acid  is
+
+379      uncharged  but  the  dissociated  anion  plus  the  solvated  hydrogen  cation  have  one
+
+380      negative and one positive charge. Solvent dielectric constant practically does not affect
+
+
+                                                               15
+
+
+PAGE 16
+381      dissociation from a monocharged cationic acid (one positive charge) to a neutral base
+
+382      plus solvated hydrogen cation (one positive charge too). Since specific interactions are
+
+383      similar in 40% acetonitrile and water (slope close to unity), the negative intercept for
+
+384      bases should be attributed to a higher basicity of 40% acetonitrile in comparison with
+
+385      pure water. The dielectric constant of 40% acetonitrile is much lower than that of water
+
+386      and electrostatic interactions disfavor solvation of ions and increase the pKa of neutral
+
+387      acids. This effect surpasses the negative basicity change effect and thus, neutral acids
+
+388      become weaker in 40% acetonitrile and the plot presents a positive intercept.
+
+389               On the other hand, it has been long recognized that the retention in reversed-
+
+390      phase liquid chromatography is related to the hydrophobicity of the compound and thus
+
+391      shows good correlations to the octanol-water partition coefficient [32–34]. In fact, log Po/w
+
+392      is frequently used for prediction of retention [35] and log Po/w is often determined by HPLC
+
+393      measurements [29,33,36–38]. In order to test these correlations, log k vs. log Po/w has
+
+394      been plotted in Figure 6A for the neutral forms of the different acid-base compounds. log
+
+395      k was  calculated  from  the  retention  times  in  Tables  2-4  and  using  the  hold-up  time
+
+396      determined for neutral compounds from DMSO measurements (0.83 min). There is a
+
+397      clear  linear  relationship  between  the  two  parameters  according  to  the  following
+
+398      correlation:
+
+399
+
+400      log k = 0.410(±0.025)log Po/w – 0.705(±0.057)                                                               (9)
+401      R2 = 0.806        SD = 0.24          F = 266
+
+402
+
+403               Some  dispersion  of  the  points  according  to  the  different  types  of  compounds
+
+404      studied can be observed in the plot, which can be attributed to the different hydrogen
+
+405      bond capabilities of the functional groups. For instance, anilines show a higher retention
+
+406      than  predicted  whereas  phenols  and  carboxylic  acids  are  slightly  less  retained  than
+
+407      expected. It has been pointed that reversed phase retention is affected by the hydrogen
+
+408      bond  acidity  of  the  solute,  but  this  property  has  not  a  significant  effect  on  the
+
+                                                              16
+
+
+PAGE 17
+409      octanol/water partition [29]. Taking into account the hydrogen bond acidity of the solute,
+
+410      measured by the A descriptor of Abraham, as an additional descriptor, the correlation
+
+411      obtained is presented in Eq. 10 and Figure 6B.
+
+412
+
+413      log k = 0.411(±0.019)log Po/w – 0.529(±0.076)A – 0.464(±0.056)                                              (10)
+414      R2 = 0.890        SD = 0.18         F = 255
+
+415               The new correlation is slightly better than correlation (9) and more important, no
+
+416      congeneric effect can be observed in the plot.
+
+417               Relationship between retention of the ionic forms of the compounds and their
+
+418      hydrophobicity  is  more  troublesome.  In  principle  we  would  expected  the  retention  to
+
+419      correlate to the octanol water partition coefficient of the ion. However, the availability of
+
+420      log Po/w data for ions is scarce and questionable. Ions seems to be mostly partitioned to
+
+421      organic solvents as ion pairs and higher neutral aggregates than by ionic species, and
+
+422      the partition is strongly dependent on the nature and concentration of the counter ion.
+
+423      Despite this problem, it seems evident than the hydrophobicity of the ionized form must
+
+424      be related to the hydrophobicity of the neutral form. Donovan and Pescatore assumed
+
+425      this difference to be 3.15 log Po/w unities on average, being the actual difference between
+
+426      the log Po/w values of neutral and ionized forms from 1.5 to 4.5 depending on structure
+
+427      and ionic strength [38]. Hence, we expect the retention of the ionic forms to be related to
+
+428      the retention of the corresponding neutral forms and to test this assumption we have
+
+429      simply plotted the retention times of monocharged ions against the retention times of the
+
+430      corresponding neutral forms in Figure 7. Although there is some scattering of the points
+
+431      at low retention, two  different lines close to linearity  are clearly observed, one for anions
+
+432      from    neutral    acids    and    another    for    cations        from    neutral    bases.      Only    4-
+
+433      hydroxyphenylacetic,        out  of  the   24  acids,    and  N,N-dimethylaniline         and  2-amino-4-
+
+434      nitrophenol, out of the 26 bases, deviate more than 2SD from the straight lines. The
+
+435      correlation equations are as follows:
+
+436
+
+                                                              17
+
+
+PAGE 18
+437      tRA- = 0.0430(±0.0049)tRHA + 0.607(±0.017)                                                                  (11)
+
+
+           2
+438      R   = 0.775       SD = 0.051         F = 76
+
+439
+
+440      tRHA+ = 0.0845(±0.0055)tRA+ 0.740(±0.026)                                                                  (12)
+
+
+           2
+441      R   = 0.908       SD = 0.097         F = 237
+
+442
+
+443               The slope and intercept for bases are higher than for acids and they show that
+
+444      retention of cations is larger than retention of anions. This fact can be also directly seen
+
+445      from the retentions of the ampholytes in Table 4.
+
+446               Correlations (11) and (12) provide a further evidence of the different hold-up times
+
+447      for anions, neutral forms and cations. We have taken hold-up times of 0.65, 0.83 and
+
+448      0.83 min for the three forms, respectively. Replacing the retention time of the neutral
+
+449      form by its hold-up time of 0.83 min in the two equations, we get hold-up times of 0.63
+
+450      min for anions and 0.77 min for cations. The calculated hold-up time for anions is in very
+
+451      good agreement with the taken one and the calculated one for cations is slightly lower
+
+452      than the taken one. This later point suggests that the hold-up time for cations may be
+
+453      slightly lower than the hold-up time for neutral compounds (0.83 min) but clearly higher
+
+454      than that of anions (0.65 min). In fact, the most polar bases show fitting retention times
+
+455      of their cations in the range 0.77-0.83 min (see Table 2).
+
+456               Moreover, the two correlations provide a useful tool to estimate the retention time
+
+457      of the ionic forms of the studied compounds too basic or too acid to estimate it directly
+
+458      from the fitting to equation (5) or (6), for which we assumed 0.65 min for anions and 0.83
+
+459      min for cations. Recalculation of the fittings to Eqs. (5) or (6) using these new estimations
+
+460      give the results presented in Table 5. The effect of the correction in the fitting is very
+
+461      small. The largest corrections are for thymol and capsaicin for which the retention of the
+
+462      anion moves from 0.65 to 0.84-0.85 min. All other fitting parameters remain very similar
+
+463      to the ones of Tables 2-4 within the standard error of the fittings.
+
+
+                                                               18
+
+
+PAGE 19
+464
+
+465     5. Conclusions
+
+466     The retention of ionizable acid-base compounds is strongly dependent of its degree of
+
+467     dissociation which depend on the mobile phase pH and the specific pKa values of the
+
+468     compound in the mobile phase too. If the pH of the used buffers is measured in the
+
+469     mobile phase, fitting of the retention time to pH, provides the pKa values of the compound
+
+470     in the mobile phase. These pKa values are higher than pKa values in water for neutral
+
+471     acids, but slightly lower for neutral bases. In both cases, the pKa values in the mobile
+
+472     phase can be linearly related to the pKa values in water, although with some dispersion
+
+473     of the points because of the slightly different specific interactions of the compounds with
+
+474     the two solvents (water and mobile phase). The correlations are good enough to provide
+
+475     an approximate pKa of the compound in the mobile phase from the pKa in water and thus,
+
+476     predict the degree of ionization in a specific buffer of measured pH.
+
+477               The fits also provide the retention time of the anionic, neutral and cationic forms
+
+478     of the acid-base compounds. The retention of the neutral forms can be directly related
+
+479     to  the  hydrophobicity  of  the  compound  as  measured  by  its                octanol/water  partition
+
+480     coefficient, widely available and easily estimated. The correlation can be improved if an
+
+481     additional term for hydrogen bond acidity is added. The retention times of the ionic forms
+
+482     can be directly related to the retention time of the neutral form according to different
+
+483     linear correlations, one for anions from neutral acids and another for cations for neutral
+
+484     bases. The results and correlations show that cations are more retained than anions and
+
+485     both much less retained than neutral forms (as expected in this last instance).
+
+486               Measurement of hold-up time by different methods (pycnometry, ionic and neutral
+
+487     markers) shows that the column hold-up time for anions is at most pH values lower than
+
+488     that for neutral compounds (about 0.83 min in our system) and it decreases with the pH
+
+489     of the mobile phase (from about 0.80 min at pH 2 to 0.65 min at pH 11). The results from
+
+490     the correlations between retention times of ions and neutral forms confirm the lower hold-
+
+
+
+                                                             19
+
+
+PAGE 20
+491     up time of anions at basic pH (about 0.63 min) and suggest a hold-up time for cations
+
+492     between that of anionic and neutral form (about 0.77 min).
+
+493               Overall, the study shows the importance of the ionization in the retention of the
+
+494     acid-base compounds and derives relationships of the pKa and retention of the ionic and
+
+495     neutral forms in the HPLC system to the usually available data in water (pKa and log
+
+496     Po/w). These relationships can be very useful for prediction of retention, establishment of
+
+497     retention models, and  optimization of separations [19,39–41] if the pH of the buffer is
+
+498     correctly measured in the mobile phase.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                             20
+
+
+PAGE 21
+499     Acknowledgements:            Financial    support   from   the   Ministerio    de    Economía    y
+
+500     Competitividad  from  the       Spanish  Government  (CTQ2017-88179-P)  and  the  Catalan
+
+501     Government (2017 SGR 1074) is acknowledged.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                           21
+
+
+PAGE 22
+502     REFERENCES
+
+
+503     [1]     C.F. Poole, The Essence of Chromatography, Elsevier, Amsterdam, 2003.
+
+
+504     [2]     C. Horvath, W. Melander, Liquid Chromatography with Hydrocarbonaceous
+
+505             Bonded Phases; Theory and Practice of Reversed Phase Chromatography, J.
+
+506             Chromatogr. Sci. 15 (1977) 393–404. doi:10.1093/chromsci/15.9.393.
+
+
+507     [3]     J.L.M. van de Venne, J.L.H.M. Hendrikx, R.S. Deelder, Retention behaviour of
+
+508             carboxylic acids in reversed-phase column liquid chromatography, J.
+
+509             Chromatogr. A. 167 (1978) 1–16. doi:10.1016/S0021-9673(00)91142-7.
+
+
+510     [4]     P.J. Schoenmakers, R. Tijssen, Modelling retention of ionogenic solutes in liquid
+
+511             chromatography as a function of pH for optimization purposes, J. Chromatogr. A.
+
+512             656 (1993) 577–590. doi:10.1016/0021-9673(93)80820-X.
+
+
+513     [5]     J.E. Hardcastle, I. Jano, Determination of dissociation constants of polyprotic
+
+514             acids from chromatographic data, J. Chromatogr. B Biomed. Sci. Appl. 717
+
+515             (1998) 39–56. doi:10.1016/S0378-4347(98)00256-4.
+
+
+516     [6]     M. Rosés, I. Canals, H. Allemann, K. Siigur, E. Bosch, Retention of Ionizable
+
+517             Compounds on HPLC. 2. Effect of pH, Ionic Strength, and Mobile Phase
+
+518             Composition on the Retention of Weak Acids., Anal. Chem. 68 (1996) 4094–
+
+519             4100. doi:10.1021/ac960105d.
+
+
+520     [7]     M. Rosés, E. Bosch, Influence of mobile phase acid-base equilibria on the
+
+521             chromatographic behaviour of protolytic compounds, J. Chromatogr. A. 982
+
+522             (2002) 1–30. doi:10.1016/S0021-9673(02)01444-9.
+
+
+523     [8]     M. Rosés, Determination of the pH of binary mobile phases for reversed-phase
+
+524             liquid chromatography, J. Chromatogr. A. 1037 (2004) 283–298.
+
+
+
+                                                           22
+
+
+PAGE 23
+525             doi:10.1016/j.chroma.2003.12.063.
+
+
+526     [9]     I. Canals, J.A. Portal, E. Bosch, M. Rosés, Retention of ionizable compounds on
+
+527             HPLC. 4. Mobile-phase pH measurement in methanol/water, Anal. Chem. 72
+
+528             (2000) 1802–1809. doi:10.1021/ac990943i.
+
+
+529     [10]    S. Espinosa, E. Bosch, M. Rosés, Retention of Ionizable Compounds on HPLC.
+
+530             5. pH Scales and the Retention of Acids and Bases with Acetonitrile−Water
+
+531             Mobile Phases, Anal. Chem. 72 (2000) 5193–5200. doi:10.1021/ac000591b.
+
+
+532     [11]    J. Barbosa, V. Sanz-Nebot, Assignment of reference pH-values to primary
+
+533             standard buffer solutions for standardization of potentiometric sensors in
+
+534             acetonitrile-water mixtures, Fresenius. J. Anal. Chem. 353 (1995) 148–155.
+
+535             doi:10.1007/BF00322949.
+
+
+536     [12]    D. Sýkora, E. Tesarová, M. Popl, Interactions of basic compounds in reversed-
+
+537             phase high-performance liquid chromatography. Influence of sorbent character,
+
+538             mobile phase composition, and pH on retention of basic compounds, J.
+
+539             Chromatogr. A. 758 (1997) 37–51. doi:10.1016/S0021-9673(96)00691-7.
+
+
+540     [13]    R. Bergés, V. Sanz-Nebot, J. Barbosa, Modelling retention in liquid
+
+541             chromatography as a function of solvent composition and pH of the mobile
+
+542             phase, J. Chromatogr. A. 869 (2000) 27–39. doi:10.1016/S0021-9673(99)00915-
+
+543             2.
+
+
+544     [14]    J.J. Baeza-Baeza, M.C. García-Alvarez-Coque, Some observations on the
+
+545             prediction of retention in reversed-phase liquid chromatography using the pH as
+
+546             main factor, Anal. Chim. Acta. 521 (2004) 61–68. doi:10.1016/j.aca.2004.05.035.
+
+
+547     [15]    N. Sanli, G. Fonrodona, J. Barbosa, G.A. Özkan, J.L. Beltran, Modelling
+
+548             retention in liquid chromatography of polyphenolic acids: Prediction of solvent
+
+
+                                                           23
+
+
+PAGE 24
+549             composition and pH of the mobile phase, Anal. Chim. Acta. 537 (2005) 53–61.
+
+550             doi:10.1016/j.aca.2005.01.006.
+
+
+551     [16]    J.K. Törnblom, T.F.W. Bureyko, C.D. MacKinnon, Simulating phenol high-
+
+552             performance liquid chromatography retention times as the pH changes: Mobile
+
+553             phase pH versus buffer pH, J. Chromatogr. A. 1095 (2005) 68–73.
+
+554             doi:10.1016/j.chroma.2005.07.115.
+
+
+555     [17]    I. Canals, F.Z. Oumada, M. Rosés, E. Bosch, Retention of ionizable compounds
+
+556             on HPLC. 6. pH measurements with the glass electrode in methanol–water
+
+557             mixtures, J. Chromatogr. A. 911 (2001) 191–202. doi:10.1016/S0021-
+
+558             9673(00)01271-1.
+
+
+559     [18]    L.G. Gagliardi, C.B. Castells, C. Ràfols, M. Rosés, E. Bosch, δ conversion
+
+560             parameter between pH scales (WSpH and SSPH) in acetonitrile/water mixtures
+
+561             at various compositions and temperatures, Anal. Chem. 79 (2007) 3180–3187.
+
+562             doi:10.1021/ac062372h.
+
+
+563     [19]    M. Rosés, X. Subirats, E. Bosch, Retention models for ionizable compounds in
+
+564             reversed-phase liquid chromatography. Effect of variation of mobile phase
+
+565             composition and temperature, J. Chromatogr. A. 1216 (2009) 1756–1775.
+
+566             doi:10.1016/j.chroma.2008.12.042.
+
+
+567     [20]    E. Bosch, P. Bou, H. Allemann, M. Rosés, Retention of Ionizable Compounds on
+
+568             HPLC. pH Scale in Methanol−Water and the p K and pH Values of Buffers, Anal.
+
+569             Chem. 68 (1996) 3651–3657. doi:10.1021/ac960104l.
+
+
+570     [21]    S. Espinosa, E. Bosch, M. Rosés, Retention of ionizable compounds on high-
+
+571             performance liquid chromatography, J. Chromatogr. A. 945 (2002) 83–96.
+
+572             doi:10.1016/S0021-9673(01)01486-8.
+
+
+
+
+                                                           24
+
+
+PAGE 25
+573     [22]    J.A.G. Domínguez, J.C. Díez-Masa, Part A. Hold-up volume concept in column
+
+574             chromatography, Pure Appl. Chem. 73 (2001) 969–981.
+
+
+575     [23]    Y. V. Kazakevich, H.M. McNair, Thermodynamic Definition of HPLC Dead
+
+576             Volume, J. Chromatogr. Sci. 31 (1993) 317–322. doi:10.1093/chromsci/31.8.317.
+
+
+577     [24]    R.M. McCormick, B.L. Karger, Distribution Phenomena Of Mobile-Phase
+
+578             Components And Determination Of Dead Volume In Reversed-Phase Liquid
+
+579             Chromatography, Anal. Chem. 52 (1980) 2249–2257.
+
+580             doi:10.1021/ac50064a005.
+
+
+581     [25]    C.A. Rimmer, C.R. Simmons, J.G. Dorsey, The measurement and meaning of
+
+582             void volumes in reversed-phase liquid chromatography, J. Chromatogr. A. 965
+
+583             (2002) 219–232. doi:10.1016/S0021-9673(02)00730-6.
+
+
+584     [26]    M. Nakamura, K. Tamura, S. Murakami, Isotope effects on thermodynamic
+
+585             properties: mixtures of x(D2O or H2O) + (1 - x)CH3CN at 298.15 K,
+
+586             Thermochim. Acta. 253 (1995) 127–136. doi:10.1016/0040-6031(94)02086-4.
+
+
+587     [27]    J. V. Herráez, R. Belda, Refractive indices, densities and excess molar volumes
+
+588             of monoalcohols + water, J. Solution Chem. 35 (2006) 1315–1328.
+
+589             doi:10.1007/s10953-006-9059-4.
+
+
+590     [28]    A. Méndez, E. Bosch, M. Rosés, U.D. Neue, Comparison of the acidity of
+
+591             residual silanol groups in several liquid chromatography columns, J.
+
+592             Chromatogr. A. 986 (2003) 33–44. doi:10.1016/S0021-9673(02)01899-X.
+
+
+593     [29]    K. Valko, C. Du, C. Bevan, D. Reynolds, M. Abraham, Rapid Method for the
+
+594             Estimation of Octanol / Water Partition Coefficient (Log Poct) from Gradient RP-
+
+595             HPLC Retention and a Hydrogen Bond Acidity Term (Sigma alpha2H), Curr.
+
+596             Med. Chem. 8 (2001) 1137–1146. doi:10.2174/0929867013372643.
+
+
+                                                          25
+
+
+PAGE 26
+597     [30]    S. Espinosa, E. Bosch, M. Rosés, Retention of ionizable compounds in high-
+
+598             performance liquid chromatography 14. Acid-base pK values in acetonitrile-water
+
+599             mobile phases, J. Chromatogr. A. 964 (2002) 55–66. doi:10.1016/S0021-
+
+600             9673(02)00558-7.
+
+
+601     [31]    M.K. Chantooni, I.M. Kolthoff, Resolution of acid strength in tert-butyl alcohol
+
+602             and isopropyl alcohol of substituted benzoic acids, phenols, and aliphatic
+
+603             carboxylic acids, Anal. Chem. 51 (1979) 133–140. doi:10.1021/ac50037a039.
+
+
+604     [32]    R. Kaliszan, M.A. van Straten, M. Markuszewski, C.A. Cramers, H.A. Claessens,
+
+605             Molecular mechanism of retention in reversed-phase high-performance liquid
+
+606             chromatography and classification of modern stationary phases by using
+
+607             quantitative structure–retention relationships, J. Chromatogr. A. 855 (1999) 455–
+
+608             486. doi:10.1016/S0021-9673(99)00742-6.
+
+
+609     [33]    K. Valkó, Application of high-performance liquid chromatography based
+
+610             measurements of lipophilicity to model biological distribution, J. Chromatogr. A.
+
+611             1037 (2004) 299–310. doi:10.1016/j.chroma.2003.10.084.
+
+
+612     [34]    T. Baczek, R. Kaliszan, K. Novotná, P. Jandera, Comparative characteristics of
+
+613             HPLC columns based on quantitative structure-retention relationships (QSRR)
+
+614             and hydrophobic-subtraction model, J. Chromatogr. A. 1075 (2005) 109–115.
+
+615             doi:10.1016/j.chroma.2005.03.117.
+
+
+616     [35]    T. Baczek, R. Kaliszan, Predictive approaches to gradient retention based on
+
+617             analyte structural descriptors from calculation chemistry, J. Chromatogr. A. 987
+
+618             (2003) 29–37. doi:10.1016/S0021-9673(02)01701-6.
+
+
+619     [36]    A. Pagliara, E. Khamis, A. Trinh, P.-A. Carrupt, R.-S. Tsai, B. Testa, Structural
+
+620             Properties Governing Retention Mechanisms on RP-HPLC Stationary Phases
+
+621             Used for Lipophilicity Measurements, J. Liq. Chromatogr. 18 (1995) 1721–1745.
+
+                                                            26
+
+
+PAGE 27
+622             doi:10.1080/10826079508010002.
+
+
+623     [37]    E.H. Kerns, High throughput physicochemical profiling for drug discovery, J.
+
+624             Pharm. Sci. 90 (2001) 1838–1858. doi:10.1002/jps.1134.
+
+
+625     [38]    S.F. Donovan, M.C. Pescatore, Method for measuring the logarithm of the
+
+626             octanol-water partition coefficient by using short octadecyl-poly(vinyl alcohol)
+
+627             high-performance liquid chromatography columns, J. Chromatogr. A. 952 (2002)
+
+628             47–61. doi:10.1016/S0021-9673(02)00064-X.
+
+
+629     [39]    S. Pous-Torres, J.R. Torres-Lapasió, J.J. Baeza-Baeza, M.C. García-Álvarez-
+
+630             Coque, Combined effect of solvent content, temperature and pH on the
+
+631             chromatographic behaviour of ionisable compounds, J. Chromatogr. A. 1163
+
+632             (2007) 49–62. doi:10.1016/j.chroma.2007.06.004.
+
+
+633     [40]    P. Nikitas, A. Pappa-Louisi, Retention models for isocratic and gradient elution in
+
+634             reversed-phase liquid chromatography, J. Chromatogr. A. 1216 (2009) 1737–
+
+635             1755. doi:10.1016/j.chroma.2008.09.051.
+
+
+636     [41]    P. Wiczling, Analyzing chromatographic data using multilevel modeling, Anal.
+
+637             Bioanal. Chem. 410 (2018) 3905–3915. doi:10.1007/s00216-018-1061-3.
+
+
+638     [42]    Bio-Loom, 2017. BioByte Corp. Claremont, CA, USA. www.biobyte.com, (n.d.).
+
+
+639     [43]    ACD/Percepta, www.acdlabs.com, Advanced Chemistry Development, Inc.,
+
+640             Release (Build 2726, 5 359 May 2014), (n.d.).
+
+
+641     [44]    H. Wan, A.G. Holmén, Y. Wang, W. Lindberg, M. Englund, M.B. Någård, R.A.
+
+642             Thompson, High-throughput screening of pKa values of pharmaceuticals by
+
+643             pressure-assisted capillary electrophoresis and mass spectrometry, Rapid
+
+644             Commun. Mass Spectrom. 17 (2003) 2639–2648. doi:10.1002/rcm.1229.
+
+
+
+
+                                                           27
+
+
+PAGE 28
+645     [45]     J.M. Cabot, E. Fuguet, M. Rosés, Determination of acidity constants of sparingly
+
+646              soluble drugs in aqueous solution by the internal standard capillary
+
+647              electrophoresis method, Electrophoresis. 35 (2014) 3564–3569.
+
+648              doi:10.1002/elps.201400353.
+
+
+649     [46]     A. Port, M. Bordas, R. Enrech, R. Pascual, M. Rosés, C. Ràfols, X. Subirats, E.
+
+650              Bosch, Critical comparison of shake-flask, potentiometric and chromatographic
+
+651              methods for lipophilicity evaluation (log Po/w) of neutral, acidic, basic,
+
+652              amphoteric, and zwitterionic drugs, Eur. J. Pharm. Sci. 122 (2018) 331–340.
+
+653              doi:10.1016/j.ejps.2018.07.010.
+
+
+654     [47]     F. Rived, M. Rosés, E. Bosch, Dissociation constants of neutral and charged
+
+655              acids in methyl alcohol. The acid strength resolution, Anal. Chim. Acta. 374
+
+656              (1998) 309–324. doi:10.1016/S0003-2670(98)00418-8.
+
+
+657     [48]     J.M. Cabot, E. Fuguet, C. Ràfols, M. Rosés, Determination of acidity constants
+
+658              by the capillary electrophoresis internal standard method. IV. Polyprotic
+
+659              compounds, J. Chromatogr. A. 1279 (2013) 108–116.
+
+660              doi:10.1016/j.chroma.2013.01.018.
+
+661
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                             28
+
+
+PAGE 29
+662     FIGURE CAPTIONS
+
+663     Figure 1. Variation of the retention time of neutral and ionic hold-up time markers with
+
+664     the pH of the mobile phase. (♦) DMSO, (▲) KBr, (■) KI.
+
+665
+
+666     Figure 2. Retention time vs mobile phase pH profiles of some representative monoprotic
+
+667     acids.   A   (phenols):     (■)  Thymol,  (●)    2,4-Dichlorophenol,  (▲)  3-Methylphenol,  (♦)  4-
+
+668     Chloro-3-methylphenol, (□) Estrone, (○) 4-Nitrophenol, (⨉) 4-Hydroxybenzyl alcohol. B
+
+669     (carboxylic  acis):       (■)  Ibuprofen,  (●)    Flurbiprofen,  (▲)  Ketorolac,  (♦)  Naproxen,  (○)
+
+670     Aspirin,   (⨉)  Salycilic  acid.    C   (other  acids):     (■)  Phenobarbital,     (●)  Barbital,   (▲)   5-
+
+671     Fluorouracil, (♦) Warfarin.
+
+672
+
+673     Figure 3. Retention time vs mobile phase pH profiles of some representative monoprotic
+
+674     bases. A (pyridines): (■) Isoquinoline, (●) Benzyl nicotinate, (▲) Pyridine. B (amines):
+
+675     (■)   N,N-Dimethylaniline,  (●)  Fentanyl,  (▲)  o-Phenylenediamine,  (♦)  Sufentanyl,  (⨉)
+
+676     Tramadol.
+
+677
+
+678     Figure 4. Retention time vs mobile phase pH profiles of diprotic drugs. A (diprotic acids
+
+679     and  amphoteric  drugs):          (■)  2-Amino-4-nitrophenol, (●) 4-Hydroxyphenylacetic  acid,
+
+680     (▲)    4-Amino-2-nitrophenol,        (♦)   Morphine,  (⨉)  Piroxicam.         B   (diprotic  bases):      (■)
+
+681     Nicotine, (●) Chlorpheniramine, (▲) p-Phenylenediamine, (♦) Ranitidine.
+
+682
+683     Figure 5. pKa values in mobile phase (spK               ) vs literature ones in water (wpK          ). Acids:
+                                                          w    a                                     w    a
+684     (●) phenols, (■) carboxylic acids, (⨉) others, (○) phenols with estimated                 wpK    values, (□)
+                                                                                                  w    a
+685     carboxylic  acids  with  estimated         wpK    values.  Bases:  (♦)  pyridines,  (▲)        amines,     (◊)
+                                                   w    a
+686     pyridines with estimated wpK           values, (△) amines with estimated wpK              values.
+                                        w    a                                            w    a
+
+687
+
+
+
+                                                              29
+
+
+PAGE 30
+688      Figure 6. Relationships between chromatographic retention and octanol/water partition
+
+689      for  the  neutral  forms  of  the  different  acid-base  compounds.               A:   Retention  factor  vs
+
+690      octanol/water   partition   coefficient.        B:   Retention   factor   vs   octanol/water   partition
+
+691      coefficient corrected by the hydrogen bond acidity of the solute. Symbols: (●) phenols,
+
+692      (■) carboxylic acids, (⨉) other acids, (♦) pyridines, (▲) amines, (*) diprotic drugs.
+
+693
+
+694      Figure 7. Retention of monocharged ions vs retention times of the corresponding neutral
+
+695      forms.  Symbols as in Figure 6.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                               30
+
+
+PAGE 31
+696     TABLES
+697     Table 1. pH values in water (wpH) and pH values in the mobile phase of 40% v/v                     ACN
+                                            w
+698     ( spH) of the used buffers and retention times of ionic (KBr, KI) and neutral (DMSO) hold-
+         w
+
+699     up time markers.
+
+700
+                                               wpH      spH         t  (KBr)           t  (KI)        t  (DMSO)
+                                               w        w            M                  M              M
+         NaH2PO4 50mM                          1.83    2.16           0.801               -                 -
+         HCOOH 10mM                            2.96    3.55           0.830            0.835             0.828
+         CH3COOH 10mM                          5.09    5.86           0.732            0.764             0.821
+         H2NCH2CH2NH2 10mM                     6.98    6.84           0.750            0.758             0.832
+         NH3 10mM                              9.05    8.91           0.706            0.719             0.840
+         H2NCH2CH2NH2 10mM                    11.03    10.84          0.658            0.636             0.820
+         Average                                                 0.746 ± 0.06      0.742 ± 0.07      0.828 ± 0.01
+701
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                           31
+
+
+PAGE 32
+702     Table 2. Parameters (±sd) and statistics obtained in the fits of the retention time of monoprotic acids to mobile phase pH.
+
+                                                                               Fitting parameters                             Statistics                  Physico-chemical
+         MONOPROTIC ACIDS                                                                                                                                      parameters
+                                                                       t                t  -            spK               R2       SD       F           wpK        log P     a    A b
+                                                                        RHA             RA              w    a                                          w    a            o/w
+         Phenols
+         2,4-Dichlorophenol                                        3.15±0.02        0.67±0.03        9.19±0.03          0.999     0.03    2593          7.89b         3.06       0.53
+         2-Chlorophenol                                            1.92±0.01        0.63±0.06       10.01±0.13          0.999     0.02    1159          8.48b         2.15       0.32
+         2-Isopropyl-5-Methylphenol (Thymol)                       5.41±0.02           0.65         11.73±0.05          0.952     0.05      80         10.50b         3.30       0.52
+         2-Naphtol                                                 2.49±0.01           0.65         10.73±0.03          0.996     0.03    1037          9.57b         2.70       0.61
+         2-Nitrophenol                                             2.24±0.01        0.66±0.02        8.41±0.04          0.999     0.02    3080          7.23b         1.79       0.05
+         3-Methylphenol (m-Cresol)                                 1.74±0.01           0.65         11.24±0.03          0.992     0.01     478         10.00c         1.96       0.57
+         3-Nitrophenol                                             1.70±0.01        0.64±0.02        9.57±0.06          0.999     0.02    1327          8.35b         2.00       0.79
+         4-Bromophenol                                             2.29±0.01           0.65         10.33±0.04          0.997     0.03    1559          9.35b         2.59       0.67
+         4-Chloro-3-methylphenol                                   2.73±0.01           0.65         10.57±0.03          0.997     0.03    1484          9.27b         3.10       0.67
+         4-Chlorophenol                                            2.08±0.01           0.65         10.38±0.05          0.996     0.03    1088          9.38b         2.39       0.67
+         4-Ethylphenol                                             2.34±0.01           0.65         11.27±0.04          0.979     0.03     184         10.20b         2.47       0.55
+         4-Hydroxybenzyl alcohol                                   0.95±0.01           0.65         10.95±0.11          0.916     0.02      43          9.82a         0.25       0.86
+         4-Hydroxyphenylacetamide                                  0.94±0.01           0.65         10.74±0.12          0.932     0.02      55          9.99d         -0.09      0.86
+         4-Methylphenol (p-Cresol)                                 1.73±0.01           0.65         11.34±0.03          0.989     0.01     357         10.26b         1.94       0.57
+         4-Nitrophenol                                             1.60±0.01        0.66±0.03        8.52±0.08          0.997     0.03     562          7.15b         1.91       0.82
+         Capsaicin                                                 5.61±0.03           0.65         10.93±0.02          0.997     0.06    1145          9.76d         3.04b      0.53d
+         Catechol                                                  1.11±0.01           0.65         10.51±0.09          0.982     0.02     214          9.45b         0.88       0.88
+         Estradiol                                                 3.02±0.02           0.65         11.37±0.04          0.976     0.04     161         10.27d         4.01       0.86
+         Estriol                                                   1.22±0.01           0.65         11.49±0.08          0.921     0.01      47         10.25d         2.54       1.06
+         Estrone                                                   4.04±0.02           0.65         11.28±0.04          0.983     0.05     228         10.25d         3.13       0.50
+         Methyl 4-hydroxybenzoate                                  1.44±0.01        0.68±0.02        9.65±0.06          0.999     0.01    1336          8.37a         1.96       0.69
+         Phenol                                                    1.41±0.01           0.65         11.09±0.04          0.989     0.01     320          9.98c         1.47       0.60
+         Resorcinol                                                1.02±0.01           0.65         10.67±0.05          0.990     0.01     410          9.81c         0.80       1.09
+703
+704
+705
+706
+
+
+                                                                                               32
+
+
+PAGE 33
+707     Table 2. Continued
+708
+                                                                                      Fitting parameters                          Statistics                 Physico-chemical
+         MONOPROTIC ACIDS                                                                                                                                        parameters
+                                                                                t               t  -           spK            R2       SD       F         wpK        log P     a     A b
+                                                                                 RHA             RA           w    a                                      w    a           o/w
+         Carboxylic acids
+         2-Hydroxybenzoic acid (Salicylic acid)                             1.61±0.07       0.73±0.03      3.85±0.20        0.981     0.07     79        2.98a          2.26        0.71
+         Acetylsalicylic acid (Aspirin)                                     1.27±0.04       0.68±0.04      5.31±0.29        0.976     0.06     62        3.48a          1.19        0.49
+         Benzoic acid                                                       1.38±0.05       0.69±0.04      5.40±0.24        0.979     0.06     69        4.20a          1.87        0.59
+         Diclofenac                                                         7.36±0.09       0.98±0.07      5.34±0.05        0.999     0.12    1700       4.21e          4.50        0.63
+         Flurbiprofen                                                       5.89±0.11       0.80±0.09      5.53±0.07        0.998     0.15    645         4.19f         4.16        0.57d
+         Ibuprofen                                                          7.51±0.11       0.89±0.10      5.84±0.05        0.999     0.15    1034       4.43e          3.50        0.59
+         Indomethacin                                                       7.45±0.09       0.99±0.08      5.46±0.04        0.999     0.13    1507       4.15e          4.27        0.57
+         Ketoprofen                                                         3.08±0.08       0.77±0.07      5.57±0.11        0.994     0.11    244        4.29a          3.12        0.55
+         Ketorolac                                                          2.07±0.07       0.76±0.06      5.15±0.28        0.986      0.1    108        3.50b          1.68        0.65
+         Naproxen                                                           3.19±0.08       0.75±0.07      5.77±0.10        0.994     0.12    242        4.28g          3.34        0.60
+         Others
+         5,5-Diethylbarbituric acid (Barbital)                              1.05±0.01       0.64±0.01      9.40±0.06        0.998     0.01    728        7.97b          0.65        0.47
+         5-Ethyl-5-phenylbarbituric acid (Phenobarbital)                    1.35±0.01       0.63±0.01      8.85±0.04        0.999     0.01    1454       7.44b          1.47        0.73
+         5-Fluorouracil                                                     0.85±0.01       0.62±0.03      9.18±0.23        0.959     0.02     35        7.86b         -0.89        0.57
+         Warfarin                                                           4.40±0.10       0.76±0.09      5.91±0.07        0.996     0.14    402        5.01g          2.70        0.35
+709     a From reference [42]; b From reference [43]; c From reference [30]; d Estimated values from reference                        [43]; e From reference [44]; f From
+710     reference [45]; g From reference [46]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                33
+
+
+PAGE 34
+711     Table 3. Parameters (±sd) and statistics obtained in the fits of the retention time of monoprotic bases to mobile phase pH.
+
+                                                                       Fitting parameters                                Statistics                      Physico-chemical
+         MONOPROTIC BASES                                                                                                                                    Parameters
+                                                              tR                 t                 spK               R2       SD         F          wpK           log Po/w a       A b
+                                                                HA+               RA               w   a                                            w    a
+         Pyridines
+         Benzyl nicotinate                                    0.83           3.15±0.02         2.14±0.03           0.993     0.04      588          3.16c           2.40          0.00
+         Isoquinoline                                     0.80±0.02          1.80±0.01         3.79±0.05           0.998     0.02      922          5.36b           2.08          0.00
+         Pyridine                                         0.77±0.01         1.12±0.003         3.70±0.04           0.999     0.01     1190          5.16b           0.65          0.00
+         Amines
+         2-Nitro-p-phenylenediamine                       0.80±0.01          1.14±0.01         3.42±0.08           0.995     0.01      302          4.36c           0.53          0.35
+         2-Toluidine                                      0.80±0.03          1.71±0.01         3.43±0.05           0.998     0.02      678          4.45a           1.32          0.23
+         Aminopyrine                                      0.81±0.01          1.32±0.01         4.10±0.08           0.998     0.01      910          5.00a           0.80          0.00
+         Aniline                                          0.79±0.02          1.40±0.01         3.54±0.05           0.998     0.02      636          4.60d           0.90          0.26
+         Atropine                                         1.00±0.05          2.98±0.09         8.24±0.17           0.994     0.09      267          9.60b           1.83          0.26
+         Codeine                                          0.93±0.07          1.54±0.08         7.19±0.43           0.918     0.11       17          8.21a           1.19          0.33
+         Diethylcarbamazine                               0.89±0.05          1.27±0.06          6.93±0.4           0.902     0.08       14          7.15c           1.62e         0.00
+         Ephedrine                                        0.88±0.03          2.05±0.04         7.68±0.21           0.994     0.05      268          9.71b           0.93          0.21
+         Fentanyl                                         1.57±0.22          9.95±0.27         7.40±0.13           0.995     0.36      312          8.43b           3.89          0.00
+         Lidocaine                                        1.04±0.07          4.53±0.08         7.15±0.07           0.998     0.11      616          7.96f           2.21          0.12
+         N,N-dimethylaniline                              0.81±0.04          4.04±0.02         4.04±0.04           0.999     0.04     3895          5.07b           2.31          0.00
+         o-Phenylenediamine                               0.79±0.01         1.03±0.003         3.59±0.06           0.997     0.01      589          4.80a           0.15          0.24
+         Oxycodone                                        0.91±0.05          2.51±0.07         7.56±0.20           0.992     0.09      198          7.60c           1.01          0.23c
+         Propanolol                                       1.27±0.13          5.55±0.17         7.58±0.19           0.994     0.22      230          9.57f           2.98          0.17
+         Scopolamine                                      0.91±0.05          1.29±0.05         6.92±0.40           0.904     0.08       14          7.55b           0.55          0.30
+         Sufentanyl                                       2.15±0.41         16.52±0.48         7.19±0.11           0.995     0.66      273          8.01a           3.95          0.00
+         Tramadol                                         1.15±0.10          4.87±0.20         8.48±0.15           0.991      0.2      173          9.37b           2.63          0.31c
+712     a From reference [42]; b From reference [43]; c Estimated values from reference [43]; d From reference [47]; e Estimated values from reference
+713     [42]; f From reference [44]
+
+
+
+
+
+
+
+                                                                                               34
+
+
+PAGE 35
+714     Table 4. Parameters (±sd) and statistics obtained in the fits of the retention time of diprotic compounds to mobile phase pH. z is the charge of the
+
+715     most dissociated form of the acid-base drug.
+
+                                                                           Fitting parameters                                           Statistics             Physico-chemical parameters
+         DIPROTIC SOLUTES                  z       tR              tR                t             spK             spK              R2       SD        F       wpK       wpK        log P     a    A b
+                                                     H2Az+2           HAz+1          RAz           w    a1         w    a2                                     w    a1   w    a2           o/w
+         4-Hydroxyphenylacetic            -2     1.01±0.01       0.77±0.01       0.63±0.01      4.91±0.21       8.99±0.12         0.999     0.01     540       4.50c     10.19c        0.75       0.97
+         acid
+         2-Amino-4-nitrophenol            -1     1.10±0.10       1.32±0.05       0.64±0.07      3.07±0.99       8.44±0.30         0.989     0.07      22       2.62c      6.82c        1.53       1.01
+         4-Amino-2-nitrophenol            -1     0.83±0.05       1.39±0.02       0.63±0.02      2.82±0.20       9.29±0.07         0.999     0.02     223       3.60b      7.59b        0.96       0.30
+         Morphine                         -1     0.86±0.04       1.26±0.08          0.65        7.53±0.61      10.30±0.30         0.933     0.06       9       8.18b      9.26b        0.89       0.50
+         Piroxicam                        -1         0.83        2.14±0.15       0.76±0.08      1.57±0.37       5.40±0.26         0.981     0.13      34       2.33b      5.07b        1.78       0.55
+         Chloropheniramine                0          0.83        1.50±0.31       7.60±0.31      2.61±1.25       7.79±0.33         0.994     0.37     114       3.64d      9.27d        3.17       0.00
+         Nicotine                         0          0.83        0.97±0.12       1.45±0.08      2.87±2.15       7.58±1.05         0.938     0.11      10       3.13e      8.24e        1.17       0.00
+         p-Phenylenediamine               0          0.83        0.90±0.08       0.93±0.04      3.69±1.60       6.91±4.66         0.731     0.06       2       2.89b      6.16b       -0.30       0.31
+         Ranitidine                       0          0.83        0.91±0.09       1.17±0.07      2.90±2.98       7.52±1.43         0.879     0.09       5       2.18f      8.38f        1.03       0.25
+716     a From reference [42]; b From reference [43]; c Estimated values from reference [43]; d From reference [48]; e From reference [44]; f From
+717     reference [46]
+718     The retention time of the neutral form is highlighted in bold
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                35
+
+
+PAGE 36
+719      Table 5. Parameters (±sd) and statistics obtained in the fits of the retention time to mobile phase pH of acids and bases with                                pKa values too low
+
+720      or too high to estimate the retention of the ion from the fitting. Retention of the ion was estimated from correlation (11) or (12).
+                                                                                             Fitting parameters                                        Statistics
+                                                              z       tR             tR              t              spK             spK             R2      SD      F
+                                                                        H2Az+2         HAz+1          RAz          w    a1         w    a2
+          Morphine                                            -1    0.86±0.04      1.26±0.08         0.66       7.53±0.61       10.29±0.30        0.933    0.06      9
+          Piroxicam                                           -1        0.92       2.14±0.15     0.76±0.08      1.61±0.38        5.40±0.26        0.981    0.13     34
+          2-Isopropyl-5-Methylphenol (Thymol)                 -1          -        5.41±0.02         0.84       11.71±0.05            -           0.952    0.06     80
+          2-Naphtol                                           -1          -        2.49±0.01         0.71       10.70±0.03            -           0.996    0.03   1016
+          3-Methylphenol (m-Cresol)                           -1          -        1.74±0.01         0.68       11.23±0.03            -           0.992    0.01    478
+          4-Bromophenol                                       -1          -        2.29±0.01         0.71       10.27±0.05            -           0.997    0.03   1357
+          4-Chloro-3-methylphenol                             -1          -        2.73±0.01         0.72       10.52±0.03            -           0.997    0.03   1413
+          4-Chlorophenol                                      -1          -        2.08±0.01         0.70       10.34±0.05            -           0.996    0.03    995
+          4-Ethylphenol                                       -1          -        2.34±0.01         0.71       11.25±0.04            -           0.979    0.03    184
+          4-Hydroxybenzyl alcohol                             -1          -        0.95±0.01         0.65       10.98±0.11            -           0.916    0.02     43
+          4-Hydroxyphenylacetamide                            -1          -        0.94±0.01         0.65       10.77±0.12            -           0.933    0.02     55
+          4-Methylphenol (p-Cresol)                           -1          -        1.73±0.01         0.68       11.33±0.03            -           0.989    0.01    357
+          Capsaicin                                           -1          -        5.61±0.03         0.85       10.90±0.02            -           0.996    0.06   1132
+          Catechol                                            -1          -        1.11±0.01         0.65       10.52±0.08            -           0.982    0.02    216
+          Estradiol                                           -1          -        3.02±0.02         0.74       11.35±0.04            -           0.976    0.04    161
+          Estriol                                             -1          -        1.22±0.01         0.66       11.49±0.08            -           0.921    0.01     47
+          Estrone                                             -1          -        4.04±0.02         0.78       11.26±0.04            -           0.983    0.05    228
+          Phenol                                              -1          -        1.41±0.01         0.67       11.09±0.04            -           0.988    0.01    320
+          Resorcinol                                          -1          -        1.02±0.01         0.65       10.69±0.05            -           0.990    0.01    413
+          Benzyl nicotinate                                   0           -           1.01       3.15±0.02      2.21±0.04             -           0.993    0.04    595
+721
+
+
+
+
+
+
+
+
+
+                                                                                                  36
+
+
+PAGE 37
+722      Figure 1.
+
+723
+
+                1.0
+
+
+
+                0.9
+
+
+
+                0.8
+
+
+
+                0.7
+
+
+
+                0.6
+
+
+
+                0.5
+                     0        2         4        6         8       10        12
+                                                spH
+                                                w
+724
+
+725
+
+726
+
+
+
+
+
+                                                                                                  37
+
+
+PAGE 38
+727     Figure 2.
+728
+
+               6                                                                 8                                                                 5
+                                                                   A                                                                 B                                                                 C
+               5                                                                 7
+                                                                                                                                                   4
+                                                                                 6
+               4
+                                                                                 5                                                                 3
+
+               3                                                                 4
+
+                                                                                 3                                                                 2
+               2
+                                                                                 2
+               1                                                                                                                                   1
+                                                                                 1
+
+               0                                                                 0                                                                 0
+                  0      2       4      6       8     10      12     14             0      2       4      6       8     10      12     14             0      2       4      6      8      10      12     14
+                                          spH                                                               spH                                                               spH
+                                          w                                                                 w                                                                 w
+729
+730
+731
+732
+733
+
+
+
+
+
+                                                                                                 38
+
+
+PAGE 39
+734     Figure 3.
+735
+
+               4                                                                         18
+                     A                                                                         B
+                                                                                         16
+
+               3                                                                         14
+
+                                                                                         12
+
+                                                                                         10
+               2
+                                                                                          8
+
+                                                                                          6
+
+               1                                                                          4
+
+
+                                                                                          2
+
+               0                                                                          0
+                  0        2       4       6        8       10      12       14              0       2        4       6       8       10      12       14
+                                              spH                                                                       spH
+                                             w                                                                          w
+736
+737
+738
+739
+
+
+
+
+
+                                                                                                 39
+
+
+PAGE 40
+740      Figure 4.
+741
+
+                3.0                                                                        8
+                       A                                                                         B
+                                                                                           7
+                2.5
+
+                                                                                           6
+
+                2.0
+                                                                                           5
+
+
+                1.5                                                                        4
+
+
+                1.0                                                                        3
+
+
+                                                                                           2
+                0.5
+                                                                                           1
+
+                0.0                                                                        0
+                     0       2       4        6       8       10      12       14             0        2       4        6        8       10       12      14
+                                                spH                                                                        spH
+                                                w                                                                         w
+742
+743
+744
+745
+
+
+
+
+
+                                                                                                    40
+
+
+PAGE 41
+746      Figure 5.
+747
+
+                12
+
+
+
+                10
+
+
+
+                 8
+
+
+
+                 6
+
+
+
+                 4
+
+
+
+                 2
+
+
+
+                 0
+                    0         2         4         6         8        10        12
+                                              wpK   lit.
+                                              w    a
+748
+749
+750
+751
+
+
+
+
+                                                                                                     41
+
+
+PAGE 42
+752      Figure 6.
+753
+
+                 2                                                                              2
+                       A                                                                             B
+
+
+
+
+                 1                                                                              1
+
+
+
+
+
+                 0                                                                              0
+
+
+
+
+
+                 -1                                                                            -1
+
+
+
+
+
+                 -2                                                                            -2
+                    -2              0               2              4               6              -2              0               2               4               6
+                                                log Po/w                                                                 log Po/w - 1.288A
+754
+755
+756
+757
+
+
+
+
+                                                                                                        42
+
+
+PAGE 43
+758      Figure 7.
+759
+
+                2.5
+
+
+
+
+                2.0
+
+
+
+
+                1.5
+
+
+
+
+                1.0
+
+
+
+
+                0.5
+
+
+
+
+                0.0
+                     0      2     4      6      8     10     12    14     16     18
+                                           tR neutral (min)
+760
+761
+762
+763
+764
+
+
+
+                                                                                                        43

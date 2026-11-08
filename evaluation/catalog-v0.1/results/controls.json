@@ -1,0 +1,264 @@
+[
+  {
+    "case": "SUP-01 single SMILES",
+    "sample_id": "S-c4cd4be30013",
+    "expected_consistent": true,
+    "actual_consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-02 accurate MW",
+    "sample_id": "S-0a9b68256071",
+    "expected_consistent": true,
+    "actual_consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "molecular_weight",
+        "status": "pass",
+        "message": "Entered 46.0690; calculated 46.0690 (parent average). Difference 0.0000; tolerance \u00b10.1 Da.",
+        "expected": 46.069,
+        "difference": 0.0,
+        "tolerance": 0.1
+      }
+    ],
+    "state_before": "REGISTERED",
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-03 conflicting MW",
+    "sample_id": "S-5304a051c059",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "molecular_weight",
+        "status": "fail",
+        "message": "Entered 180.1600; calculated 46.0690 (parent average). Difference 134.0910; tolerance \u00b10.1 Da.",
+        "expected": 46.069,
+        "difference": 134.091,
+        "tolerance": 0.1
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-04 image transcription agrees",
+    "sample_id": "S-b89f8fc36a66",
+    "expected_consistent": true,
+    "actual_consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "image",
+        "status": "pass",
+        "message": "IMAGE resolved and chemically validated."
+      },
+      {
+        "field": "consistency",
+        "status": "pass",
+        "message": "IMAGE matches SMILES after salt removal; stereochemistry is preserved."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-05 image transcription conflicts",
+    "sample_id": "S-4fa0bad1df9b",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "image",
+        "status": "pass",
+        "message": "IMAGE resolved and chemically validated."
+      },
+      {
+        "field": "consistency",
+        "status": "fail",
+        "message": "IMAGE conflicts with SMILES after salt removal; stereochemistry is preserved."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-06 MW only",
+    "sample_id": "S-cbb2c7a6743f",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "structure",
+        "status": "fail",
+        "message": "Supply at least one SMILES, name, CAS number, or structure image. Molecular weight alone cannot identify a compound."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-07 unknown image",
+    "sample_id": "S-171f495d30c8",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "image",
+        "status": "fail",
+        "message": "Original image is missing. Upload it again."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-08 invalid CAS alongside SMILES",
+    "sample_id": "S-0894f9746c2f",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "cas",
+        "status": "fail",
+        "message": "CAS format or check digit is invalid."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-09 salt mass basis",
+    "sample_id": "S-408ca5df32fe",
+    "expected_consistent": true,
+    "actual_consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "molecular_weight",
+        "status": "pass",
+        "message": "Entered 81.5400; calculated 81.5460 (submitted average). Difference 0.0060; tolerance \u00b10.1 Da.",
+        "expected": 81.54599999999999,
+        "difference": 0.0059999999999860165,
+        "tolerance": 0.1
+      }
+    ],
+    "state_before": "REGISTERED",
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-10 incorrect parent mass basis",
+    "sample_id": "S-ac35cf1e4680",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      },
+      {
+        "field": "molecular_weight",
+        "status": "fail",
+        "message": "Entered 81.5400; calculated 45.0850 (parent average). Difference 36.4550; tolerance \u00b10.1 Da.",
+        "expected": 45.084999999999994,
+        "difference": 36.45500000000001,
+        "tolerance": 0.1
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-11 mixture",
+    "sample_id": "S-2f3798980046",
+    "expected_consistent": false,
+    "actual_consistent": false,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "fail",
+        "message": "Multiple non-salt components remain. Supply a single target structure."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 409,
+    "state_after": "REGISTERED",
+    "pass": true
+  },
+  {
+    "case": "SUP-12 missing confirmation acknowledgement",
+    "sample_id": "S-5e46b0de5362",
+    "expected_consistent": true,
+    "actual_consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "state_before": "REGISTERED",
+    "confirm_status": 422,
+    "state_after": "REGISTERED",
+    "pass": true
+  }
+]

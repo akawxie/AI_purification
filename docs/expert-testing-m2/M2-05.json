@@ -1,0 +1,11 @@
+{
+  "parent_smiles": "CCO",
+  "engine_name": "SYNTHETIC SOFTWARE TEST ONLY",
+  "engine_version": "1",
+  "source_reference": "M2-05; not measured chemistry",
+  "entered_by": "REPLACE_WITH_TESTER",
+  "all_sites_reviewed": true,
+  "pka_sites": [],
+  "logd_ph2_0": -0.001,
+  "logd_ph10_5": 3
+}

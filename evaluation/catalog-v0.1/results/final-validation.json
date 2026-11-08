@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "identity_rows": 1100,
+  "smrt_rows": 80038,
+  "case_counts_verified": true,
+  "source_integrity_checks": 45,
+  "source_baseline_unchanged": true,
+  "report_and_results_consistent": true
+}

@@ -1,0 +1,227 @@
+{
+  "MC-01": {
+    "tested": 343,
+    "outcomes": {
+      "IDENTITY_MATCH_AWAITING_REVIEW": 318,
+      "IDENTITY_MISMATCH_AWAITING_REVIEW": 17,
+      "E01_BLOCKED": 8
+    },
+    "resolved": 335,
+    "reference_parent_match": 318,
+    "reference_connectivity_match": 331,
+    "reference_full_inchi_match": 310,
+    "human_confirmed": 0,
+    "nonregistered_states": 0
+  },
+  "MC-02": {
+    "tested": 343,
+    "outcomes": {
+      "IDENTITY_MATCH_AWAITING_REVIEW": 318,
+      "E01_BLOCKED": 19,
+      "IDENTITY_MISMATCH_AWAITING_REVIEW": 6
+    },
+    "resolved": 324,
+    "reference_parent_match": 318,
+    "reference_connectivity_match": 324,
+    "reference_full_inchi_match": 323,
+    "human_confirmed": 0,
+    "nonregistered_states": 0
+  },
+  "KW-01": {
+    "tested": 301,
+    "outcomes": {
+      "IDENTITY_MATCH_AWAITING_REVIEW": 204,
+      "IDENTITY_MISMATCH_AWAITING_REVIEW": 60,
+      "RESOLVED_REFERENCE_NOT_EVALUABLE": 10,
+      "E01_BLOCKED": 27
+    },
+    "resolved": 274,
+    "reference_parent_match": 204,
+    "reference_connectivity_match": 258,
+    "reference_full_inchi_match": 0,
+    "human_confirmed": 0,
+    "nonregistered_states": 0
+  },
+  "CHI-01": {
+    "tested": 16,
+    "outcomes": {
+      "IDENTITY_MATCH_AWAITING_REVIEW": 16
+    },
+    "resolved": 16,
+    "reference_parent_match": 16,
+    "reference_connectivity_match": 16,
+    "reference_full_inchi_match": 0,
+    "human_confirmed": 0,
+    "nonregistered_states": 0,
+    "property_statuses": {
+      "partial": 16
+    },
+    "app_propertyset_persisted": false
+  },
+  "VL-01": {
+    "tested": 97,
+    "outcomes": {
+      "RESOLVED_IDENTITY_UNVERIFIED": 91,
+      "E01_BLOCKED": 6
+    },
+    "resolved": 91,
+    "reference_parent_match": 0,
+    "reference_connectivity_match": 0,
+    "reference_full_inchi_match": 0,
+    "human_confirmed": 0,
+    "nonregistered_states": 0
+  },
+  "MC-03": {
+    "tested": 103,
+    "outcomes": {
+      "MATCH": 92,
+      "SOURCE_SMILES_INCHI_DISAGREEMENT": 10,
+      "E01_BLOCKED": 1
+    },
+    "connectivity_matches": 102,
+    "stereo_preserved": 102,
+    "source_multifragment_rows": 1
+  },
+  "SMRT-01": {
+    "rows": 80038,
+    "outcomes": {
+      "E02_REVIEW_REQUIRED": 73127,
+      "ESTIMATED_REVIEW_REQUIRED": 6830,
+      "E01_BLOCKED": 81
+    },
+    "reasons": {
+      "E02: multiple microscopic sites": 69061,
+      "estimated complete; explicit review required": 6830,
+      "E02: prediction unavailable/outside chemistry": 8,
+      "E02: zero detected sites": 2941,
+      "E02: pKa sanity flags": 1117,
+      "E01: Could not parse a valid single-compound SMILES.": 81
+    },
+    "e01_reasons": {
+      "E01: Could not parse a valid single-compound SMILES.": 81
+    },
+    "registered_in_sqlite": 80038,
+    "registration_errors": 0,
+    "nonregistered_states": 0,
+    "ready_for_m2": 0,
+    "unique_inchi": 80019,
+    "duplicate_inchi_rows": 19,
+    "split_counts": {
+      "blind": 23986,
+      "development": 56052
+    },
+    "largest_mw": [
+      [
+        741.461,
+        3184,
+        "448662"
+      ],
+      [
+        710.885,
+        14358,
+        "16760367"
+      ],
+      [
+        705.647,
+        4901,
+        "6917738"
+      ],
+      [
+        685.866,
+        3928,
+        "5311451"
+      ],
+      [
+        676.668,
+        16887,
+        "45358132"
+      ],
+      [
+        666.724,
+        225,
+        "6769"
+      ],
+      [
+        665.733,
+        3908,
+        "5284447"
+      ],
+      [
+        664.799,
+        3174,
+        "430430"
+      ],
+      [
+        656.662,
+        3622,
+        "34698"
+      ],
+      [
+        654.606,
+        3891,
+        "5284353"
+      ]
+    ],
+    "timing": {
+      "processed": 80038,
+      "total": 80038,
+      "counts": {
+        "E02_REVIEW_REQUIRED": 73127,
+        "ESTIMATED_REVIEW_REQUIRED": 6830,
+        "E01_BLOCKED": 81
+      },
+      "wall_seconds": 371.2547247080074,
+      "registration_seconds": 131.87135997030418,
+      "complete": true,
+      "workers": 4,
+      "shard_size": 1000,
+      "human_confirmed": 0
+    }
+  },
+  "SM-02": {
+    "source_compounds": 66,
+    "resolved": 65,
+    "monoprotic_reference_pairs": 57,
+    "diprotic_compounds": 9,
+    "same_type_single_site_comparisons": 41,
+    "independent_transcription_review": false,
+    "reference_shift_by_type": {
+      "acid": {
+        "n": 37,
+        "median": 1.22,
+        "min": 0.75,
+        "max": 1.83
+      },
+      "base": {
+        "n": 20,
+        "median": -1.02,
+        "min": -2.03,
+        "max": -0.04
+      }
+    },
+    "reference_cross_5": 13,
+    "reference_cross_6": 0,
+    "provisional_model_comparison_by_type": {
+      "acid": {
+        "n": 25,
+        "median_absolute_difference_aqueous": 0.0944,
+        "median_absolute_difference_mixed": 1.1745
+      },
+      "base": {
+        "n": 16,
+        "median_absolute_difference_aqueous": 0.19205,
+        "median_absolute_difference_mixed": 1.157
+      }
+    }
+  },
+  "SUP": {
+    "passed": 12,
+    "tested": 12
+  },
+  "SMRT-03": {
+    "passed": 9,
+    "tested": 9,
+    "source_examples": 6,
+    "synthetic_probes": 3
+  }
+}

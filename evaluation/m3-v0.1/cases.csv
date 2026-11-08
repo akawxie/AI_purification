@@ -1,0 +1,16 @@
+case,action,rule,evidence
+pass,ready_m4,SCREEN_PASS,synthetic contract fixture
+early,switch,F1,synthetic contract fixture
+late,switch,F2,synthetic contract fixture
+tailing,escalate,M3_NO_CANDIDATE,synthetic contract fixture
+fronting,reinject,F3_FRONT,synthetic contract fixture
+weak_uv,reinject,F4,synthetic contract fixture
+saturated,dilute,F6,synthetic contract fixture
+no_peak,wash,F5b,synthetic contract fixture
+void_peak,switch,F1,synthetic contract fixture
+ms_only,reinject,F4,synthetic contract fixture
+poor_resolution,verify,SCREEN_PASS,synthetic contract fixture
+no_rs,ready_m4,SCREEN_PASS,synthetic contract fixture
+ambiguous,escalate,M3_DATA_REVIEW,synthetic contract fixture
+instrument_failure,escalate,I-001,synthetic contract fixture
+cancelled,escalate,I-CANCELLED,synthetic contract fixture

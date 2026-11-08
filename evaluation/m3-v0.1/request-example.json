@@ -1,0 +1,68 @@
+{
+  "request_id": "60000000-0000-4000-8000-000000000001",
+  "sample_id": "TEST",
+  "run_kind": "screening",
+  "attempt_no": 1,
+  "vial": {
+    "position": "A1",
+    "conc_mg_mL": 1,
+    "solvent": "DMSO"
+  },
+  "injection_uL": 5,
+  "method": {
+    "method_kind": "screening",
+    "column_id": "C01",
+    "column": {
+      "name": "Kinetex EVO C18",
+      "id_mm": 4.6,
+      "length_mm": 50,
+      "particle_um": 2.6
+    },
+    "mobile_phase_id": "M01",
+    "flow_mL_min": 1.5,
+    "column_temp_C": 40,
+    "gradient": [
+      {
+        "t_min": 0,
+        "B_pct": 5
+      },
+      {
+        "t_min": 2,
+        "B_pct": 95
+      },
+      {
+        "t_min": 2.5,
+        "B_pct": 95
+      },
+      {
+        "t_min": 2.6,
+        "B_pct": 5
+      },
+      {
+        "t_min": 3,
+        "B_pct": 5
+      }
+    ],
+    "detection": {
+      "uv_nm": [
+        220,
+        254
+      ],
+      "ms": {
+        "polarity": "pos_neg",
+        "scan_mz": [
+          100,
+          1000
+        ]
+      }
+    }
+  },
+  "targets": [
+    {
+      "mz": 181.05,
+      "adduct": "[M+H]+",
+      "polarity": "pos"
+    }
+  ],
+  "scenario": "pass"
+}

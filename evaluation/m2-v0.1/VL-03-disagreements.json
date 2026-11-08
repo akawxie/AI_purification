@@ -1,0 +1,28 @@
+[
+  {
+    "source_id": "65",
+    "name": "niacin",
+    "delta": 0.05699999999999994,
+    "class": "acidic",
+    "line_rule": "L2",
+    "pka_sites": [
+      {
+        "type": "acid",
+        "value": 2.7514,
+        "atom_index": 2,
+        "model_atom_index": 9,
+        "label": "O atom 2 (0-based parent index)",
+        "method": "MolGpKa microscopic prediction"
+      },
+      {
+        "type": "base",
+        "value": 4.6867,
+        "atom_index": 7,
+        "model_atom_index": 7,
+        "label": "N atom 7 (0-based parent index)",
+        "method": "MolGpKa microscopic prediction"
+      }
+    ],
+    "diagnostic_only": true
+  }
+]

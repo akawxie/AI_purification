@@ -1,0 +1,8 @@
+{
+  "file": "raw/chi-status.json",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+  "final_url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+  "bytes": 212,
+  "sha256": "29dc1fb09487a8d2962253a4d0d92c4ded0aa0d831effab42445d0c3483d4740",
+  "retrieved_utc": "2026-11-07T10:15:35.016502+00:00"
+}

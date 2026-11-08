@@ -1,0 +1,8 @@
+{
+  "file": "raw/chi-CHEMBL6158686.json",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id=CHEMBL6158686&limit=1000",
+  "final_url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id=CHEMBL6158686&limit=1000",
+  "bytes": 6684,
+  "sha256": "abfb456906218f1e5c24ba4ce903ea6972e1ee05f53d0ddec7bf7b689e8ec8d6",
+  "retrieved_utc": "2026-11-07T10:04:16.312910+00:00"
+}

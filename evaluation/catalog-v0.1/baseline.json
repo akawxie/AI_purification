@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-07T10:02:59.888107+00:00",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "files": {
+    "Chromatography Purification Decision System \u2014 System Specification (v0.1).docx": "3b5d9768fc55fefd5d21a942ef131c2c47c35e198e5bd69876dd0312ac280523",
+    "Test Data Catalog and Evaluation Cases (v0.1).docx": "1d82295577ebd373c7225d7c012048940a13bbd758de1e5e6dfc602aca119788",
+    "backend/purification/__init__.py": "761117e224b498ddb81991c39b04cbe25ad8f2f9307c44b50062f7bc97e55f28",
+    "backend/purification/bridge.py": "2de8f599c88793440dd5b0796d33377741a272ab938c5ed6b8a47e0a8549a185",
+    "backend/purification/chemistry.py": "761c03e1be9ccd1afbb4aa5436cabb0405a9732d89f9d5e952a2e326b03ff946",
+    "backend/purification/main.py": "8671ed893237adfa1a2f369d3f9ca819b8cea25dcff291002c74ee2119d4cb46",
+    "backend/purification/models.py": "46935c3724a0b0d75a7f5883dd3d927afe6967cec8986dea7880a9c66b464d3d",
+    "backend/purification/predictor.py": "22673a7ce277f47657c2b8ff3826c8c3846ebb1dd801789729b1ff70e0d1b60a",
+    "backend/purification/storage.py": "fcc29fe4de408face74852537d293a76a6f4401cc8c38bb0663f02cfae14be51",
+    "config/m1.json": "d232809722d3e088d4181419b4de88fcacae9d23f6d055293799339acc781f2b",
+    "frontend/app.js": "485f26b32a15cf67f9b8524dc7f15b13ffaa88d93ba92291c3e7519283b1055b",
+    "frontend/index.html": "34ea601581fc97115a58bca8b4952eca278601d7d99440685d53c28ba788467b",
+    "frontend/styles.css": "ef4679636c897112667042aca480e103b28711ede31c0480d8601444bc03b914",
+    "requirements.lock": "eab08b4cf1304b4ca03fe11efaf0b5a27683a2aabb080d644dff02be19612aa7",
+    "vendor/MolGpKa/models/weight_acid.pth": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+    "vendor/MolGpKa/models/weight_base.pth": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d",
+    "\u81ea\u52a8\u5316\u8272\u8c31\u5206\u79bb\u65b9\u6cd5\u51b3\u7b56\u5faa\u73af SOP\uff08v0.1\uff09-3.docx": "d6649522479d2af9def681fc9f66daba17cef99ce2d24fb01d984722bd33e833"
+  },
+  "code_snapshot_sha256": "84752cd466f9d8d5fd4e1d512b381aa7d820caa65ff1810dc47072596a163bb7",
+  "reviewer": "Codex automated evaluation; no independent human chemical review",
+  "python_packages": "# Tested Python 3.11 environment, generated 2026-11-07.\naiohappyeyeballs==2.7.1\naiohttp==3.14.5\naiosignal==1.4.0\nannotated-doc==0.0.5\nannotated-types==0.8.0\nanyio==4.16.0\nattrs==26.1.0\ncertifi==2026.10.23\ncffi==2.1.1\ncharset-normalizer==3.5.2\nclick==8.5.1\ncryptography==50.0.2\ndistro==1.9.0\nfastapi==0.162.0\nfilelock==4.2.9\nfrozenlist==1.8.0\nfsspec==2026.9.0\ngoogle-auth==2.62.1\ngoogle-genai==1.75.0\nh11==0.16.0\nhttpcore==1.0.9\nhttpx==0.28.1\nidna==3.20\niniconfig==2.3.1\nJinja2==3.1.6\nMarkupSafe==3.0.4\nmpmath==1.3.0\nmultidict==7.2.1\nnetworkx==3.6.1\nnumpy==2.4.6\nopentelemetry-api==1.45.2\npackaging==26.3\npandas==2.3.3\npillow==13.0.0\npluggy==1.7.0\npropcache==0.5.4\npsutil==7.2.2\npyasn1==0.6.5\npyasn1_modules==0.4.2\npycparser==3.12\npydantic-settings==2.16.2\npydantic==2.14.3\npydantic_core==2.50.4\nPygments==2.21.0\npyparsing==3.3.3\npytest-asyncio==1.4.1.post1\npytest==9.2.0\npython-dateutil==4.0.0\npython-dotenv==1.2.4\npython-multipart==0.0.33\npytz==2026.6\nrdkit==2026.9.1\nrequests==2.34.2\nsetuptools==84.2.1\nsniffio==1.3.1\nSQLAlchemy==2.1.8\nsqlmodel==0.0.48\nstarlette==1.10.0\nsympy==1.14.0\ntenacity==9.1.4\ntorch-geometric==2.8.1\ntorch==2.15.0\ntqdm==4.70.1\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\ntzdata==2026.6\nurllib3==2.8.0\nuvicorn==0.54.0\nwebsockets==16.1.1\nxxhash==4.0.2\nyarl==1.25.1\n"
+}

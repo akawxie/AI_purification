@@ -1,0 +1,8 @@
+{
+  "file": "raw/chi-assays.json",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?description__icontains=chromatographic%20hydrophobicity&limit=1000",
+  "final_url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?description__icontains=chromatographic%20hydrophobicity&limit=1000",
+  "bytes": 99450,
+  "sha256": "36aac5c071d1ef756e652d5f1164ed579d0652378d4819a3f78903f69b7c7507",
+  "retrieved_utc": "2026-11-07T10:03:07.959136+00:00"
+}

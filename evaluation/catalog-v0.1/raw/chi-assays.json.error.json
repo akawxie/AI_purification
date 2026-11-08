@@ -1,0 +1,4 @@
+{
+  "url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?description__icontains=chromatographic%20hydrophobicity&limit=1000",
+  "error": "[Errno 8] nodename nor servname provided, or not known"
+}

@@ -1,0 +1,11 @@
+{
+  "processed": 100,
+  "total": 100,
+  "counts": {
+    "E02_REVIEW_REQUIRED": 82,
+    "ESTIMATED_REVIEW_REQUIRED": 18
+  },
+  "wall_seconds": 3.581056416995125,
+  "registration_seconds": 0.09746337722754106,
+  "mode": "sharded registration + service resolution + full property inference, no simulated confirmation"
+}

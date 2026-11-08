@@ -1,0 +1,416 @@
+{
+  "app_version": "0.2.0",
+  "config_id": "CFG-4029fff3c55a",
+  "source_rows": 5757,
+  "coverage": {
+    "mc": {
+      "n": 343,
+      "strict_ready": 0,
+      "ready_with_simulated_review": 77,
+      "errors": {
+        "E02": 266,
+        "none": 77
+      },
+      "diagnostic_line_available": 342,
+      "risk_available": 77
+    },
+    "kw": {
+      "n": 301,
+      "strict_ready": 0,
+      "ready_with_simulated_review": 56,
+      "errors": {
+        "E02": 245,
+        "none": 56
+      },
+      "diagnostic_line_available": 287,
+      "risk_available": 56
+    },
+    "chi": {
+      "n": 16,
+      "strict_ready": 0,
+      "ready_with_simulated_review": 0,
+      "errors": {
+        "E02": 16
+      },
+      "diagnostic_line_available": 16,
+      "risk_available": 0
+    },
+    "vl": {
+      "n": 97,
+      "strict_ready": 0,
+      "ready_with_simulated_review": 15,
+      "errors": {
+        "E02": 82,
+        "none": 15
+      },
+      "diagnostic_line_available": 91,
+      "risk_available": 15
+    },
+    "smrt": {
+      "n": 5000,
+      "strict_ready": 0,
+      "ready_with_simulated_review": 405,
+      "errors": {
+        "E02": 4595,
+        "none": 405
+      },
+      "diagnostic_line_available": 4995,
+      "risk_available": 405
+    }
+  },
+  "cases": {
+    "MC-04": {
+      "confusion_table_scenario_only": {
+        "C-a": {
+          "early": 8,
+          "moderate": 7,
+          "late": 0
+        },
+        "C-b": {
+          "early": 10,
+          "moderate": 33,
+          "late": 0
+        },
+        "C-c": {
+          "early": 0,
+          "moderate": 9,
+          "late": 1
+        }
+      },
+      "scenario_n": 68,
+      "line_unmatched": 47,
+      "missing_or_unsupported_conversion": 215,
+      "strict_verdict": "NOT EVALUATED: target-system t0/tD absent; source formic-acid HSS-T3 is not C01/TFA",
+      "source_dead_time": 0.75,
+      "source_gradient": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          2.0,
+          5.0
+        ],
+        [
+          10.0,
+          40.0
+        ],
+        [
+          35.0,
+          100.0
+        ],
+        [
+          39.0,
+          100.0
+        ],
+        [
+          40.0,
+          5.0
+        ],
+        [
+          45.0,
+          5.0
+        ]
+      ]
+    },
+    "MC-07": {
+      "tested": 343,
+      "changed": 5,
+      "not_tuned": true,
+      "production_config_published": false
+    },
+    "KW-02": {
+      "n_paired": 256,
+      "by_class": {
+        "basic": {
+          "n": 103,
+          "positive": 95,
+          "negative": 8,
+          "zero": 0,
+          "direction_agree": 95,
+          "diagnostic_only": 81
+        },
+        "amphoteric": {
+          "n": 19,
+          "positive": 7,
+          "negative": 12,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 19
+        },
+        "neutral": {
+          "n": 75,
+          "positive": 38,
+          "negative": 37,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 65
+        },
+        "acidic": {
+          "n": 48,
+          "positive": 6,
+          "negative": 42,
+          "zero": 0,
+          "direction_agree": 42,
+          "diagnostic_only": 33
+        },
+        "unavailable": {
+          "n": 11,
+          "positive": 7,
+          "negative": 4,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 11
+        }
+      },
+      "neutral_agreement": "NOT EVALUATED: no pre-agreed near-zero tolerance",
+      "interpretation": "Direction comparison, not exact-method screening validation; diagnostic-only records included explicitly."
+    },
+    "KW-03": {
+      "paired": 256,
+      "M02_Ca": 1,
+      "in_earliest_quartile": 1,
+      "fraction": 1.0,
+      "verdict": "Descriptive rank only; missing logD cases excluded explicitly"
+    },
+    "KW-05": {
+      "verdict": "NOT EVALUATED: M3 unavailable and no exact C01/TFA/ammonia fixture or target t0/dwell; no saved-attempt claim"
+    },
+    "CHI-02": {
+      "n_paired": 16,
+      "by_class": {
+        "neutral": {
+          "n": 3,
+          "positive": 2,
+          "negative": 1,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 3
+        },
+        "basic": {
+          "n": 13,
+          "positive": 13,
+          "negative": 0,
+          "zero": 0,
+          "direction_agree": 13,
+          "diagnostic_only": 13
+        }
+      },
+      "neutral_agreement": "NOT EVALUATED: no pre-agreed near-zero tolerance",
+      "interpretation": "Direction comparison, not exact-method screening validation; diagnostic-only records included explicitly."
+    },
+    "CHI-03": {
+      "verdict": "NOT EVALUATED: incomplete actionable property sets, target t0/dwell unavailable, M3/peak-shape evaluation unavailable",
+      "paired": 16
+    },
+    "CHI-04": {
+      "verdict": "NOT EVALUATED: no threshold calibration requested or performed; no holdout improvement claim"
+    },
+    "VL-03": {
+      "n_paired": 66,
+      "by_class": {
+        "neutral": {
+          "n": 37,
+          "positive": 18,
+          "negative": 19,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 29
+        },
+        "acidic": {
+          "n": 19,
+          "positive": 1,
+          "negative": 18,
+          "zero": 0,
+          "direction_agree": 18,
+          "diagnostic_only": 15
+        },
+        "amphoteric": {
+          "n": 3,
+          "positive": 1,
+          "negative": 2,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 3
+        },
+        "basic": {
+          "n": 4,
+          "positive": 4,
+          "negative": 0,
+          "zero": 0,
+          "direction_agree": 4,
+          "diagnostic_only": 4
+        },
+        "unavailable": {
+          "n": 3,
+          "positive": 0,
+          "negative": 3,
+          "zero": 0,
+          "direction_agree": 0,
+          "diagnostic_only": 3
+        }
+      },
+      "neutral_agreement": "NOT EVALUATED: no pre-agreed near-zero tolerance",
+      "interpretation": "Direction comparison, not exact-method screening validation; diagnostic-only records included explicitly.",
+      "bases_above_pka9_separate": [
+        {
+          "source_id": "18",
+          "name": "amitriptyline",
+          "delta": 5.873999999999999,
+          "base_pka": 9.3277
+        },
+        {
+          "source_id": "26",
+          "name": "betaxolol",
+          "delta": 2.8680000000000003,
+          "base_pka": 9.0237
+        },
+        {
+          "source_id": "28",
+          "name": "carteolol",
+          "delta": 2.1289999999999996,
+          "base_pka": 9.395
+        },
+        {
+          "source_id": "31",
+          "name": "chlorphenamine",
+          "delta": 5.5600000000000005,
+          "base_pka": 9.1821
+        },
+        {
+          "source_id": "38",
+          "name": "dopamine",
+          "delta": 1.097,
+          "base_pka": 9.9424
+        },
+        {
+          "source_id": "47",
+          "name": "glutamic acid",
+          "delta": -0.1270000000000001,
+          "base_pka": 9.3434
+        },
+        {
+          "source_id": "53",
+          "name": "imipramine",
+          "delta": 5.447999999999997,
+          "base_pka": 9.4849
+        },
+        {
+          "source_id": "57",
+          "name": "lysine",
+          "delta": 0.02299999999999991,
+          "base_pka": 10.7966
+        },
+        {
+          "source_id": "62",
+          "name": "metoclopramide",
+          "delta": 3.7720000000000002,
+          "base_pka": 9.0437
+        },
+        {
+          "source_id": "73",
+          "name": "phenethylamine",
+          "delta": 1.9560000000000004,
+          "base_pka": 10.182
+        },
+        {
+          "source_id": "78",
+          "name": "procainamide",
+          "delta": 3.5840000000000005,
+          "base_pka": 9.0913
+        },
+        {
+          "source_id": "79",
+          "name": "promethazine",
+          "delta": 5.917000000000002,
+          "base_pka": 9.1972
+        },
+        {
+          "source_id": "88",
+          "name": "thioridazine",
+          "delta": 5.230999999999998,
+          "base_pka": 10.0614
+        },
+        {
+          "source_id": "96",
+          "name": "verapamil",
+          "delta": 4.977,
+          "base_pka": 9.2007
+        }
+      ]
+    },
+    "VL-02": [
+      {
+        "name": "3-cyanopyridine",
+        "source_id": "9",
+        "delta": 0.10500000000000043,
+        "rt_low": 8.136,
+        "rt_high": 8.241,
+        "diagnostics": {
+          "compound_class": "neutral",
+          "line_rule": "L4",
+          "chemical_line": "M01",
+          "line": "M01",
+          "risk_rule": "C-b",
+          "risk_label": "moderate",
+          "selected_logd": 0.412,
+          "logd_field": "logd_ph2_0",
+          "tpsa": 36.68,
+          "aromatic_rings": 1
+        },
+        "actionable": true
+      },
+      {
+        "name": "ibuprofen",
+        "source_id": "52",
+        "delta": -3.318999999999999,
+        "rt_low": 21.503,
+        "rt_high": 18.184,
+        "diagnostics": {
+          "compound_class": "acidic",
+          "line_rule": "L2",
+          "chemical_line": "M01",
+          "line": "M01",
+          "risk_rule": "C-b",
+          "risk_label": "moderate",
+          "selected_logd": 3.0715,
+          "logd_field": "logd_ph2_0",
+          "tpsa": 37.3,
+          "aromatic_rings": 1
+        },
+        "actionable": true
+      },
+      {
+        "name": "uracil",
+        "source_id": "93",
+        "delta": -0.03399999999999981,
+        "rt_low": 2.202,
+        "rt_high": 2.168,
+        "diagnostics": {
+          "compound_class": "neutral",
+          "line_rule": "L4",
+          "chemical_line": "M01",
+          "line": "M01"
+        },
+        "actionable": false
+      }
+    ],
+    "SM-01": {
+      "verdict": "NOT EVALUATED: downloaded manuscript contains fitted limiting-form retention parameters, not observed paired pH~3/~11 RT; independent transcription review outstanding",
+      "available_compounds": 66
+    },
+    "SMRT-02": {
+      "n": 5000,
+      "seed": 20261107,
+      "earliest_n": 500,
+      "risk_evaluable": 405,
+      "C_a_n": 30,
+      "C_a_in_earliest": 1,
+      "C_a_early_fraction": 0.03333333333333333,
+      "enrichment_vs_population_decile": 0.3333333333333333,
+      "eligible_cohort_early_fraction": 0.0345679012345679,
+      "diagnostic_warning": "Source one method cannot validate acid/base choice. Coverage is selected by property availability; no accuracy claim on excluded rows."
+    }
+  },
+  "wall_seconds": 7.003048249986023
+}

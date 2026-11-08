@@ -1,0 +1,1507 @@
+[
+  {
+    "smiles": "CCN(CC)C(=S)SSC(=S)N(CC)CC",
+    "name": "Disulfiram",
+    "id": "1"
+  },
+  {
+    "smiles": "Cc1cnc(s1)NC(=O)C\\3=C(/O)c2ccccc2S(=O)(=O)N/3C",
+    "name": "Meloxicam",
+    "id": "2"
+  },
+  {
+    "smiles": "O=C(c1ccccc1)c2ccccc2",
+    "name": "Benzophenone",
+    "id": "3"
+  },
+  {
+    "smiles": "O=C(O)CCC(=O)c2ccc(c1ccccc1)cc2",
+    "name": "Fenbufen",
+    "id": "4"
+  },
+  {
+    "smiles": "c1cc(cnc1)C(=O)N",
+    "name": "nicotinamide",
+    "id": "5"
+  },
+  {
+    "smiles": "C1=CC(=CC=C1N)S(=O)(=O)O",
+    "name": "Sulfanilic acid",
+    "id": "6"
+  },
+  {
+    "smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+    "name": "Glucose",
+    "id": "7"
+  },
+  {
+    "smiles": "O=C(OC)\\C1=C(\\N/C(=C(/C(=O)OC)C1c2ccccc2[N+]([O-])=O)C)C",
+    "name": "Nifedipine",
+    "id": "8"
+  },
+  {
+    "smiles": "ClC1=CC=C(C(CC(O)=O)CN)C=C1",
+    "name": "Baclofen",
+    "id": "9"
+  },
+  {
+    "smiles": "O=S(=O)(Nc1nc(ccn1)C)c2ccc(N)cc2",
+    "name": "Sulfamerazine",
+    "id": "10"
+  },
+  {
+    "smiles": "O=C(O[C@H]7CC[C@@]1([C@@]65O[C@@]7(O)[C@H]1CC[C@H]6[C@@]2(O)[C@](O)([C@H]4[C@](O)([C@@H](O)C2)[C@@](O)(C)[C@H]3N(C[C@@H](C)CC3)C4)C5)C)c8ccc(OC)c(OC)c8",
+    "name": "Veratridine",
+    "id": "11"
+  },
+  {
+    "smiles": "OC(=O)CC(O)(C(=O)O)CC(=O)O",
+    "name": "Citric acid",
+    "id": "12"
+  },
+  {
+    "smiles": "c1ccc(c(c1)C(=O)O)O",
+    "name": "Salicylic acid",
+    "id": "13"
+  },
+  {
+    "smiles": "c1ccc2c(c1)Nc3ccccc3S2",
+    "name": "Phenothiazine",
+    "id": "14"
+  },
+  {
+    "smiles": "n2cc1ccccc1n2",
+    "name": "Indazole",
+    "id": "15"
+  },
+  {
+    "smiles": "O=C1C=C(C)N(C)N1c2ccccc2",
+    "name": "Phenazone",
+    "id": "16"
+  },
+  {
+    "smiles": "c1c3ccccc3nc2ccccc12",
+    "name": "Acridine",
+    "id": "17"
+  },
+  {
+    "smiles": "O=C1NC(S)=NC(=O)C1(CC)C(C)CCC",
+    "name": "Thiopental",
+    "id": "18"
+  },
+  {
+    "smiles": "c1ccc2c(c1)C=Cc3ccccc3N2C(=O)N",
+    "name": "Carbamazepine",
+    "id": "19"
+  },
+  {
+    "smiles": "O=C(Nc1ccc(OCC)cc1)C",
+    "name": "Phenacetin",
+    "id": "20"
+  },
+  {
+    "smiles": "N[C@@H](CC1=CC=CC=C1)C(O)=O",
+    "name": "Phenylalanine",
+    "id": "21"
+  },
+  {
+    "smiles": "N\\1=C(\\NCC/1)Cc2c(cc(cc2C)C(C)(C)C)C",
+    "name": "Xylometazoline",
+    "id": "22"
+  },
+  {
+    "smiles": "CN(C)CC/C=C1C2=C(C=CC=C2)OCC3=C/1C=CC=C3",
+    "name": "Doxepin",
+    "id": "23"
+  },
+  {
+    "smiles": "CN3[C@H]1CC[C@@H]3C[C@@H](C1)OC(=O)C(CO)c2ccccc2",
+    "name": "Atropine",
+    "id": "24"
+  },
+  {
+    "smiles": "N#CC(c1cc(OC)c(OC)cc1)(CCCN(CCc2ccc(OC)c(OC)c2)C)C(C)C",
+    "name": "Verapamil",
+    "id": "25"
+  },
+  {
+    "smiles": "N\\1=C(\\NCC/1)Cc2cccc3c2cccc3",
+    "name": "Naphazoline",
+    "id": "26"
+  },
+  {
+    "smiles": "O=C(c1ccccc1OCC(O)CNCCC)CCc2ccccc2",
+    "name": "Propafenone hydrochloride",
+    "id": "27"
+  },
+  {
+    "smiles": "c1ccc2ccccc2c1",
+    "name": "Naphthalene",
+    "id": "28"
+  },
+  {
+    "smiles": "O=C(OCCC)c1ccc(O)cc1",
+    "name": "Propylparaben",
+    "id": "29"
+  },
+  {
+    "smiles": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+    "name": "Naproxen",
+    "id": "30"
+  },
+  {
+    "smiles": "CN1CCN(CC1)C2=Nc3cc(ccc3Nc4c2cccc4)Cl",
+    "name": "Clozapine",
+    "id": "31"
+  },
+  {
+    "smiles": "c1cc3c(cc1)CCc2c(cccc2)N3CCCN(C)C",
+    "name": "Imipramine hydrochloride",
+    "id": "32"
+  },
+  {
+    "smiles": "O=S(=O)(c1ccc(cc1)C)NC(=O)NCCCC",
+    "name": "Tolbutamide",
+    "id": "33"
+  },
+  {
+    "smiles": "CN1CCN(CC1)C/2=N/c4ccccc4Nc3sc(C)cc\\23",
+    "name": "Olanzapine",
+    "id": "34"
+  },
+  {
+    "smiles": "[O-][N+](=O)c2cc(Oc1ccccc1)c(cc2)NS(=O)(=O)C",
+    "name": "Nimesulide",
+    "id": "35"
+  },
+  {
+    "smiles": "ClC1=CC(N(CCCN(C)C)C2=C(CC3)C=CC=C2)=C3C=C1",
+    "name": "Clomipramine",
+    "id": "36"
+  },
+  {
+    "smiles": "CC(=O)CC(C\\1=C(/O)c2ccccc2OC/1=O)c3ccccc3",
+    "name": "Warfarin",
+    "id": "37"
+  },
+  {
+    "smiles": "CC1=C(N=CN1)CSCCNC(=NC)NC#N",
+    "name": "Cimetidine",
+    "id": "38"
+  },
+  {
+    "smiles": "Cn1c2c(c(=O)n(c1=O)C)[nH]cn2",
+    "name": "Theophylline",
+    "id": "39"
+  },
+  {
+    "smiles": "c3cc2c(/C(c1c(cccc1)CC2)=C/CCNC)cc3",
+    "name": "Nortriptyline",
+    "id": "40"
+  },
+  {
+    "smiles": "O=C(N3CCN(c2nc1cc(OC)c(OC)cc1c(n2)N)CC3)c4occc4",
+    "name": "Prazosin",
+    "id": "41"
+  },
+  {
+    "smiles": "Clc1ccc(cc1)C(c2ncccc2)CCN(C)C",
+    "name": "Chlorpheniramine",
+    "id": "42"
+  },
+  {
+    "smiles": "O(c4cc1c(nccc1[C@H](O)[C@@H]2N3CC[C@@H](C2)[C@@H](/C=C)C3)cc4)C",
+    "name": "Quinidine",
+    "id": "43"
+  },
+  {
+    "smiles": "O=C(O)c1ccccc1",
+    "name": "Benzoic acid",
+    "id": "44"
+  },
+  {
+    "smiles": "Clc1cc(c(OC)cc1N)C(=O)NCCN(CC)CC",
+    "name": "Metoclopramide hydrochloride",
+    "id": "45"
+  },
+  {
+    "smiles": "CN(C)CCCN1c2ccccc2Sc3c1cc(cc3)Cl",
+    "name": "Chlorpromazine",
+    "id": "46"
+  },
+  {
+    "smiles": "Clc2cc1C(\\c3c(Sc1cc2)cccc3)=C/CCN(C)C",
+    "name": "Chlorprothixene",
+    "id": "47"
+  },
+  {
+    "smiles": "O=C2N(c1ccccc1)N(C(=O)C2CCCC)c3ccccc3",
+    "name": "Phenylbutazone",
+    "id": "48"
+  },
+  {
+    "smiles": "c3cc2c(/C(c1c(cccc1)CC2)=C\\CCN(C)C)cc3",
+    "name": "Amitriptyline",
+    "id": "49"
+  },
+  {
+    "smiles": "O=C2N(c3c(S[C@@H](c1ccc(OC)cc1)[C@H]2OC(=O)C)cccc3)CCN(C)C",
+    "name": "Diltiazem hydrochloride",
+    "id": "50"
+  },
+  {
+    "smiles": "O(CCN(C)C)C(c1ccccc1)c2ccccc2",
+    "name": "Diphenhydramine",
+    "id": "51"
+  },
+  {
+    "smiles": "COc1ccc(cc1OC)Cc2c3cc(c(cc3ccn2)OC)OC",
+    "name": "Papaverine",
+    "id": "52"
+  },
+  {
+    "smiles": "O=C2\\C(=C(/N(N2c1ccccc1)C)C)N(C)C",
+    "name": "Aminophenazone",
+    "id": "53"
+  },
+  {
+    "smiles": "Clc1c(c(Cl)ccc1)N/C2=N/CCN2",
+    "name": "Clonidine",
+    "id": "54"
+  },
+  {
+    "smiles": "c1cc(N)ccc1S(=O)(=O)N=C(N)N",
+    "name": "Sulfaguanidine",
+    "id": "55"
+  },
+  {
+    "smiles": "O=S(=O)(Nc1nccs1)c2ccc(N)cc2",
+    "name": "Sulfathiazole",
+    "id": "56"
+  },
+  {
+    "smiles": "O(c4ccccc4OCCNCC(O)COc3cccc2c3c1c(cccc1)n2)C",
+    "name": "Carvedilol",
+    "id": "57"
+  },
+  {
+    "smiles": "O=C1NC(=O)SC1Cc3ccc(OCCc2ncc(cc2)CC)cc3",
+    "name": "Pioglitazone",
+    "id": "58"
+  },
+  {
+    "smiles": "o1cccc1CNc(cc2Cl)c(C(=O)O)cc2S(=O)(=O)N",
+    "name": "Furosemide",
+    "id": "59"
+  },
+  {
+    "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+    "name": "Caffeine",
+    "id": "60"
+  },
+  {
+    "smiles": "CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O",
+    "name": "Ibuprofen",
+    "id": "61"
+  },
+  {
+    "smiles": "O=S(=O)(c1ccc(Cl)cc1)NC(=O)NCCC",
+    "name": "Chloropropamide",
+    "id": "62"
+  },
+  {
+    "smiles": "O=C(O)c1ccccc1c2ccc(cc2)Cn3c4cc(cc(c4nc3CCC)C)c5nc6ccccc6n5C",
+    "name": "Telmisartan",
+    "id": "63"
+  },
+  {
+    "smiles": "NS(=O)(=O)/N=C(\\N)CCSCc1csc(n1)N=C(N)N",
+    "name": "Famotidine",
+    "id": "64"
+  },
+  {
+    "smiles": "S2c1ccccc1N(c3c2cccc3)CC(N(C)C)C",
+    "name": "Promethazine",
+    "id": "65"
+  },
+  {
+    "smiles": "O=C(c1ccccc1O)N",
+    "name": "Salicylamide",
+    "id": "66"
+  },
+  {
+    "smiles": "O=C(c1ccccc1)NC4CCN(CCc3c2ccccc2nc3)CC4",
+    "name": "Indoramin",
+    "id": "67"
+  },
+  {
+    "smiles": "O=C(C)CCc1ccc2c(c1)ccc(OC)c2",
+    "name": "Nabumetone",
+    "id": "68"
+  },
+  {
+    "smiles": "Clc2cc1N(c3c(Sc1cc2)cccc3)CCCN4CCN(CCO)CC4",
+    "name": "Perphenazine",
+    "id": "69"
+  },
+  {
+    "smiles": "O=C(OC)CCc1ccc(OCC(O)CNC(C)C)cc1",
+    "name": "Esmolol",
+    "id": "70"
+  },
+  {
+    "smiles": "O=C(OC)[C@H]6[C@H]4C[C@@H]3c2nc1cc(OC)ccc1c2CCN3C[C@H]4C[C@@H](OC(=O)c5cc(OC)c(OC)c(OC)c5)[C@@H]6OC",
+    "name": "Reserpine",
+    "id": "71"
+  },
+  {
+    "smiles": "O=C(c1cc(ccc1O)C(O)CNC(C)CCc2ccccc2)N",
+    "name": "Dilevalol",
+    "id": "72"
+  },
+  {
+    "smiles": "O=C(Oc1cc2c(cc1)N([C@H]3N(CC[C@@]23C)C)C)NC",
+    "name": "Physostigmine",
+    "id": "73"
+  },
+  {
+    "smiles": "O(CCc1ccc(OCC(O)CNC(C)C)cc1)CC2CC2",
+    "name": "Betaxolol",
+    "id": "74"
+  },
+  {
+    "smiles": "O=C(OC)[C@@H]5[C@H]4C[C@H]3c2nc1ccccc1c2CCN3C[C@@H]4CC[C@@H]5O",
+    "name": "Yohimbine",
+    "id": "75"
+  },
+  {
+    "smiles": "CC(C)NCC(O)COc2cccc1[nH]ccc12",
+    "name": "Pindolol",
+    "id": "76"
+  },
+  {
+    "smiles": "O=C(O)c1cccc2nc(OCC)n(c12)Cc5ccc(c3ccccc3c4nnnn4)cc5",
+    "name": "Candesartan",
+    "id": "77"
+  },
+  {
+    "smiles": "O=C(OCC)[C@@H](N[C@H](C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@H]12)C)CCc3ccccc3",
+    "name": "Ramipril",
+    "id": "78"
+  },
+  {
+    "smiles": "COC(=O)[C@H](c1ccccc1Cl)N2CCc3c(ccs3)C2",
+    "name": "Clopidogrel",
+    "id": "79"
+  },
+  {
+    "smiles": "O=S(=O)(N)c1c(Cl)cc2c(c1)S(=O)(=O)NCN2",
+    "name": "Hydrochlorothiazide",
+    "id": "80"
+  },
+  {
+    "smiles": "O=S(=O)(c1ccc(N)cc1)NC(=O)C",
+    "name": "Sulfacetamide",
+    "id": "81"
+  },
+  {
+    "smiles": "O=C(O[C@@H]1[C@H]3C(=C/[C@H](C)C1)\\C=C/[C@@H]([C@@H]3CC[C@H]2OC(=O)C[C@H](O)C2)C)[C@@H](C)CC",
+    "name": "Lovastatin",
+    "id": "82"
+  },
+  {
+    "smiles": "CC(C)NC(=O)NS(=O)(=O)c1cnccc1Nc2cc(C)ccc2",
+    "name": "Torasemide",
+    "id": "83"
+  },
+  {
+    "smiles": "COC1=CC2=C(NC=C2CCNC(C)=O)C=C1",
+    "name": "Melatonin",
+    "id": "84"
+  },
+  {
+    "smiles": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)Cc3ccccc3)C(=O)O)C",
+    "name": "Benzylpenicillin potassium",
+    "id": "85"
+  },
+  {
+    "smiles": "O=C(O)[C@H]2N(C(=O)[C@@H](N[C@H](C(=O)OCC)CCc1ccccc1)C)CCC2",
+    "name": "Enalapril maleate",
+    "id": "86"
+  },
+  {
+    "smiles": "Brc1ccccc1C[N+](CC)(C)C",
+    "name": "Bretylium tosylate ujemna",
+    "id": "87"
+  },
+  {
+    "smiles": "[O-][N+](=O)C=C(NC)NCCSCc1ccc(o1)CN(C)C",
+    "name": "Ranitidine hydrochloride",
+    "id": "88"
+  },
+  {
+    "smiles": "O=C(N3CCN(c2nc1cc(OC)c(OC)cc1c(n2)N)CC3)C4Oc5c(OC4)cccc5",
+    "name": "Doxazosin dobesilate",
+    "id": "89"
+  },
+  {
+    "smiles": "O=C(O)Cc1ccccc1Nc2c(Cl)cccc2Cl",
+    "name": "Diclofenac potassium",
+    "id": "90"
+  },
+  {
+    "smiles": "O=C(N)C(c1ncccc1)(c2ccccc2)CCN(C(C)C)C(C)C",
+    "name": "Disopyramide phosphate",
+    "id": "91"
+  },
+  {
+    "smiles": "CC(=O)Nc1ccc(O)cc1",
+    "name": "Paracetamol",
+    "id": "92"
+  },
+  {
+    "smiles": "CCCC(=O)NC1=CC(=C(C=C1)O)C(=O)C",
+    "name": "N-(3-acetyl-4-hydroxyphenyl)butanamide",
+    "id": "93"
+  },
+  {
+    "smiles": "OC(=O)c1cccnc1",
+    "name": "Nicotinic acid",
+    "id": "94"
+  },
+  {
+    "smiles": "Cc1c(sc[n+]1Cc2cnc([nH]c2=N)C)CCO",
+    "name": "Thiamine",
+    "id": "95"
+  },
+  {
+    "smiles": "C(C1C(C(C(O1)N2C3=C(C(=O)N=C(N3)N)N=C2Br)O)O)O",
+    "name": "8-Bromoguanosine",
+    "id": "96"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)CCCCC(=O)O",
+    "name": "5-Phenylvaleric acid",
+    "id": "97"
+  },
+  {
+    "smiles": "O=C(N)C[C@H](N)C(=O)O",
+    "name": "Asparagine",
+    "id": "98"
+  },
+  {
+    "smiles": "C[C@H]([C@@H](C(=O)O)N)O",
+    "name": "Threonine",
+    "id": "99"
+  },
+  {
+    "smiles": "N\\1=C(\\NCC/1)Cc2ccccc2",
+    "name": "Tolazoline hydrochloride",
+    "id": "100"
+  },
+  {
+    "smiles": "O=C(Oc2ccccc2)c1c(O)cccc1",
+    "name": "Phenyl salicylate",
+    "id": "101"
+  },
+  {
+    "smiles": "CN1C=NC2=C(C1=N)N=CN2C3C(C(C(O3)CO)O)O",
+    "name": "1-Methyladenosine",
+    "id": "102"
+  },
+  {
+    "smiles": "C([C@@H](C(=O)O)N)S",
+    "name": "Cysteine",
+    "id": "103"
+  },
+  {
+    "smiles": "O=C1/N=C(/N)\\C=C/N1[C@@H]2O[C@@H]([C@@H](O)[C@H]2O)CO",
+    "name": "Cytidine",
+    "id": "104"
+  },
+  {
+    "smiles": "C1=CC(=CC(=C1)O)C(=O)O",
+    "name": "3-Hydroxybenzoic acid",
+    "id": "105"
+  },
+  {
+    "smiles": "O=P(O)(O)C(O)(CCCN)P(=O)(O)O",
+    "name": "Alendronate sodium",
+    "id": "106"
+  },
+  {
+    "smiles": "c1c2c(cc(c1F)N3CCNCC3)n(cc(c2=O)C(=O)O)C4CC4",
+    "name": "Ciprofloxacin hydrochloride",
+    "id": "107"
+  },
+  {
+    "smiles": "O=S(=O)(N)c1c(Cl)ccc(c1)C(=O)NN3c2ccccc2CC3C",
+    "name": "Indapamide",
+    "id": "108"
+  },
+  {
+    "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+    "name": "Erythromycin",
+    "id": "109"
+  },
+  {
+    "smiles": "C1=CC(=CC(=C1)NC2=C(C=CC=N2)C(=O)O)C(F)(F)F",
+    "name": "Niflumic acid",
+    "id": "110"
+  },
+  {
+    "smiles": "O=S(=O)(N(CCC)CCC)c1ccc(C(=O)O)cc1",
+    "name": "Probenecid",
+    "id": "111"
+  },
+  {
+    "smiles": "O=C2N(c1ccccc1)N(C(=O)C2CCS(=O)c3ccccc3)c4ccccc4",
+    "name": "Sulfinpyrazone",
+    "id": "112"
+  },
+  {
+    "smiles": "c1c(cccc1)C(c2ccccc2)N3CCN(CC3)C\\C=C\\c4ccccc4",
+    "name": "Cinnarizine",
+    "id": "113"
+  },
+  {
+    "smiles": "O=C(OCC)N4CC/C(=C2/c1ccc(Cl)cc1CCc3cccnc23)CC4",
+    "name": "Loratadine",
+    "id": "114"
+  },
+  {
+    "smiles": "O=C(OCCN(CC)CC)c1ccc(N)cc1",
+    "name": "Procaine",
+    "id": "115"
+  },
+  {
+    "smiles": "c1cc(ccc1C(=O)CCCN2CCC(CC2)(c3ccc(cc3)Cl)O)F",
+    "name": "Haloperidol",
+    "id": "116"
+  },
+  {
+    "smiles": "CN(C)CCCN1c2ccccc2Sc3c1cccc3",
+    "name": "Promazine",
+    "id": "117"
+  },
+  {
+    "smiles": "S(c2cc1N(c3c(Sc1cc2)cccc3)CCC4N(C)CCCC4)C",
+    "name": "Thioridazine",
+    "id": "118"
+  },
+  {
+    "smiles": "O=C(Nc1c(cccc1C)C)CN(CC)CC",
+    "name": "Lidocaine hydrochloride",
+    "id": "119"
+  },
+  {
+    "smiles": "OCCN1CCN(CC1)CCCN4c2ccccc2\\C=C/c3ccccc34",
+    "name": "Opipramol dihydrochloride",
+    "id": "120"
+  },
+  {
+    "smiles": "C#CCN([C@@H](Cc1ccccc1)C)C",
+    "name": "Selegiline hydrochloride",
+    "id": "121"
+  },
+  {
+    "smiles": "O=C(O)C[C@H](O)C[C@H](O)/C=C/c2c(c1ccccc1n2C(C)C)c3ccc(F)cc3",
+    "name": "Fluvastatin sodium",
+    "id": "122"
+  },
+  {
+    "smiles": "Brc1cc(c(N)c(Br)c1)CN(C)C2CCCCC2",
+    "name": "Bromhexine hydrochloride",
+    "id": "123"
+  },
+  {
+    "smiles": "Clc1ccc(cc1)CN(c2ncccc2)CCN(C)C",
+    "name": "Chloropyramine hydrochloride",
+    "id": "124"
+  },
+  {
+    "smiles": "O(c1ccccc1C\\C=C)CC(O)CNC(C)C",
+    "name": "Alprenolol hydrochloride",
+    "id": "125"
+  },
+  {
+    "smiles": "O=C(O)[C@H]2N(C(=O)[C@@H](N[C@H](C(=O)O)CCc1ccccc1)CCCCN)CCC2",
+    "name": "Lisinopril dihydrate",
+    "id": "126"
+  },
+  {
+    "smiles": "Clc1ccc(cc1)C(c2ccccc2)N3CCN(CC3)CCOCCO",
+    "name": "Hydroxyzine dihydrochloride",
+    "id": "127"
+  },
+  {
+    "smiles": "O(c1ccc(cc1)CN(c2ncccc2)CCN(C)C)C",
+    "name": "Pyrilamine maleate",
+    "id": "128"
+  },
+  {
+    "smiles": "N\\1=C(\\NCC/1)CN(c2ccccc2)Cc3ccccc3",
+    "name": "Antazoline phosphate",
+    "id": "129"
+  },
+  {
+    "smiles": "Clc1cc2nccc(c2cc1)NC(C)CCCN(CC)CC",
+    "name": "Chloroquine diphosphate",
+    "id": "130"
+  },
+  {
+    "smiles": "Clc1ccccc1C2C(=C(/N/C(=C2/C(=O)OCC)COCCN)C)\\C(=O)OC",
+    "name": "Amlodipine besylate",
+    "id": "131"
+  },
+  {
+    "smiles": "CCN(CC)CCOc1c(I)cc(cc1I)C(=O)c2c3ccccc3oc2CCCC",
+    "name": "Amiodarone hydrochloride",
+    "id": "132"
+  },
+  {
+    "smiles": "O=C(Nc1ccc(OCC(O)CNC(C)C)c(c1)C(=O)C)CCC",
+    "name": "Acebutolol hydrochloride",
+    "id": "133"
+  },
+  {
+    "smiles": "O=C(c1cc(ccc1O)C(O)CNC(C)CCc2ccccc2)N",
+    "name": "Labetalol hydrochloride",
+    "id": "134"
+  },
+  {
+    "smiles": "NC2C(C(C)C)C1CCC2C1",
+    "name": "AGN192403 hydrochloride",
+    "id": "135"
+  },
+  {
+    "smiles": "c1nc(cc2ccccc12)C3=NCCN3",
+    "name": "BU 226 hydrochloride",
+    "id": "136"
+  },
+  {
+    "smiles": "CC1=CC=CC=C1C=CC2=NCCN2",
+    "name": "Metrazoline",
+    "id": "137"
+  },
+  {
+    "smiles": "NCCCCNC(N)=N",
+    "name": "Agmatine sulfate",
+    "id": "138"
+  },
+  {
+    "smiles": "n1cc(nc1)[C@H](c2c(c(ccc2)C)C)C",
+    "name": "Dexmedetomidine hydrochloride",
+    "id": "139"
+  },
+  {
+    "smiles": "O=C4\\C=C2/[C@]([C@H]1[C@@H](O)C[C@@]3([C@@](O)(C(=O)CO)CC[C@H]3[C@@H]1CC2)C)(C)CC4",
+    "name": "Hydrocortisone",
+    "id": "140"
+  },
+  {
+    "smiles": "c1ccc2c(c1)c(c[nH]2)C[C@@H](C(=O)O)N",
+    "name": "Tryptophan",
+    "id": "141"
+  },
+  {
+    "smiles": "O(c1ccc(cc1)CCOC)CC(O)CNC(C)C",
+    "name": "Metoprolol tartrate",
+    "id": "142"
+  },
+  {
+    "smiles": "O=C(O)[C@@H](N(C(=O)CCCC)Cc3ccc(c1ccccc1c2nnnn2)cc3)C(C)C",
+    "name": "Valsartan",
+    "id": "143"
+  },
+  {
+    "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)OC)C)C)O)(C)O",
+    "name": "Clarithromycin",
+    "id": "144"
+  },
+  {
+    "smiles": "O=C(C)Oc1ccccc1C(=O)O",
+    "name": "Acetylsalicylic acid",
+    "id": "145"
+  },
+  {
+    "smiles": "CC(c1cccc(c1)C(=O)c2ccccc2)C(=O)O",
+    "name": "Ketoprofen",
+    "id": "146"
+  },
+  {
+    "smiles": "c1cc(ccc1[C@H]([C@@H](CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]",
+    "name": "Chloramphenicol",
+    "id": "147"
+  },
+  {
+    "smiles": "Clc1ccccc1C(c2ccccc2)(c3ccccc3)n4ccnc4",
+    "name": "Clotrimazole",
+    "id": "148"
+  },
+  {
+    "smiles": "Cc1c(c2cc(ccc2n1C(=O)c3ccc(cc3)Cl)OC)CC(=O)O",
+    "name": "Indomethacin",
+    "id": "149"
+  },
+  {
+    "smiles": "O=C1C(C(C)C)=C(C)N(C)N1c2ccccc2",
+    "name": "Propyphenazone",
+    "id": "150"
+  },
+  {
+    "smiles": "O=S(=O)(c1ccc(cc1)C)NC(=O)NN3CC2CCCC2C3",
+    "name": "Gliclazide",
+    "id": "151"
+  },
+  {
+    "smiles": "CC(C)([C@H](C(=O)O)N)S",
+    "name": "D-Penicillamine",
+    "id": "152"
+  },
+  {
+    "smiles": "Fc1ccc(cc1)C(c2ccc(F)cc2)N3CCN(CC3)C\\C=C\\c4ccccc4",
+    "name": "Flunarizine dihydrochloride",
+    "id": "153"
+  },
+  {
+    "smiles": "O=C(O)C(C)(C)CCCOc1cc(ccc1C)C",
+    "name": "Gemfibrozil",
+    "id": "154"
+  },
+  {
+    "smiles": "O(c1c(cccc1C)C)CC(N)C",
+    "name": "Mexiletine hydrochloride",
+    "id": "155"
+  },
+  {
+    "smiles": "OC(COC1=C2C=CC=CC2=CC=C1)CNC(C)C",
+    "name": "Propranolol hydrochloride",
+    "id": "156"
+  },
+  {
+    "smiles": "n1cc(nc1)Cc2c(c(ccc2)C)C",
+    "name": "Detomidine hydrochloride monohydrate",
+    "id": "157"
+  },
+  {
+    "smiles": "O=C\\2c1c(nc(cc1)C)N(/C=C/2C(=O)O)CC",
+    "name": "Nalidixic acid",
+    "id": "158"
+  },
+  {
+    "smiles": "O=C(C(C)NC(C)(C)C)C1=CC=CC(Cl)=C1",
+    "name": "Bupropion hydrochloride",
+    "id": "159"
+  },
+  {
+    "smiles": "n2c(OCCCN(C)C)c1ccccc1n2Cc3ccccc3",
+    "name": "Benzydamine hydrochloride",
+    "id": "160"
+  },
+  {
+    "smiles": "Cc1c(OC)c(C)cnc1CS(=O)c2nc3ccc(OC)cc3n2",
+    "name": "Omeprazole",
+    "id": "161"
+  },
+  {
+    "smiles": "O=C(O)[C@@H](N)Cc1cc(O)c(O)cc1",
+    "name": "Levodopa",
+    "id": "162"
+  },
+  {
+    "smiles": "n1ccn(c1)C(c3ccc(c2ccccc2)cc3)c4ccccc4",
+    "name": "Bifonazole",
+    "id": "163"
+  },
+  {
+    "smiles": "Nc1nc(N)ncc1Cc(cc2OC)cc(OC)c2OC",
+    "name": "Trimethoprim",
+    "id": "164"
+  },
+  {
+    "smiles": "CC(C)[N+](C)(CCOC(=O)C1c3ccccc3Oc2ccccc12)C(C)C",
+    "name": "Propantheline bromide",
+    "id": "165"
+  },
+  {
+    "smiles": "O=C(OCC)c1ccc(O)cc1",
+    "name": "Ethylparaben",
+    "id": "166"
+  },
+  {
+    "smiles": "O=C(OCC)\\C1=C(\\N/C(=C(/C(=O)OC)C1c2cccc([N+]([O-])=O)c2)C)C",
+    "name": "Nitrendipine",
+    "id": "167"
+  },
+  {
+    "smiles": "O=C1[C@@H]2OC3=C(O)C=CC4=C3[C@@]2([C@]5(CC1)O)CCN(CC=C)[C@@H]5C4",
+    "name": "Naloxone hydrochloride",
+    "id": "168"
+  },
+  {
+    "smiles": "Cn1c2c(c(=O)n(c1=O)C)n(cn2)CCOC(=O)c3cccnc3",
+    "name": "Etofylline",
+    "id": "169"
+  },
+  {
+    "smiles": "OC(c1ccccc1)(c2ccccc2)C4CCN(CCCC(O)c3ccc(cc3)C(C)(C)C)CC4",
+    "name": "Terfenadine",
+    "id": "170"
+  },
+  {
+    "smiles": "O(c1ccc(cc1)COCCOC(C)C)CC(O)CNC(C)C",
+    "name": "Bisoprolol",
+    "id": "171"
+  },
+  {
+    "smiles": "ClC(Cl)C(=O)N[C@@H]([C@H](O)c1ccc(cc1)S(=O)(=O)C)CO",
+    "name": "Thiamphenicol",
+    "id": "172"
+  },
+  {
+    "smiles": "O=S(=O)(N)c1c(Cl)ccc(c1)C2(O)c3ccccc3C(=O)N2",
+    "name": "Chlorthalidone",
+    "id": "173"
+  },
+  {
+    "smiles": "O=C(O)[C@@H]2N3C(=O)[C@@H](NC(=O)[C@@H](c1ccccc1)N)[C@H]3SC2(C)C",
+    "name": "Ampicillin",
+    "id": "174"
+  },
+  {
+    "smiles": "O=C(O)[C@@H]2N3C(=O)[C@@H](NC(=O)[C@@H](c1ccc(O)cc1)N)[C@H]3SC2(C)C",
+    "name": "Amoxicillin trihydrate",
+    "id": "175"
+  },
+  {
+    "smiles": "[O-][N+](=O)\\C=C(/NC)NCCSCc1nc(sc1)CN(C)C",
+    "name": "Nizatidine",
+    "id": "176"
+  },
+  {
+    "smiles": "O=C(/C=C/c1ccccc1)c2ccccc2",
+    "name": "1p3-Diphenyl-2-propenone",
+    "id": "177"
+  },
+  {
+    "smiles": "C1=CC=C2C=C(C=CC2=C1)C(=O)O",
+    "name": "2-Naphthoic acid",
+    "id": "178"
+  },
+  {
+    "smiles": "C1=CC=C(C(=C1)C(=O)O)F",
+    "name": "2-Fluorobenzoic acid",
+    "id": "179"
+  },
+  {
+    "smiles": "COC1=CC2=C(C=CN=C2C=C1)C(C3CC4CCN3CC4C=C)O",
+    "name": "Quinine",
+    "id": "180"
+  },
+  {
+    "smiles": "CCCCCCC1=CC=C(C=C1)C(=O)O",
+    "name": "4-Hexylbenzoic acid",
+    "id": "181"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)N2C(=O)C(C(=O)N2C3=CC=CC=C3)CCS(=O)C4=CC=CC=C4",
+    "name": "Sulfinpyrazone2",
+    "id": "182"
+  },
+  {
+    "smiles": "CC1C2C(C3C(C(=O)C(=C(C3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O",
+    "name": "Doxycycline hyclate",
+    "id": "183"
+  },
+  {
+    "smiles": "CCCCOC(=O)C1=CC=C(C=C1)O",
+    "name": "Butylparaben",
+    "id": "184"
+  },
+  {
+    "smiles": "CC(CS)C(=O)N1CCCC1C(=O)O",
+    "name": "Captopril",
+    "id": "185"
+  },
+  {
+    "smiles": "C1=CC=C2C(=C1)NC(=N2)C3=CSC=N3",
+    "name": "Thiabendazole",
+    "id": "186"
+  },
+  {
+    "smiles": "COC1=C(C=C2C(=C1)C(=NC(=N2)N3CCN(CC3)C(=O)C4CCCO4)N)OC",
+    "name": "Terazosin hydrochloride dihydrate",
+    "id": "187"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)CN2C=CN=C2",
+    "name": "1-Benzylimidazole",
+    "id": "188"
+  },
+  {
+    "smiles": "CC(C(=O)N1CCCC1C(=O)O)NC(CCC2=CC=CC=C2)C(=O)O",
+    "name": "Enalaprilat",
+    "id": "189"
+  },
+  {
+    "smiles": "CCC1C(C=C(C=CC(=O)C(CC(C(C(C(CC(=O)O1)O)C)OC2C(C(C(C(O2)C)O)N(C)C)O)CCN3CC(CC(C3)C)C)C)C)COC4C(C(C(C(O4)C)O)OC)OC",
+    "name": "Tilmicosin",
+    "id": "190"
+  },
+  {
+    "smiles": "CC(C)(C)NCC(COC1=CC=CC2=C1CC(C(C2)O)O)O",
+    "name": "Nadolol",
+    "id": "191"
+  },
+  {
+    "smiles": "C1=CC=C(C(=C1)C(=O)O)[N+](=O)[O-]",
+    "name": "2-Nitrobenzoic acid",
+    "id": "192"
+  },
+  {
+    "smiles": "C1=CC(=CC(=C1)[N+](=O)[O-])C(=O)O",
+    "name": "3-Nitrobenzoic acid",
+    "id": "193"
+  },
+  {
+    "smiles": "OC(=O)c1ccc(cc1)c2ccccc2",
+    "name": "4-Pentylbenzoic acid",
+    "id": "194"
+  },
+  {
+    "smiles": "CC1=NC(=NC(=N1)OC)NC(=O)NS(=O)(=O)C2=CC=CC=C2C(=O)OC",
+    "name": "Methylmetsulfuron",
+    "id": "195"
+  },
+  {
+    "smiles": "CC1CCC2=C3N1C=C(C(=O)C3=CC(=C2)F)C(=O)O",
+    "name": "Flumequine",
+    "id": "196"
+  },
+  {
+    "smiles": "CCCCC1=C(NC(=NC1=O)NCC)C",
+    "name": "Ethirimol",
+    "id": "197"
+  },
+  {
+    "smiles": "CC(C)(C)NCC(C1=CC(=CC(=C1)O)O)O",
+    "name": "Terbutaline acetate salt hemihydrate",
+    "id": "198"
+  },
+  {
+    "smiles": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
+    "name": "Fluconazole",
+    "id": "199"
+  },
+  {
+    "smiles": "CS(=O)(=O)NC(=O)C1=C(C=CC(=C1)OC2=C(C=C(C=C2)C(F)(F)F)Cl)[N+](=O)[O-]",
+    "name": "Fomesafen",
+    "id": "200"
+  },
+  {
+    "smiles": "CC(C)NCC(C1=CC=C(C=C1)NS(=O)(=O)C)O",
+    "name": "Sotalol hydrochloride",
+    "id": "201"
+  },
+  {
+    "smiles": "CC1=NC(=NC(=N1)OC)NC(=O)NS(=O)(=O)C2=CC=CC=C2Cl",
+    "name": "Chlorsulfuron",
+    "id": "202"
+  },
+  {
+    "smiles": "C1=C(OC(=C1)[N+](=O)[O-])C=NNC(=O)N",
+    "name": "Nitrofurazone",
+    "id": "203"
+  },
+  {
+    "smiles": "C1CN(C(=N1)N[N+](=O)[O-])CC2=CN=C(C=C2)Cl",
+    "name": "Imidacloprid",
+    "id": "204"
+  },
+  {
+    "smiles": "CC1=C(ON=C1C)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "name": "Sulfisoxazole",
+    "id": "205"
+  },
+  {
+    "smiles": "CC1=CC(=NC(=N1)NS(=O)(=O)C2=CC=C(C=C2)N)C",
+    "name": "Sulfamethazine",
+    "id": "206"
+  },
+  {
+    "smiles": "CC12CC(C3C(C1CCC2(C(=O)CO)O)CCC4=CC(=O)C=CC34C)O",
+    "name": "Prednisolone",
+    "id": "207"
+  },
+  {
+    "smiles": "CC1=C(C(=CC=C1)NC2=CC=CC=C2C(=O)O)C",
+    "name": "Mefenamic acid",
+    "id": "208"
+  },
+  {
+    "smiles": "CC1=CC(=C(C=C1NC(=O)C)NS(=O)(=O)C(F)(F)F)C",
+    "name": "Mefluidide",
+    "id": "209"
+  },
+  {
+    "smiles": "CCC1=C(C(=NC(=N1)N)N)C2=CC=C(C=C2)Cl",
+    "name": "Pyrimethamine",
+    "id": "210"
+  },
+  {
+    "smiles": "CC1C=CC=C(C(=O)NC2=C(C3=C(C(=C4C(=C3C(=O)C2=CNN5CCN(CC5)C)C(=O)C(O4)(OC=CC(C(C(C(C(C(C1O)C)O)C)OC(=O)C)C)OC)C)C)O)O)C",
+    "name": "Rifampin",
+    "id": "211"
+  },
+  {
+    "smiles": "CC1=C(C(=CC=C1)C)NC(=O)C2=CC(=C(C=C2O)Cl)S(=O)(=O)N",
+    "name": "Xipamide",
+    "id": "212"
+  },
+  {
+    "smiles": "CCC1C(C(C(N(CC(CC(C(C(C(C(C(=O)O1)C)OC2CC(C(C(O2)C)O)(C)OC)C)OC3C(C(CC(O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O",
+    "name": "Azithromycin dihydrate",
+    "id": "213"
+  },
+  {
+    "smiles": "CC(=O)C(=O)O",
+    "name": "Pyruvic acid sodium salt",
+    "id": "214"
+  },
+  {
+    "smiles": "C(CC(=O)O)C(C(=O)O)N",
+    "name": "Glutamic acid",
+    "id": "215"
+  },
+  {
+    "smiles": "CN1CC(=O)N=C1N",
+    "name": "Creatinine",
+    "id": "216"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)C(=O)NCC(=O)O",
+    "name": "Hippuric acid",
+    "id": "217"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)C(=O)NC(C(=O)O)O",
+    "name": "alpha-Hydroxyhippuric acid",
+    "id": "218"
+  },
+  {
+    "smiles": "CN1C2=C(NC1=O)N(C(=O)NC2=O)C",
+    "name": "3p7-Dimethyluric acid",
+    "id": "219"
+  },
+  {
+    "smiles": "C(C(=CC(=O)O)C(=O)O)C(=O)O",
+    "name": "trans-Aconitic acid",
+    "id": "220"
+  },
+  {
+    "smiles": "C(C(C(C(C(CO)O)O)O)O)O",
+    "name": "D-Sorbitol",
+    "id": "221"
+  },
+  {
+    "smiles": "C(CC(=O)O)CC(=O)O",
+    "name": "Glutaric acid",
+    "id": "222"
+  },
+  {
+    "smiles": "C1=CC=C2C(=C1)C(=CN2)CC(C(=O)O)O",
+    "name": "Indole-3-lactic acid",
+    "id": "223"
+  },
+  {
+    "smiles": "C(C(C(=O)O)N)O",
+    "name": "L-Serine",
+    "id": "224"
+  },
+  {
+    "smiles": "CC(C)C(C(=O)O)N",
+    "name": "L-Valine",
+    "id": "225"
+  },
+  {
+    "smiles": "C1(C(C(OC(C1O)O)C(=O)O)O)O",
+    "name": "D-Glucuronic acid",
+    "id": "226"
+  },
+  {
+    "smiles": "C1=C2C(=NC=N1)N=CN2",
+    "name": "Purine",
+    "id": "227"
+  },
+  {
+    "smiles": "C(=CC(=O)O)C(=O)O",
+    "name": "Fumaric acid",
+    "id": "228"
+  },
+  {
+    "smiles": "C(CC(C(=O)O)N)CNC(=O)N",
+    "name": "L-Citrulline",
+    "id": "229"
+  },
+  {
+    "smiles": "C1=COC(=C1)C(=O)NCC(=O)O",
+    "name": "N-(2-Furoyl)glycine",
+    "id": "230"
+  },
+  {
+    "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2)C",
+    "name": "1p7-Dimethylxanthine",
+    "id": "231"
+  },
+  {
+    "smiles": "COC1C(C(C(C(O1)CO)O)O)O",
+    "name": "Methyl alpha-D-mannopyranoside",
+    "id": "232"
+  },
+  {
+    "smiles": "CN1C=C(N=C1)CC(C(=O)O)N",
+    "name": "1-Methyl-L-histidine",
+    "id": "233"
+  },
+  {
+    "smiles": "C([C@@H]1[C@H]([C@@H]([C@H](C(=O)O1)O)O)O)O",
+    "name": "D-Gluconic acid delta-lactone",
+    "id": "234"
+  },
+  {
+    "smiles": "C(CCCC(=O)O)CCC(=O)O",
+    "name": "Suberic acid",
+    "id": "235"
+  },
+  {
+    "smiles": "C(CCC(=O)O)CCC(=O)O",
+    "name": "Pimelic acid",
+    "id": "236"
+  },
+  {
+    "smiles": "C1=CC=C2C(=C1)C(=O)C=C(N2)C(=O)O",
+    "name": "Kynurenic acid",
+    "id": "237"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)CCC(=O)O",
+    "name": "Hydrocinnamic acid",
+    "id": "238"
+  },
+  {
+    "smiles": "C(C1C(C(C(C(O1)OC2(C(C(C(O2)CO)O)O)CO)O)O)O)O",
+    "name": "Sucrose",
+    "id": "239"
+  },
+  {
+    "smiles": "C1(C(C(C(C(C1O)O)O)O)O)O",
+    "name": "myo-Inositol",
+    "id": "240"
+  },
+  {
+    "smiles": "C1=CC=C(C=C1)CC(C(=O)O)N",
+    "name": "L-Phenylalanine",
+    "id": "241"
+  },
+  {
+    "smiles": "C1CC(=O)NC1C(=O)O",
+    "name": "L-Pyroglutamic acid",
+    "id": "242"
+  },
+  {
+    "smiles": "C(C(C(C(CO)O)O)O)O",
+    "name": "Xylitol",
+    "id": "243"
+  },
+  {
+    "smiles": "C1CC(NC1)C(=O)O",
+    "name": "L-Proline",
+    "id": "244"
+  },
+  {
+    "smiles": "CC(C)(CO)C(C(=O)NCCC(=O)O)O",
+    "name": "D-Pantothenic acid hemicalcium salt",
+    "id": "245"
+  },
+  {
+    "smiles": "CNC1=NC=NC2=C1N=CN2C3CC(C(O3)CO)O",
+    "name": "N6-Methyl-2prim-deoxyadenosine",
+    "id": "246"
+  },
+  {
+    "smiles": "CC1C2CCC3(C(C2(CCC1O)C)C(CC4C3(CC(C4=C(CCC=C(C)C)C(=O)O)OC(=O)C)C)O)C",
+    "name": "Fusidic acid",
+    "id": "247"
+  },
+  {
+    "smiles": "CC(=O)NC1=NN=C(S1)S(=O)(=O)N",
+    "name": "Acetazolamide",
+    "id": "248"
+  },
+  {
+    "smiles": "C(CCN)CC(C(=O)O)N",
+    "name": "Lysine hydrochloride",
+    "id": "249"
+  },
+  {
+    "smiles": "C(C(C(C(C(CO)O)O)O)O)O",
+    "name": "Mannitol",
+    "id": "250"
+  },
+  {
+    "smiles": "CCCC1CC(N(C1)C)C(=O)NC(C2C(C(C(C(O2)SC)O)O)O)C(C)Cl",
+    "name": "Clindamycin phosphate",
+    "id": "251"
+  },
+  {
+    "smiles": "CC1=CC(=O)NS(=O)(=O)O1",
+    "name": "Acesulfame potassium",
+    "id": "252"
+  },
+  {
+    "smiles": "CC1=NC2=CC=CC=C2N1CC3=CC=C(C=C3)Cl",
+    "name": "Chlormidazole hydrochloride",
+    "id": "253"
+  },
+  {
+    "smiles": "COC1=C(C(=C(C=C1)CN2CCNCC2)OC)OC",
+    "name": "Trimetazidine dihydrochloride",
+    "id": "254"
+  },
+  {
+    "smiles": "CC(=O)CCCCN1C(=O)C2=C(N=CN2C)N(C1=O)C",
+    "name": "Pentoxifylline",
+    "id": "255"
+  },
+  {
+    "smiles": "CC(C)(C)C#CC=CCN(C)CC1=CC=CC2=CC=CC=C21",
+    "name": "Terbinafine hydrochloride",
+    "id": "256"
+  },
+  {
+    "smiles": "CCC1C(C(C(C(=NOCOCCOC)C(CC(C(C(C(C(C(=O)O1)C)OC2CC(C(C(O2)C)O)(C)OC)C)OC3C(C(CC(O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+    "name": "Roxithromycin",
+    "id": "257"
+  },
+  {
+    "smiles": "C1=C(NC=N1)CC(C(=O)O)N",
+    "name": "Histidine monohydrochloride monohydrate",
+    "id": "258"
+  },
+  {
+    "smiles": "CCCC1=NN(C2=C1NC(=NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C",
+    "name": "Sildenafil citrate",
+    "id": "259"
+  },
+  {
+    "smiles": "COC1(COC2=CC=CC=C2O1)C3=NCCN3",
+    "name": "RX 821002 hydrochlorie",
+    "id": "260"
+  },
+  {
+    "smiles": "C1CN=C(N1)C2=CC3=CC=CC=C3O2",
+    "name": "2-BFI hydrochloride",
+    "id": "261"
+  },
+  {
+    "smiles": "CCOC(=O)NC1=C(N=C(C=C1)NCC2=CC=C(C=C2)F)N",
+    "name": "Flupirtine maleate",
+    "id": "262"
+  },
+  {
+    "smiles": "C1CN=C(N1)C2=NC3=CC=CC=C3C=C2",
+    "name": "BU 224 hydrochloride",
+    "id": "263"
+  },
+  {
+    "smiles": "N(/C(=N/C1CCCCC1)N2CCOCC2)C45CC3CC(CC(C3)C4)C5",
+    "name": "PNU 37883 hydrochloride",
+    "id": "264"
+  },
+  {
+    "smiles": "CC1(C2=CC=CC=C2C(=O)N(C1=O)CCN3CCN(CC3)C4=CC=CC=C4OC)C",
+    "name": "ARC 239 dihydrochloride",
+    "id": "265"
+  },
+  {
+    "smiles": "C(C(C(=O)O)N)C(=O)O",
+    "name": "Aspartic acid",
+    "id": "266"
+  },
+  {
+    "smiles": "CN1C(=O)C=CN(C1=O)C2C(C(C(O2)CO)O)O",
+    "name": "3-methyluridine",
+    "id": "267"
+  },
+  {
+    "smiles": "CN1C=[N+](C2=C1C(=O)N=C(N2)N)C3C(C(C(O3)CO)O)O",
+    "name": "7-methylguanosine",
+    "id": "268"
+  },
+  {
+    "smiles": "C(CC(=O)O)C(=O)C(=O)O",
+    "name": "alpha-ketoglutaric acid",
+    "id": "269"
+  },
+  {
+    "smiles": "CC1COC2=C3N1C=C(C(=O)C3=CC(=C2N4CCN(CC4)C)F)C(=O)O",
+    "name": "levofloxacin hemihydrate",
+    "id": "270"
+  },
+  {
+    "smiles": "CC(=O)NC(CCC(=O)N)C(=O)O",
+    "name": "N-alpha-acetyl-L-glutamine",
+    "id": "271"
+  },
+  {
+    "smiles": "Oc1ccc(cc1OC)C(O)C(=O)O",
+    "name": "3-methoxy-4-hydroxymandelic acid",
+    "id": "272"
+  },
+  {
+    "smiles": "CN(C)C(=NCCCC(C(=O)O)N)N",
+    "name": "N(G)pN(G)-dimethylarginine dihydrochloride",
+    "id": "273"
+  },
+  {
+    "smiles": "CC(=O)OC(CC(=O)[O-])C[N+](C)(C)C",
+    "name": "O-acetyl-L-carnitine hydrochloride",
+    "id": "274"
+  },
+  {
+    "smiles": "CC(C1=CC(=CC(=C1)C(F)(F)F)C(F)(F)F)OC2C(N(CCO2)CC3=NC(=O)NN3)C4=CC=C(C=C4)F",
+    "name": "aprepitant",
+    "id": "275"
+  },
+  {
+    "smiles": "C1=CC(=CC=C1C2C(C(=O)N2C3=CC=C(C=C3)F)CCC(C4=CC=C(C=C4)F)O)O",
+    "name": "ezetimibe",
+    "id": "276"
+  },
+  {
+    "smiles": "CCC1C(C=C(C=CC(=O)C(CC(C(C(C(CC(=O)O1)O)C)OC2C(C(C(C(O2)C)OC3CC(C(C(O3)C)O)(C)O)N(C)C)O)CC=O)C)C)COC4C(C(C(C(O4)C)O)OC)OC",
+    "name": "tylosin tartrate",
+    "id": "277"
+  },
+  {
+    "smiles": "CCC1C(C2C(C(C(CC(C(C(C(C(C(=O)O1)C)OC3CC(C(C(O3)C)O)(C)OC)C)OC4C(C(CC(O4)C)N(C)C)O)(C)O)C)NC(O2)COCCOC)C)(C)O",
+    "name": "dirithromycin",
+    "id": "278"
+  },
+  {
+    "smiles": "CC1CC(C(C(O1)OC2C(CC3(CO3)C(=O)C(C(C(C(OC(=O)C(C(C2C)OC4CC(C(C(O4)C)OC(=O)C)OC)C)C)C)OC(=O)C)C)C)OC(=O)C)N(C)C",
+    "name": "troleandomycin",
+    "id": "279"
+  },
+  {
+    "smiles": "CC1C=CC=C(C(=O)NC2=CC(=C3C(=C2O)C(=C(C4=C3C(=O)C(O4)(OC=CC(C(C(C(C(C(C1O)C)O)C)OC(=O)C)C)OC)C)C)O)O)C",
+    "name": "rifamycin SV sodium salt",
+    "id": "280"
+  },
+  {
+    "smiles": "CC1CC=CC=CC(C(CC(C(C(C(CC(=O)O1)O)OC)OC2C(C(C(C(O2)C)OC3CC(C(C(O3)C)O)(C)O)N(C)C)O)CC=O)C)OC4CCC(C(O4)C)N(C)C",
+    "name": "spiramycin",
+    "id": "281"
+  },
+  {
+    "smiles": "CN1CCN(CC1)CCCN2C3=CC=CC=C3SC4=C2C=C(C=C4)Cl",
+    "name": "Prochlorperazine",
+    "id": "282"
+  },
+  {
+    "smiles": "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=C(OC4=CC(=CC(=C4C3=O)O)O)C5=CC(=C(C=C5)O)O)O)O)O)O)O)O",
+    "name": "Rutoside",
+    "id": "283"
+  },
+  {
+    "smiles": "CC1=C(ON=C1C)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "name": "Sulfafurazole",
+    "id": "284"
+  },
+  {
+    "smiles": "C1CN=C(N1)CC2=CC=CC=C2",
+    "name": "Tolazoline hydrochloride2",
+    "id": "285"
+  },
+  {
+    "smiles": "CC(=O)CC(C1=CC=C(C=C1)[N+](=O)[O-])C2=C(C3=CC=CC=C3OC2=O)O",
+    "name": "Acenocoumarol",
+    "id": "286"
+  },
+  {
+    "smiles": "CC12CC(C3(C(C1CC(C2(C(=O)CO)O)O)CC(C4=CC(=O)C=CC43C)F)F)O",
+    "name": "Fluocinolone acetonide",
+    "id": "287"
+  },
+  {
+    "smiles": "CCCCC1=NC2(CCCC2)C(=O)N1CC3=CC=C(C=C3)C4=CC=CC=C4C5=NNN=N5",
+    "name": "Irbesartan",
+    "id": "288"
+  },
+  {
+    "smiles": "ClC=1C=CC2=N/C(CN(O)C(=C2C=1)c3ccccc3)=N\\C",
+    "name": "Chlorzoxazone",
+    "id": "289"
+  },
+  {
+    "smiles": "CCCC(C(=O)OCC)NC(C)C(=O)N1C2CCCCC2CC1C(=O)O",
+    "name": "Perindopril",
+    "id": "290"
+  },
+  {
+    "smiles": "CC1=C(C(=O)N(N1C)C2=CC=CC=C2)N(C)CS(=O)(=O)O",
+    "name": "Metamizole sodium",
+    "id": "291"
+  },
+  {
+    "smiles": "C(C1C(C(C(C(O1)OC2(C(C(C(O2)CO)O)O)CO)O)O)O)O",
+    "name": "saccharosum",
+    "id": "292"
+  },
+  {
+    "smiles": "CCOC1=CC2=C(C3=C(C=C(C=C3)N)N=C2C=C1)N",
+    "name": "rivanolum",
+    "id": "293"
+  },
+  {
+    "smiles": "C1=CC(=CC(=C1)O)O",
+    "name": "resorcinolum",
+    "id": "294"
+  },
+  {
+    "smiles": "COC1=C(C(=NC=C1)CS(=O)C2=NC3=C(N2)C=C(C=C3)OC(F)F)OC",
+    "name": "pantoprasole sodium",
+    "id": "295"
+  },
+  {
+    "smiles": "C1=C(NC=N1)CC(C(=O)O)NC(=O)CCN",
+    "name": "carnosine",
+    "id": "296"
+  },
+  {
+    "smiles": "C(CC(C(=O)O)N)CN",
+    "name": "ornitine monohydrochloride",
+    "id": "297"
+  },
+  {
+    "smiles": "C(CC(C(=O)O)N)CN=C(N)N",
+    "name": "arginine",
+    "id": "298"
+  },
+  {
+    "smiles": "CSCCC(C(=O)O)N",
+    "name": "metionine",
+    "id": "299"
+  },
+  {
+    "smiles": "CCN1CCN(CC1)C2=C(C=C3C(=C2)N(C=C(C3=O)C(=O)O)C4CC4)F",
+    "name": "Enrofloxacin",
+    "id": "300"
+  },
+  {
+    "smiles": "CCN1CCN(CC1)S(=O)(=O)c4cc(C2=NC(=O)c3c(C)nc(CCC)n3N2)c(CCO)cc4",
+    "name": "Bretylium tosylate dodatnia",
+    "id": "301"
+  }
+]

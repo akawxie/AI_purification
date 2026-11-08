@@ -1,0 +1,3432 @@
+[
+  {
+    "id": "1",
+    "name": "4-Amino-1,2,4-triazole",
+    "iupac": "1,2,4-triazol-4-amine",
+    "formula": "C2H4N4",
+    "cas": "584-13-4",
+    "cid": "11432",
+    "smiles": "C1=NN=CN1N",
+    "inchi": "InChI=1S/C2H4N4/c3-6-1-4-5-2-6/h1-2H,3H2"
+  },
+  {
+    "id": "2",
+    "name": "Moniliformin",
+    "iupac": "3-hydroxycyclobut-3-ene-1,2-dione",
+    "formula": "C4H2O3",
+    "cas": "31876-38-7",
+    "cid": "40452",
+    "smiles": "C1=C(C(=O)C1=O)O",
+    "inchi": "InChI=1S/C4H2O3/c5-2-1-3(6)4(2)7/h1,5H"
+  },
+  {
+    "id": "3",
+    "name": "3-Amino-2-oxazolidinone",
+    "iupac": "3-amino-1,3-oxazolidin-2-one",
+    "formula": "C3H6N2O2",
+    "cas": "80-65-9",
+    "cid": "65725",
+    "smiles": "C1COC(=O)N1N",
+    "inchi": "InChI=1S/C3H6N2O2/c4-5-1-2-7-3(5)6/h1-2,4H2"
+  },
+  {
+    "id": "4",
+    "name": "1H-benzotriazole",
+    "iupac": "2H-benzotriazole",
+    "formula": "C6H5N3",
+    "cas": "95-14-7",
+    "cid": "7220",
+    "smiles": "C1=CC2=NNN=C2C=C1",
+    "inchi": "InChI=1S/C6H5N3/c1-2-4-6-5(3-1)7-9-8-6/h1-4H,(H,7,8,9)"
+  },
+  {
+    "id": "5",
+    "name": "Nicotinic Acid",
+    "iupac": "pyridine-3-carboxylic acid",
+    "formula": "C6H5NO2",
+    "cas": "59-67-6",
+    "cid": "938",
+    "smiles": "C1=CC(=CN=C1)C(=O)O",
+    "inchi": "InChI=1S/C6H5NO2/c8-6(9)5-2-1-3-7-4-5/h1-4H,(H,8,9)"
+  },
+  {
+    "id": "6",
+    "name": "Melamine",
+    "iupac": "1,3,5-triazine-2,4,6-triamine",
+    "formula": "C3H6N6",
+    "cas": "108-78-1",
+    "cid": "7955",
+    "smiles": "C1(=NC(=NC(=N1)N)N)N",
+    "inchi": "InChI=1S/C3H6N6/c4-1-7-2(5)9-3(6)8-1/h(H6,4,5,6,7,8,9)"
+  },
+  {
+    "id": "7",
+    "name": "Metformin",
+    "iupac": "3-(diaminomethylidene)-1,1-dimethylguanidine",
+    "formula": "C4H11N5",
+    "cas": "657-24-9",
+    "cid": "4091",
+    "smiles": "CN(C)C(=N)N=C(N)N",
+    "inchi": "InChI=1S/C4H11N5/c1-9(2)4(7)8-3(5)6/h1-2H3,(H5,5,6,7,8)"
+  },
+  {
+    "id": "8",
+    "name": "1,3-Benzothiazol",
+    "iupac": "1,3-benzothiazole",
+    "formula": "C7H5NS",
+    "cas": "95-16-9",
+    "cid": "7222",
+    "smiles": "C1=CC=C2C(=C1)N=CS2",
+    "inchi": "InChI=1S/C7H5NS/c1-2-4-7-6(3-1)8-5-9-7/h1-5H"
+  },
+  {
+    "id": "9",
+    "name": "Trimethyl phosphate",
+    "iupac": "trimethyl phosphate",
+    "formula": "C3H9O4P",
+    "cas": "512-56-1",
+    "cid": "10541",
+    "smiles": "COP(=O)(OC)OC",
+    "inchi": "InChI=1S/C3H9O4P/c1-5-8(4,6-2)7-3/h1-3H3"
+  },
+  {
+    "id": "10",
+    "name": "Hexamethylenetetramine",
+    "iupac": "1,3,5,7-tetrazatricyclo[3.3.1.13,7]decane",
+    "formula": "C6H12N4",
+    "cas": "100-97-0",
+    "cid": "4101",
+    "smiles": "C1N2CN3CN1CN(C2)C3",
+    "inchi": "InChI=1S/C6H12N4/c1-7-2-9-4-8(1)5-10(3-7)6-9/h1-6H2"
+  },
+  {
+    "id": "11",
+    "name": "(±)-Methamidophos",
+    "iupac": "[amino(methylsulfanyl)phosphoryl]oxymethane",
+    "formula": "C2H8NO2PS",
+    "cas": "10265-92-6",
+    "cid": "4096",
+    "smiles": "COP(=O)(N)SC",
+    "inchi": "InChI=1S/C2H8NO2PS/c1-5-6(3,4)7-2/h1-2H3,(H2,3,4)"
+  },
+  {
+    "id": "12",
+    "name": "Patulin",
+    "iupac": "4-hydroxy-4,6-dihydrofuro[3,2-c]pyran-2-one",
+    "formula": "C7H6O4",
+    "cas": "149-29-1",
+    "cid": "4696",
+    "smiles": "C1C=C2C(=CC(=O)O2)C(O1)O",
+    "inchi": "InChI=1S/C7H6O4/c8-6-3-4-5(11-6)1-2-10-7(4)9/h1,3,7,9H,2H2"
+  },
+  {
+    "id": "13",
+    "name": "L-carnitime",
+    "iupac": "(3R)-3-hydroxy-4-(trimethylazaniumyl)butanoate",
+    "formula": "C7H15NO3",
+    "cas": "541-15-1",
+    "cid": "10917",
+    "smiles": "C[N+](C)(C)C[C@@H](CC(=O)[O-])O",
+    "inchi": "InChI=1S/C7H15NO3/c1-8(2,3)5-6(9)4-7(10)11/h6,9H,4-5H2,1-3H3/t6-/m1/s1"
+  },
+  {
+    "id": "14",
+    "name": "Recinine",
+    "iupac": "4-methoxy-1-methyl-2-oxopyridine-3-carbonitrile",
+    "formula": "C8H8N2O2",
+    "cas": "524-40-3",
+    "cid": "10666",
+    "smiles": "CN1C=CC(=C(C1=O)C#N)OC",
+    "inchi": "InChI=1S/C8H8N2O2/c1-10-4-3-7(12-2)6(5-9)8(10)11/h3-4H,1-2H3"
+  },
+  {
+    "id": "15",
+    "name": "Pyridoxine",
+    "iupac": "4,5-bis(hydroxymethyl)-2-methylpyridin-3-ol",
+    "formula": "C8H11NO3",
+    "cas": "65-23-6",
+    "cid": "1054",
+    "smiles": "CC1=NC=C(C(=C1O)CO)CO",
+    "inchi": "InChI=1S/C8H11NO3/c1-5-8(12)7(4-11)6(3-10)2-9-5/h2,10-12H,3-4H2,1H3"
+  },
+  {
+    "id": "16",
+    "name": "Pencillic acid",
+    "iupac": "(2E)-3-methoxy-5-methyl-4-oxohexa-2,5-dienoic acid",
+    "formula": "C8H10O4",
+    "cas": "90-65-3",
+    "cid": "5385314",
+    "smiles": "CC(=C)C(=O)/C(=C\\C(=O)O)/OC",
+    "inchi": "InChI=1S/C8H10O4/c1-5(2)8(11)6(12-3)4-7(9)10/h4H,1H2,2-3H3,(H,9,10)/b6-4+"
+  },
+  {
+    "id": "17",
+    "name": "Metronidazole",
+    "iupac": "2-(2-methyl-5-nitroimidazol-1-yl)ethanol",
+    "formula": "C6H9N3O3",
+    "cas": "443-48-1",
+    "cid": "4173",
+    "smiles": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+    "inchi": "InChI=1S/C6H9N3O3/c1-5-7-4-6(9(11)12)8(5)2-3-10/h4,10H,2-3H2,1H3"
+  },
+  {
+    "id": "18",
+    "name": "Triethyl phosphate",
+    "iupac": "triethyl phosphate",
+    "formula": "C6H15O4P",
+    "cas": "78-40-0",
+    "cid": "6535",
+    "smiles": "CCOP(=O)(OCC)OCC",
+    "inchi": "InChI=1S/C6H15O4P/c1-4-8-11(7,9-5-2)10-6-3/h4-6H2,1-3H3"
+  },
+  {
+    "id": "19",
+    "name": "Acephate",
+    "iupac": "N-[methoxy(methylsulfanyl)phosphoryl]acetamide",
+    "formula": "C4H10NO3PS",
+    "cas": "30560-19-1",
+    "cid": "1982",
+    "smiles": "CC(=O)NP(=O)(OC)SC",
+    "inchi": "InChI=1S/C4H10NO3PS/c1-4(6)5-9(7,8-2)10-3/h1-3H3,(H,5,6,7)"
+  },
+  {
+    "id": "20",
+    "name": "Sulfamylon",
+    "iupac": "4-(aminomethyl)benzenesulfonamide",
+    "formula": "C7H10N2O2S",
+    "cas": "138-39-6",
+    "cid": "3998",
+    "smiles": "C1=CC(=CC=C1CN)S(=O)(=O)N",
+    "inchi": "InChI=1S/C7H10N2O2S/c8-5-6-1-3-7(4-2-6)12(9,10)11/h1-4H,5,8H2,(H2,9,10,11)"
+  },
+  {
+    "id": "21",
+    "name": "Molinate",
+    "iupac": "S-ethyl azepane-1-carbothioate",
+    "formula": "C9H17NOS",
+    "cas": "2212-67-1",
+    "cid": "16653",
+    "smiles": "CCSC(=O)N1CCCCCC1",
+    "inchi": "InChI=1S/C9H17NOS/c1-2-12-9(11)10-7-5-3-4-6-8-10/h2-8H2,1H3"
+  },
+  {
+    "id": "22",
+    "name": "Atrazine-desethyl",
+    "iupac": "6-chloro-2-N-propan-2-yl-1,3,5-triazine-2,4-diamine",
+    "formula": "C6H10ClN5",
+    "cas": "6190-65-4",
+    "cid": "22563",
+    "smiles": "CC(C)NC1=NC(=NC(=N1)N)Cl",
+    "inchi": "InChI=1S/C6H10ClN5/c1-3(2)9-6-11-4(7)10-5(8)12-6/h3H,1-2H3,(H3,8,9,10,11,12)"
+  },
+  {
+    "id": "23",
+    "name": "Isoprocarb",
+    "iupac": "(2-propan-2-ylphenyl) N-methylcarbamate",
+    "formula": "C11H15NO2",
+    "cas": "2631-40-5",
+    "cid": "17517",
+    "smiles": "CC(C)C1=CC=CC=C1OC(=O)NC",
+    "inchi": "InChI=1S/C11H15NO2/c1-8(2)9-6-4-5-7-10(9)14-11(13)12-3/h4-8H,1-3H3,(H,12,13)"
+  },
+  {
+    "id": "25",
+    "name": "3-Amino-5-morpholinomethyl-2-oxazolidinone",
+    "iupac": "3-amino-5-(morpholin-4-ylmethyl)-1,3-oxazolidin-2-one",
+    "formula": "C8H15N3O3",
+    "cas": "43056-63-9",
+    "cid": "3016406",
+    "smiles": "C1COCCN1CC2CN(C(=O)O2)N",
+    "inchi": "InChI=1S/C8H15N3O3/c9-11-6-7(14-8(11)12)5-10-1-3-13-4-2-10/h7H,1-6,9H2"
+  },
+  {
+    "id": "26",
+    "name": "Thiabendazole",
+    "iupac": "4-(1H-benzimidazol-2-yl)-1,3-thiazole",
+    "formula": "C10H7N3S",
+    "cas": "148-79-8",
+    "cid": "5430",
+    "smiles": "C1=CC=C2C(=C1)NC(=N2)C3=CSC=N3",
+    "inchi": "InChI=1S/C10H7N3S/c1-2-4-8-7(3-1)12-10(13-8)9-5-14-6-11-9/h1-6H,(H,12,13)"
+  },
+  {
+    "id": "28",
+    "name": "(2E)-2-(2-Nitrobenzylidene)hydrazinecarboxamide",
+    "iupac": "[(Z)-(2-nitrophenyl)methylideneamino]urea",
+    "formula": "C8H8N4O3",
+    "cas": "16004-43-6",
+    "cid": "5397522",
+    "smiles": "C1=CC=C(C(=C1)/C=N/NC(=O)N)[N+](=O)[O-]",
+    "inchi": "InChI=1S/C8H8N4O3/c9-8(13)11-10-5-6-3-1-2-4-7(6)12(14)15/h1-5H,(H3,9,11,13)/b10-5-"
+  },
+  {
+    "id": "29",
+    "name": "Propoxur",
+    "iupac": "(2-propan-2-yloxyphenyl) N-methylcarbamate",
+    "formula": "C11H15NO3",
+    "cas": "114-26-1",
+    "cid": "4944",
+    "smiles": "CC(C)OC1=CC=CC=C1OC(=O)NC",
+    "inchi": "InChI=1S/C11H15NO3/c1-8(2)14-9-6-4-5-7-10(9)15-11(13)12-3/h4-8H,1-3H3,(H,12,13)"
+  },
+  {
+    "id": "30",
+    "name": "Ethirimol",
+    "iupac": "5-butyl-2-(ethylamino)-4-methyl-1H-pyrimidin-6-one",
+    "formula": "C11H19N3O",
+    "cas": "23947-60-6",
+    "cid": "135424354",
+    "smiles": "CCCCC1=C(N=C(NC1=O)NCC)C",
+    "inchi": "InChI=1S/C11H19N3O/c1-4-6-7-9-8(3)13-11(12-5-2)14-10(9)15/h4-7H2,1-3H3,(H2,12,13,14,15)"
+  },
+  {
+    "id": "31",
+    "name": "Perfluorobutanoic acid",
+    "iupac": "2,2,3,3,4,4,4-heptafluorobutanoic acid",
+    "formula": "C4HF7O2",
+    "cas": "375-22-4",
+    "cid": "9777",
+    "smiles": "C(=O)(C(C(C(F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C4HF7O2/c5-2(6,1(12)13)3(7,8)4(9,10)11/h(H,12,13)"
+  },
+  {
+    "id": "32",
+    "name": "Sulfacetamide",
+    "iupac": "N-(4-aminophenyl)sulfonylacetamide",
+    "formula": "C8H10N2O3S",
+    "cas": "144-80-9",
+    "cid": "5320",
+    "smiles": "CC(=O)NS(=O)(=O)C1=CC=C(C=C1)N",
+    "inchi": "InChI=1S/C8H10N2O3S/c1-6(11)10-14(12,13)8-4-2-7(9)3-5-8/h2-5H,9H2,1H3,(H,10,11)"
+  },
+  {
+    "id": "33",
+    "name": "Sulfaguanidine",
+    "iupac": "2-(4-aminophenyl)sulfonylguanidine",
+    "formula": "C7H10N4O2S",
+    "cas": "57-67-0",
+    "cid": "5324",
+    "smiles": "C1=CC(=CC=C1N)S(=O)(=O)N=C(N)N",
+    "inchi": "InChI=1S/C7H10N4O2S/c8-5-1-3-6(4-2-5)14(12,13)11-7(9)10/h1-4H,8H2,(H4,9,10,11)"
+  },
+  {
+    "id": "34",
+    "name": "Metribuzin",
+    "iupac": "4-amino-6-tert-butyl-3-methylsulfanyl-1,2,4-triazin-5-one",
+    "formula": "C8H14N4OS",
+    "cas": "21087-64-9",
+    "cid": "30479",
+    "smiles": "CC(C)(C)C1=NN=C(N(C1=O)N)SC",
+    "inchi": "InChI=1S/C8H14N4OS/c1-8(2,3)5-6(13)12(9)7(14-4)11-10-5/h9H2,1-4H3"
+  },
+  {
+    "id": "35",
+    "name": "Cycloate",
+    "iupac": "S-ethyl N-cyclohexyl-N-ethylcarbamothioate",
+    "formula": "C11H21NOS",
+    "cas": "1134-23-2",
+    "cid": "14337",
+    "smiles": "CCN(C1CCCCC1)C(=O)SCC",
+    "inchi": "InChI=1S/C11H21NOS/c1-3-12(11(13)14-4-2)10-8-6-5-7-9-10/h10H,3-9H2,1-2H3"
+  },
+  {
+    "id": "36",
+    "name": "Mequindox",
+    "iupac": "1-(3-methyl-4-oxido-1-oxoquinoxalin-1-ium-2-yl)ethanone",
+    "formula": "C11H10N2O3",
+    "cas": "13297-17-1",
+    "cid": "404291",
+    "smiles": "CC1=C([N+](=O)C2=CC=CC=C2N1[O-])C(=O)C",
+    "inchi": "InChI=1S/C11H10N2O3/c1-7-11(8(2)14)13(16)10-6-4-3-5-9(10)12(7)15/h3-6H,1-2H3"
+  },
+  {
+    "id": "37",
+    "name": "Pantothenic Acid",
+    "iupac": "3-[[(2R)-2,4-dihydroxy-3,3-dimethylbutanoyl]amino]propanoic acid",
+    "formula": "C9H17NO5",
+    "cas": "79-83-4",
+    "cid": "6613",
+    "smiles": "CC(C)(CO)[C@H](C(=O)NCCC(=O)O)O",
+    "inchi": "InChI=1S/C9H17NO5/c1-9(2,5-11)7(14)8(15)10-4-3-6(12)13/h7,11,14H,3-5H2,1-2H3,(H,10,15)(H,12,13)/t7-/m0/s1"
+  },
+  {
+    "id": "39",
+    "name": "Dichlorvos",
+    "iupac": "2,2-dichloroethenyl dimethyl phosphate",
+    "formula": "C4H7Cl2O4P",
+    "cas": "62-73-7",
+    "cid": "3039",
+    "smiles": "COP(=O)(OC)OC=C(Cl)Cl",
+    "inchi": "InChI=1S/C4H7Cl2O4P/c1-8-11(7,9-2)10-3-4(5)6/h3H,1-2H3"
+  },
+  {
+    "id": "40",
+    "name": "Monocrotophos",
+    "iupac": "dimethyl [(E)-4-(methylamino)-4-oxobut-2-en-2-yl] phosphate",
+    "formula": "C7H14NO5P",
+    "cas": "6923-22-4",
+    "cid": "5371562",
+    "smiles": "C/C(=C\\C(=O)NC)/OP(=O)(OC)OC",
+    "inchi": "InChI=1S/C7H14NO5P/c1-6(5-7(9)8-2)13-14(10,11-3)12-4/h5H,1-4H3,(H,8,9)/b6-5+"
+  },
+  {
+    "id": "41",
+    "name": "Mepanipyrim",
+    "iupac": "4-methyl-N-phenyl-6-prop-1-ynylpyrimidin-2-amine",
+    "formula": "C14H13N3",
+    "cas": "110235-47-7",
+    "cid": "86296",
+    "smiles": "CC#CC1=NC(=NC(=C1)C)NC2=CC=CC=C2",
+    "inchi": "InChI=1S/C14H13N3/c1-3-7-13-10-11(2)15-14(17-13)16-12-8-5-4-6-9-12/h4-6,8-10H,1-2H3,(H,15,16,17)"
+  },
+  {
+    "id": "42",
+    "name": "Mevinphos",
+    "iupac": "methyl (E)-3-dimethoxyphosphoryloxybut-2-enoate",
+    "formula": "C7H13O6P",
+    "cas": "7786-34-7",
+    "cid": "5355863",
+    "smiles": "C/C(=C\\C(=O)OC)/OP(=O)(OC)OC",
+    "inchi": "InChI=1S/C7H13O6P/c1-6(5-7(8)10-2)13-14(9,11-3)12-4/h5H,1-4H3/b6-5+"
+  },
+  {
+    "id": "43",
+    "name": "Tripropyl phosphate",
+    "iupac": "tripropyl phosphate",
+    "formula": "C9H21O4P",
+    "cas": "513-08-6",
+    "cid": "10546",
+    "smiles": "CCCOP(=O)(OCCC)OCCC",
+    "inchi": "InChI=1S/C9H21O4P/c1-4-7-11-14(10,12-8-5-2)13-9-6-3/h4-9H2,1-3H3"
+  },
+  {
+    "id": "44",
+    "name": "Triisopropyl phosphate",
+    "iupac": "tripropan-2-yl phosphate",
+    "formula": "C9H21O4P",
+    "cas": "513-02-0",
+    "cid": "68188",
+    "smiles": "CC(C)OP(=O)(OC(C)C)OC(C)C",
+    "inchi": "InChI=1S/C9H21O4P/c1-7(2)11-14(10,12-8(3)4)13-9(5)6/h7-9H,1-6H3"
+  },
+  {
+    "id": "46",
+    "name": "Dimethoate",
+    "iupac": "2-dimethoxyphosphinothioylsulfanyl-N-methylacetamide",
+    "formula": "C5H12NO3PS2",
+    "cas": "60-51-5",
+    "cid": "3082",
+    "smiles": "CNC(=O)CSP(=S)(OC)OC",
+    "inchi": "InChI=1S/C5H12NO3PS2/c1-6-5(7)4-12-10(11,8-2)9-3/h4H2,1-3H3,(H,6,7)"
+  },
+  {
+    "id": "47",
+    "name": "Propazine",
+    "iupac": "6-chloro-2-N,4-N-di(propan-2-yl)-1,3,5-triazine-2,4-diamine",
+    "formula": "C9H16ClN5",
+    "cas": "139-40-2",
+    "cid": "4937",
+    "smiles": "CC(C)NC1=NC(=NC(=N1)Cl)NC(C)C",
+    "inchi": "InChI=1S/C9H16ClN5/c1-5(2)11-8-13-7(10)14-9(15-8)12-6(3)4/h5-6H,1-4H3,(H2,11,12,13,14,15)"
+  },
+  {
+    "id": "48",
+    "name": "PF4OPeA",
+    "iupac": "2,2,3,3-tetrafluoro-3-(trifluoromethoxy)propanoic acid",
+    "formula": "C4HF7O3",
+    "cas": "377-73-1",
+    "cid": "120228",
+    "smiles": "C(=O)(C(C(OC(F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C4HF7O3/c5-2(6,1(12)13)3(7,8)14-4(9,10)11/h(H,12,13)"
+  },
+  {
+    "id": "49",
+    "name": "Nalidixic acid",
+    "iupac": "1-ethyl-7-methyl-4-oxo-1,8-naphthyridine-3-carboxylic acid",
+    "formula": "C12H12N2O3",
+    "cas": "389-08-2",
+    "cid": "4421",
+    "smiles": "CCN1C=C(C(=O)C2=C1N=C(C=C2)C)C(=O)O",
+    "inchi": "InChI=1S/C12H12N2O3/c1-3-14-6-9(12(16)17)10(15)8-5-4-7(2)13-11(8)14/h4-6H,3H2,1-2H3,(H,16,17)"
+  },
+  {
+    "id": "50",
+    "name": "2-NP-AOZ",
+    "iupac": "3-[(Z)-(2-nitrophenyl)methylideneamino]-1,3-oxazolidin-2-one",
+    "formula": "C10H9N3O4",
+    "cas": "19687-73-1",
+    "cid": "6445042",
+    "smiles": "C1COC(=O)N1/N=C/C2=CC=CC=C2[N+](=O)[O-]",
+    "inchi": "InChI=1S/C10H9N3O4/c14-10-12(5-6-17-10)11-7-8-3-1-2-4-9(8)13(15)16/h1-4,7H,5-6H2/b11-7-"
+  },
+  {
+    "id": "51",
+    "name": "Carbamazepine",
+    "iupac": "benzo[b][1]benzazepine-11-carboxamide",
+    "formula": "C15H12N2O",
+    "cas": "298-46-4",
+    "cid": "2554",
+    "smiles": "C1=CC=C2C(=C1)C=CC3=CC=CC=C3N2C(=O)N",
+    "inchi": "InChI=1S/C15H12N2O/c16-15(18)17-13-7-3-1-5-11(13)9-10-12-6-2-4-8-14(12)17/h1-10H,(H2,16,18)"
+  },
+  {
+    "id": "52",
+    "name": "Pirimicarb",
+    "iupac": "[2-(dimethylamino)-5,6-dimethylpyrimidin-4-yl] N,N-dimethylcarbamate",
+    "formula": "C11H18N4O2",
+    "cas": "23103-98-2",
+    "cid": "31645",
+    "smiles": "CC1=C(N=C(N=C1OC(=O)N(C)C)N(C)C)C",
+    "inchi": "InChI=1S/C11H18N4O2/c1-7-8(2)12-10(14(3)4)13-9(7)17-11(16)15(5)6/h1-6H3"
+  },
+  {
+    "id": "53",
+    "name": "Salbutamol",
+    "iupac": "4-[2-(tert-butylamino)-1-hydroxyethyl]-2-(hydroxymethyl)phenol",
+    "formula": "C13H21NO3",
+    "cas": "18559-94-9",
+    "cid": "2083",
+    "smiles": "CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O",
+    "inchi": "InChI=1S/C13H21NO3/c1-13(2,3)14-7-12(17)9-4-5-11(16)10(6-9)8-15/h4-6,12,14-17H,7-8H2,1-3H3"
+  },
+  {
+    "id": "54",
+    "name": "Methacrifos",
+    "iupac": "methyl (E)-3-dimethoxyphosphinothioyloxy-2-methylprop-2-enoate",
+    "formula": "C7H13O5PS",
+    "cas": "62610-77-9",
+    "cid": "3034435",
+    "smiles": "C/C(=C\\OP(=S)(OC)OC)/C(=O)OC",
+    "inchi": "InChI=1S/C7H13O5PS/c1-6(7(8)9-2)5-12-13(14,10-3)11-4/h5H,1-4H3/b6-5+"
+  },
+  {
+    "id": "55",
+    "name": "Bentazone",
+    "iupac": "2,2-dioxo-3-propan-2-yl-1H-2lambda6,1,3-benzothiadiazin-4-one",
+    "formula": "C10H12N2O3S",
+    "cas": "25057-89-0",
+    "cid": "2328",
+    "smiles": "CC(C)N1C(=O)C2=CC=CC=C2NS1(=O)=O",
+    "inchi": "InChI=1S/C10H12N2O3S/c1-7(2)12-10(13)8-5-3-4-6-9(8)11-16(12,14)15/h3-7,11H,1-2H3"
+  },
+  {
+    "id": "57",
+    "name": "Ethoprophos",
+    "iupac": "1-[ethoxy(propylsulfanyl)phosphoryl]sulfanylpropane",
+    "formula": "C8H19O2PS2",
+    "cas": "13194-48-4",
+    "cid": "3289",
+    "smiles": "CCCSP(=O)(OCC)SCCC",
+    "inchi": "InChI=1S/C8H19O2PS2/c1-4-7-12-11(9,10-6-3)13-8-5-2/h4-8H2,1-3H3"
+  },
+  {
+    "id": "58",
+    "name": "Biotin",
+    "iupac": "5-[(3aS,4S,6aR)-2-oxo-1,3,3a,4,6,6a-hexahydrothieno[3,4-d]imidazol-4-yl]pentanoic acid",
+    "formula": "C10H16N2O3S",
+    "cas": "58-85-5",
+    "cid": "171548",
+    "smiles": "C1[C@H]2[C@@H]([C@@H](S1)CCCCC(=O)O)NC(=O)N2",
+    "inchi": "InChI=1S/C10H16N2O3S/c13-8(14)4-2-1-3-7-9-6(5-16-7)11-10(15)12-9/h6-7,9H,1-5H2,(H,13,14)(H2,11,12,15)/t6-,7-,9-/m0/s1"
+  },
+  {
+    "id": "59",
+    "name": "Fonofos",
+    "iupac": "ethoxy-ethyl-phenylsulfanyl-sulfanylidene-lambda5-phosphane",
+    "formula": "C10H15OPS2",
+    "cas": "944-22-9",
+    "cid": "13676",
+    "smiles": "CCOP(=S)(CC)SC1=CC=CC=C1",
+    "inchi": "InChI=1S/C10H15OPS2/c1-3-11-12(13,4-2)14-10-8-6-5-7-9-10/h5-9H,3-4H2,1-2H3"
+  },
+  {
+    "id": "60",
+    "name": "Paraoxon-methyl",
+    "iupac": "dimethyl (4-nitrophenyl) phosphate",
+    "formula": "C8H10NO6P",
+    "cas": "950-35-6",
+    "cid": "13708",
+    "smiles": "COP(=O)(OC)OC1=CC=C(C=C1)[N+](=O)[O-]",
+    "inchi": "InChI=1S/C8H10NO6P/c1-13-16(12,14-2)15-8-5-3-7(4-6-8)9(10)11/h3-6H,1-2H3"
+  },
+  {
+    "id": "61",
+    "name": "2-NP-AHD",
+    "iupac": "1-[(Z)-(2-nitrophenyl)methylideneamino]imidazolidine-2,4-dione",
+    "formula": "C10H8N4O4",
+    "cas": "623145-57-3",
+    "cid": "7018038",
+    "smiles": "C1C(=O)NC(=O)N1/N=C/C2=CC=CC=C2[N+](=O)[O-]",
+    "inchi": "InChI=1S/C10H8N4O4/c15-9-6-13(10(16)12-9)11-5-7-3-1-2-4-8(7)14(17)18/h1-5H,6H2,(H,12,15,16)/b11-5-"
+  },
+  {
+    "id": "62",
+    "name": "Sulfapyridine",
+    "iupac": "4-amino-N-pyridin-2-ylbenzenesulfonamide",
+    "formula": "C11H11N3O2S",
+    "cas": "144-83-2",
+    "cid": "5336",
+    "smiles": "C1=CC=NC(=C1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C11H11N3O2S/c12-9-4-6-10(7-5-9)17(15,16)14-11-3-1-2-8-13-11/h1-8H,12H2,(H,13,14)"
+  },
+  {
+    "id": "63",
+    "name": "PFPrS",
+    "iupac": "1,1,2,2,3,3,3-heptafluoropropane-1-sulfonic acid",
+    "formula": "C3HF7O3S",
+    "cas": "423-41-6",
+    "cid": "9859771",
+    "smiles": "C(C(F)(F)F)(C(F)(F)S(=O)(=O)O)(F)F",
+    "inchi": "InChI=1S/C3HF7O3S/c4-1(5,2(6,7)8)3(9,10)14(11,12)13/h(H,11,12,13)"
+  },
+  {
+    "id": "64",
+    "name": "(-)-Citrinin",
+    "iupac": "(3R,4S)-6-hydroxy-3,4,5-trimethyl-8-oxo-3,4-dihydroisochromene-7-carboxylic acid",
+    "formula": "C13H14O5",
+    "cas": "518-75-2",
+    "cid": "54680783",
+    "smiles": "C[C@@H]1[C@H](OC=C2C1=C(C(=C(C2=O)C(=O)O)O)C)C",
+    "inchi": "InChI=1S/C13H14O5/c1-5-7(3)18-4-8-9(5)6(2)11(14)10(12(8)15)13(16)17/h4-5,7,14H,1-3H3,(H,16,17)/t5-,7-/m1/s1"
+  },
+  {
+    "id": "65",
+    "name": "Bisphenol S",
+    "iupac": "4-(4-hydroxyphenyl)sulfonylphenol",
+    "formula": "C12H10O4S",
+    "cas": "80-09-1",
+    "cid": "6626",
+    "smiles": "C1=CC(=CC=C1O)S(=O)(=O)C2=CC=C(C=C2)O",
+    "inchi": "InChI=1S/C12H10O4S/c13-9-1-5-11(6-2-9)17(15,16)12-7-3-10(14)4-8-12/h1-8,13-14H"
+  },
+  {
+    "id": "66",
+    "name": "Sulfadiazine",
+    "iupac": "4-amino-N-pyrimidin-2-ylbenzenesulfonamide",
+    "formula": "C10H10N4O2S",
+    "cas": "68-35-9",
+    "cid": "5215",
+    "smiles": "C1=CN=C(N=C1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C10H10N4O2S/c11-8-2-4-9(5-3-8)17(15,16)14-10-12-6-1-7-13-10/h1-7H,11H2,(H,12,13,14)"
+  },
+  {
+    "id": "67",
+    "name": "Hexazinone",
+    "iupac": "3-cyclohexyl-6-(dimethylamino)-1-methyl-1,3,5-triazine-2,4-dione",
+    "formula": "C12H20N4O2",
+    "cas": "51235-04-2",
+    "cid": "39965",
+    "smiles": "CN1C(=NC(=O)N(C1=O)C2CCCCC2)N(C)C",
+    "inchi": "InChI=1S/C12H20N4O2/c1-14(2)10-13-11(17)16(12(18)15(10)3)9-7-5-4-6-8-9/h9H,4-8H2,1-3H3"
+  },
+  {
+    "id": "68",
+    "name": "Sulfamethoxazole",
+    "iupac": "4-amino-N-(5-methyl-1,2-oxazol-3-yl)benzenesulfonamide",
+    "formula": "C10H11N3O3S",
+    "cas": "723-46-6",
+    "cid": "5329",
+    "smiles": "CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C10H11N3O3S/c1-7-6-10(12-16-7)13-17(14,15)9-4-2-8(11)3-5-9/h2-6H,11H2,1H3,(H,12,13)"
+  },
+  {
+    "id": "69",
+    "name": "Fenothiocarb",
+    "iupac": "S-(4-phenoxybutyl) N,N-dimethylcarbamothioate",
+    "formula": "C13H19NO2S",
+    "cas": "62850-32-2",
+    "cid": "44178",
+    "smiles": "CN(C)C(=O)SCCCCOC1=CC=CC=C1",
+    "inchi": "InChI=1S/C13H19NO2S/c1-14(2)13(15)17-11-7-6-10-16-12-8-4-3-5-9-12/h3-5,8-9H,6-7,10-11H2,1-2H3"
+  },
+  {
+    "id": "70",
+    "name": "Sulfathiazole",
+    "iupac": "4-amino-N-(1,3-thiazol-2-yl)benzenesulfonamide",
+    "formula": "C9H9N3O2S2",
+    "cas": "72-14-0",
+    "cid": "5340",
+    "smiles": "C1=CC(=CC=C1N)S(=O)(=O)NC2=NC=CS2",
+    "inchi": "InChI=1S/C9H9N3O2S2/c10-7-1-3-8(4-2-7)16(13,14)12-9-11-5-6-15-9/h1-6H,10H2,(H,11,12)"
+  },
+  {
+    "id": "71",
+    "name": "Formothion",
+    "iupac": "2-dimethoxyphosphinothioylsulfanyl-N-formyl-N-methylacetamide",
+    "formula": "C6H12NO4PS2",
+    "cas": "2540-82-1",
+    "cid": "17345",
+    "smiles": "CN(C=O)C(=O)CSP(=S)(OC)OC",
+    "inchi": "InChI=1S/C6H12NO4PS2/c1-7(5-8)6(9)4-14-12(13,10-2)11-3/h5H,4H2,1-3H3"
+  },
+  {
+    "id": "72",
+    "name": "Thiobencarb",
+    "iupac": "S-[(4-chlorophenyl)methyl] N,N-diethylcarbamothioate",
+    "formula": "C12H16ClNOS",
+    "cas": "28249-77-6",
+    "cid": "34192",
+    "smiles": "CCN(CC)C(=O)SCC1=CC=C(C=C1)Cl",
+    "inchi": "InChI=1S/C12H16ClNOS/c1-3-14(4-2)12(15)16-9-10-5-7-11(13)8-6-10/h5-8H,3-4,9H2,1-2H3"
+  },
+  {
+    "id": "73",
+    "name": "Alternariol",
+    "iupac": "3,7,9-trihydroxy-1-methylbenzo[c]chromen-6-one",
+    "formula": "C14H10O5",
+    "cas": "641-38-3",
+    "cid": "5359485",
+    "smiles": "CC1=CC(=CC2=C1C3=C(C(=CC(=C3)O)O)C(=O)O2)O",
+    "inchi": "InChI=1S/C14H10O5/c1-6-2-7(15)5-11-12(6)9-3-8(16)4-10(17)13(9)14(18)19-11/h2-5,15-17H,1H3"
+  },
+  {
+    "id": "74",
+    "name": "Metobromuron",
+    "iupac": "3-(4-bromophenyl)-1-methoxy-1-methylurea",
+    "formula": "C9H11BrN2O2",
+    "cas": "3060-89-7",
+    "cid": "18290",
+    "smiles": "CN(C(=O)NC1=CC=C(C=C1)Br)OC",
+    "inchi": "InChI=1S/C9H11BrN2O2/c1-12(14-2)9(13)11-8-5-3-7(10)4-6-8/h3-6H,1-2H3,(H,11,13)"
+  },
+  {
+    "id": "75",
+    "name": "Bromacil",
+    "iupac": "5-bromo-3-butan-2-yl-6-methyl-1H-pyrimidine-2,4-dione",
+    "formula": "C9H13BrN2O2",
+    "cas": "314-40-9",
+    "cid": "9411",
+    "smiles": "CCC(C)N1C(=O)C(=C(NC1=O)C)Br",
+    "inchi": "InChI=1S/C9H13BrN2O2/c1-4-5(2)12-8(13)7(10)6(3)11-9(12)14/h5H,4H2,1-3H3,(H,11,14)"
+  },
+  {
+    "id": "76",
+    "name": "Oxolinic acid",
+    "iupac": "5-ethyl-8-oxo-[1,3]dioxolo[4,5-g]quinoline-7-carboxylic acid",
+    "formula": "C13H11NO5",
+    "cas": "14698-29-4",
+    "cid": "4628",
+    "smiles": "CCN1C=C(C(=O)C2=CC3=C(C=C21)OCO3)C(=O)O",
+    "inchi": "InChI=1S/C13H11NO5/c1-2-14-5-8(13(16)17)12(15)7-3-10-11(4-9(7)14)19-6-18-10/h3-5H,2,6H2,1H3,(H,16,17)"
+  },
+  {
+    "id": "77",
+    "name": "Flumequine",
+    "iupac": "7-fluoro-12-methyl-4-oxo-1-azatricyclo[7.3.1.05,13]trideca-2,5,7,9(13)-tetraene-3-carboxylic acid",
+    "formula": "C14H12FNO3",
+    "cas": "42835-25-6",
+    "cid": "3374",
+    "smiles": "CC1CCC2=C3N1C=C(C(=O)C3=CC(=C2)F)C(=O)O",
+    "inchi": "InChI=1S/C14H12FNO3/c1-7-2-3-8-4-9(15)5-10-12(8)16(7)6-11(13(10)17)14(18)19/h4-7H,2-3H2,1H3,(H,18,19)"
+  },
+  {
+    "id": "78",
+    "name": "Cinoxacin",
+    "iupac": "1-ethyl-4-oxo-[1,3]dioxolo[4,5-g]cinnoline-3-carboxylic acid",
+    "formula": "C12H10N2O5",
+    "cas": "28657-80-9",
+    "cid": "2762",
+    "smiles": "CCN1C2=CC3=C(C=C2C(=O)C(=N1)C(=O)O)OCO3",
+    "inchi": "InChI=1S/C12H10N2O5/c1-2-14-7-4-9-8(18-5-19-9)3-6(7)11(15)10(13-14)12(16)17/h3-4H,2,5H2,1H3,(H,16,17)"
+  },
+  {
+    "id": "79",
+    "name": "Carbadox",
+    "iupac": "methyl N-[(Z)-(1,4-dioxidoquinoxaline-1,4-diium-2-yl)methylideneamino]carbamate",
+    "formula": "C11H10N4O4",
+    "cas": "6804-07-5",
+    "cid": "136662877",
+    "smiles": "COC(=O)N/N=C/C1=[N+](C2=CC=CC=C2[N+](=C1)[O-])[O-]",
+    "inchi": "InChI=1S/C11H10N4O4/c1-19-11(16)13-12-6-8-7-14(17)9-4-2-3-5-10(9)15(8)18/h2-7H,1H3,(H,13,16)/b12-6-"
+  },
+  {
+    "id": "80",
+    "name": "Perfluoropentanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,5-nonafluoropentanoic acid",
+    "formula": "C5HF9O2",
+    "cas": "2706-90-3",
+    "cid": "75921",
+    "smiles": "C(=O)(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C5HF9O2/c6-2(7,1(15)16)3(8,9)4(10,11)5(12,13)14/h(H,15,16)"
+  },
+  {
+    "id": "81",
+    "name": "Sulfamerazine",
+    "iupac": "4-amino-N-(4-methylpyrimidin-2-yl)benzenesulfonamide",
+    "formula": "C11H12N4O2S",
+    "cas": "127-79-7",
+    "cid": "5325",
+    "smiles": "CC1=NC(=NC=C1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C11H12N4O2S/c1-8-6-7-13-11(14-8)15-18(16,17)10-4-2-9(12)3-5-10/h2-7H,12H2,1H3,(H,13,14,15)"
+  },
+  {
+    "id": "82",
+    "name": "Aclonifen",
+    "iupac": "2-chloro-6-nitro-3-phenoxyaniline",
+    "formula": "C12H9ClN2O3",
+    "cas": "74070-46-5",
+    "cid": "92389",
+    "smiles": "C1=CC=C(C=C1)OC2=C(C(=C(C=C2)[N+](=O)[O-])N)Cl",
+    "inchi": "InChI=1S/C12H9ClN2O3/c13-11-10(18-8-4-2-1-3-5-8)7-6-9(12(11)14)15(16)17/h1-7H,14H2"
+  },
+  {
+    "id": "83",
+    "name": "Dienestrol",
+    "iupac": "4-[(2E,4E)-4-(4-hydroxyphenyl)hexa-2,4-dien-3-yl]phenol",
+    "formula": "C18H18O2",
+    "cas": "84-17-3",
+    "cid": "667476",
+    "smiles": "C/C=C(/C(=C/C)/C1=CC=C(C=C1)O)\\C2=CC=C(C=C2)O",
+    "inchi": "InChI=1S/C18H18O2/c1-3-17(13-5-9-15(19)10-6-13)18(4-2)14-7-11-16(20)12-8-14/h3-12,19-20H,1-2H3/b17-3+,18-4+"
+  },
+  {
+    "id": "84",
+    "name": "Tributyl phosphate",
+    "iupac": "tributyl phosphate",
+    "formula": "C12H27O4P",
+    "cas": "126-73-8",
+    "cid": "31357",
+    "smiles": "CCCCOP(=O)(OCCCC)OCCCC",
+    "inchi": "InChI=1S/C12H27O4P/c1-4-7-10-14-17(13,15-11-8-5-2)16-12-9-6-3/h4-12H2,1-3H3"
+  },
+  {
+    "id": "85",
+    "name": "Triisobutyl phosphate",
+    "iupac": "tris(2-methylpropyl) phosphate",
+    "formula": "C12H27O4P",
+    "cas": "126-71-6",
+    "cid": "31355",
+    "smiles": "CC(C)COP(=O)(OCC(C)C)OCC(C)C",
+    "inchi": "InChI=1S/C12H27O4P/c1-10(2)7-14-17(13,15-8-11(3)4)16-9-12(5)6/h10-12H,7-9H2,1-6H3"
+  },
+  {
+    "id": "86",
+    "name": "Sulfisoxazole",
+    "iupac": "4-amino-N-(3,4-dimethyl-1,2-oxazol-5-yl)benzenesulfonamide",
+    "formula": "C11H13N3O3S",
+    "cas": "127-69-5",
+    "cid": "5344",
+    "smiles": "CC1=C(ON=C1C)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C11H13N3O3S/c1-7-8(2)13-17-11(7)14-18(15,16)10-5-3-9(12)4-6-10/h3-6,14H,12H2,1-2H3"
+  },
+  {
+    "id": "88",
+    "name": "Mephosfolan",
+    "iupac": "N-diethoxyphosphoryl-4-methyl-1,3-dithiolan-2-imine",
+    "formula": "C8H16NO3PS2",
+    "cas": "950-10-7",
+    "cid": "13707",
+    "smiles": "CCOP(=O)(N=C1SCC(S1)C)OCC",
+    "inchi": "InChI=1S/C8H16NO3PS2/c1-4-11-13(10,12-5-2)9-8-14-6-7(3)15-8/h7H,4-6H2,1-3H3"
+  },
+  {
+    "id": "89",
+    "name": "Acetochlor",
+    "iupac": "2-chloro-N-(ethoxymethyl)-N-(2-ethyl-6-methylphenyl)acetamide",
+    "formula": "C14H20ClNO2",
+    "cas": "34256-82-1",
+    "cid": "1988",
+    "smiles": "CCC1=CC=CC(=C1N(COCC)C(=O)CCl)C",
+    "inchi": "InChI=1S/C14H20ClNO2/c1-4-12-8-6-7-11(3)14(12)16(10-18-5-2)13(17)9-15/h6-8H,4-5,9-10H2,1-3H3"
+  },
+  {
+    "id": "90",
+    "name": "Sulfamethizol",
+    "iupac": "4-amino-N-(5-methyl-1,3,4-thiadiazol-2-yl)benzenesulfonamide",
+    "formula": "C9H10N4O2S2",
+    "cas": "144-82-1",
+    "cid": "5328",
+    "smiles": "CC1=NN=C(S1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C9H10N4O2S2/c1-6-11-12-9(16-6)13-17(14,15)8-4-2-7(10)3-5-8/h2-5H,10H2,1H3,(H,12,13)"
+  },
+  {
+    "id": "92",
+    "name": "Paraoxon",
+    "iupac": "diethyl (4-nitrophenyl) phosphate",
+    "formula": "C10H14NO6P",
+    "cas": "311-45-5",
+    "cid": "9395",
+    "smiles": "CCOP(=O)(OCC)OC1=CC=C(C=C1)[N+](=O)[O-]",
+    "inchi": "InChI=1S/C10H14NO6P/c1-3-15-18(14,16-4-2)17-10-7-5-9(6-8-10)11(12)13/h5-8H,3-4H2,1-2H3"
+  },
+  {
+    "id": "93",
+    "name": "Nifuroxazide",
+    "iupac": "4-hydroxy-N-[(Z)-(5-nitrofuran-2-yl)methylideneamino]benzamide",
+    "formula": "C12H9N3O5",
+    "cas": "965-52-6",
+    "cid": "5390108",
+    "smiles": "C1=CC(=CC=C1C(=O)N/N=C/C2=CC=C(O2)[N+](=O)[O-])O",
+    "inchi": "InChI=1S/C12H9N3O5/c16-9-3-1-8(2-4-9)12(17)14-13-7-10-5-6-11(20-10)15(18)19/h1-7,16H,(H,14,17)/b13-7-"
+  },
+  {
+    "id": "94",
+    "name": "Sudan II",
+    "iupac": "1-[(2,4-dimethylphenyl)diazenyl]naphthalen-2-ol",
+    "formula": "C18H16N2O",
+    "cas": "3118-97-6",
+    "cid": "18386",
+    "smiles": "CC1=CC(=C(C=C1)N=NC2=C(C=CC3=CC=CC=C32)O)C",
+    "inchi": "InChI=1S/C18H16N2O/c1-12-7-9-16(13(2)11-12)19-20-18-15-6-4-3-5-14(15)8-10-17(18)21/h3-11,21H,1-2H3"
+  },
+  {
+    "id": "95",
+    "name": "Phorate sulfoxide",
+    "iupac": "diethoxy-(ethylsulfinylmethylsulfanyl)-sulfanylidene-lambda5-phosphane",
+    "formula": "C7H17O3PS3",
+    "cas": "2588-03-6",
+    "cid": "17424",
+    "smiles": "CCOP(=S)(OCC)SCS(=O)CC",
+    "inchi": "InChI=1S/C7H17O3PS3/c1-4-9-11(12,10-5-2)13-7-14(8)6-3/h4-7H2,1-3H3"
+  },
+  {
+    "id": "96",
+    "name": "Clenbuterol",
+    "iupac": "1-(4-amino-3,5-dichlorophenyl)-2-(tert-butylamino)ethanol",
+    "formula": "C12H18Cl2N2O",
+    "cas": "37148-27-9",
+    "cid": "2783",
+    "smiles": "CC(C)(C)NCC(C1=CC(=C(C(=C1)Cl)N)Cl)O",
+    "inchi": "InChI=1S/C12H18Cl2N2O/c1-12(2,3)16-6-10(17)7-4-8(13)11(15)9(14)5-7/h4-5,10,16-17H,6,15H2,1-3H3"
+  },
+  {
+    "id": "97",
+    "name": "Fenthion",
+    "iupac": "dimethoxy-(3-methyl-4-methylsulfanylphenoxy)-sulfanylidene-lambda5-phosphane",
+    "formula": "C10H15O3PS2",
+    "cas": "55-38-9",
+    "cid": "3346",
+    "smiles": "CC1=C(C=CC(=C1)OP(=S)(OC)OC)SC",
+    "inchi": "InChI=1S/C10H15O3PS2/c1-8-7-9(5-6-10(8)16-4)13-14(15,11-2)12-3/h5-7H,1-4H3"
+  },
+  {
+    "id": "98",
+    "name": "Sulfisomidin",
+    "iupac": "4-amino-N-(2,6-dimethylpyrimidin-4-yl)benzenesulfonamide",
+    "formula": "C12H14N4O2S",
+    "cas": "515-64-0",
+    "cid": "5343",
+    "smiles": "CC1=CC(=NC(=N1)C)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C12H14N4O2S/c1-8-7-12(15-9(2)14-8)16-19(17,18)11-5-3-10(13)4-6-11/h3-7H,13H2,1-2H3,(H,14,15,16)"
+  },
+  {
+    "id": "99",
+    "name": "Metalaxyl",
+    "iupac": "methyl 2-(N-(2-methoxyacetyl)-2,6-dimethylanilino)propanoate",
+    "formula": "C15H21NO4",
+    "cas": "57837-19-1",
+    "cid": "42586",
+    "smiles": "CC1=C(C(=CC=C1)C)N(C(C)C(=O)OC)C(=O)COC",
+    "inchi": "InChI=1S/C15H21NO4/c1-10-7-6-8-11(2)14(10)16(13(17)9-19-4)12(3)15(18)20-5/h6-8,12H,9H2,1-5H3"
+  },
+  {
+    "id": "100",
+    "name": "PF5OHxA",
+    "iupac": "2,2,3,3,4,4-hexafluoro-4-(trifluoromethoxy)butanoic acid",
+    "formula": "C5HF9O3",
+    "cas": "863090-89-5",
+    "cid": "12498036",
+    "smiles": "C(=O)(C(C(C(OC(F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C5HF9O3/c6-2(7,1(15)16)3(8,9)4(10,11)17-5(12,13)14/h(H,15,16)"
+  },
+  {
+    "id": "101",
+    "name": "Sulfamethoxydiazine",
+    "iupac": "4-amino-N-(5-methoxypyrimidin-2-yl)benzenesulfonamide",
+    "formula": "C11H12N4O3S",
+    "cas": "651-06-9",
+    "cid": "5326",
+    "smiles": "COC1=CN=C(N=C1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C11H12N4O3S/c1-18-9-6-13-11(14-7-9)15-19(16,17)10-4-2-8(12)3-5-10/h2-7H,12H2,1H3,(H,13,14,15)"
+  },
+  {
+    "id": "102",
+    "name": "Sulfamonomethoxine",
+    "iupac": "4-amino-N-(6-methoxypyrimidin-4-yl)benzenesulfonamide",
+    "formula": "C11H12N4O3S",
+    "cas": "1220-83-3",
+    "cid": "5332",
+    "smiles": "COC1=NC=NC(=C1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C11H12N4O3S/c1-18-11-6-10(13-7-14-11)15-19(16,17)9-4-2-8(12)3-5-9/h2-7H,12H2,1H3,(H,13,14,15)"
+  },
+  {
+    "id": "103",
+    "name": "Sulfamethoxypyridazine",
+    "iupac": "4-amino-N-(6-methoxypyridazin-3-yl)benzenesulfonamide",
+    "formula": "C11H12N4O3S",
+    "cas": "80-35-3",
+    "cid": "5330",
+    "smiles": "COC1=NN=C(C=C1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C11H12N4O3S/c1-18-11-7-6-10(13-14-11)15-19(16,17)9-4-2-8(12)3-5-9/h2-7H,12H2,1H3,(H,13,15)"
+  },
+  {
+    "id": "104",
+    "name": "Propetamphos",
+    "iupac": "propan-2-yl (E)-3-[ethylamino(methoxy)phosphinothioyl]oxybut-2-enoate",
+    "formula": "C10H20NO4PS",
+    "cas": "31218-83-4",
+    "cid": "5372405",
+    "smiles": "CCNP(=S)(OC)O/C(=C/C(=O)OC(C)C)/C",
+    "inchi": "InChI=1S/C10H20NO4PS/c1-6-11-16(17,13-5)15-9(4)7-10(12)14-8(2)3/h7-8H,6H2,1-5H3,(H,11,17)/b9-7+"
+  },
+  {
+    "id": "105",
+    "name": "Brevianamide F",
+    "iupac": "(3S,8aS)-3-(1H-indol-3-ylmethyl)-2,3,6,7,8,8a-hexahydropyrrolo[1,2-a]pyrazine-1,4-dione",
+    "formula": "C16H17N3O2",
+    "cas": "38136-70-8",
+    "cid": "181567",
+    "smiles": "C1C[C@H]2C(=O)N[C@H](C(=O)N2C1)CC3=CNC4=CC=CC=C43",
+    "inchi": "InChI=1S/C16H17N3O2/c20-15-14-6-3-7-19(14)16(21)13(18-15)8-10-9-17-12-5-2-1-4-11(10)12/h1-2,4-5,9,13-14,17H,3,6-8H2,(H,18,20)/t13-,14-/m0/s1"
+  },
+  {
+    "id": "106",
+    "name": "Fosthiazate",
+    "iupac": "3-[butan-2-ylsulfanyl(ethoxy)phosphoryl]-1,3-thiazolidin-2-one",
+    "formula": "C9H18NO3PS2",
+    "cas": "98886-44-3",
+    "cid": "91758",
+    "smiles": "CCC(C)SP(=O)(N1CCSC1=O)OCC",
+    "inchi": "InChI=1S/C9H18NO3PS2/c1-4-8(3)16-14(12,13-5-2)10-6-7-15-9(10)11/h8H,4-7H2,1-3H3"
+  },
+  {
+    "id": "107",
+    "name": "Metolachlor",
+    "iupac": "2-chloro-N-(2-ethyl-6-methylphenyl)-N-(1-methoxypropan-2-yl)acetamide",
+    "formula": "C15H22ClNO2",
+    "cas": "51218-45-2",
+    "cid": "4169",
+    "smiles": "CCC1=CC=CC(=C1N(C(C)COC)C(=O)CCl)C",
+    "inchi": "InChI=1S/C15H22ClNO2/c1-5-13-8-6-7-11(2)15(13)17(14(18)9-16)12(3)10-19-4/h6-8,12H,5,9-10H2,1-4H3"
+  },
+  {
+    "id": "108",
+    "name": "Penconazole",
+    "iupac": "1-[2-(2,4-dichlorophenyl)pentyl]-1,2,4-triazole",
+    "formula": "C13H15Cl2N3",
+    "cas": "66246-88-6",
+    "cid": "91693",
+    "smiles": "CCCC(CN1C=NC=N1)C2=C(C=C(C=C2)Cl)Cl",
+    "inchi": "InChI=1S/C13H15Cl2N3/c1-2-3-10(7-18-9-16-8-17-18)12-5-4-11(14)6-13(12)15/h4-6,8-10H,2-3,7H2,1H3"
+  },
+  {
+    "id": "109",
+    "name": "Sulfachloropyridazine",
+    "iupac": "4-amino-N-(6-chloropyridazin-3-yl)benzenesulfonamide",
+    "formula": "C10H9ClN4O2S",
+    "cas": "80-32-0",
+    "cid": "6634",
+    "smiles": "C1=CC(=CC=C1N)S(=O)(=O)NC2=NN=C(C=C2)Cl",
+    "inchi": "InChI=1S/C10H9ClN4O2S/c11-9-5-6-10(14-13-9)15-18(16,17)8-3-1-7(12)2-4-8/h1-6H,12H2,(H,14,15)"
+  },
+  {
+    "id": "110",
+    "name": "Tris(2-chloroethyl) phosphate",
+    "iupac": "tris(2-chloroethyl) phosphate",
+    "formula": "C6H12Cl3O4P",
+    "cas": "115-96-8",
+    "cid": "8295",
+    "smiles": "C(CCl)OP(=O)(OCCCl)OCCCl",
+    "inchi": "InChI=1S/C6H12Cl3O4P/c7-1-4-11-14(10,12-5-2-8)13-6-3-9/h1-6H2"
+  },
+  {
+    "id": "111",
+    "name": "Dibutyl phenyl phosphate",
+    "iupac": "dibutyl phenyl phosphate",
+    "formula": "C14H23O4P",
+    "cas": "2528-36-1",
+    "cid": "17312",
+    "smiles": "CCCCOP(=O)(OCCCC)OC1=CC=CC=C1",
+    "inchi": "InChI=1S/C14H23O4P/c1-3-5-12-16-19(15,17-13-6-4-2)18-14-10-8-7-9-11-14/h7-11H,3-6,12-13H2,1-2H3"
+  },
+  {
+    "id": "112",
+    "name": "4-Androsten-3,17-dione",
+    "iupac": "(8R,9S,10R,13S,14S)-10,13-dimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1H-cyclopenta[a]phenanthrene-3,17-dione",
+    "formula": "C19H26O2",
+    "cas": "63-05-8",
+    "cid": "6128",
+    "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2CC[C@]4([C@H]3CCC4=O)C",
+    "inchi": "InChI=1S/C19H26O2/c1-18-9-7-13(20)11-12(18)3-4-14-15-5-6-17(21)19(15,2)10-8-16(14)18/h11,14-16H,3-10H2,1-2H3/t14-,15-,16-,18-,19-/m0/s1"
+  },
+  {
+    "id": "113",
+    "name": "Iprobenfos",
+    "iupac": "di(propan-2-yloxy)phosphorylsulfanylmethylbenzene",
+    "formula": "C13H21O3PS",
+    "cas": "26087-47-8",
+    "cid": "33294",
+    "smiles": "CC(C)OP(=O)(OC(C)C)SCC1=CC=CC=C1",
+    "inchi": "InChI=1S/C13H21O3PS/c1-11(2)15-17(14,16-12(3)4)18-10-13-8-6-5-7-9-13/h5-9,11-12H,10H2,1-4H3"
+  },
+  {
+    "id": "115",
+    "name": "Terbufos",
+    "iupac": "tert-butylsulfanylmethylsulfanyl-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C9H21O2PS3",
+    "cas": "13071-79-9",
+    "cid": "25670",
+    "smiles": "CCOP(=S)(OCC)SCSC(C)(C)C",
+    "inchi": "InChI=1S/C9H21O2PS3/c1-6-10-12(13,11-7-2)15-8-14-9(3,4)5/h6-8H2,1-5H3"
+  },
+  {
+    "id": "116",
+    "name": "Trimethoprim",
+    "iupac": "5-[(3,4,5-trimethoxyphenyl)methyl]pyrimidine-2,4-diamine",
+    "formula": "C14H18N4O3",
+    "cas": "738-70-5",
+    "cid": "5578",
+    "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=CN=C(N=C2N)N",
+    "inchi": "InChI=1S/C14H18N4O3/c1-19-10-5-8(6-11(20-2)12(10)21-3)4-9-7-17-14(16)18-13(9)15/h5-7H,4H2,1-3H3,(H4,15,16,17,18)"
+  },
+  {
+    "id": "117",
+    "name": "Phorate sulfone",
+    "iupac": "diethoxy-(ethylsulfonylmethylsulfanyl)-sulfanylidene-lambda5-phosphane",
+    "formula": "C7H17O4PS3",
+    "cas": "2588-04-7",
+    "cid": "17425",
+    "smiles": "CCOP(=S)(OCC)SCS(=O)(=O)CC",
+    "inchi": "InChI=1S/C7H17O4PS3/c1-4-10-12(13,11-5-2)14-7-15(8,9)6-3/h4-7H2,1-3H3"
+  },
+  {
+    "id": "118",
+    "name": "Triadimefon",
+    "iupac": "1-(4-chlorophenoxy)-3,3-dimethyl-1-(1,2,4-triazol-1-yl)butan-2-one",
+    "formula": "C14H16ClN3O2",
+    "cas": "43121-43-3",
+    "cid": "39385",
+    "smiles": "CC(C)(C)C(=O)C(N1C=NC=N1)OC2=CC=C(C=C2)Cl",
+    "inchi": "InChI=1S/C14H16ClN3O2/c1-14(2,3)12(19)13(18-9-16-8-17-18)20-11-6-4-10(15)5-7-11/h4-9,13H,1-3H3"
+  },
+  {
+    "id": "119",
+    "name": "Triadimenol",
+    "iupac": "1-(4-chlorophenoxy)-3,3-dimethyl-1-(1,2,4-triazol-1-yl)butan-2-ol",
+    "formula": "C14H18ClN3O2",
+    "cas": "55219-65-3",
+    "cid": "41368",
+    "smiles": "CC(C)(C)C(C(N1C=NC=N1)OC2=CC=C(C=C2)Cl)O",
+    "inchi": "InChI=1S/C14H18ClN3O2/c1-14(2,3)12(19)13(18-9-16-8-17-18)20-11-6-4-10(15)5-7-11/h4-9,12-13,19H,1-3H3"
+  },
+  {
+    "id": "120",
+    "name": "36OPFHpA",
+    "iupac": "2,2-difluoro-2-[1,1,2,2-tetrafluoro-2-(trifluoromethoxy)ethoxy]acetic acid",
+    "formula": "C5HF9O4",
+    "cas": "151772-58-6",
+    "cid": "2782393",
+    "smiles": "C(=O)(C(OC(C(OC(F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C5HF9O4/c6-2(7,1(15)16)17-3(8,9)4(10,11)18-5(12,13)14/h(H,15,16)"
+  },
+  {
+    "id": "121",
+    "name": "Deoxynivalenol",
+    "iupac": "(1R,2R,3S,7R,9R,10R,12S)-3,10-dihydroxy-2-(hydroxymethyl)-1,5-dimethylspiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-4-one",
+    "formula": "C15H20O6",
+    "cas": "51481-10-8",
+    "cid": "40024",
+    "smiles": "CC1=C[C@@H]2[C@]([C@@H](C1=O)O)([C@]3(C[C@H]([C@H]([C@@]34CO4)O2)O)C)CO",
+    "inchi": "InChI=1S/C15H20O6/c1-7-3-9-14(5-16,11(19)10(7)18)13(2)4-8(17)12(21-9)15(13)6-20-15/h3,8-9,11-12,16-17,19H,4-6H2,1-2H3/t8-,9-,11-,12-,13-,14-,15+/m1/s1"
+  },
+  {
+    "id": "122",
+    "name": "Imazalil",
+    "iupac": "1-[2-(2,4-dichlorophenyl)-2-prop-2-enoxyethyl]imidazole",
+    "formula": "C14H14Cl2N2O",
+    "cas": "35554-44-0",
+    "cid": "37175",
+    "smiles": "C=CCOC(CN1C=CN=C1)C2=C(C=C(C=C2)Cl)Cl",
+    "inchi": "InChI=1S/C14H14Cl2N2O/c1-2-7-19-14(9-18-6-5-17-10-18)12-4-3-11(15)8-13(12)16/h2-6,8,10,14H,1,7,9H2"
+  },
+  {
+    "id": "123",
+    "name": "Quinalphos",
+    "iupac": "diethoxy-quinoxalin-2-yloxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C12H15N2O3PS",
+    "cas": "13593-03-8",
+    "cid": "26124",
+    "smiles": "CCOP(=S)(OCC)OC1=NC2=CC=CC=C2N=C1",
+    "inchi": "InChI=1S/C12H15N2O3PS/c1-3-15-18(19,16-4-2)17-12-9-13-10-7-5-6-8-11(10)14-12/h5-9H,3-4H2,1-2H3"
+  },
+  {
+    "id": "124",
+    "name": "FBSA",
+    "iupac": "1,1,2,2,3,3,4,4,4-nonafluorobutane-1-sulfonamide",
+    "formula": "C4H2F9NO2S",
+    "cas": "30334-69-1",
+    "cid": "10958205",
+    "smiles": "C(C(C(F)(F)S(=O)(=O)N)(F)F)(C(F)(F)F)(F)F",
+    "inchi": "InChI=1S/C4H2F9NO2S/c5-1(6,3(9,10)11)2(7,8)4(12,13)17(14,15)16/h(H2,14,15,16)"
+  },
+  {
+    "id": "125",
+    "name": "Ditalimfos",
+    "iupac": "2-diethoxyphosphinothioylisoindole-1,3-dione",
+    "formula": "C12H14NO4PS",
+    "cas": "5131-24-8",
+    "cid": "21207",
+    "smiles": "CCOP(=S)(N1C(=O)C2=CC=CC=C2C1=O)OCC",
+    "inchi": "InChI=1S/C12H14NO4PS/c1-3-16-18(19,17-4-2)13-11(14)9-7-5-6-8-10(9)12(13)15/h5-8H,3-4H2,1-2H3"
+  },
+  {
+    "id": "126",
+    "name": "Codeine",
+    "iupac": "(4R,4aR,7S,7aR,12bS)-9-methoxy-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol",
+    "formula": "C18H21NO3",
+    "cas": "76-57-3",
+    "cid": "5284371",
+    "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O",
+    "inchi": "InChI=1S/C18H21NO3/c1-19-8-7-18-11-4-5-13(20)17(18)22-16-14(21-2)6-3-10(15(16)18)9-12(11)19/h3-6,11-13,17,20H,7-9H2,1-2H3/t11-,12+,13-,17-,18-/m0/s1"
+  },
+  {
+    "id": "127",
+    "name": "Hydrocodone",
+    "iupac": "(4R,4aR,7aR,12bS)-9-methoxy-3-methyl-1,2,4,4a,5,6,7a,13-octahydro-4,12-methanobenzofuro[3,2-e]isoquinolin-7-one",
+    "formula": "C18H21NO3",
+    "cas": "125-29-1",
+    "cid": "5284569",
+    "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=O)CC4",
+    "inchi": "InChI=1S/C18H21NO3/c1-19-8-7-18-11-4-5-13(20)17(18)22-16-14(21-2)6-3-10(15(16)18)9-12(11)19/h3,6,11-12,17H,4-5,7-9H2,1-2H3/t11-,12+,17-,18-/m0/s1"
+  },
+  {
+    "id": "128",
+    "name": "Perfluorobutanesulfonic acid",
+    "iupac": "1,1,2,2,3,3,4,4,4-nonafluorobutane-1-sulfonic acid",
+    "formula": "C4HF9O3S",
+    "cas": "375-73-5",
+    "cid": "67815",
+    "smiles": "C(C(C(F)(F)S(=O)(=O)O)(F)F)(C(F)(F)F)(F)F",
+    "inchi": "InChI=1S/C4HF9O3S/c5-1(6,3(9,10)11)2(7,8)4(12,13)17(14,15)16/h(H,14,15,16)"
+  },
+  {
+    "id": "129",
+    "name": "Sulfaquinoxaline",
+    "iupac": "4-amino-N-quinoxalin-2-ylbenzenesulfonamide",
+    "formula": "C14H12N4O2S",
+    "cas": "59-40-5",
+    "cid": "5338",
+    "smiles": "C1=CC=C2C(=C1)N=CC(=N2)NS(=O)(=O)C3=CC=C(C=C3)N",
+    "inchi": "InChI=1S/C14H12N4O2S/c15-10-5-7-11(8-6-10)21(19,20)18-14-9-16-12-3-1-2-4-13(12)17-14/h1-9H,15H2,(H,17,18)"
+  },
+  {
+    "id": "130",
+    "name": "Allethrin",
+    "iupac": "(2-methyl-4-oxo-3-prop-2-enylcyclopent-2-en-1-yl) 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate",
+    "formula": "C19H26O3",
+    "cas": "584-79-2",
+    "cid": "11442",
+    "smiles": "CC1=C(C(=O)CC1OC(=O)C2C(C2(C)C)C=C(C)C)CC=C",
+    "inchi": "InChI=1S/C19H26O3/c1-7-8-13-12(4)16(10-15(13)20)22-18(21)17-14(9-11(2)3)19(17,5)6/h7,9,14,16-17H,1,8,10H2,2-6H3"
+  },
+  {
+    "id": "131",
+    "name": "Pipemidic acid",
+    "iupac": "8-ethyl-5-oxo-2-piperazin-1-ylpyrido[2,3-d]pyrimidine-6-carboxylic acid",
+    "formula": "C14H17N5O3",
+    "cas": "51940-44-4",
+    "cid": "4831",
+    "smiles": "CCN1C=C(C(=O)C2=CN=C(N=C21)N3CCNCC3)C(=O)O",
+    "inchi": "InChI=1S/C14H17N5O3/c1-2-18-8-10(13(21)22)11(20)9-7-16-14(17-12(9)18)19-5-3-15-4-6-19/h7-8,15H,2-6H2,1H3,(H,21,22)"
+  },
+  {
+    "id": "132",
+    "name": "Triallate",
+    "iupac": "S-(2,3,3-trichloroprop-2-enyl) N,N-di(propan-2-yl)carbamothioate",
+    "formula": "C10H16Cl3NOS",
+    "cas": "2303-17-5",
+    "cid": "5543",
+    "smiles": "CC(C)N(C(C)C)C(=O)SCC(=C(Cl)Cl)Cl",
+    "inchi": "InChI=1S/C10H16Cl3NOS/c1-6(2)14(7(3)4)10(15)16-5-8(11)9(12)13/h6-7H,5H2,1-4H3"
+  },
+  {
+    "id": "133",
+    "name": "Pirimiphos-methyl",
+    "iupac": "4-dimethoxyphosphinothioyloxy-N,N-diethyl-6-methylpyrimidin-2-amine",
+    "formula": "C11H20N3O3PS",
+    "cas": "29232-93-7",
+    "cid": "34526",
+    "smiles": "CCN(CC)C1=NC(=CC(=N1)OP(=S)(OC)OC)C",
+    "inchi": "InChI=1S/C11H20N3O3PS/c1-6-14(7-2)11-12-9(3)8-10(13-11)17-18(19,15-4)16-5/h8H,6-7H2,1-5H3"
+  },
+  {
+    "id": "134",
+    "name": "Butyl diphenyl phosphate",
+    "iupac": "butyl diphenyl phosphate",
+    "formula": "C16H19O4P",
+    "cas": "2752-95-6",
+    "cid": "17682",
+    "smiles": "CCCCOP(=O)(OC1=CC=CC=C1)OC2=CC=CC=C2",
+    "inchi": "InChI=1S/C16H19O4P/c1-2-3-14-18-21(17,19-15-10-6-4-7-11-15)20-16-12-8-5-9-13-16/h4-13H,2-3,14H2,1H3"
+  },
+  {
+    "id": "135",
+    "name": "Tebuconazole",
+    "iupac": "1-(4-chlorophenyl)-4,4-dimethyl-3-(1,2,4-triazol-1-ylmethyl)pentan-3-ol",
+    "formula": "C16H22ClN3O",
+    "cas": "107534-96-3",
+    "cid": "86102",
+    "smiles": "CC(C)(C)C(CCC1=CC=C(C=C1)Cl)(CN2C=NC=N2)O",
+    "inchi": "InChI=1S/C16H22ClN3O/c1-15(2,3)16(21,10-20-12-18-11-19-20)9-8-13-4-6-14(17)7-5-13/h4-7,11-12,21H,8-10H2,1-3H3"
+  },
+  {
+    "id": "136",
+    "name": "Quinoxyfen",
+    "iupac": "5,7-dichloro-4-(4-fluorophenoxy)quinoline",
+    "formula": "C15H8Cl2FNO",
+    "cas": "124495-18-7",
+    "cid": "3391107",
+    "smiles": "C1=CC(=CC=C1OC2=C3C(=CC(=CC3=NC=C2)Cl)Cl)F",
+    "inchi": "InChI=1S/C15H8Cl2FNO/c16-9-7-12(17)15-13(8-9)19-6-5-14(15)20-11-3-1-10(18)2-4-11/h1-8H"
+  },
+  {
+    "id": "137",
+    "name": "Fensulfothion",
+    "iupac": "diethoxy-(4-methylsulfinylphenoxy)-sulfanylidene-lambda5-phosphane",
+    "formula": "C11H17O4PS2",
+    "cas": "115-90-2",
+    "cid": "8292",
+    "smiles": "CCOP(=S)(OCC)OC1=CC=C(C=C1)S(=O)C",
+    "inchi": "InChI=1S/C11H17O4PS2/c1-4-13-16(17,14-5-2)15-10-6-8-11(9-7-10)18(3)12/h6-9H,4-5H2,1-3H3"
+  },
+  {
+    "id": "138",
+    "name": "Tripentyl phosphate",
+    "iupac": "tripentyl phosphate",
+    "formula": "C15H33O4P",
+    "cas": "2528-38-3",
+    "cid": "75665",
+    "smiles": "CCCCCOP(=O)(OCCCCC)OCCCCC",
+    "inchi": "InChI=1S/C15H33O4P/c1-4-7-10-13-17-20(16,18-14-11-8-5-2)19-15-12-9-6-3/h4-15H2,1-3H3"
+  },
+  {
+    "id": "139",
+    "name": "Sulfadoxine",
+    "iupac": "4-amino-N-(5,6-dimethoxypyrimidin-4-yl)benzenesulfonamide",
+    "formula": "C12H14N4O4S",
+    "cas": "2447-57-6",
+    "cid": "17134",
+    "smiles": "COC1=C(N=CN=C1OC)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchi": "InChI=1S/C12H14N4O4S/c1-19-10-11(14-7-15-12(10)20-2)16-21(17,18)9-5-3-8(13)4-6-9/h3-7H,13H2,1-2H3,(H,14,15,16)"
+  },
+  {
+    "id": "140",
+    "name": "Sulfadimethoxine",
+    "iupac": "4-amino-N-(2,6-dimethoxypyrimidin-4-yl)benzenesulfonamide",
+    "formula": "C12H14N4O4S",
+    "cas": "122-11-2",
+    "cid": "5323",
+    "smiles": "COC1=NC(=NC(=C1)NS(=O)(=O)C2=CC=C(C=C2)N)OC",
+    "inchi": "InChI=1S/C12H14N4O4S/c1-19-11-7-10(14-12(15-11)20-2)16-21(17,18)9-5-3-8(13)4-6-9/h3-7H,13H2,1-2H3,(H,14,15,16)"
+  },
+  {
+    "id": "141",
+    "name": "Edifenphos",
+    "iupac": "[ethoxy(phenylsulfanyl)phosphoryl]sulfanylbenzene",
+    "formula": "C14H15O2PS2",
+    "cas": "17109-49-8",
+    "cid": "28292",
+    "smiles": "CCOP(=O)(SC1=CC=CC=C1)SC2=CC=CC=C2",
+    "inchi": "InChI=1S/C14H15O2PS2/c1-2-16-17(15,18-13-9-5-3-6-10-13)19-14-11-7-4-8-12-14/h3-12H,2H2,1H3"
+  },
+  {
+    "id": "142",
+    "name": "Fenamidone",
+    "iupac": "(5S)-3-anilino-5-methyl-2-methylsulfanyl-5-phenylimidazol-4-one",
+    "formula": "C17H17N3OS",
+    "cas": "161326-34-7",
+    "cid": "10403199",
+    "smiles": "C[C@@]1(C(=O)N(C(=N1)SC)NC2=CC=CC=C2)C3=CC=CC=C3",
+    "inchi": "InChI=1S/C17H17N3OS/c1-17(13-9-5-3-6-10-13)15(21)20(16(18-17)22-2)19-14-11-7-4-8-12-14/h3-12,19H,1-2H3/t17-/m0/s1"
+  },
+  {
+    "id": "143",
+    "name": "Butachlor",
+    "iupac": "N-(butoxymethyl)-2-chloro-N-(2,6-diethylphenyl)acetamide",
+    "formula": "C17H26ClNO2",
+    "cas": "23184-66-9",
+    "cid": "31677",
+    "smiles": "CCCCOCN(C1=C(C=CC=C1CC)CC)C(=O)CCl",
+    "inchi": "InChI=1S/C17H26ClNO2/c1-4-7-11-21-13-19(16(20)12-18)17-14(5-2)9-8-10-15(17)6-3/h8-10H,4-7,11-13H2,1-3H3"
+  },
+  {
+    "id": "144",
+    "name": "Pretilachlor",
+    "iupac": "2-chloro-N-(2,6-diethylphenyl)-N-(2-propoxyethyl)acetamide",
+    "formula": "C17H26ClNO2",
+    "cas": "51218-49-6",
+    "cid": "91644",
+    "smiles": "CCCOCCN(C1=C(C=CC=C1CC)CC)C(=O)CCl",
+    "inchi": "InChI=1S/C17H26ClNO2/c1-4-11-21-12-10-19(16(20)13-18)17-14(5-2)8-7-9-15(17)6-3/h7-9H,4-6,10-13H2,1-3H3"
+  },
+  {
+    "id": "145",
+    "name": "Aflatoxin B1",
+    "iupac": "(3S,7R)-11-methoxy-6,8,19-trioxapentacyclo[10.7.0.02,9.03,7.013,17]nonadeca-1,4,9,11,13(17)-pentaene-16,18-dione",
+    "formula": "C17H12O6",
+    "cas": "1162-65-8",
+    "cid": "186907",
+    "smiles": "COC1=C2C3=C(C(=O)CC3)C(=O)OC2=C4[C@@H]5C=CO[C@@H]5OC4=C1",
+    "inchi": "InChI=1S/C17H12O6/c1-20-10-6-11-14(8-4-5-21-17(8)22-11)15-13(10)7-2-3-9(18)12(7)16(19)23-15/h4-6,8,17H,2-3H2,1H3/t8-,17+/m0/s1"
+  },
+  {
+    "id": "146",
+    "name": "Nivalenol",
+    "iupac": "(1S,2R,3S,7R,9R,10R,11S,12S)-3,10,11-trihydroxy-2-(hydroxymethyl)-1,5-dimethylspiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-4-one",
+    "formula": "C15H20O7",
+    "cas": "23282-20-4",
+    "cid": "5284433",
+    "smiles": "CC1=C[C@@H]2[C@]([C@@H](C1=O)O)([C@]3([C@@H]([C@H]([C@H]([C@@]34CO4)O2)O)O)C)CO",
+    "inchi": "InChI=1S/C15H20O7/c1-6-3-7-14(4-16,11(20)8(6)17)13(2)10(19)9(18)12(22-7)15(13)5-21-15/h3,7,9-12,16,18-20H,4-5H2,1-2H3/t7-,9-,10-,11-,12-,13-,14-,15+/m1/s1"
+  },
+  {
+    "id": "147",
+    "name": "Isoxathion",
+    "iupac": "diethoxy-[(5-phenyl-1,2-oxazol-3-yl)oxy]-sulfanylidene-lambda5-phosphane",
+    "formula": "C13H16NO4PS",
+    "cas": "18854-01-8",
+    "cid": "29307",
+    "smiles": "CCOP(=S)(OCC)OC1=NOC(=C1)C2=CC=CC=C2",
+    "inchi": "InChI=1S/C13H16NO4PS/c1-3-15-19(20,16-4-2)18-13-10-12(17-14-13)11-8-6-5-7-9-11/h5-10H,3-4H2,1-2H3"
+  },
+  {
+    "id": "148",
+    "name": "Triazophos",
+    "iupac": "diethoxy-[(1-phenyl-1,2,4-triazol-3-yl)oxy]-sulfanylidene-lambda5-phosphane",
+    "formula": "C12H16N3O3PS",
+    "cas": "24017-47-8",
+    "cid": "32184",
+    "smiles": "CCOP(=S)(OCC)OC1=NN(C=N1)C2=CC=CC=C2",
+    "inchi": "InChI=1S/C12H16N3O3PS/c1-3-16-19(20,17-4-2)18-12-13-10-15(14-12)11-8-6-5-7-9-11/h5-10H,3-4H2,1-2H3"
+  },
+  {
+    "id": "149",
+    "name": "Kresoxim-methyl",
+    "iupac": "methyl (2Z)-2-methoxyimino-2-[2-[(2-methylphenoxy)methyl]phenyl]acetate",
+    "formula": "C18H19NO4",
+    "cas": "143390-89-0",
+    "cid": "5483874",
+    "smiles": "CC1=CC=CC=C1OCC2=CC=CC=C2/C(=N\\OC)/C(=O)OC",
+    "inchi": "InChI=1S/C18H19NO4/c1-13-8-4-7-11-16(13)23-12-14-9-5-6-10-15(14)17(19-22-3)18(20)21-2/h4-11H,12H2,1-3H3/b19-17-"
+  },
+  {
+    "id": "150",
+    "name": "Perfluorohexanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,6-undecafluorohexanoic acid",
+    "formula": "C6HF11O2",
+    "cas": "307-24-4",
+    "cid": "67542",
+    "smiles": "C(=O)(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C6HF11O2/c7-2(8,1(18)19)3(9,10)4(11,12)5(13,14)6(15,16)17/h(H,18,19)"
+  },
+  {
+    "id": "151",
+    "name": "Aflatoxin B2",
+    "iupac": "(3S,7R)-11-methoxy-6,8,19-trioxapentacyclo[10.7.0.02,9.03,7.013,17]nonadeca-1,9,11,13(17)-tetraene-16,18-dione",
+    "formula": "C17H14O6",
+    "cas": "7220-81-7",
+    "cid": "2724360",
+    "smiles": "COC1=C2C3=C(C(=O)CC3)C(=O)OC2=C4[C@@H]5CCO[C@@H]5OC4=C1",
+    "inchi": "InChI=1S/C17H14O6/c1-20-10-6-11-14(8-4-5-21-17(8)22-11)15-13(10)7-2-3-9(18)12(7)16(19)23-15/h6,8,17H,2-5H2,1H3/t8-,17+/m0/s1"
+  },
+  {
+    "id": "152",
+    "name": "Sulfaphenazole",
+    "iupac": "4-amino-N-(2-phenylpyrazol-3-yl)benzenesulfonamide",
+    "formula": "C15H14N4O2S",
+    "cas": "526-08-9",
+    "cid": "5335",
+    "smiles": "C1=CC=C(C=C1)N2C(=CC=N2)NS(=O)(=O)C3=CC=C(C=C3)N",
+    "inchi": "InChI=1S/C15H14N4O2S/c16-12-6-8-14(9-7-12)22(20,21)18-15-10-11-17-19(15)13-4-2-1-3-5-13/h1-11,18H,16H2"
+  },
+  {
+    "id": "153",
+    "name": "Butifos",
+    "iupac": "1-bis(butylsulfanyl)phosphorylsulfanylbutane",
+    "formula": "C12H27OPS3",
+    "cas": "78-48-8",
+    "cid": "5125",
+    "smiles": "CCCCSP(=O)(SCCCC)SCCCC",
+    "inchi": "InChI=1S/C12H27OPS3/c1-4-7-10-15-14(13,16-11-8-5-2)17-12-9-6-3/h4-12H2,1-3H3"
+  },
+  {
+    "id": "154",
+    "name": "Dichlofenthion",
+    "iupac": "(2,4-dichlorophenoxy)-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C10H13Cl2O3PS",
+    "cas": "97-17-6",
+    "cid": "7328",
+    "smiles": "CCOP(=S)(OCC)OC1=C(C=C(C=C1)Cl)Cl",
+    "inchi": "InChI=1S/C10H13Cl2O3PS/c1-3-13-16(17,14-4-2)15-10-6-5-8(11)7-9(10)12/h5-7H,3-4H2,1-2H3"
+  },
+  {
+    "id": "155",
+    "name": "PFEESA",
+    "iupac": "1,1,2,2-tetrafluoro-2-(1,1,2,2,2-pentafluoroethoxy)ethanesulfonic acid",
+    "formula": "C4HF9O4S",
+    "cas": "113507-82-7",
+    "cid": "2776108",
+    "smiles": "C(C(F)(F)F)(OC(C(F)(F)S(=O)(=O)O)(F)F)(F)F",
+    "inchi": "InChI=1S/C4HF9O4S/c5-1(6,7)2(8,9)17-3(10,11)4(12,13)18(14,15)16/h(H,14,15,16)"
+  },
+  {
+    "id": "156",
+    "name": "Bupirimate",
+    "iupac": "[5-butyl-2-(ethylamino)-6-methylpyrimidin-4-yl] N,N-dimethylsulfamate",
+    "formula": "C13H24N4O3S",
+    "cas": "41483-43-6",
+    "cid": "38884",
+    "smiles": "CCCCC1=C(N=C(N=C1OS(=O)(=O)N(C)C)NCC)C",
+    "inchi": "InChI=1S/C13H24N4O3S/c1-6-8-9-11-10(3)15-13(14-7-2)16-12(11)20-21(18,19)17(4)5/h6-9H2,1-5H3,(H,14,15,16)"
+  },
+  {
+    "id": "157",
+    "name": "Zearalenone",
+    "iupac": "(4S,12E)-16,18-dihydroxy-4-methyl-3-oxabicyclo[12.4.0]octadeca-1(14),12,15,17-tetraene-2,8-dione",
+    "formula": "C18H22O5",
+    "cas": "17924-92-4",
+    "cid": "5281576",
+    "smiles": "C[C@H]1CCCC(=O)CCC/C=C/C2=C(C(=CC(=C2)O)O)C(=O)O1",
+    "inchi": "InChI=1S/C18H22O5/c1-12-6-5-9-14(19)8-4-2-3-7-13-10-15(20)11-16(21)17(13)18(22)23-12/h3,7,10-12,20-21H,2,4-6,8-9H2,1H3/b7-3+/t12-/m0/s1"
+  },
+  {
+    "id": "158",
+    "name": "Tebupirimfos",
+    "iupac": "(2-tert-butylpyrimidin-5-yl)oxy-ethoxy-propan-2-yloxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C13H23N2O3PS",
+    "cas": "96182-53-5",
+    "cid": "93516",
+    "smiles": "CCOP(=S)(OC1=CN=C(N=C1)C(C)(C)C)OC(C)C",
+    "inchi": "InChI=1S/C13H23N2O3PS/c1-7-16-19(20,17-10(2)3)18-11-8-14-12(15-9-11)13(4,5)6/h8-10H,7H2,1-6H3"
+  },
+  {
+    "id": "159",
+    "name": "Norfloxacin",
+    "iupac": "1-ethyl-6-fluoro-4-oxo-7-piperazin-1-ylquinoline-3-carboxylic acid",
+    "formula": "C16H18FN3O3",
+    "cas": "70458-96-7",
+    "cid": "4539",
+    "smiles": "CCN1C=C(C(=O)C2=CC(=C(C=C21)N3CCNCC3)F)C(=O)O",
+    "inchi": "InChI=1S/C16H18FN3O3/c1-2-19-9-11(16(22)23)15(21)10-7-12(17)14(8-13(10)19)20-5-3-18-4-6-20/h7-9,18H,2-6H2,1H3,(H,22,23)"
+  },
+  {
+    "id": "160",
+    "name": "Enoxacin",
+    "iupac": "1-ethyl-6-fluoro-4-oxo-7-piperazin-1-yl-1,8-naphthyridine-3-carboxylic acid",
+    "formula": "C15H17FN4O3",
+    "cas": "74011-58-8",
+    "cid": "3229",
+    "smiles": "CCN1C=C(C(=O)C2=CC(=C(N=C21)N3CCNCC3)F)C(=O)O",
+    "inchi": "InChI=1S/C15H17FN4O3/c1-2-19-8-10(15(22)23)12(21)9-7-11(16)14(18-13(9)19)20-5-3-17-4-6-20/h7-8,17H,2-6H2,1H3,(H,22,23)"
+  },
+  {
+    "id": "161",
+    "name": "Zearalanone",
+    "iupac": "(4S)-16,18-dihydroxy-4-methyl-3-oxabicyclo[12.4.0]octadeca-1(14),15,17-triene-2,8-dione",
+    "formula": "C18H24O5",
+    "cas": "5975-78-0",
+    "cid": "108003",
+    "smiles": "C[C@H]1CCCC(=O)CCCCCC2=C(C(=CC(=C2)O)O)C(=O)O1",
+    "inchi": "InChI=1S/C18H24O5/c1-12-6-5-9-14(19)8-4-2-3-7-13-10-15(20)11-16(21)17(13)18(22)23-12/h10-12,20-21H,2-9H2,1H3/t12-/m0/s1"
+  },
+  {
+    "id": "162",
+    "name": "α-Zearalenol",
+    "iupac": "(4R,8R,12E)-8,16,18-trihydroxy-4-methyl-3-oxabicyclo[12.4.0]octadeca-1(14),12,15,17-tetraen-2-one",
+    "formula": "C18H24O5",
+    "cas": "36455-72-8",
+    "cid": "13932155",
+    "smiles": "C[C@@H]1CCC[C@@H](CCC/C=C\\c2cc(cc(c2C(=O)O1)O)O)O",
+    "inchi": "InChI=1S/C18H24O5/c1-12-6-5-9-14(19)8-4-2-3-7-13-10-15(20)11-16(21)17(13)18(22)23-12/h3,7,10-12,14,19-21H,2,4-6,8-9H2,1H3/b7-3+/t12-,14-/m1/s1"
+  },
+  {
+    "id": "163",
+    "name": "β-Zearalenol",
+    "iupac": "(4R,8R,12E)-8,16,18-trihydroxy-4-methyl-3-oxabicyclo[12.4.0]octadeca-1(14),12,15,17-tetraen-2-one",
+    "formula": "C18H24O5",
+    "cas": "71030-11-0",
+    "cid": "13932155",
+    "smiles": "O=C1O[C@@H](CCC[C@H](O)CCC\\C=C\\c2cc(O)cc(O)c12)C",
+    "inchi": "InChI=1S/C18H24O5/c1-12-6-5-9-14(19)8-4-2-3-7-13-10-15(20)11-16(21)17(13)18(22)23-12/h3,7,10-12,14,19-21H,2,4-6,8-9H2,1H3/b7-3+/t12-,14-/m1/s1"
+  },
+  {
+    "id": "164",
+    "name": "Terbufos sulfone",
+    "iupac": "tert-butylsulfonylmethylsulfanyl-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C9H21O4PS3",
+    "cas": "56070-16-7",
+    "cid": "41718",
+    "smiles": "CCOP(=S)(OCC)SCS(=O)(=O)C(C)(C)C",
+    "inchi": "InChI=1S/C9H21O4PS3/c1-6-12-14(15,13-7-2)16-8-17(10,11)9(3,4)5/h6-8H2,1-5H3"
+  },
+  {
+    "id": "165",
+    "name": "Pyriproxyfen",
+    "iupac": "2-[1-(4-phenoxyphenoxy)propan-2-yloxy]pyridine",
+    "formula": "C20H19NO3",
+    "cas": "95737-68-1",
+    "cid": "91753",
+    "smiles": "CC(COC1=CC=C(C=C1)OC2=CC=CC=C2)OC3=CC=CC=N3",
+    "inchi": "InChI=1S/C20H19NO3/c1-16(23-20-9-5-6-14-21-20)15-22-17-10-12-19(13-11-17)24-18-7-3-2-4-8-18/h2-14,16H,15H2,1H3"
+  },
+  {
+    "id": "166",
+    "name": "Sulfotep",
+    "iupac": "diethoxyphosphinothioyloxy-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C8H20O5P2S2",
+    "cas": "3689-24-5",
+    "cid": "19395",
+    "smiles": "CCOP(=S)(OCC)OP(=S)(OCC)OCC",
+    "inchi": "InChI=1S/C8H20O5P2S2/c1-5-9-14(16,10-6-2)13-15(17,11-7-3)12-8-4/h5-8H2,1-4H3"
+  },
+  {
+    "id": "167",
+    "name": "α-Zearalanol",
+    "iupac": "(4S,8R)-8,16,18-trihydroxy-4-methyl-3-oxabicyclo[12.4.0]octadeca-1(14),15,17-trien-2-one",
+    "formula": "C18H26O5",
+    "cas": "26538-44-3",
+    "cid": "2999413",
+    "smiles": "C[C@H]1CCC[C@@H](CCCCCC2=C(C(=CC(=C2)O)O)C(=O)O1)O",
+    "inchi": "InChI=1S/C18H26O5/c1-12-6-5-9-14(19)8-4-2-3-7-13-10-15(20)11-16(21)17(13)18(22)23-12/h10-12,14,19-21H,2-9H2,1H3/t12-,14+/m0/s1"
+  },
+  {
+    "id": "168",
+    "name": "β-Zearalanol",
+    "iupac": "(4S,8S)-8,16,18-trihydroxy-4-methyl-3-oxabicyclo[12.4.0]octadeca-1(14),15,17-trien-2-one",
+    "formula": "C18H26O5",
+    "cas": "42422-68-4",
+    "cid": "65434",
+    "smiles": "C[C@H]1CCC[C@H](CCCCCC2=C(C(=CC(=C2)O)O)C(=O)O1)O",
+    "inchi": "InChI=1S/C18H26O5/c1-12-6-5-9-14(19)8-4-2-3-7-13-10-15(20)11-16(21)17(13)18(22)23-12/h10-12,14,19-21H,2-9H2,1H3/t12-,14-/m0/s1"
+  },
+  {
+    "id": "169",
+    "name": "Chloramphenicol",
+    "iupac": "2,2-dichloro-N-[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]acetamide",
+    "formula": "C11H12Cl2N2O5",
+    "cas": "56-75-7",
+    "cid": "5959",
+    "smiles": "C1=CC(=CC=C1[C@H]([C@@H](CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]",
+    "inchi": "InChI=1S/C11H12Cl2N2O5/c12-10(13)11(18)14-8(5-16)9(17)6-1-3-7(4-2-6)15(19)20/h1-4,8-10,16-17H,5H2,(H,14,18)/t8-,9-/m1/s1"
+  },
+  {
+    "id": "170",
+    "name": "Flutolanil",
+    "iupac": "N-(3-propan-2-yloxyphenyl)-2-(trifluoromethyl)benzamide",
+    "formula": "C17H16F3NO2",
+    "cas": "66332-96-5",
+    "cid": "47898",
+    "smiles": "CC(C)OC1=CC=CC(=C1)NC(=O)C2=CC=CC=C2C(F)(F)F",
+    "inchi": "InChI=1S/C17H16F3NO2/c1-11(2)23-13-7-5-6-12(10-13)21-16(22)14-8-3-4-9-15(14)17(18,19)20/h3-11H,1-2H3,(H,21,22)"
+  },
+  {
+    "id": "171",
+    "name": "Sterigmatocystin",
+    "iupac": "(3S,7R)-15-hydroxy-11-methoxy-6,8,20-trioxapentacyclo[10.8.0.02,9.03,7.014,19]icosa-1,4,9,11,14,16,18-heptaen-13-one",
+    "formula": "C18H12O6",
+    "cas": "10048-13-2",
+    "cid": "5280389",
+    "smiles": "COC1=C2C(=C3[C@@H]4C=CO[C@@H]4OC3=C1)OC5=CC=CC(=C5C2=O)O",
+    "inchi": "InChI=1S/C18H12O6/c1-21-11-7-12-13(8-5-6-22-18(8)24-12)17-15(11)16(20)14-9(19)3-2-4-10(14)23-17/h2-8,18-19H,1H3/t8-,18+/m0/s1"
+  },
+  {
+    "id": "172",
+    "name": "Triphenyl phosphate",
+    "iupac": "triphenyl phosphate",
+    "formula": "C18H15O4P",
+    "cas": "115-86-6",
+    "cid": "8289",
+    "smiles": "C1=CC=C(C=C1)OP(=O)(OC2=CC=CC=C2)OC3=CC=CC=C3",
+    "inchi": "InChI=1S/C18H15O4P/c19-23(20-16-10-4-1-5-11-16,21-17-12-6-2-7-13-17)22-18-14-8-3-9-15-18/h1-15H"
+  },
+  {
+    "id": "173",
+    "name": "Gliotoxin",
+    "iupac": "(1R,7S,8S,11R)-7-hydroxy-11-(hydroxymethyl)-15-methyl-12,13-dithia-9,15-diazatetracyclo[9.2.2.01,9.03,8]pentadeca-3,5-diene-10,14-dione",
+    "formula": "C13H14N2O4S2",
+    "cas": "67-99-2",
+    "cid": "6223",
+    "smiles": "CN1C(=O)[C@]23CC4=CC=C[C@@H]([C@H]4N2C(=O)[C@]1(SS3)CO)O",
+    "inchi": "InChI=1S/C13H14N2O4S2/c1-14-10(18)12-5-7-3-2-4-8(17)9(7)15(12)11(19)13(14,6-16)21-20-12/h2-4,8-9,16-17H,5-6H2,1H3/t8-,9-,12+,13+/m0/s1"
+  },
+  {
+    "id": "174",
+    "name": "Tris(1-chloropropyl) phosphate",
+    "iupac": "tris(1-chloropropyl) phosphate",
+    "formula": "C9H18Cl3O4P",
+    "cas": "13674-84-5",
+    "cid": "21989372",
+    "smiles": "CCC(OP(=O)(OC(CC)Cl)OC(CC)Cl)Cl",
+    "inchi": "InChI=1S/C9H18Cl3O4P/c1-4-7(10)14-17(13,15-8(11)5-2)16-9(12)6-3/h7-9H,4-6H2,1-3H3"
+  },
+  {
+    "id": "175",
+    "name": "Tris(3-chloropropyl) phosphate",
+    "iupac": "tris(3-chloropropyl) phosphate",
+    "formula": "C9H18Cl3O4P",
+    "cas": "1067-98-7",
+    "cid": "14034",
+    "smiles": "C(COP(=O)(OCCCCl)OCCCCl)CCl",
+    "inchi": "InChI=1S/C9H18Cl3O4P/c10-4-1-7-14-17(13,15-8-2-5-11)16-9-3-6-12/h1-9H2"
+  },
+  {
+    "id": "176",
+    "name": "4:2FTS",
+    "iupac": "3,3,4,4,5,5,6,6,6-nonafluorohexane-1-sulfonic acid",
+    "formula": "C6H5F9O3S",
+    "cas": "757124-72-4",
+    "cid": "20734543",
+    "smiles": "C(CS(=O)(=O)O)C(C(C(C(F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C6H5F9O3S/c7-3(8,1-2-19(16,17)18)4(9,10)5(11,12)6(13,14)15/h1-2H2,(H,16,17,18)"
+  },
+  {
+    "id": "177",
+    "name": "Aflatoxin G1",
+    "iupac": "11-methoxy-6,8,16,20-tetraoxapentacyclo[10.8.0.02,9.03,7.013,18]icosa-1,4,9,11,13(18)-pentaene-17,19-dione",
+    "formula": "C17H12O7",
+    "cas": "1165-39-5",
+    "cid": "14421",
+    "smiles": "COC1=C2C3=C(C(=O)OCC3)C(=O)OC2=C4C5C=COC5OC4=C1",
+    "inchi": "InChI=1S/C17H12O7/c1-20-9-6-10-12(8-3-5-22-17(8)23-10)14-11(9)7-2-4-21-15(18)13(7)16(19)24-14/h3,5-6,8,17H,2,4H2,1H3"
+  },
+  {
+    "id": "178",
+    "name": "HFPO-DA",
+    "iupac": "2,3,3,3-tetrafluoro-2-(1,1,2,2,3,3,3-heptafluoropropoxy)propanoic acid",
+    "formula": "C6HF11O3",
+    "cas": "13252-13-6",
+    "cid": "114481",
+    "smiles": "C(=O)(C(C(F)(F)F)(OC(C(C(F)(F)F)(F)F)(F)F)F)O",
+    "inchi": "InChI=1S/C6HF11O3/c7-2(1(18)19,4(10,11)12)20-6(16,17)3(8,9)5(13,14)15/h(H,18,19)"
+  },
+  {
+    "id": "179",
+    "name": "Aflatoxin G2",
+    "iupac": "(3S,7R)-11-methoxy-6,8,16,20-tetraoxapentacyclo[10.8.0.02,9.03,7.013,18]icosa-1,9,11,13(18)-tetraene-17,19-dione",
+    "formula": "C17H14O7",
+    "cas": "7241-98-7",
+    "cid": "2724362",
+    "smiles": "COC1=C2C3=C(C(=O)OCC3)C(=O)OC2=C4[C@@H]5CCO[C@@H]5OC4=C1",
+    "inchi": "InChI=1S/C17H14O7/c1-20-9-6-10-12(8-3-5-22-17(8)23-10)14-11(9)7-2-4-21-15(18)13(7)16(19)24-14/h6,8,17H,2-5H2,1H3/t8-,17+/m0/s1"
+  },
+  {
+    "id": "180",
+    "name": "Fenarimol",
+    "iupac": "(2-chlorophenyl)-(4-chlorophenyl)-pyrimidin-5-ylmethanol",
+    "formula": "C17H12Cl2N2O",
+    "cas": "60168-88-9",
+    "cid": "43226",
+    "smiles": "C1=CC=C(C(=C1)C(C2=CC=C(C=C2)Cl)(C3=CN=CN=C3)O)Cl",
+    "inchi": "InChI=1S/C17H12Cl2N2O/c18-14-7-5-12(6-8-14)17(22,13-9-20-11-21-10-13)15-3-1-2-4-16(15)19/h1-11,22H"
+  },
+  {
+    "id": "181",
+    "name": "Ciprofloxacin",
+    "iupac": "1-cyclopropyl-6-fluoro-4-oxo-7-piperazin-1-ylquinoline-3-carboxylic acid",
+    "formula": "C17H18FN3O3",
+    "cas": "85721-33-1",
+    "cid": "2764",
+    "smiles": "C1CC1N2C=C(C(=O)C3=CC(=C(C=C32)N4CCNCC4)F)C(=O)O",
+    "inchi": "InChI=1S/C17H18FN3O3/c18-13-7-11-14(8-15(13)20-5-3-19-4-6-20)21(10-1-2-10)9-12(16(11)22)17(23)24/h7-10,19H,1-6H2,(H,23,24)"
+  },
+  {
+    "id": "182",
+    "name": "Isofenphos-methyl",
+    "iupac": "propan-2-yl 2-[methoxy-(propan-2-ylamino)phosphinothioyl]oxybenzoate",
+    "formula": "C14H22NO4PS",
+    "cas": "99675-03-3",
+    "cid": "127394",
+    "smiles": "CC(C)NP(=S)(OC)OC1=CC=CC=C1C(=O)OC(C)C",
+    "inchi": "InChI=1S/C14H22NO4PS/c1-10(2)15-20(21,17-5)19-13-9-7-6-8-12(13)14(16)18-11(3)4/h6-11H,1-5H3,(H,15,21)"
+  },
+  {
+    "id": "183",
+    "name": "Tetramethrin",
+    "iupac": "(1,3-dioxo-4,5,6,7-tetrahydroisoindol-2-yl)methyl 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate",
+    "formula": "C19H25NO4",
+    "cas": "7696-12-0",
+    "cid": "83975",
+    "smiles": "CC(=CC1C(C1(C)C)C(=O)OCN2C(=O)C3=C(C2=O)CCCC3)C",
+    "inchi": "InChI=1S/C19H25NO4/c1-11(2)9-14-15(19(14,3)4)18(23)24-10-20-16(21)12-7-5-6-8-13(12)17(20)22/h9,14-15H,5-8,10H2,1-4H3"
+  },
+  {
+    "id": "184",
+    "name": "Spectinomycin",
+    "iupac": "(1R,3S,5R,8R,10R,11S,12S,13R,14S)-8,12,14-trihydroxy-5-methyl-11,13-bis(methylamino)-2,4,9-trioxatricyclo[8.4.0.03,8]tetradecan-7-one",
+    "formula": "C14H24N2O7",
+    "cas": "1695-77-8",
+    "cid": "15541",
+    "smiles": "C[C@@H]1CC(=O)[C@]2([C@@H](O1)O[C@@H]3[C@H]([C@@H]([C@@H]([C@@H]([C@H]3O2)NC)O)NC)O)O",
+    "inchi": "InChI=1S/C14H24N2O7/c1-5-4-6(17)14(20)13(21-5)22-12-10(19)7(15-2)9(18)8(16-3)11(12)23-14/h5,7-13,15-16,18-20H,4H2,1-3H3/t5-,7-,8+,9+,10+,11-,12-,13+,14+/m1/s1"
+  },
+  {
+    "id": "185",
+    "name": "Tebufenpyrad",
+    "iupac": "N-[(4-tert-butylphenyl)methyl]-4-chloro-5-ethyl-2-methylpyrazole-3-carboxamide",
+    "formula": "C18H24ClN3O",
+    "cas": "119168-77-3",
+    "cid": "86354",
+    "smiles": "CCC1=NN(C(=C1Cl)C(=O)NCC2=CC=C(C=C2)C(C)(C)C)C",
+    "inchi": "InChI=1S/C18H24ClN3O/c1-6-14-15(19)16(22(5)21-14)17(23)20-11-12-7-9-13(10-8-12)18(2,3)4/h7-10H,6,11H2,1-5H3,(H,20,23)"
+  },
+  {
+    "id": "186",
+    "name": "2-NP-AMOZ",
+    "iupac": "5-(morpholin-4-ylmethyl)-3-[(E)-(2-nitrophenyl)methylideneamino]-1,3-oxazolidin-2-one",
+    "formula": "C15H18N4O5",
+    "cas": "183193-59-1",
+    "cid": "53393538",
+    "smiles": "C1COCCN1CC2CN(C(=O)O2)/N=C/C3=CC=CC=C3[N+](=O)[O-]",
+    "inchi": "InChI=1S/C15H18N4O5/c20-15-18(11-13(24-15)10-17-5-7-23-8-6-17)16-9-12-3-1-2-4-14(12)19(21)22/h1-4,9,13H,5-8,10-11H2/b16-9+"
+  },
+  {
+    "id": "187",
+    "name": "Fenbuconazole",
+    "iupac": "4-(4-chlorophenyl)-2-phenyl-2-(1,2,4-triazol-1-ylmethyl)butanenitrile",
+    "formula": "C19H17ClN4",
+    "cas": "114369-43-6",
+    "cid": "86138",
+    "smiles": "C1=CC=C(C=C1)C(CCC2=CC=C(C=C2)Cl)(CN3C=NC=N3)C#N",
+    "inchi": "InChI=1S/C19H17ClN4/c20-18-8-6-16(7-9-18)10-11-19(12-21,13-24-15-22-14-23-24)17-4-2-1-3-5-17/h1-9,14-15H,10-11,13H2"
+  },
+  {
+    "id": "188",
+    "name": "Erucamide",
+    "iupac": "(Z)-docos-13-enamide",
+    "formula": "C22H43NO",
+    "cas": "112-84-5",
+    "cid": "5365371",
+    "smiles": "CCCCCCCC/C=C\\CCCCCCCCCCCC(=O)N",
+    "inchi": "InChI=1S/C22H43NO/c1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22(23)24/h9-10H,2-8,11-21H2,1H3,(H2,23,24)/b10-9-"
+  },
+  {
+    "id": "189",
+    "name": "15-AcDON",
+    "iupac": "[(1R,2R,3S,7R,9R,10R,12S)-3,10-dihydroxy-1,5-dimethyl-4-oxospiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-2-yl]methyl acetate",
+    "formula": "C17H22O7",
+    "cas": "88337-96-6",
+    "cid": "10382483",
+    "smiles": "CC1=C[C@@H]2[C@]([C@@H](C1=O)O)([C@]3(C[C@H]([C@H]([C@@]34CO4)O2)O)C)COC(=O)C",
+    "inchi": "InChI=1S/C17H22O7/c1-8-4-11-16(6-22-9(2)18,13(21)12(8)20)15(3)5-10(19)14(24-11)17(15)7-23-17/h4,10-11,13-14,19,21H,5-7H2,1-3H3/t10-,11-,13-,14-,15-,16-,17+/m1/s1"
+  },
+  {
+    "id": "190",
+    "name": "Piperonyl butoxide",
+    "iupac": "5-[2-(2-butoxyethoxy)ethoxymethyl]-6-propyl-1,3-benzodioxole",
+    "formula": "C19H30O5",
+    "cas": "51-03-6",
+    "cid": "5794",
+    "smiles": "CCCCOCCOCCOCC1=CC2=C(C=C1CCC)OCO2",
+    "inchi": "InChI=1S/C19H30O5/c1-3-5-7-20-8-9-21-10-11-22-14-17-13-19-18(23-15-24-19)12-16(17)6-4-2/h12-13H,3-11,14-15H2,1-2H3"
+  },
+  {
+    "id": "191",
+    "name": "3-Methylphenyl diphenyl phosphate",
+    "iupac": "(3-methylphenyl) diphenyl phosphate",
+    "formula": "C19H17O4P",
+    "cas": "69500-28-3",
+    "cid": "155309",
+    "smiles": "CC1=CC(=CC=C1)OP(=O)(OC2=CC=CC=C2)OC3=CC=CC=C3",
+    "inchi": "InChI=1S/C19H17O4P/c1-16-9-8-14-19(15-16)23-24(20,21-17-10-4-2-5-11-17)22-18-12-6-3-7-13-18/h2-15H,1H3"
+  },
+  {
+    "id": "192",
+    "name": "Thiophanate-methyl",
+    "iupac": "methyl N-[[2-(methoxycarbonylcarbamothioylamino)phenyl]carbamothioyl]carbamate",
+    "formula": "C12H14N4O4S2",
+    "cas": "23564-05-8",
+    "cid": "3032791",
+    "smiles": "COC(=O)NC(=S)NC1=CC=CC=C1NC(=S)NC(=O)OC",
+    "inchi": "InChI=1S/C12H14N4O4S2/c1-19-11(17)15-9(21)13-7-5-3-4-6-8(7)14-10(22)16-12(18)20-2/h3-6H,1-2H3,(H2,13,15,17,21)(H2,14,16,18,22)"
+  },
+  {
+    "id": "193",
+    "name": "Carbophenothion (peak2)",
+    "iupac": "(4-chlorophenyl)sulfanylmethylsulfanyl-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C11H16ClO2PS3",
+    "cas": "786-19-6",
+    "cid": "13081",
+    "smiles": "CCOP(=S)(OCC)SCSC1=CC=C(C=C1)Cl",
+    "inchi": "InChI=1S/C11H16ClO2PS3/c1-3-13-15(16,14-4-2)18-9-17-11-7-5-10(12)6-8-11/h5-8H,3-4,9H2,1-2H3"
+  },
+  {
+    "id": "194",
+    "name": "Boscalid",
+    "iupac": "2-chloro-N-[2-(4-chlorophenyl)phenyl]pyridine-3-carboxamide",
+    "formula": "C18H12Cl2N2O",
+    "cas": "188425-85-6",
+    "cid": "213013",
+    "smiles": "C1=CC=C(C(=C1)C2=CC=C(C=C2)Cl)NC(=O)C3=C(N=CC=C3)Cl",
+    "inchi": "InChI=1S/C18H12Cl2N2O/c19-13-9-7-12(8-10-13)14-4-1-2-6-16(14)22-18(23)15-5-3-11-21-17(15)20/h1-11H,(H,22,23)"
+  },
+  {
+    "id": "195",
+    "name": "Oxadiazon",
+    "iupac": "5-tert-butyl-3-(2,4-dichloro-5-propan-2-yloxyphenyl)-1,3,4-oxadiazol-2-one",
+    "formula": "C15H18Cl2N2O3",
+    "cas": "19666-30-9",
+    "cid": "29732",
+    "smiles": "CC(C)OC1=C(C=C(C(=C1)N2C(=O)OC(=N2)C(C)(C)C)Cl)Cl",
+    "inchi": "InChI=1S/C15H18Cl2N2O3/c1-8(2)21-12-7-11(9(16)6-10(12)17)19-14(20)22-13(18-19)15(3,4)5/h6-8H,1-5H3"
+  },
+  {
+    "id": "196",
+    "name": "Isofenphos",
+    "iupac": "propan-2-yl 2-[ethoxy-(propan-2-ylamino)phosphinothioyl]oxybenzoate",
+    "formula": "C15H24NO4PS",
+    "cas": "25311-71-1",
+    "cid": "32872",
+    "smiles": "CCOP(=S)(NC(C)C)OC1=CC=CC=C1C(=O)OC(C)C",
+    "inchi": "InChI=1S/C15H24NO4PS/c1-6-18-21(22,16-11(2)3)20-14-10-8-7-9-13(14)15(17)19-12(4)5/h7-12H,6H2,1-5H3,(H,16,22)"
+  },
+  {
+    "id": "197",
+    "name": "Cefalexin",
+    "iupac": "(6R,7R)-7-[[(2R)-2-amino-2-phenylacetyl]amino]-3-methyl-8-oxo-5-thia-1-azabicyclo[4.2.0]oct-2-ene-2-carboxylic acid",
+    "formula": "C16H17N3O4S",
+    "cas": "15686-71-2",
+    "cid": "27447",
+    "smiles": "CC1=C(N2[C@@H]([C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)SC1)C(=O)O",
+    "inchi": "InChI=1S/C16H17N3O4S/c1-8-7-24-15-11(14(21)19(15)12(8)16(22)23)18-13(20)10(17)9-5-3-2-4-6-9/h2-6,10-11,15H,7,17H2,1H3,(H,18,20)(H,22,23)/t10-,11-,15-/m1/s1"
+  },
+  {
+    "id": "198",
+    "name": "Cefradine",
+    "iupac": "(6R,7R)-7-[[(2R)-2-amino-2-cyclohexa-1,4-dien-1-ylacetyl]amino]-3-methyl-8-oxo-5-thia-1-azabicyclo[4.2.0]oct-2-ene-2-carboxylic acid",
+    "formula": "C16H19N3O4S",
+    "cas": "38821-53-3",
+    "cid": "38103",
+    "smiles": "CC1=C(N2[C@@H]([C@@H](C2=O)NC(=O)[C@@H](C3=CCC=CC3)N)SC1)C(=O)O",
+    "inchi": "InChI=1S/C16H19N3O4S/c1-8-7-24-15-11(14(21)19(15)12(8)16(22)23)18-13(20)10(17)9-5-3-2-4-6-9/h2-3,6,10-11,15H,4-5,7,17H2,1H3,(H,18,20)(H,22,23)/t10-,11-,15-/m1/s1"
+  },
+  {
+    "id": "199",
+    "name": "PFPeS",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,5-undecafluoropentane-1-sulfonic acid",
+    "formula": "C5HF11O3S",
+    "cas": "2706-91-4",
+    "cid": "75922",
+    "smiles": "C(C(C(F)(F)F)(F)F)(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F",
+    "inchi": "InChI=1S/C5HF11O3S/c6-1(7,2(8,9)4(12,13)14)3(10,11)5(15,16)20(17,18)19/h(H,17,18,19)"
+  },
+  {
+    "id": "200",
+    "name": "Lomefloxacin",
+    "iupac": "1-ethyl-6,8-difluoro-7-(3-methylpiperazin-1-yl)-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C17H19F2N3O3",
+    "cas": "98079-51-7",
+    "cid": "3948",
+    "smiles": "CCN1C=C(C(=O)C2=CC(=C(C(=C21)F)N3CCNC(C3)C)F)C(=O)O",
+    "inchi": "InChI=1S/C17H19F2N3O3/c1-3-21-8-11(17(24)25)16(23)10-6-12(18)15(13(19)14(10)21)22-5-4-20-9(2)7-22/h6,8-9,20H,3-5,7H2,1-2H3,(H,24,25)"
+  },
+  {
+    "id": "201",
+    "name": "AltertoxinⅠ",
+    "iupac": "(12S,12aS,12bR)-4,9,12,12b-tetrahydroxy-2,11,12,12a-tetrahydro-1H-perylene-3,10-dione",
+    "formula": "C20H16O6",
+    "cas": "56258-32-3",
+    "cid": "104860",
+    "smiles": "C1C[C@]2([C@@H]3[C@H](CC(=O)C4=C(C=CC(=C34)C5=C2C(=C(C=C5)O)C1=O)O)O)O",
+    "inchi": "InChI=1S/C20H16O6/c21-10-3-1-8-9-2-4-11(22)17-12(23)5-6-20(26,18(9)17)19-14(25)7-13(24)16(10)15(8)19/h1-4,14,19,21-22,25-26H,5-7H2/t14-,19+,20-/m0/s1"
+  },
+  {
+    "id": "202",
+    "name": "Piperophos",
+    "iupac": "2-dipropoxyphosphinothioylsulfanyl-1-(2-methylpiperidin-1-yl)ethanone",
+    "formula": "C14H28NO3PS2",
+    "cas": "24151-93-7",
+    "cid": "32230",
+    "smiles": "CCCOP(=S)(OCCC)SCC(=O)N1CCCCC1C",
+    "inchi": "InChI=1S/C14H28NO3PS2/c1-4-10-17-19(20,18-11-5-2)21-12-14(16)15-9-7-6-8-13(15)3/h13H,4-12H2,1-3H3"
+  },
+  {
+    "id": "203",
+    "name": "Fusarenon-X",
+    "iupac": "[(1S,2R,3S,7R,9R,10R,11S,12S)-3,10-dihydroxy-2-(hydroxymethyl)-1,5-dimethyl-4-oxospiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-11-yl] acetate",
+    "formula": "C17H22O8",
+    "cas": "23255-69-8",
+    "cid": "304599",
+    "smiles": "CC1=C[C@@H]2[C@]([C@@H](C1=O)O)([C@]3([C@@H]([C@H]([C@H]([C@@]34CO4)O2)O)OC(=O)C)C)CO",
+    "inchi": "InChI=1S/C17H22O8/c1-7-4-9-16(5-18,12(22)10(7)20)15(3)13(24-8(2)19)11(21)14(25-9)17(15)6-23-17/h4,9,11-14,18,21-22H,5-6H2,1-3H3/t9-,11-,12-,13-,14-,15-,16-,17+/m1/s1"
+  },
+  {
+    "id": "204",
+    "name": "Thiamphenicol",
+    "iupac": "2,2-dichloro-N-[(1R,2R)-1,3-dihydroxy-1-(4-methylsulfonylphenyl)propan-2-yl]acetamide",
+    "formula": "C12H15Cl2NO5S",
+    "cas": "15318-45-3",
+    "cid": "27200",
+    "smiles": "CS(=O)(=O)C1=CC=C(C=C1)[C@H]([C@@H](CO)NC(=O)C(Cl)Cl)O",
+    "inchi": "InChI=1S/C12H15Cl2NO5S/c1-21(19,20)8-4-2-7(3-5-8)10(17)9(6-16)15-12(18)11(13)14/h2-5,9-11,16-17H,6H2,1H3,(H,15,18)/t9-,10-/m1/s1"
+  },
+  {
+    "id": "205",
+    "name": "Danofloxacin",
+    "iupac": "1-cyclopropyl-6-fluoro-7-[(1S,4S)-5-methyl-2,5-diazabicyclo[2.2.1]heptan-2-yl]-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C19H20FN3O3",
+    "cas": "112398-08-0",
+    "cid": "71335",
+    "smiles": "CN1C[C@@H]2C[C@H]1CN2C3=C(C=C4C(=C3)N(C=C(C4=O)C(=O)O)C5CC5)F",
+    "inchi": "InChI=1S/C19H20FN3O3/c1-21-7-12-4-11(21)8-22(12)17-6-16-13(5-15(17)20)18(24)14(19(25)26)9-23(16)10-2-3-10/h5-6,9-12H,2-4,7-8H2,1H3,(H,25,26)/t11-,12-/m0/s1"
+  },
+  {
+    "id": "206",
+    "name": "Florfenicol",
+    "iupac": "2,2-dichloro-N-[(1R,2S)-3-fluoro-1-hydroxy-1-(4-methylsulfonylphenyl)propan-2-yl]acetamide",
+    "formula": "C12H14Cl2FNO4S",
+    "cas": "73231-34-2",
+    "cid": "114811",
+    "smiles": "CS(=O)(=O)C1=CC=C(C=C1)[C@H]([C@@H](CF)NC(=O)C(Cl)Cl)O",
+    "inchi": "InChI=1S/C12H14Cl2FNO4S/c1-21(19,20)8-4-2-7(3-5-8)10(17)9(6-15)16-12(18)11(13)14/h2-5,9-11,17H,6H2,1H3,(H,16,18)/t9-,10-/m1/s1"
+  },
+  {
+    "id": "207",
+    "name": "Enrofloxacin",
+    "iupac": "1-cyclopropyl-7-(4-ethylpiperazin-1-yl)-6-fluoro-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C19H22FN3O3",
+    "cas": "93106-60-6",
+    "cid": "71188",
+    "smiles": "CCN1CCN(CC1)C2=C(C=C3C(=C2)N(C=C(C3=O)C(=O)O)C4CC4)F",
+    "inchi": "InChI=1S/C19H22FN3O3/c1-2-21-5-7-22(8-6-21)17-10-16-13(9-15(17)20)18(24)14(19(25)26)11-23(16)12-3-4-12/h9-12H,2-8H2,1H3,(H,25,26)"
+  },
+  {
+    "id": "208",
+    "name": "Chlorthiophos",
+    "iupac": "(2,5-dichloro-4-methylsulfanylphenoxy)-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C11H15Cl2O3PS2",
+    "cas": "60238-56-4",
+    "cid": "30859",
+    "smiles": "CCOP(=S)(OCC)OC1=CC(=C(C=C1Cl)SC)Cl",
+    "inchi": "InChI=1S/C11H15Cl2O3PS2/c1-4-14-17(18,15-5-2)16-10-6-9(13)11(19-3)7-8(10)12/h6-7H,4-5H2,1-3H3"
+  },
+  {
+    "id": "209",
+    "name": "Ofloxacin",
+    "iupac": "7-fluoro-2-methyl-6-(4-methylpiperazin-1-yl)-10-oxo-4-oxa-1-azatricyclo[7.3.1.05,13]trideca-5(13),6,8,11-tetraene-11-carboxylic acid",
+    "formula": "C18H20FN3O4",
+    "cas": "82419-36-1;",
+    "cid": "4583",
+    "smiles": "CC1COC2=C3N1C=C(C(=O)C3=CC(=C2N4CCN(CC4)C)F)C(=O)O",
+    "inchi": "InChI=1S/C18H20FN3O4/c1-10-9-26-17-14-11(16(23)12(18(24)25)8-22(10)14)7-13(19)15(17)21-5-3-20(2)4-6-21/h7-8,10H,3-6,9H2,1-2H3,(H,24,25)"
+  },
+  {
+    "id": "210",
+    "name": "Oxyfluorfen",
+    "iupac": "2-chloro-1-(3-ethoxy-4-nitrophenoxy)-4-(trifluoromethyl)benzene",
+    "formula": "C15H11ClF3NO4",
+    "cas": "42874-03-3",
+    "cid": "39327",
+    "smiles": "CCOC1=C(C=CC(=C1)OC2=C(C=C(C=C2)C(F)(F)F)Cl)[N+](=O)[O-]",
+    "inchi": "InChI=1S/C15H11ClF3NO4/c1-2-23-14-8-10(4-5-12(14)20(21)22)24-13-6-3-9(7-11(13)16)15(17,18)19/h3-8H,2H2,1H3"
+  },
+  {
+    "id": "211",
+    "name": "Bezafibrate",
+    "iupac": "2-[4-[2-[(4-chlorobenzoyl)amino]ethyl]phenoxy]-2-methylpropanoic acid",
+    "formula": "C19H20ClNO4",
+    "cas": "41859-67-0",
+    "cid": "39042",
+    "smiles": "CC(C)(C(=O)O)OC1=CC=C(C=C1)CCNC(=O)C2=CC=C(C=C2)Cl",
+    "inchi": "InChI=1S/C19H20ClNO4/c1-19(2,18(23)24)25-16-9-3-13(4-10-16)11-12-21-17(22)14-5-7-15(20)8-6-14/h3-10H,11-12H2,1-2H3,(H,21,22)(H,23,24)"
+  },
+  {
+    "id": "212",
+    "name": "2-Ethylhexyl diphenyl phosphate",
+    "iupac": "2-ethylhexyl diphenyl phosphate",
+    "formula": "C20H27O4P",
+    "cas": "1241-94-7",
+    "cid": "14716",
+    "smiles": "CCCCC(CC)COP(=O)(OC1=CC=CC=C1)OC2=CC=CC=C2",
+    "inchi": "InChI=1S/C20H27O4P/c1-3-5-12-18(4-2)17-22-25(21,23-19-13-8-6-9-14-19)24-20-15-10-7-11-16-20/h6-11,13-16,18H,3-5,12,17H2,1-2H3"
+  },
+  {
+    "id": "213",
+    "name": "Hydrocorticosterone",
+    "iupac": "(8S,9S,10R,11S,13S,14S,17R)-11,17-dihydroxy-17-(2-hydroxyacetyl)-10,13-dimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1H-cyclopenta[a]phenanthren-3-one",
+    "formula": "C21H30O5",
+    "cas": "50-23-7",
+    "cid": "5754",
+    "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O",
+    "inchi": "InChI=1S/C21H30O5/c1-19-7-5-13(23)9-12(19)3-4-14-15-6-8-21(26,17(25)11-22)20(15,2)10-16(24)18(14)19/h9,14-16,18,22,24,26H,3-8,10-11H2,1-2H3/t14-,15-,16-,18+,19-,20-,21-/m0/s1"
+  },
+  {
+    "id": "214",
+    "name": "Perfluoroheptanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptanoic acid",
+    "formula": "C7HF13O2",
+    "cas": "375-85-9",
+    "cid": "67818",
+    "smiles": "C(=O)(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C7HF13O2/c8-2(9,1(21)22)3(10,11)4(12,13)5(14,15)6(16,17)7(18,19)20/h(H,21,22)"
+  },
+  {
+    "id": "215",
+    "name": "Pyridaben",
+    "iupac": "2-tert-butyl-5-[(4-tert-butylphenyl)methylsulfanyl]-4-chloropyridazin-3-one",
+    "formula": "C19H25ClN2OS",
+    "cas": "96489-71-3",
+    "cid": "91754",
+    "smiles": "CC(C)(C)C1=CC=C(C=C1)CSC2=C(C(=O)N(N=C2)C(C)(C)C)Cl",
+    "inchi": "InChI=1S/C19H25ClN2OS/c1-18(2,3)14-9-7-13(8-10-14)12-24-15-11-21-22(19(4,5)6)17(23)16(15)20/h7-11H,12H2,1-6H3"
+  },
+  {
+    "id": "216",
+    "name": "Diacetoxyscirpenol",
+    "iupac": "[(1S,2R,7R,9R,10R,11S,12R)-11-acetyloxy-10-hydroxy-1,5-dimethylspiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-2-yl]methyl acetate",
+    "formula": "C19H26O7",
+    "cas": "2270-40-8",
+    "cid": "91518",
+    "smiles": "CC1=C[C@@H]2[C@](CC1)([C@]3([C@@H]([C@H]([C@H]([C@]34CO4)O2)O)OC(=O)C)C)COC(=O)C",
+    "inchi": "InChI=1S/C19H26O7/c1-10-5-6-18(8-23-11(2)20)13(7-10)26-16-14(22)15(25-12(3)21)17(18,4)19(16)9-24-19/h7,13-16,22H,5-6,8-9H2,1-4H3/t13-,14-,15-,16-,17-,18-,19-/m1/s1"
+  },
+  {
+    "id": "217",
+    "name": "Anilofos",
+    "iupac": "N-(4-chlorophenyl)-2-dimethoxyphosphinothioylsulfanyl-N-propan-2-ylacetamide",
+    "formula": "C13H19ClNO3PS2",
+    "cas": "64249-01-0",
+    "cid": "91687",
+    "smiles": "CC(C)N(C1=CC=C(C=C1)Cl)C(=O)CSP(=S)(OC)OC",
+    "inchi": "InChI=1S/C13H19ClNO3PS2/c1-10(2)15(12-7-5-11(14)6-8-12)13(16)9-21-19(20,17-3)18-4/h5-8,10H,9H2,1-4H3"
+  },
+  {
+    "id": "218",
+    "name": "Tris(4-methylphenyl) phosphate",
+    "iupac": "tris(4-methylphenyl) phosphate",
+    "formula": "C21H21O4P",
+    "cas": "78-32-0",
+    "cid": "6529",
+    "smiles": "CC1=CC=C(C=C1)OP(=O)(OC2=CC=C(C=C2)C)OC3=CC=C(C=C3)C",
+    "inchi": "InChI=1S/C21H21O4P/c1-16-4-10-19(11-5-16)23-26(22,24-20-12-6-17(2)7-13-20)25-21-14-8-18(3)9-15-21/h4-15H,1-3H3"
+  },
+  {
+    "id": "219",
+    "name": "Fleroxacin",
+    "iupac": "6,8-difluoro-1-(2-fluoroethyl)-7-(4-methylpiperazin-1-yl)-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C17H18F3N3O3",
+    "cas": "79660-72-3",
+    "cid": "3357",
+    "smiles": "CN1CCN(CC1)C2=C(C=C3C(=C2F)N(C=C(C3=O)C(=O)O)CCF)F",
+    "inchi": "InChI=1S/C17H18F3N3O3/c1-21-4-6-22(7-5-21)15-12(19)8-10-14(13(15)20)23(3-2-18)9-11(16(10)24)17(25)26/h8-9H,2-7H2,1H3,(H,25,26)"
+  },
+  {
+    "id": "220",
+    "name": "Ochratoxin B",
+    "iupac": "(2S)-2-[[(3R)-8-hydroxy-3-methyl-1-oxo-3,4-dihydroisochromene-7-carbonyl]amino]-3-phenylpropanoic acid",
+    "formula": "C20H19NO6",
+    "cas": "4825-86-9",
+    "cid": "20966",
+    "smiles": "C[C@@H]1CC2=C(C(=C(C=C2)C(=O)N[C@@H](CC3=CC=CC=C3)C(=O)O)O)C(=O)O1",
+    "inchi": "InChI=1S/C20H19NO6/c1-11-9-13-7-8-14(17(22)16(13)20(26)27-11)18(23)21-15(19(24)25)10-12-5-3-2-4-6-12/h2-8,11,15,22H,9-10H2,1H3,(H,21,23)(H,24,25)/t11-,15+/m1/s1"
+  },
+  {
+    "id": "221",
+    "name": "Bis(2-ethylhexyl) adipate",
+    "iupac": "bis(2-ethylhexyl) hexanedioate",
+    "formula": "C22H42O4",
+    "cas": "103-23-1",
+    "cid": "7641",
+    "smiles": "CCCCC(CC)COC(=O)CCCCC(=O)OCC(CC)CCCC",
+    "inchi": "InChI=1S/C22H42O4/c1-5-9-13-19(7-3)17-25-21(23)15-11-12-16-22(24)26-18-20(8-4)14-10-6-2/h19-20H,5-18H2,1-4H3"
+  },
+  {
+    "id": "222",
+    "name": "Pyrazophos",
+    "iupac": "ethyl 2-diethoxyphosphinothioyloxy-5-methylpyrazolo[1,5-a]pyrimidine-6-carboxylate",
+    "formula": "C14H20N3O5PS",
+    "cas": "13457-18-6",
+    "cid": "26033",
+    "smiles": "CCOC(=O)C1=CN2C(=CC(=N2)OP(=S)(OCC)OCC)N=C1C",
+    "inchi": "InChI=1S/C14H20N3O5PS/c1-5-19-14(18)11-9-17-12(15-10(11)4)8-13(16-17)22-23(24,20-6-2)21-7-3/h8-9H,5-7H2,1-4H3"
+  },
+  {
+    "id": "223",
+    "name": "Etofenprox",
+    "iupac": "1-ethoxy-4-[2-methyl-1-[(3-phenoxyphenyl)methoxy]propan-2-yl]benzene",
+    "formula": "C25H28O3",
+    "cas": "80844-07-1",
+    "cid": "71245",
+    "smiles": "CCOC1=CC=C(C=C1)C(C)(C)COCC2=CC(=CC=C2)OC3=CC=CC=C3",
+    "inchi": "InChI=1S/C25H28O3/c1-4-27-22-15-13-21(14-16-22)25(2,3)19-26-18-20-9-8-12-24(17-20)28-23-10-6-5-7-11-23/h5-17H,4,18-19H2,1-3H3"
+  },
+  {
+    "id": "224",
+    "name": "NaDONA",
+    "iupac": "2,2,3-trifluoro-3-[1,1,2,2,3,3-hexafluoro-3-(trifluoromethoxy)propoxy]propanoic acid",
+    "formula": "C7H2F12O4",
+    "cas": "919005-14-4",
+    "cid": "52915299",
+    "smiles": "C(C(C(=O)O)(F)F)(OC(C(C(OC(F)(F)F)(F)F)(F)F)(F)F)F",
+    "inchi": "InChI=1S/C7H2F12O4/c8-1(3(9,10)2(20)21)22-5(13,14)4(11,12)6(15,16)23-7(17,18)19/h1H,(H,20,21)"
+  },
+  {
+    "id": "225",
+    "name": "Neosolaniol",
+    "iupac": "[(1S,2R,4S,7R,9R,10R,11S,12S)-11-acetyloxy-4,10-dihydroxy-1,5-dimethylspiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-2-yl]methyl acetate",
+    "formula": "C19H26O8",
+    "cas": "36519-25-2",
+    "cid": "13818797",
+    "smiles": "CC1=C[C@@H]2[C@](C[C@@H]1O)([C@]3([C@@H]([C@H]([C@H]([C@@]34CO4)O2)O)OC(=O)C)C)COC(=O)C",
+    "inchi": "InChI=1S/C19H26O8/c1-9-5-13-18(6-12(9)22,7-24-10(2)20)17(4)15(26-11(3)21)14(23)16(27-13)19(17)8-25-19/h5,12-16,22-23H,6-8H2,1-4H3/t12-,13+,14+,15+,16+,17+,18+,19-/m0/s1"
+  },
+  {
+    "id": "226",
+    "name": "Furathiocarb",
+    "iupac": "(2,2-dimethyl-3H-1-benzofuran-7-yl) N-[butoxycarbonyl(methyl)amino]sulfanyl-N-methylcarbamate",
+    "formula": "C18H26N2O5S",
+    "cas": "65907-30-4",
+    "cid": "47759",
+    "smiles": "CCCCOC(=O)N(C)SN(C)C(=O)OC1=CC=CC2=C1OC(C2)(C)C",
+    "inchi": "InChI=1S/C18H26N2O5S/c1-6-7-11-23-16(21)19(4)26-20(5)17(22)24-14-10-8-9-13-12-18(2,3)25-15(13)14/h8-10H,6-7,11-12H2,1-5H3"
+  },
+  {
+    "id": "227",
+    "name": "Sarafloxacin",
+    "iupac": "6-fluoro-1-(4-fluorophenyl)-4-oxo-7-piperazin-1-ylquinoline-3-carboxylic acid",
+    "formula": "C20H17F2N3O3",
+    "cas": "98105-99-8",
+    "cid": "56208",
+    "smiles": "C1CN(CCN1)C2=C(C=C3C(=C2)N(C=C(C3=O)C(=O)O)C4=CC=C(C=C4)F)F",
+    "inchi": "InChI=1S/C20H17F2N3O3/c21-12-1-3-13(4-2-12)25-11-15(20(27)28)19(26)14-9-16(22)18(10-17(14)25)24-7-5-23-6-8-24/h1-4,9-11,23H,5-8H2,(H,27,28)"
+  },
+  {
+    "id": "228",
+    "name": "Roquefortine C",
+    "iupac": "(1S,4E,7S,9R)-4-(1H-imidazol-5-ylmethylidene)-9-(2-methylbut-3-en-2-yl)-2,5,16-triazatetracyclo[7.7.0.02,7.010,15]hexadeca-10,12,14-triene-3,6-dione",
+    "formula": "C22H23N5O2",
+    "cas": "58735-64-1",
+    "cid": "21608802",
+    "smiles": "CC(C)(C=C)[C@@]12C[C@H]3C(=O)N/C(=C/C4=CN=CN4)/C(=O)N3[C@@H]1NC5=CC=CC=C25",
+    "inchi": "InChI=1S/C22H23N5O2/c1-4-21(2,3)22-10-17-18(28)25-16(9-13-11-23-12-24-13)19(29)27(17)20(22)26-15-8-6-5-7-14(15)22/h4-9,11-12,17,20,26H,1,10H2,2-3H3,(H,23,24)(H,25,28)/b16-9+/t17-,20-,22+/m0/s1"
+  },
+  {
+    "id": "229",
+    "name": "8-Methylnonyl diphenyl phosphate",
+    "iupac": "8-methylnonyl diphenyl phosphate",
+    "formula": "C22H31O4P",
+    "cas": "29761-21-5",
+    "cid": "34697",
+    "smiles": "CC(C)CCCCCCCOP(=O)(OC1=CC=CC=C1)OC2=CC=CC=C2",
+    "inchi": "InChI=1S/C22H31O4P/c1-20(2)14-8-4-3-5-13-19-24-27(23,25-21-15-9-6-10-16-21)26-22-17-11-7-12-18-22/h6-7,9-12,15-18,20H,3-5,8,13-14,19H2,1-2H3"
+  },
+  {
+    "id": "230",
+    "name": "DNOP",
+    "iupac": "dioctyl benzene-1,2-dicarboxylate",
+    "formula": "C24H38O4",
+    "cas": "117-84-0",
+    "cid": "8346",
+    "smiles": "CCCCCCCCOC(=O)C1=CC=CC=C1C(=O)OCCCCCCCC",
+    "inchi": "InChI=1S/C24H38O4/c1-3-5-7-9-11-15-19-27-23(25)21-17-13-14-18-22(21)24(26)28-20-16-12-10-8-6-4-2/h13-14,17-18H,3-12,15-16,19-20H2,1-2H3"
+  },
+  {
+    "id": "231",
+    "name": "Permethrin (peak2)",
+    "iupac": "(3-phenoxyphenyl)methyl 3-(2,2-dichloroethenyl)-2,2-dimethylcyclopropane-1-carboxylate",
+    "formula": "C21H20Cl2O3",
+    "cas": "52645-53-1",
+    "cid": "40326",
+    "smiles": "CC1(C(C1C(=O)OCC2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C",
+    "inchi": "InChI=1S/C21H20Cl2O3/c1-21(2)17(12-18(22)23)19(21)20(24)25-13-14-7-6-10-16(11-14)26-15-8-4-3-5-9-15/h3-12,17,19H,13H2,1-2H3"
+  },
+  {
+    "id": "232",
+    "name": "Sparfloxacin",
+    "iupac": "5-amino-1-cyclopropyl-7-[(3R,5S)-3,5-dimethylpiperazin-1-yl]-6,8-difluoro-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C19H22F2N4O3",
+    "cas": "110871-86-8",
+    "cid": "60464",
+    "smiles": "C[C@@H]1CN(C[C@@H](N1)C)C2=C(C(=C3C(=C2F)N(C=C(C3=O)C(=O)O)C4CC4)N)F",
+    "inchi": "InChI=1S/C19H22F2N4O3/c1-8-5-24(6-9(2)23-8)17-13(20)15(22)12-16(14(17)21)25(10-3-4-10)7-11(18(12)26)19(27)28/h7-10,23H,3-6,22H2,1-2H3,(H,27,28)/t8-,9+"
+  },
+  {
+    "id": "233",
+    "name": "Dexamethasone",
+    "iupac": "(8S,9R,10S,11S,13S,14S,16R,17R)-9-fluoro-11,17-dihydroxy-17-(2-hydroxyacetyl)-10,13,16-trimethyl-6,7,8,11,12,14,15,16-octahydrocyclopenta[a]phenanthren-3-one",
+    "formula": "C22H29FO5",
+    "cas": "50-02-2",
+    "cid": "5743",
+    "smiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+    "inchi": "InChI=1S/C22H29FO5/c1-12-8-16-15-5-4-13-9-14(25)6-7-19(13,2)21(15,23)17(26)10-20(16,3)22(12,28)18(27)11-24/h6-7,9,12,15-17,24,26,28H,4-5,8,10-11H2,1-3H3/t12-,15+,16+,17+,19+,20+,21+,22+/m1/s1"
+  },
+  {
+    "id": "234",
+    "name": "Ergocalciferol",
+    "iupac": "3-[2-[1-(5,6-dimethylhept-3-en-2-yl)-7a-methyl-2,3,3a,5,6,7-hexahydro-1H-inden-4-ylidene]ethylidene]-4-methylidenecyclohexan-1-ol",
+    "formula": "C28H44O",
+    "cas": "50-14-6",
+    "cid": "3249",
+    "smiles": "CC(C)C(C)C=CC(C)C1CCC2C1(CCCC2=CC=C3CC(CCC3=C)O)C",
+    "inchi": "InChI=1S/C28H44O/c1-19(2)20(3)9-10-22(5)26-15-16-27-23(8-7-17-28(26,27)6)12-13-24-18-25(29)14-11-21(24)4/h9-10,12-13,19-20,22,25-27,29H,4,7-8,11,14-18H2,1-3,5-6H3"
+  },
+  {
+    "id": "235",
+    "name": "Sucralose",
+    "iupac": "(2R,3R,4R,5R,6R)-2-[(2R,3S,4S,5S)-2,5-bis(chloromethyl)-3,4-dihydroxyoxolan-2-yl]oxy-5-chloro-6-(hydroxymethyl)oxane-3,4-diol",
+    "formula": "C12H19Cl3O8",
+    "cas": "56038-13-2",
+    "cid": "71485",
+    "smiles": "C([C@@H]1[C@@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CCl)O)O)CCl)O)O)Cl)O",
+    "inchi": "InChI=1S/C12H19Cl3O8/c13-1-4-7(17)10(20)12(3-14,22-4)23-11-9(19)8(18)6(15)5(2-16)21-11/h4-11,16-20H,1-3H2/t4-,5-,6+,7-,8+,9-,10+,11-,12+/m1/s1"
+  },
+  {
+    "id": "236",
+    "name": "Tris(2-butoxyethyl) phosphate",
+    "iupac": "tris(2-butoxyethyl) phosphate",
+    "formula": "C18H39O7P",
+    "cas": "78-51-3",
+    "cid": "6540",
+    "smiles": "CCCCOCCOP(=O)(OCCOCCCC)OCCOCCCC",
+    "inchi": "InChI=1S/C18H39O7P/c1-4-7-10-20-13-16-23-26(19,24-17-14-21-11-8-5-2)25-18-15-22-12-9-6-3/h4-18H2,1-3H3"
+  },
+  {
+    "id": "237",
+    "name": "FHxSA",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,6-tridecafluorohexane-1-sulfonamide",
+    "formula": "C6H2F13NO2S",
+    "cas": "41997-13-1",
+    "cid": "11603678",
+    "smiles": "C(C(C(C(F)(F)S(=O)(=O)N)(F)F)(F)F)(C(C(F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C6H2F13NO2S/c7-1(8,3(11,12)5(15,16)17)2(9,10)4(13,14)6(18,19)23(20,21)22/h(H2,20,21,22)"
+  },
+  {
+    "id": "238",
+    "name": "Difloxacin",
+    "iupac": "6-fluoro-1-(4-fluorophenyl)-7-(4-methylpiperazin-1-yl)-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C21H19F2N3O3",
+    "cas": "98106-17-3",
+    "cid": "56206",
+    "smiles": "CN1CCN(CC1)C2=C(C=C3C(=C2)N(C=C(C3=O)C(=O)O)C4=CC=C(C=C4)F)F",
+    "inchi": "InChI=1S/C21H19F2N3O3/c1-24-6-8-25(9-7-24)19-11-18-15(10-17(19)23)20(27)16(21(28)29)12-26(18)14-4-2-13(22)3-5-14/h2-5,10-12H,6-9H2,1H3,(H,28,29)"
+  },
+  {
+    "id": "239",
+    "name": "Perfluorohexanesulfonic acid",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,6-tridecafluorohexane-1-sulfonic acid",
+    "formula": "C6HF13O3S",
+    "cas": "355-46-4",
+    "cid": "67734",
+    "smiles": "C(C(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(C(C(F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C6HF13O3S/c7-1(8,3(11,12)5(15,16)17)2(9,10)4(13,14)6(18,19)23(20,21)22/h(H,20,21,22)"
+  },
+  {
+    "id": "240",
+    "name": "Moxifloxacin",
+    "iupac": "7-[(4aS,7aS)-1,2,3,4,4a,5,7,7a-octahydropyrrolo[3,4-b]pyridin-6-yl]-1-cyclopropyl-6-fluoro-8-methoxy-4-oxoquinoline-3-carboxylic acid",
+    "formula": "C21H24FN3O4",
+    "cas": "151096-09-2",
+    "cid": "152946",
+    "smiles": "COC1=C2C(=CC(=C1N3C[C@@H]4CCCN[C@@H]4C3)F)C(=O)C(=CN2C5CC5)C(=O)O",
+    "inchi": "InChI=1S/C21H24FN3O4/c1-29-20-17-13(19(26)14(21(27)28)9-25(17)12-4-5-12)7-15(22)18(20)24-8-11-3-2-6-23-16(11)10-24/h7,9,11-12,16,23H,2-6,8,10H2,1H3,(H,27,28)/t11-,16+/m0/s1"
+  },
+  {
+    "id": "241",
+    "name": "Oxacillin",
+    "iupac": "(2S,5R,6R)-3,3-dimethyl-6-[(5-methyl-3-phenyl-1,2-oxazole-4-carbonyl)amino]-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid",
+    "formula": "C19H19N3O5S",
+    "cas": "66-79-5",
+    "cid": "6196",
+    "smiles": "CC1=C(C(=NO1)C2=CC=CC=C2)C(=O)N[C@H]3[C@@H]4N(C3=O)[C@H](C(S4)(C)C)C(=O)O",
+    "inchi": "InChI=1S/C19H19N3O5S/c1-9-11(12(21-27-9)10-7-5-4-6-8-10)15(23)20-13-16(24)22-14(18(25)26)19(2,3)28-17(13)22/h4-8,13-14,17H,1-3H3,(H,20,23)(H,25,26)/t13-,14+,17-/m1/s1"
+  },
+  {
+    "id": "242",
+    "name": "(-)-Citreoviridin",
+    "iupac": "6-[(1E,3E,5E,7E)-8-[(2S,3R,4R,5R)-3,4-dihydroxy-2,4,5-trimethyloxolan-2-yl]-7-methylocta-1,3,5,7-tetraenyl]-4-methoxy-5-methylpyran-2-one",
+    "formula": "C23H30O6",
+    "cas": "74145-79-2",
+    "cid": "6436023",
+    "smiles": "C[C@@H]1[C@]([C@H]([C@](O1)(C)/C=C(\\C)/C=C/C=C/C=C/C2=C(C(=CC(=O)O2)OC)C)O)(C)O",
+    "inchi": "InChI=1S/C23H30O6/c1-15(14-22(4)21(25)23(5,26)17(3)29-22)11-9-7-8-10-12-18-16(2)19(27-6)13-20(24)28-18/h7-14,17,21,25-26H,1-6H3/b8-7+,11-9+,12-10+,15-14+/t17-,21+,22+,23+/m1/s1"
+  },
+  {
+    "id": "243",
+    "name": "Ochratoxin A",
+    "iupac": "(2S)-2-[[(3R)-5-chloro-8-hydroxy-3-methyl-1-oxo-3,4-dihydroisochromene-7-carbonyl]amino]-3-phenylpropanoic acid",
+    "formula": "C20H18ClNO6",
+    "cas": "303-47-9",
+    "cid": "442530",
+    "smiles": "C[C@@H]1CC2=C(C=C(C(=C2C(=O)O1)O)C(=O)N[C@@H](CC3=CC=CC=C3)C(=O)O)Cl",
+    "inchi": "InChI=1S/C20H18ClNO6/c1-10-7-12-14(21)9-13(17(23)16(12)20(27)28-10)18(24)22-15(19(25)26)8-11-5-3-2-4-6-11/h2-6,9-10,15,23H,7-8H2,1H3,(H,22,24)(H,25,26)/t10-,15+/m1/s1"
+  },
+  {
+    "id": "244",
+    "name": "Bromfenvinfos",
+    "iupac": "[(E)-2-bromo-1-(2,4-dichlorophenyl)ethenyl] diethyl phosphate",
+    "formula": "C12H14BrCl2O4P",
+    "cas": "118413-12-0",
+    "cid": "6108489",
+    "smiles": "CCOP(=O)(OCC)O/C(=C/Br)/C1=C(C=C(C=C1)Cl)Cl",
+    "inchi": "InChI=1S/C12H14BrCl2O4P/c1-3-17-20(16,18-4-2)19-12(8-13)10-6-5-9(14)7-11(10)15/h5-8H,3-4H2,1-2H3/b12-8+"
+  },
+  {
+    "id": "245",
+    "name": "Toremifene",
+    "iupac": "2-[4-[(Z)-4-chloro-1,2-diphenylbut-1-enyl]phenoxy]-N,N-dimethylethanamine",
+    "formula": "C26H28ClNO",
+    "cas": "89778-26-7",
+    "cid": "3005573",
+    "smiles": "CN(C)CCOC1=CC=C(C=C1)/C(=C(/CCCl)\\C2=CC=CC=C2)/C3=CC=CC=C3",
+    "inchi": "InChI=1S/C26H28ClNO/c1-28(2)19-20-29-24-15-13-23(14-16-24)26(22-11-7-4-8-12-22)25(17-18-27)21-9-5-3-6-10-21/h3-16H,17-20H2,1-2H3/b26-25-"
+  },
+  {
+    "id": "246",
+    "name": "Difenoconazole",
+    "iupac": "1-[[2-[2-chloro-4-(4-chlorophenoxy)phenyl]-4-methyl-1,3-dioxolan-2-yl]methyl]-1,2,4-triazole",
+    "formula": "C19H17Cl2N3O3",
+    "cas": "119446-68-3",
+    "cid": "86173",
+    "smiles": "CC1COC(O1)(CN2C=NC=N2)C3=C(C=C(C=C3)OC4=CC=C(C=C4)Cl)Cl",
+    "inchi": "InChI=1S/C19H17Cl2N3O3/c1-13-9-25-19(27-13,10-24-12-22-11-23-24)17-7-6-16(8-18(17)21)26-15-4-2-14(20)3-5-15/h2-8,11-13H,9-10H2,1H3"
+  },
+  {
+    "id": "247",
+    "name": "Lincomycin",
+    "iupac": "(2S,4R)-N-[(1R,2R)-2-hydroxy-1-[(2R,3R,4S,5R,6R)-3,4,5-trihydroxy-6-methylsulfanyloxan-2-yl]propyl]-1-methyl-4-propylpyrrolidine-2-carboxamide",
+    "formula": "C18H34N2O6S",
+    "cas": "154-21-2",
+    "cid": "3000540",
+    "smiles": "CCC[C@@H]1C[C@H](N(C1)C)C(=O)N[C@@H]([C@@H]2[C@@H]([C@@H]([C@H]([C@H](O2)SC)O)O)O)[C@@H](C)O",
+    "inchi": "InChI=1S/C18H34N2O6S/c1-5-6-10-7-11(20(3)8-10)17(25)19-12(9(2)21)16-14(23)13(22)15(24)18(26-16)27-4/h9-16,18,21-24H,5-8H2,1-4H3,(H,19,25)/t9-,10-,11+,12-,13+,14-,15-,16-,18-/m1/s1"
+  },
+  {
+    "id": "248",
+    "name": "Trifloxystrobin",
+    "iupac": "methyl (2Z)-2-methoxyimino-2-[2-[[(Z)-1-[3-(trifluoromethyl)phenyl]ethylideneamino]oxymethyl]phenyl]acetate",
+    "formula": "C20H19F3N2O4",
+    "cas": "141517-21-7",
+    "cid": "53627428",
+    "smiles": "C/C(=N\\OCC1=CC=CC=C1/C(=N\\OC)/C(=O)OC)/C2=CC(=CC=C2)C(F)(F)F",
+    "inchi": "InChI=1S/C20H19F3N2O4/c1-13(14-8-6-9-16(11-14)20(21,22)23)24-29-12-15-7-4-5-10-17(15)18(25-28-3)19(26)27-2/h4-11H,12H2,1-3H3/b24-13-,25-18-"
+  },
+  {
+    "id": "249",
+    "name": "Nicosulfuron",
+    "iupac": "2-[(4,6-dimethoxypyrimidin-2-yl)carbamoylsulfamoyl]-N,N-dimethylpyridine-3-carboxamide",
+    "formula": "C15H18N6O6S",
+    "cas": "111991-09-4",
+    "cid": "73281",
+    "smiles": "CN(C)C(=O)C1=C(N=CC=C1)S(=O)(=O)NC(=O)NC2=NC(=CC(=N2)OC)OC",
+    "inchi": "InChI=1S/C15H18N6O6S/c1-21(2)13(22)9-6-5-7-16-12(9)28(24,25)20-15(23)19-14-17-10(26-3)8-11(18-14)27-4/h5-8H,1-4H3,(H2,17,18,19,20,23)"
+  },
+  {
+    "id": "250",
+    "name": "Tris(3,5-dimethylphenyl) phosphate",
+    "iupac": "tris(3,5-dimethylphenyl) phosphate",
+    "formula": "C24H27O4P",
+    "cas": "25653-16-1",
+    "cid": "33133",
+    "smiles": "CC1=CC(=CC(=C1)OP(=O)(OC2=CC(=CC(=C2)C)C)OC3=CC(=CC(=C3)C)C)C",
+    "inchi": "InChI=1S/C24H27O4P/c1-16-7-17(2)11-22(10-16)26-29(25,27-23-12-18(3)8-19(4)13-23)28-24-14-20(5)9-21(6)15-24/h7-15H,1-6H3"
+  },
+  {
+    "id": "251",
+    "name": "Cyflufenamid",
+    "iupac": "N-[(E)-N-(cyclopropylmethoxy)-C-[2,3-difluoro-6-(trifluoromethyl)phenyl]carbonimidoyl]-2-phenylacetamide",
+    "formula": "C20H17F5N2O2",
+    "cas": "180409-60-3",
+    "cid": "136257767",
+    "smiles": "C1CC1CO/N=C(/C2=C(C=CC(=C2F)F)C(F)(F)F)\\NC(=O)CC3=CC=CC=C3",
+    "inchi": "InChI=1S/C20H17F5N2O2/c21-15-9-8-14(20(23,24)25)17(18(15)22)19(27-29-11-13-6-7-13)26-16(28)10-12-4-2-1-3-5-12/h1-5,8-9,13H,6-7,10-11H2,(H,26,27,28)"
+  },
+  {
+    "id": "252",
+    "name": "Perfluorooctanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoic acid",
+    "formula": "C8HF15O2",
+    "cas": "335-67-1",
+    "cid": "9554",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C8HF15O2/c9-2(10,1(24)25)3(11,12)4(13,14)5(15,16)6(17,18)7(19,20)8(21,22)23/h(H,24,25)"
+  },
+  {
+    "id": "253",
+    "name": "Miconazole",
+    "iupac": "1-[2-(2,4-dichlorophenyl)-2-[(2,4-dichlorophenyl)methoxy]ethyl]imidazole",
+    "formula": "C18H14Cl4N2O",
+    "cas": "22916-47-8",
+    "cid": "4189",
+    "smiles": "C1=CC(=C(C=C1Cl)Cl)COC(CN2C=CN=C2)C3=C(C=C(C=C3)Cl)Cl",
+    "inchi": "InChI=1S/C18H14Cl4N2O/c19-13-2-1-12(16(21)7-13)10-25-18(9-24-6-5-23-11-24)15-4-3-14(20)8-17(15)22/h1-8,11,18H,9-10H2"
+  },
+  {
+    "id": "254",
+    "name": "Cypermethrin (peak2)",
+    "iupac": "[cyano-(3-phenoxyphenyl)methyl] 3-(2,2-dichloroethenyl)-2,2-dimethylcyclopropane-1-carboxylate",
+    "formula": "C22H19Cl2NO3",
+    "cas": "52315-07-8",
+    "cid": "2912",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C",
+    "inchi": "InChI=1S/C22H19Cl2NO3/c1-22(2)17(12-19(23)24)20(22)21(26)28-18(13-25)14-7-6-10-16(11-14)27-15-8-4-3-5-9-15/h3-12,17-18,20H,1-2H3"
+  },
+  {
+    "id": "255",
+    "name": "D-y-Tochopherol",
+    "iupac": "(2R)-2,7,8-trimethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydrochromen-6-ol",
+    "formula": "C28H48O2",
+    "cas": "54-28-4",
+    "cid": "92729",
+    "smiles": "CC1=C(C=C2CC[C@@](OC2=C1C)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)O",
+    "inchi": "InChI=1S/C28H48O2/c1-20(2)11-8-12-21(3)13-9-14-22(4)15-10-17-28(7)18-16-25-19-26(29)23(5)24(6)27(25)30-28/h19-22,29H,8-18H2,1-7H3/t21-,22-,28-/m1/s1"
+  },
+  {
+    "id": "256",
+    "name": "Fenvalerate",
+    "iupac": "[cyano-(3-phenoxyphenyl)methyl] 2-(4-chlorophenyl)-3-methylbutanoate",
+    "formula": "C25H22ClNO3",
+    "cas": "51630-58-1",
+    "cid": "3347",
+    "smiles": "CC(C)C(C1=CC=C(C=C1)Cl)C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3",
+    "inchi": "InChI=1S/C25H22ClNO3/c1-17(2)24(18-11-13-20(26)14-12-18)25(28)30-23(16-27)19-7-6-10-22(15-19)29-21-8-4-3-5-9-21/h3-15,17,23-24H,1-2H3"
+  },
+  {
+    "id": "257",
+    "name": "Bifenthrin",
+    "iupac": "(2-methyl-3-phenylphenyl)methyl (1S,3S)-3-[(E)-2-chloro-3,3,3-trifluoroprop-1-enyl]-2,2-dimethylcyclopropane-1-carboxylate",
+    "formula": "C23H22ClF3O2",
+    "cas": "82657-04-3",
+    "cid": "59718428",
+    "smiles": "CC1=C(C=CC=C1C2=CC=CC=C2)COC(=O)[C@H]3[C@H](C3(C)C)/C=C(\\C(F)(F)F)/Cl",
+    "inchi": "InChI=1S/C23H22ClF3O2/c1-14-16(10-7-11-17(14)15-8-5-4-6-9-15)13-29-21(28)20-18(22(20,2)3)12-19(24)23(25,26)27/h4-12,18,20H,13H2,1-3H3/b19-12+/t18-,20-/m1/s1"
+  },
+  {
+    "id": "258",
+    "name": "HT-2 Toxin",
+    "iupac": "[(1S,2R,4S,7R,9R,10R,11S,12S)-2-(acetyloxymethyl)-10,11-dihydroxy-1,5-dimethylspiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-4-yl] 3-methylbutanoate",
+    "formula": "C22H32O8",
+    "cas": "26934-87-2",
+    "cid": "10093830",
+    "smiles": "CC1=C[C@@H]2[C@](C[C@@H]1OC(=O)CC(C)C)([C@]3([C@@H]([C@H]([C@H]([C@@]34CO4)O2)O)O)C)COC(=O)C",
+    "inchi": "InChI=1S/C22H32O8/c1-11(2)6-16(24)29-14-8-21(9-27-13(4)23)15(7-12(14)3)30-19-17(25)18(26)20(21,5)22(19)10-28-22/h7,11,14-15,17-19,25-26H,6,8-10H2,1-5H3/t14-,15+,17+,18+,19+,20+,21+,22-/m0/s1"
+  },
+  {
+    "id": "259",
+    "name": "Bromopropylate",
+    "iupac": "propan-2-yl 2,2-bis(4-bromophenyl)-2-hydroxyacetate",
+    "formula": "C17H16Br2O3",
+    "cas": "18181-80-1",
+    "cid": "28936",
+    "smiles": "CC(C)OC(=O)C(C1=CC=C(C=C1)Br)(C2=CC=C(C=C2)Br)O",
+    "inchi": "InChI=1S/C17H16Br2O3/c1-11(2)22-16(20)17(21,12-3-7-14(18)8-4-12)13-5-9-15(19)10-6-13/h3-11,21H,1-2H3"
+  },
+  {
+    "id": "260",
+    "name": "6:2FTS",
+    "iupac": "3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctane-1-sulfonic acid",
+    "formula": "C8H5F13O3S",
+    "cas": "27619-97-2",
+    "cid": "119688",
+    "smiles": "C(CS(=O)(=O)O)C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C8H5F13O3S/c9-3(10,1-2-25(22,23)24)4(11,12)5(13,14)6(15,16)7(17,18)8(19,20)21/h1-2H2,(H,22,23,24)"
+  },
+  {
+    "id": "261",
+    "name": "Bicalutamide",
+    "iupac": "N-[4-cyano-3-(trifluoromethyl)phenyl]-3-(4-fluorophenyl)sulfonyl-2-hydroxy-2-methylpropanamide",
+    "formula": "C18H14F4N2O4S",
+    "cas": "90357-06-5",
+    "cid": "2375",
+    "smiles": "CC(CS(=O)(=O)C1=CC=C(C=C1)F)(C(=O)NC2=CC(=C(C=C2)C#N)C(F)(F)F)O",
+    "inchi": "InChI=1S/C18H14F4N2O4S/c1-17(26,10-29(27,28)14-6-3-12(19)4-7-14)16(25)24-13-5-2-11(9-23)15(8-13)18(20,21)22/h2-8,26H,10H2,1H3,(H,24,25)"
+  },
+  {
+    "id": "262",
+    "name": "Tris(2,3-dichloro-2-propyl)phosphate",
+    "iupac": "bis[(2R)-2,3-dichloropropyl] [(2S)-2,3-dichloropropyl] phosphate",
+    "formula": "C9H15Cl6O4P",
+    "cas": "78-43-3",
+    "cid": "97301232",
+    "smiles": "C([C@H](CCl)Cl)OP(=O)(OC[C@H](CCl)Cl)OC[C@@H](CCl)Cl",
+    "inchi": "InChI=1S/C9H15Cl6O4P/c10-1-7(13)4-17-20(16,18-5-8(14)2-11)19-6-9(15)3-12/h7-9H,1-6H2/t7-,8-,9+/m0/s1"
+  },
+  {
+    "id": "263",
+    "name": "Ochratoxin C",
+    "iupac": "ethyl (2S)-2-[[(3R)-5-chloro-8-hydroxy-3-methyl-1-oxo-3,4-dihydroisochromene-7-carbonyl]amino]-3-phenylpropanoate",
+    "formula": "C22H22ClNO6",
+    "cas": "4865-85-4",
+    "cid": "20997",
+    "smiles": "CCOC(=O)[C@H](CC1=CC=CC=C1)NC(=O)C2=CC(=C3C[C@H](OC(=O)C3=C2O)C)Cl",
+    "inchi": "InChI=1S/C22H22ClNO6/c1-3-29-21(27)17(10-13-7-5-4-6-8-13)24-20(26)15-11-16(23)14-9-12(2)30-22(28)18(14)19(15)25/h4-8,11-12,17,25H,3,9-10H2,1-2H3,(H,24,26)/t12-,17+/m1/s1"
+  },
+  {
+    "id": "264",
+    "name": "Tris(2-ethylhexyl) phosphate",
+    "iupac": "tris(2-ethylhexyl) phosphate",
+    "formula": "C24H51O4P",
+    "cas": "78-42-2",
+    "cid": "6537",
+    "smiles": "CCCCC(CC)COP(=O)(OCC(CC)CCCC)OCC(CC)CCCC",
+    "inchi": "InChI=1S/C24H51O4P/c1-7-13-16-22(10-4)19-26-29(25,27-20-23(11-5)17-14-8-2)28-21-24(12-6)18-15-9-3/h22-24H,7-21H2,1-6H3"
+  },
+  {
+    "id": "265",
+    "name": "Paxilline",
+    "iupac": "(1S,2R,5S,7R,11S,14S)-11-hydroxy-7-(2-hydroxypropan-2-yl)-1,2-dimethyl-6-oxa-23-azahexacyclo[12.10.0.02,11.05,10.016,24.017,22]tetracosa-9,16(24),17,19,21-pentaen-8-one",
+    "formula": "C27H33NO4",
+    "cas": "57186-25-1",
+    "cid": "105008",
+    "smiles": "C[C@]12CC[C@H]3C(=CC(=O)[C@H](O3)C(C)(C)O)[C@@]1(CC[C@@H]4[C@@]2(C5=C(C4)C6=CC=CC=C6N5)C)O",
+    "inchi": "InChI=1S/C27H33NO4/c1-24(2,30)23-20(29)14-18-21(32-23)10-11-25(3)26(4)15(9-12-27(18,25)31)13-17-16-7-5-6-8-19(16)28-22(17)26/h5-8,14-15,21,23,28,30-31H,9-13H2,1-4H3/t15-,21-,23-,25+,26+,27+/m0/s1"
+  },
+  {
+    "id": "266",
+    "name": "Deflazacort",
+    "iupac": "[2-[(1S,2S,4R,8S,9S,11S,12S,13R)-11-hydroxy-6,9,13-trimethyl-16-oxo-5-oxa-7-azapentacyclo[10.8.0.02,9.04,8.013,18]icosa-6,14,17-trien-8-yl]-2-oxoethyl] acetate",
+    "formula": "C25H31NO6",
+    "cas": "14484-47-0",
+    "cid": "189821",
+    "smiles": "CC1=N[C@@]2([C@H](O1)C[C@@H]3[C@@]2(C[C@@H]([C@H]4[C@H]3CCC5=CC(=O)C=C[C@]45C)O)C)C(=O)COC(=O)C",
+    "inchi": "InChI=1S/C25H31NO6/c1-13-26-25(20(30)12-31-14(2)27)21(32-13)10-18-17-6-5-15-9-16(28)7-8-23(15,3)22(17)19(29)11-24(18,25)4/h7-9,17-19,21-22,29H,5-6,10-12H2,1-4H3/t17-,18-,19-,21+,22+,23-,24-,25+/m0/s1"
+  },
+  {
+    "id": "267",
+    "name": "Tetracycline",
+    "iupac": "(4S,4aS,5aS,6S,12aR)-4-(dimethylamino)-1,6,10,11,12a-pentahydroxy-6-methyl-3,12-dioxo-4,4a,5,5a-tetrahydrotetracene-2-carboxamide",
+    "formula": "C22H24N2O8",
+    "cas": "60-54-8",
+    "cid": "54675776",
+    "smiles": "C[C@@]1([C@H]2C[C@H]3[C@@H](C(=O)C(=C([C@]3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O",
+    "inchi": "InChI=1S/C22H24N2O8/c1-21(31)8-5-4-6-11(25)12(8)16(26)13-9(21)7-10-15(24(2)3)17(27)14(20(23)30)19(29)22(10,32)18(13)28/h4-6,9-10,15,25-26,29,31-32H,7H2,1-3H3,(H2,23,30)/t9-,10-,15-,21+,22-/m0/s1"
+  },
+  {
+    "id": "268",
+    "name": "Doxycycline",
+    "iupac": "(4S,4aR,5S,5aR,6R,12aR)-4-(dimethylamino)-1,5,10,11,12a-pentahydroxy-6-methyl-3,12-dioxo-4a,5,5a,6-tetrahydro-4H-tetracene-2-carboxamide",
+    "formula": "C22H24N2O8",
+    "cas": "564-25-0",
+    "cid": "54671203",
+    "smiles": "C[C@@H]1[C@H]2[C@@H]([C@H]3[C@@H](C(=O)C(=C([C@]3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O",
+    "inchi": "InChI=1S/C22H24N2O8/c1-7-8-5-4-6-9(25)11(8)16(26)12-10(7)17(27)14-15(24(2)3)18(28)13(21(23)31)20(30)22(14,32)19(12)29/h4-7,10,14-15,17,25-27,30,32H,1-3H3,(H2,23,31)/t7-,10+,14+,15-,17-,22-/m0/s1"
+  },
+  {
+    "id": "269",
+    "name": "Difenacoum (peak2)",
+    "iupac": "4-hydroxy-3-[3-(4-phenylphenyl)-1,2,3,4-tetrahydronaphthalen-1-yl]chromen-2-one",
+    "formula": "C31H24O3",
+    "cas": "56073-07-5",
+    "cid": "54676884",
+    "smiles": "C1C(CC2=CC=CC=C2C1C3=C(C4=CC=CC=C4OC3=O)O)C5=CC=C(C=C5)C6=CC=CC=C6",
+    "inchi": "InChI=1S/C31H24O3/c32-30-26-12-6-7-13-28(26)34-31(33)29(30)27-19-24(18-23-10-4-5-11-25(23)27)22-16-14-21(15-17-22)20-8-2-1-3-9-20/h1-17,24,27,32H,18-19H2"
+  },
+  {
+    "id": "270",
+    "name": "PFHpS",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-pentadecafluoroheptane-1-sulfonic acid",
+    "formula": "C7HF15O3S",
+    "cas": "375-92-8",
+    "cid": "67820",
+    "smiles": "C(C(C(C(F)(F)F)(F)F)(F)F)(C(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C7HF15O3S/c8-1(9,2(10,11)4(14,15)6(18,19)20)3(12,13)5(16,17)7(21,22)26(23,24)25/h(H,23,24,25)"
+  },
+  {
+    "id": "271",
+    "name": "Tris(2-isopropylphenyl) phosphate",
+    "iupac": "tris(2-propan-2-ylphenyl) phosphate",
+    "formula": "C27H33O4P",
+    "cas": "64532-95-2",
+    "cid": "33661",
+    "smiles": "CC(C)C1=CC=CC=C1OP(=O)(OC2=CC=CC=C2C(C)C)OC3=CC=CC=C3C(C)C",
+    "inchi": "InChI=1S/C27H33O4P/c1-19(2)22-13-7-10-16-25(22)29-32(28,30-26-17-11-8-14-23(26)20(3)4)31-27-18-12-9-15-24(27)21(5)6/h7-21H,1-6H3"
+  },
+  {
+    "id": "272",
+    "name": "Dioxathion",
+    "iupac": "(3-diethoxyphosphinothioylsulfanyl-1,4-dioxan-2-yl)sulfanyl-diethoxy-sulfanylidene-lambda5-phosphane",
+    "formula": "C12H26O6P2S4",
+    "cas": "78-34-2",
+    "cid": "6531",
+    "smiles": "CCOP(=S)(OCC)SC1C(OCCO1)SP(=S)(OCC)OCC",
+    "inchi": "InChI=1S/C12H26O6P2S4/c1-5-15-19(21,16-6-2)23-11-12(14-10-9-13-11)24-20(22,17-7-3)18-8-4/h11-12H,5-10H2,1-4H3"
+  },
+  {
+    "id": "273",
+    "name": "Fumagillin",
+    "iupac": "(2E,4E,6E,8E)-10-[[(3R,4S,5S,6R)-5-methoxy-4-[(2R,3R)-2-methyl-3-(3-methylbut-2-enyl)oxiran-2-yl]-1-oxaspiro[2.5]octan-6-yl]oxy]-10-oxodeca-2,4,6,8-tetraenoic acid",
+    "formula": "C26H34O7",
+    "cas": "23110-15-8",
+    "cid": "6917655",
+    "smiles": "CC(=CC[C@@H]1[C@@](O1)(C)[C@H]2[C@@H]([C@@H](CC[C@]23CO3)OC(=O)/C=C/C=C/C=C/C=C/C(=O)O)OC)C",
+    "inchi": "InChI=1S/C26H34O7/c1-18(2)13-14-20-25(3,33-20)24-23(30-4)19(15-16-26(24)17-31-26)32-22(29)12-10-8-6-5-7-9-11-21(27)28/h5-13,19-20,23-24H,14-17H2,1-4H3,(H,27,28)/b7-5+,8-6+,11-9+,12-10+/t19-,20-,23-,24-,25+,26+/m1/s1"
+  },
+  {
+    "id": "274",
+    "name": "Oxytetracycline",
+    "iupac": "(4S,4aR,5S,5aR,6S,12aR)-4-(dimethylamino)-1,5,6,10,11,12a-hexahydroxy-6-methyl-3,12-dioxo-4,4a,5,5a-tetrahydrotetracene-2-carboxamide",
+    "formula": "C22H24N2O9",
+    "cas": "79-57-2",
+    "cid": "54675779",
+    "smiles": "C[C@@]1([C@H]2[C@@H]([C@H]3[C@@H](C(=O)C(=C([C@]3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O)O",
+    "inchi": "InChI=1S/C22H24N2O9/c1-21(32)7-5-4-6-8(25)9(7)15(26)10-12(21)17(28)13-14(24(2)3)16(27)11(20(23)31)19(30)22(13,33)18(10)29/h4-6,12-14,17,25-26,28,30,32-33H,1-3H3,(H2,23,31)/t12-,13-,14+,17+,21-,22+/m1/s1"
+  },
+  {
+    "id": "275",
+    "name": "PFECHS",
+    "iupac": "1,2,2,3,3,4,5,5,6,6-decafluoro-4-(1,1,2,2,2-pentafluoroethyl)cyclohexane-1-sulfonic acid",
+    "formula": "C8HF15O3S",
+    "cas": "646-83-3",
+    "cid": "101650",
+    "smiles": "C1(C(C(C(C(C1(F)F)(F)F)(F)S(=O)(=O)O)(F)F)(F)F)(C(C(F)(F)F)(F)F)F",
+    "inchi": "InChI=1S/C8HF15O3S/c9-1(4(14,15)8(21,22)23)2(10,11)5(16,17)7(20,27(24,25)26)6(18,19)3(1,12)13/h(H,24,25,26)"
+  },
+  {
+    "id": "276",
+    "name": "Perfluorononanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluorononanoic acid",
+    "formula": "C9HF17O2",
+    "cas": "375-95-1",
+    "cid": "67821",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C9HF17O2/c10-2(11,1(27)28)3(12,13)4(14,15)5(16,17)6(18,19)7(20,21)8(22,23)9(24,25)26/h(H,27,28)"
+  },
+  {
+    "id": "277",
+    "name": "Fusariotoxin T-2",
+    "iupac": "[(1S,2R,4S,7R,9R,10R,11S,12S)-11-acetyloxy-2-(acetyloxymethyl)-10-hydroxy-1,5-dimethylspiro[8-oxatricyclo[7.2.1.02,7]dodec-5-ene-12,2'-oxirane]-4-yl] 3-methylbutanoate",
+    "formula": "C24H34O9",
+    "cas": "21259-20-1",
+    "cid": "5284461",
+    "smiles": "CC1=C[C@@H]2[C@](C[C@@H]1OC(=O)CC(C)C)([C@]3([C@@H]([C@H]([C@H]([C@@]34CO4)O2)O)OC(=O)C)C)COC(=O)C",
+    "inchi": "InChI=1S/C24H34O9/c1-12(2)7-18(27)32-16-9-23(10-29-14(4)25)17(8-13(16)3)33-21-19(28)20(31-15(5)26)22(23,6)24(21)11-30-24/h8,12,16-17,19-21,28H,7,9-11H2,1-6H3/t16-,17+,19+,20+,21+,22+,23+,24-/m0/s1"
+  },
+  {
+    "id": "278",
+    "name": "Halfenprox",
+    "iupac": "1-[bromo(difluoro)methoxy]-4-[2-methyl-1-[(3-phenoxyphenyl)methoxy]propan-2-yl]benzene",
+    "formula": "C24H23BrF2O3",
+    "cas": "111872-58-3",
+    "cid": "10140464",
+    "smiles": "CC(C)(COCC1=CC(=CC=C1)OC2=CC=CC=C2)C3=CC=C(C=C3)OC(F)(F)Br",
+    "inchi": "InChI=1S/C24H23BrF2O3/c1-23(2,19-11-13-21(14-12-19)30-24(25,26)27)17-28-16-18-7-6-10-22(15-18)29-20-8-4-3-5-9-20/h3-15H,16-17H2,1-2H3"
+  },
+  {
+    "id": "279",
+    "name": "Chlorotetracycline",
+    "iupac": "(4S,4aS,5aS,6S,12aR)-7-chloro-4-(dimethylamino)-1,6,10,11,12a-pentahydroxy-6-methyl-3,12-dioxo-4,4a,5,5a-tetrahydrotetracene-2-carboxamide",
+    "formula": "C22H23ClN2O8",
+    "cas": "57-62-5",
+    "cid": "54675777",
+    "smiles": "C[C@@]1([C@H]2C[C@H]3[C@@H](C(=O)C(=C([C@]3(C(=O)C2=C(C4=C(C=CC(=C41)Cl)O)O)O)O)C(=O)N)N(C)C)O",
+    "inchi": "InChI=1S/C22H23ClN2O8/c1-21(32)7-6-8-15(25(2)3)17(28)13(20(24)31)19(30)22(8,33)18(29)11(7)16(27)12-10(26)5-4-9(23)14(12)21/h4-5,7-8,15,26-27,30,32-33H,6H2,1-3H3,(H2,24,31)/t7-,8-,15-,21-,22-/m0/s1"
+  },
+  {
+    "id": "280",
+    "name": "N-AP-FHxSA",
+    "iupac": "N-[3-(dimethylamino)propyl]-1,1,2,2,3,3,4,4,5,5,6,6,6-tridecafluorohexane-1-sulfonamide",
+    "formula": "C11H13F13N2O2S",
+    "cas": "50598-28-2",
+    "cid": "111913",
+    "smiles": "CN(C)CCCNS(=O)(=O)C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C11H13F13N2O2S/c1-26(2)5-3-4-25-29(27,28)11(23,24)9(18,19)7(14,15)6(12,13)8(16,17)10(20,21)22/h25H,3-5H2,1-2H3"
+  },
+  {
+    "id": "281",
+    "name": "Vardenafil",
+    "iupac": "2-[2-ethoxy-5-(4-ethylpiperazin-1-yl)sulfonylphenyl]-5-methyl-7-propyl-3H-imidazo[5,1-f][1,2,4]triazin-4-one",
+    "formula": "C23H32N6O4S",
+    "cas": "224785-90-4",
+    "cid": "135400189",
+    "smiles": "CCCC1=NC(=C2N1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)CC)OCC)C",
+    "inchi": "InChI=1S/C23H32N6O4S/c1-5-8-20-24-16(4)21-23(30)25-22(26-29(20)21)18-15-17(9-10-19(18)33-7-3)34(31,32)28-13-11-27(6-2)12-14-28/h9-10,15H,5-8,11-14H2,1-4H3,(H,25,26,30)"
+  },
+  {
+    "id": "282",
+    "name": "Flufenoxuron",
+    "iupac": "N-[[4-[2-chloro-4-(trifluoromethyl)phenoxy]-2-fluorophenyl]carbamoyl]-2,6-difluorobenzamide",
+    "formula": "C21H11ClF6N2O3",
+    "cas": "101463-69-8",
+    "cid": "91766",
+    "smiles": "C1=CC(=C(C(=C1)F)C(=O)NC(=O)NC2=C(C=C(C=C2)OC3=C(C=C(C=C3)C(F)(F)F)Cl)F)F",
+    "inchi": "InChI=1S/C21H11ClF6N2O3/c22-12-8-10(21(26,27)28)4-7-17(12)33-11-5-6-16(15(25)9-11)29-20(32)30-19(31)18-13(23)2-1-3-14(18)24/h1-9H,(H2,29,30,31,32)"
+  },
+  {
+    "id": "283",
+    "name": "Glibenclamide",
+    "iupac": "5-chloro-N-[2-[4-(cyclohexylcarbamoylsulfamoyl)phenyl]ethyl]-2-methoxybenzamide",
+    "formula": "C23H28ClN3O5S",
+    "cas": "10238-21-8",
+    "cid": "3488",
+    "smiles": "COC1=C(C=C(C=C1)Cl)C(=O)NCCC2=CC=C(C=C2)S(=O)(=O)NC(=O)NC3CCCCC3",
+    "inchi": "InChI=1S/C23H28ClN3O5S/c1-32-21-12-9-17(24)15-20(21)22(28)25-14-13-16-7-10-19(11-8-16)33(30,31)27-23(29)26-18-5-3-2-4-6-18/h7-12,15,18H,2-6,13-14H2,1H3,(H,25,28)(H2,26,27,29)"
+  },
+  {
+    "id": "284",
+    "name": "Tris[4-(2-methyl-2-propanyl)phenyl] phosphate",
+    "iupac": "tris(4-tert-butylphenyl) phosphate",
+    "formula": "C30H39O4P",
+    "cas": "78-33-1",
+    "cid": "6530",
+    "smiles": "CC(C)(C)C1=CC=C(C=C1)OP(=O)(OC2=CC=C(C=C2)C(C)(C)C)OC3=CC=C(C=C3)C(C)(C)C",
+    "inchi": "InChI=1S/C30H39O4P/c1-28(2,3)22-10-16-25(17-11-22)32-35(31,33-26-18-12-23(13-19-26)29(4,5)6)34-27-20-14-24(15-21-27)30(7,8)9/h10-21H,1-9H3"
+  },
+  {
+    "id": "285",
+    "name": "Cytochalasin E",
+    "iupac": "(1S,5E,7R,9S,11E,13S,14S,16R,17S,18S,19S)-19-benzyl-7-hydroxy-7,9,16,17-tetramethyl-2,4,15-trioxa-20-azatetracyclo[11.8.0.01,18.014,16]henicosa-5,11-diene-3,8,21-trione",
+    "formula": "C28H33NO7",
+    "cas": "36011-19-5",
+    "cid": "5458385",
+    "smiles": "C[C@H]1C/C=C/[C@H]2[C@H]3[C@](O3)([C@H]([C@@H]4[C@]2(C(=O)N[C@H]4CC5=CC=CC=C5)OC(=O)O/C=C/[C@@](C1=O)(C)O)C)C",
+    "inchi": "InChI=1S/C28H33NO7/c1-16-9-8-12-19-23-27(4,35-23)17(2)21-20(15-18-10-6-5-7-11-18)29-24(31)28(19,21)36-25(32)34-14-13-26(3,33)22(16)30/h5-8,10-14,16-17,19-21,23,33H,9,15H2,1-4H3,(H,29,31)/b12-8+,14-13+/t16-,17-,19-,20-,21-,23-,26+,27+,28+/m0/s1"
+  },
+  {
+    "id": "286",
+    "name": "N-TAmP-FHxSA",
+    "iupac": "N-(3-aminopropyl)-3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluoro-N-methyloctane-1-sulfonamide",
+    "formula": "C12H15F13N2O2S",
+    "cas": "",
+    "cid": "87104599",
+    "smiles": "CN(CCCN)S(=O)(=O)CCC(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C12H15F13N2O2S/c1-27(5-2-4-26)30(28,29)6-3-7(13,14)8(15,16)9(17,18)10(19,20)11(21,22)12(23,24)25/h2-6,26H2,1H3"
+  },
+  {
+    "id": "287",
+    "name": "Perfluorooctanesulphonamide",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecafluorooctane-1-sulfonamide",
+    "formula": "C8H2F17NO2S",
+    "cas": "754-91-6",
+    "cid": "69785",
+    "smiles": "C(C(C(C(C(F)(F)S(=O)(=O)N)(F)F)(F)F)(F)F)(C(C(C(F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C8H2F17NO2S/c9-1(10,3(13,14)5(17,18)7(21,22)23)2(11,12)4(15,16)6(19,20)8(24,25)29(26,27)28/h(H2,26,27,28)"
+  },
+  {
+    "id": "288",
+    "name": "Perfluorooctanesulfonic acid",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecafluorooctane-1-sulfonic acid",
+    "formula": "C8HF17O3S",
+    "cas": "1763-23-1",
+    "cid": "74483",
+    "smiles": "C(C(C(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F)(C(C(C(F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C8HF17O3S/c9-1(10,3(13,14)5(17,18)7(21,22)23)2(11,12)4(15,16)6(19,20)8(24,25)29(26,27)28/h(H,26,27,28)"
+  },
+  {
+    "id": "289",
+    "name": "Deltamethrin",
+    "iupac": "[(S)-cyano-(3-phenoxyphenyl)methyl] (1R,3R)-3-(2,2-dibromoethenyl)-2,2-dimethylcyclopropane-1-carboxylate",
+    "formula": "C22H19Br2NO3",
+    "cas": "52918-63-5",
+    "cid": "40585",
+    "smiles": "CC1([C@H]([C@H]1C(=O)O[C@H](C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Br)Br)C",
+    "inchi": "InChI=1S/C22H19Br2NO3/c1-22(2)17(12-19(23)24)20(22)21(26)28-18(13-25)14-7-6-10-16(11-14)27-15-8-4-3-5-9-15/h3-12,17-18,20H,1-2H3/t17-,18+,20-/m0/s1"
+  },
+  {
+    "id": "290",
+    "name": "Verruculogen",
+    "iupac": "(9R,14S,17S,23R,24S)-23,24-dihydroxy-5-methoxy-12,12-dimethyl-9-(2-methylprop-1-enyl)-10,11-dioxa-8,15,21-triazahexacyclo[12.10.1.02,7.08,25.015,23.017,21]pentacosa-1(25),2(7),3,5-tetraene-16,22-dione",
+    "formula": "C27H33N3O7",
+    "cas": "12771-72-1",
+    "cid": "13887805",
+    "smiles": "CC(=C[C@@H]1N2C3=C(C=CC(=C3)OC)C4=C2[C@H](CC(OO1)(C)C)N5C(=O)[C@@H]6CCCN6C(=O)[C@@]5([C@H]4O)O)C",
+    "inchi": "InChI=1S/C27H33N3O7/c1-14(2)11-20-29-18-12-15(35-5)8-9-16(18)21-22(29)19(13-26(3,4)37-36-20)30-24(32)17-7-6-10-28(17)25(33)27(30,34)23(21)31/h8-9,11-12,17,19-20,23,31,34H,6-7,10,13H2,1-5H3/t17-,19-,20+,23-,27+/m0/s1"
+  },
+  {
+    "id": "291",
+    "name": "Perfluorodecanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-nonadecafluorodecanoic acid",
+    "formula": "C10HF19O2",
+    "cas": "335-76-2",
+    "cid": "9555",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C10HF19O2/c11-2(12,1(30)31)3(13,14)4(15,16)5(17,18)6(19,20)7(21,22)8(23,24)9(25,26)10(27,28)29/h(H,30,31)"
+  },
+  {
+    "id": "292",
+    "name": "Brodifacoum (Peak1)",
+    "iupac": "3-[3-[4-(4-bromophenyl)phenyl]-1,2,3,4-tetrahydronaphthalen-1-yl]-4-hydroxychromen-2-one",
+    "formula": "C31H23BrO3",
+    "cas": "56073-10-0",
+    "cid": "54680676",
+    "smiles": "C1C(CC2=CC=CC=C2C1C3=C(C4=CC=CC=C4OC3=O)O)C5=CC=C(C=C5)C6=CC=C(C=C6)Br",
+    "inchi": "InChI=1S/C31H23BrO3/c32-24-15-13-20(14-16-24)19-9-11-21(12-10-19)23-17-22-5-1-2-6-25(22)27(18-23)29-30(33)26-7-3-4-8-28(26)35-31(29)34/h1-16,23,27,33H,17-18H2"
+  },
+  {
+    "id": "293",
+    "name": "Ceftiofur",
+    "iupac": "(6R,7R)-7-[[(2E)-2-(2-amino-1,3-thiazol-4-yl)-2-methoxyiminoacetyl]amino]-3-(furan-2-carbonylsulfanylmethyl)-8-oxo-5-thia-1-azabicyclo[4.2.0]oct-2-ene-2-carboxylic acid",
+    "formula": "C19H17N5O7S3",
+    "cas": "80370-57-6",
+    "cid": "5484735",
+    "smiles": "CO/N=C(/C1=CSC(=N1)N)\\C(=O)N[C@H]2[C@@H]3N(C2=O)C(=C(CS3)CSC(=O)C4=CC=CO4)C(=O)O",
+    "inchi": "InChI=1S/C19H17N5O7S3/c1-30-23-11(9-7-34-19(20)21-9)14(25)22-12-15(26)24-13(17(27)28)8(5-32-16(12)24)6-33-18(29)10-3-2-4-31-10/h2-4,7,12,16H,5-6H2,1H3,(H2,20,21)(H,22,25)(H,27,28)/b23-11+/t12-,16-/m1/s1"
+  },
+  {
+    "id": "294",
+    "name": "Penfluridol",
+    "iupac": "1-[4,4-bis(4-fluorophenyl)butyl]-4-[4-chloro-3-(trifluoromethyl)phenyl]piperidin-4-ol",
+    "formula": "C28H27ClF5NO",
+    "cas": "26864-56-2",
+    "cid": "33630",
+    "smiles": "C1CN(CCC1(C2=CC(=C(C=C2)Cl)C(F)(F)F)O)CCCC(C3=CC=C(C=C3)F)C4=CC=C(C=C4)F",
+    "inchi": "InChI=1S/C28H27ClF5NO/c29-26-12-7-21(18-25(26)28(32,33)34)27(36)13-16-35(17-14-27)15-1-2-24(19-3-8-22(30)9-4-19)20-5-10-23(31)11-6-20/h3-12,18,24,36H,1-2,13-17H2"
+  },
+  {
+    "id": "295",
+    "name": "Indoxacarb",
+    "iupac": "methyl (4aS)-7-chloro-2-[methoxycarbonyl-[4-(trifluoromethoxy)phenyl]carbamoyl]-3,5-dihydroindeno[1,2-e][1,3,4]oxadiazine-4a-carboxylate",
+    "formula": "C22H17ClF3N3O7",
+    "cas": "173584-44-6",
+    "cid": "107720",
+    "smiles": "COC(=O)[C@]12CC3=C(C1=NN(CO2)C(=O)N(C4=CC=C(C=C4)OC(F)(F)F)C(=O)OC)C=CC(=C3)Cl",
+    "inchi": "InChI=1S/C22H17ClF3N3O7/c1-33-18(30)21-10-12-9-13(23)3-8-16(12)17(21)27-28(11-35-21)19(31)29(20(32)34-2)14-4-6-15(7-5-14)36-22(24,25)26/h3-9H,10-11H2,1-2H3/t21-/m0/s1"
+  },
+  {
+    "id": "296",
+    "name": "8:2FTS",
+    "iupac": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-heptadecafluorodecane-1-sulfonic acid",
+    "formula": "C10H5F17O3S",
+    "cas": "39108-34-4",
+    "cid": "3016044",
+    "smiles": "C(CS(=O)(=O)O)C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C10H5F17O3S/c11-3(12,1-2-31(28,29)30)4(13,14)5(15,16)6(17,18)7(19,20)8(21,22)9(23,24)10(25,26)27/h1-2H2,(H,28,29,30)"
+  },
+  {
+    "id": "297",
+    "name": "6:2ClPFAES",
+    "iupac": "2-(6-chloro-1,1,2,2,3,3,4,4,5,5,6,6-dodecafluorohexoxy)-1,1,2,2-tetrafluoroethanesulfonic acid",
+    "formula": "C8HClF16O4S",
+    "cas": "756426-58-1",
+    "cid": "22568738",
+    "smiles": "C(C(C(C(F)(F)Cl)(F)F)(F)F)(C(C(OC(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C8HClF16O4S/c9-5(18,19)3(14,15)1(10,11)2(12,13)4(16,17)6(20,21)29-7(22,23)8(24,25)30(26,27)28/h(H,26,27,28)"
+  },
+  {
+    "id": "298",
+    "name": "Chlorfluazuron",
+    "iupac": "N-[[3,5-dichloro-4-[3-chloro-5-(trifluoromethyl)pyridin-2-yl]oxyphenyl]carbamoyl]-2,6-difluorobenzamide",
+    "formula": "C20H9Cl3F5N3O3",
+    "cas": "71422-67-8",
+    "cid": "91708",
+    "smiles": "C1=CC(=C(C(=C1)F)C(=O)NC(=O)NC2=CC(=C(C(=C2)Cl)OC3=C(C=C(C=N3)C(F)(F)F)Cl)Cl)F",
+    "inchi": "InChI=1S/C20H9Cl3F5N3O3/c21-10-5-9(30-19(33)31-17(32)15-13(24)2-1-3-14(15)25)6-11(22)16(10)34-18-12(23)4-8(7-29-18)20(26,27)28/h1-7H,(H2,30,31,32,33)"
+  },
+  {
+    "id": "299",
+    "name": "Rugulosin",
+    "iupac": "8,10,14,23,25,28-hexahydroxy-6,21-dimethyloctacyclo[14.11.1.02,11.02,15.04,9.013,17.017,26.019,24]octacosa-4(9),5,7,10,19(24),20,22,25-octaene-3,12,18,27-tetrone",
+    "formula": "C30H22O10",
+    "cas": "23537-16-8",
+    "cid": "62769",
+    "smiles": "CC1=CC2=C(C(=C1)O)C(=C3C(=O)C4C(C5C3(C2=O)C6C(C5C47C(=C(C8=C(C7=O)C=C(C=C8O)C)O)C6=O)O)O)O",
+    "inchi": "InChI=1S/C30H22O10/c1-7-3-9-13(11(31)5-7)21(33)17-25(37)20-23(35)15-16-24(36)19(29(15,17)27(9)39)26(38)18-22(34)14-10(28(40)30(16,18)20)4-8(2)6-12(14)32/h3-6,15-16,19-20,23-24,31-36H,1-2H3"
+  },
+  {
+    "id": "300",
+    "name": "Tetrabromobisphenol A",
+    "iupac": "2,6-dibromo-4-[2-(3,5-dibromo-4-hydroxyphenyl)propan-2-yl]phenol",
+    "formula": "C15H12Br4O2",
+    "cas": "79-94-7",
+    "cid": "6618",
+    "smiles": "CC(C)(C1=CC(=C(C(=C1)Br)O)Br)C2=CC(=C(C(=C2)Br)O)Br",
+    "inchi": "InChI=1S/C15H12Br4O2/c1-15(2,7-3-9(16)13(20)10(17)4-7)8-5-11(18)14(21)12(19)6-8/h3-6,20-21H,1-2H3"
+  },
+  {
+    "id": "301",
+    "name": "PFNS",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-nonadecafluorononane-1-sulfonic acid",
+    "formula": "C9HF19O3S",
+    "cas": "68259-12-1",
+    "cid": "86998",
+    "smiles": "C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(C(C(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C9HF19O3S/c10-1(11,2(12,13)4(16,17)6(20,21)8(24,25)26)3(14,15)5(18,19)7(22,23)9(27,28)32(29,30)31/h(H,29,30,31)"
+  },
+  {
+    "id": "302",
+    "name": "Aliskiren",
+    "iupac": "(2S,4S,5S,7S)-5-amino-N-(3-amino-2,2-dimethyl-3-oxopropyl)-4-hydroxy-7-[[4-methoxy-3-(3-methoxypropoxy)phenyl]methyl]-8-methyl-2-propan-2-ylnonanamide",
+    "formula": "C30H53N3O6",
+    "cas": "173334-57-1",
+    "cid": "5493444",
+    "smiles": "CC(C)[C@@H](CC1=CC(=C(C=C1)OC)OCCCOC)C[C@@H]([C@H](C[C@@H](C(C)C)C(=O)NCC(C)(C)C(=O)N)O)N",
+    "inchi": "InChI=1S/C30H53N3O6/c1-19(2)22(14-21-10-11-26(38-8)27(15-21)39-13-9-12-37-7)16-24(31)25(34)17-23(20(3)4)28(35)33-18-30(5,6)29(32)36/h10-11,15,19-20,22-25,34H,9,12-14,16-18,31H2,1-8H3,(H2,32,36)(H,33,35)/t22-,23-,24-,25-/m0/s1"
+  },
+  {
+    "id": "303",
+    "name": "Perfluoroundecanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosafluoroundecanoic acid",
+    "formula": "C11HF21O2",
+    "cas": "2058-94-8",
+    "cid": "77222",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C11HF21O2/c12-2(13,1(33)34)3(14,15)4(16,17)5(18,19)6(20,21)7(22,23)8(24,25)9(26,27)10(28,29)11(30,31)32/h(H,33,34)"
+  },
+  {
+    "id": "304",
+    "name": "Fumigacin",
+    "iupac": "(2Z)-2-[(4S,5S,6S,8S,9S,10R,13R,14S,16S)-6,16-diacetyloxy-4,8,10,14-tetramethyl-3,7-dioxo-5,6,9,11,12,13,15,16-octahydro-4H-cyclopenta[a]phenanthren-17-ylidene]-6-methylhept-5-enoic acid",
+    "formula": "C33H44O8",
+    "cas": "29400-42-8",
+    "cid": "3002143",
+    "smiles": "C[C@H]1[C@@H]2[C@@H](C(=O)[C@]3([C@H]([C@]2(C=CC1=O)C)CC[C@@H]\\4[C@@]3(C[C@@H](/C4=C(/CCC=C(C)C)\\C(=O)O)OC(=O)C)C)C)OC(=O)C",
+    "inchi": "InChI=1S/C33H44O8/c1-17(2)10-9-11-21(30(38)39)26-22-12-13-25-31(6)15-14-23(36)18(3)27(31)28(41-20(5)35)29(37)33(25,8)32(22,7)16-24(26)40-19(4)34/h10,14-15,18,22,24-25,27-28H,9,11-13,16H2,1-8H3,(H,38,39)/b26-21-/t18-,22+,24+,25+,27-,28+,31-,32+,33-/m1/s1"
+  },
+  {
+    "id": "305",
+    "name": "N-CMAmP-6:2FOSA",
+    "iupac": "2-[dimethyl-[3-(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctylsulfonylamino)propyl]azaniumyl]acetate",
+    "formula": "C15H19F13N2O4S",
+    "cas": "34455-29-3",
+    "cid": "118691",
+    "smiles": "C[N+](C)(CCCNS(=O)(=O)CCC(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)CC(=O)[O-]",
+    "inchi": "InChI=1S/C15H19F13N2O4S/c1-30(2,8-9(31)32)6-3-5-29-35(33,34)7-4-10(16,17)11(18,19)12(20,21)13(22,23)14(24,25)15(26,27)28/h29H,3-8H2,1-2H3"
+  },
+  {
+    "id": "306",
+    "name": "N-MeFOSAA",
+    "iupac": "2-[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecafluorooctylsulfonyl(methyl)amino]acetic acid",
+    "formula": "C11H6F17NO4S",
+    "cas": "2355-31-9",
+    "cid": "22286931",
+    "smiles": "CN(CC(=O)O)S(=O)(=O)C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C11H6F17NO4S/c1-29(2-3(30)31)34(32,33)11(27,28)9(22,23)7(18,19)5(14,15)4(12,13)6(16,17)8(20,21)10(24,25)26/h2H2,1H3,(H,30,31)"
+  },
+  {
+    "id": "307",
+    "name": "2,2-Bis(chloromethyl)-1,3-propanediyl tetrakis(2-chloroethyl) bis(phosphate)",
+    "iupac": "[2-[bis(2-chloroethoxy)phosphoryloxymethyl]-3-chloro-2-(chloromethyl)propyl] bis(2-chloroethyl) phosphate",
+    "formula": "C13H24Cl6O8P2",
+    "cas": "38051-10-4",
+    "cid": "92310",
+    "smiles": "C(CCl)OP(=O)(OCCCl)OCC(COP(=O)(OCCCl)OCCCl)(CCl)CCl",
+    "inchi": "InChI=1S/C13H24Cl6O8P2/c14-1-5-22-28(20,23-6-2-15)26-11-13(9-18,10-19)12-27-29(21,24-7-3-16)25-8-4-17/h1-12H2"
+  },
+  {
+    "id": "308",
+    "name": "N-EtFOSAA",
+    "iupac": "2-[ethyl(1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecafluorooctylsulfonyl)amino]acetic acid",
+    "formula": "C12H8F17NO4S",
+    "cas": "2991-50-6",
+    "cid": "18134",
+    "smiles": "CCN(CC(=O)O)S(=O)(=O)C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C12H8F17NO4S/c1-2-30(3-4(31)32)35(33,34)12(28,29)10(23,24)8(19,20)6(15,16)5(13,14)7(17,18)9(21,22)11(25,26)27/h2-3H2,1H3,(H,31,32)"
+  },
+  {
+    "id": "309",
+    "name": "Destruxin B",
+    "iupac": "16-butan-2-yl-10,11,14-trimethyl-3-(2-methylpropyl)-13-propan-2-yl-4-oxa-1,8,11,14,17-pentazabicyclo[17.3.0]docosane-2,5,9,12,15,18-hexone",
+    "formula": "C30H51N5O7",
+    "cas": "2503-26-6",
+    "cid": "428373",
+    "smiles": "CCC(C)C1C(=O)N(C(C(=O)N(C(C(=O)NCCC(=O)OC(C(=O)N2CCCC2C(=O)N1)CC(C)C)C)C)C(C)C)C",
+    "inchi": "InChI=1S/C30H51N5O7/c1-10-19(6)24-29(40)34(9)25(18(4)5)30(41)33(8)20(7)26(37)31-14-13-23(36)42-22(16-17(2)3)28(39)35-15-11-12-21(35)27(38)32-24/h17-22,24-25H,10-16H2,1-9H3,(H,31,37)(H,32,38)"
+  },
+  {
+    "id": "310",
+    "name": "FDSA",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-henicosafluorodecane-1-sulfonamide",
+    "formula": "C10H2F21NO2S",
+    "cas": "",
+    "cid": "21267702",
+    "smiles": "C(C(C(C(C(C(F)(F)S(=O)(=O)N)(F)F)(F)F)(F)F)(F)F)(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C10H2F21NO2S/c11-1(12,3(15,16)5(19,20)7(23,24)9(27,28)29)2(13,14)4(17,18)6(21,22)8(25,26)10(30,31)35(32,33)34/h(H2,32,33,34)"
+  },
+  {
+    "id": "311",
+    "name": "PFDS",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-henicosafluorodecane-1-sulfonic acid",
+    "formula": "C10HF21O3S",
+    "cas": "335-77-3",
+    "cid": "67636",
+    "smiles": "C(C(C(C(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F)(F)F)(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C10HF21O3S/c11-1(12,3(15,16)5(19,20)7(23,24)9(27,28)29)2(13,14)4(17,18)6(21,22)8(25,26)10(30,31)35(32,33)34/h(H,32,33,34)"
+  },
+  {
+    "id": "312",
+    "name": "Novobiocin",
+    "iupac": "[(3R,4S,5R,6R)-5-hydroxy-6-[4-hydroxy-3-[[4-hydroxy-3-(3-methylbut-2-enyl)benzoyl]amino]-8-methyl-2-oxochromen-7-yl]oxy-3-methoxy-2,2-dimethyloxan-4-yl] carbamate",
+    "formula": "C31H36N2O11",
+    "cas": "303-81-1",
+    "cid": "54675769",
+    "smiles": "CC1=C(C=CC2=C1OC(=O)C(=C2O)NC(=O)C3=CC(=C(C=C3)O)CC=C(C)C)O[C@H]4[C@@H]([C@@H]([C@H](C(O4)(C)C)OC)OC(=O)N)O",
+    "inchi": "InChI=1S/C31H36N2O11/c1-14(2)7-8-16-13-17(9-11-19(16)34)27(37)33-21-22(35)18-10-12-20(15(3)24(18)42-28(21)38)41-29-23(36)25(43-30(32)39)26(40-6)31(4,5)44-29/h7,9-13,23,25-26,29,34-36H,8H2,1-6H3,(H2,32,39)(H,33,37)/t23-,25+,26-,29-/m1/s1"
+  },
+  {
+    "id": "313",
+    "name": "Perfluorododecanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-tricosafluorododecanoic acid",
+    "formula": "C12HF23O2",
+    "cas": "307-55-1",
+    "cid": "67545",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C12HF23O2/c13-2(14,1(36)37)3(15,16)4(17,18)5(19,20)6(21,22)7(23,24)8(25,26)9(27,28)10(29,30)11(31,32)12(33,34)35/h(H,36,37)"
+  },
+  {
+    "id": "314",
+    "name": "Tetrandrine",
+    "iupac": "(1S,14S)-9,20,21,25-tetramethoxy-15,30-dimethyl-7,23-dioxa-15,30-diazaheptacyclo[22.6.2.23,6.18,12.114,18.027,31.022,33]hexatriaconta-3(36),4,6(35),8,10,12(34),18,20,22(33),24,26,31-dodecaene",
+    "formula": "C38H42N2O6",
+    "cas": "518-34-3",
+    "cid": "73078",
+    "smiles": "CN1CCC2=CC(=C3C=C2[C@@H]1CC4=CC=C(C=C4)OC5=C(C=CC(=C5)C[C@H]6C7=C(O3)C(=C(C=C7CCN6C)OC)OC)OC)OC",
+    "inchi": "InChI=1S/C38H42N2O6/c1-39-15-13-25-20-32(42-4)34-22-28(25)29(39)17-23-7-10-27(11-8-23)45-33-19-24(9-12-31(33)41-3)18-30-36-26(14-16-40(30)2)21-35(43-5)37(44-6)38(36)46-34/h7-12,19-22,29-30H,13-18H2,1-6H3/t29-,30-/m0/s1"
+  },
+  {
+    "id": "315",
+    "name": "Rafoxanide",
+    "iupac": "N-[3-chloro-4-(4-chlorophenoxy)phenyl]-2-hydroxy-3,5-diiodobenzamide",
+    "formula": "C19H11Cl2I2NO3",
+    "cas": "22662-39-1",
+    "cid": "31475",
+    "smiles": "C1=CC(=CC=C1OC2=C(C=C(C=C2)NC(=O)C3=C(C(=CC(=C3)I)I)O)Cl)Cl",
+    "inchi": "InChI=1S/C19H11Cl2I2NO3/c20-10-1-4-13(5-2-10)27-17-6-3-12(9-15(17)21)24-19(26)14-7-11(22)8-16(23)18(14)25/h1-9,25H,(H,24,26)"
+  },
+  {
+    "id": "316",
+    "name": "Dabigatran etexilate",
+    "iupac": "ethyl 3-[[2-[[4-(N-hexoxycarbonylcarbamimidoyl)anilino]methyl]-1-methylbenzimidazole-5-carbonyl]-pyridin-2-ylamino]propanoate",
+    "formula": "C34H41N7O5",
+    "cas": "1610666-09-5",
+    "cid": "135565674",
+    "smiles": "CCCCCCOC(=O)NC(=N)C1=CC=C(C=C1)NCC2=NC3=C(N2C)C=CC(=C3)C(=O)N(CCC(=O)OCC)C4=CC=CC=N4",
+    "inchi": "InChI=1S/C34H41N7O5/c1-4-6-7-10-21-46-34(44)39-32(35)24-12-15-26(16-13-24)37-23-30-38-27-22-25(14-17-28(27)40(30)3)33(43)41(20-18-31(42)45-5-2)29-11-8-9-19-36-29/h8-9,11-17,19,22,37H,4-7,10,18,20-21,23H2,1-3H3,(H2,35,39,44)"
+  },
+  {
+    "id": "317",
+    "name": "10:2FTS",
+    "iupac": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-henicosafluorododecane-1-sulfonic acid",
+    "formula": "C12H5F21O3S",
+    "cas": "120226-60-0",
+    "cid": "23136180",
+    "smiles": "C(CS(=O)(=O)O)C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C12H5F21O3S/c13-3(14,1-2-37(34,35)36)4(15,16)5(17,18)6(19,20)7(21,22)8(23,24)9(25,26)10(27,28)11(29,30)12(31,32)33/h1-2H2,(H,34,35,36)"
+  },
+  {
+    "id": "318",
+    "name": "8:2ClPFAES",
+    "iupac": "2-(8-chloro-1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8-hexadecafluorooctoxy)-1,1,2,2-tetrafluoroethanesulfonic acid",
+    "formula": "C10HClF20O4S",
+    "cas": "763051-92-9",
+    "cid": "15099039",
+    "smiles": "C(C(C(C(C(F)(F)Cl)(F)F)(F)F)(F)F)(C(C(C(OC(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C10HClF20O4S/c11-7(24,25)5(20,21)3(16,17)1(12,13)2(14,15)4(18,19)6(22,23)8(26,27)35-9(28,29)10(30,31)36(32,33)34/h(H,32,33,34)"
+  },
+  {
+    "id": "319",
+    "name": "Acarbose",
+    "iupac": "(3R,4R,5S,6R)-5-[(2R,3R,4R,5S,6R)-5-[(2R,3R,4S,5S,6R)-3,4-dihydroxy-6-methyl-5-[[(1S,4R,5S,6S)-4,5,6-trihydroxy-3-(hydroxymethyl)cyclohex-2-en-1-yl]amino]oxan-2-yl]oxy-3,4-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-6-(hydroxymethyl)oxane-2,3,4-triol",
+    "formula": "C25H43NO18",
+    "cas": "56180-94-0",
+    "cid": "41774",
+    "smiles": "C[C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@@H]2[C@H](O[C@@H]([C@@H]([C@H]2O)O)O[C@@H]3[C@H](OC([C@@H]([C@H]3O)O)O)CO)CO)O)O)N[C@H]4C=C([C@H]([C@@H]([C@H]4O)O)O)CO",
+    "inchi": "InChI=1S/C25H43NO18/c1-6-11(26-8-2-7(3-27)12(30)15(33)13(8)31)14(32)19(37)24(40-6)43-22-10(5-29)42-25(20(38)17(22)35)44-21-9(4-28)41-23(39)18(36)16(21)34/h2,6,8-39H,3-5H2,1H3/t6-,8+,9-,10-,11-,12-,13+,14+,15+,16-,17-,18-,19-,20-,21-,22-,23?,24-,25-/m1/s1"
+  },
+  {
+    "id": "320",
+    "name": "Perfluorotridecanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,13-pentacosafluorotridecanoic acid",
+    "formula": "C13HF25O2",
+    "cas": "72629-94-8",
+    "cid": "3018355",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C13HF25O2/c14-2(15,1(39)40)3(16,17)4(18,19)5(20,21)6(22,23)7(24,25)8(26,27)9(28,29)10(30,31)11(32,33)12(34,35)13(36,37)38/h(H,39,40)"
+  },
+  {
+    "id": "321",
+    "name": "Tralomethrin (peak3)",
+    "iupac": "[cyano-(3-phenoxyphenyl)methyl] 2,2-dimethyl-3-(1,2,2,2-tetrabromoethyl)cyclopropane-1-carboxylate",
+    "formula": "C22H19Br4NO3",
+    "cas": "66841-25-6",
+    "cid": "9809914",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C(C(Br)(Br)Br)Br)C",
+    "inchi": "InChI=1S/C22H19Br4NO3/c1-21(2)17(19(23)22(24,25)26)18(21)20(28)30-16(12-27)13-7-6-10-15(11-13)29-14-8-4-3-5-9-14/h3-11,16-19H,1-2H3"
+  },
+  {
+    "id": "322",
+    "name": "Icariin",
+    "iupac": "5-hydroxy-2-(4-methoxyphenyl)-8-(3-methylbut-2-enyl)-7-[(2S,3R,4S,5S,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-3-[(2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxychromen-4-one",
+    "formula": "C33H40O15",
+    "cas": "489-32-7",
+    "cid": "5318997",
+    "smiles": "C[C@H]1[C@@H]([C@H]([C@H]([C@@H](O1)OC2=C(OC3=C(C2=O)C(=CC(=C3CC=C(C)C)O[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)C5=CC=C(C=C5)OC)O)O)O",
+    "inchi": "InChI=1S/C33H40O15/c1-13(2)5-10-17-19(45-33-28(42)26(40)23(37)20(12-34)46-33)11-18(35)21-24(38)31(48-32-27(41)25(39)22(36)14(3)44-32)29(47-30(17)21)15-6-8-16(43-4)9-7-15/h5-9,11,14,20,22-23,25-28,32-37,39-42H,10,12H2,1-4H3/t14-,20+,22-,23+,25+,26-,27+,28+,32-,33+/m0/s1"
+  },
+  {
+    "id": "323",
+    "name": "Tris(2,3-dibromopropyl) phosphate",
+    "iupac": "tris(2,3-dibromopropyl) phosphate",
+    "formula": "C9H15Br6O4P",
+    "cas": "126-72-7",
+    "cid": "31356",
+    "smiles": "C(C(CBr)Br)OP(=O)(OCC(CBr)Br)OCC(CBr)Br",
+    "inchi": "InChI=1S/C9H15Br6O4P/c10-1-7(13)4-17-20(16,18-5-8(14)2-11)19-6-9(15)3-12/h7-9H,1-6H2"
+  },
+  {
+    "id": "324",
+    "name": "PFDoS",
+    "iupac": "1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-pentacosafluorododecane-1-sulfonic acid",
+    "formula": "C12HF25O3S",
+    "cas": "79780-39-5",
+    "cid": "3018866",
+    "smiles": "C(C(C(C(C(C(C(F)(F)S(=O)(=O)O)(F)F)(F)F)(F)F)(F)F)(F)F)(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F",
+    "inchi": "InChI=1S/C12HF25O3S/c13-1(14,3(17,18)5(21,22)7(25,26)9(29,30)11(33,34)35)2(15,16)4(19,20)6(23,24)8(27,28)10(31,32)12(36,37)41(38,39)40/h(H,38,39,40)"
+  },
+  {
+    "id": "325",
+    "name": "Perfluorotetradecanoic acid",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-heptacosafluorotetradecanoic acid",
+    "formula": "C14HF27O2",
+    "cas": "376-06-7",
+    "cid": "67822",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C14HF27O2/c15-2(16,1(42)43)3(17,18)4(19,20)5(21,22)6(23,24)7(25,26)8(27,28)9(29,30)10(31,32)11(33,34)12(35,36)13(37,38)14(39,40)41/h(H,42,43)"
+  },
+  {
+    "id": "326",
+    "name": "Ritonavir",
+    "iupac": "1,3-thiazol-5-ylmethyl N-[(2S,3S,5S)-3-hydroxy-5-[[(2S)-3-methyl-2-[[methyl-[(2-propan-2-yl-1,3-thiazol-4-yl)methyl]carbamoyl]amino]butanoyl]amino]-1,6-diphenylhexan-2-yl]carbamate",
+    "formula": "C37H48N6O5S2",
+    "cas": "155213-67-5",
+    "cid": "392622",
+    "smiles": "CC(C)C1=NC(=CS1)CN(C)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CC2=CC=CC=C2)C[C@@H]([C@H](CC3=CC=CC=C3)NC(=O)OCC4=CN=CS4)O",
+    "inchi": "InChI=1S/C37H48N6O5S2/c1-24(2)33(42-36(46)43(5)20-29-22-49-35(40-29)25(3)4)34(45)39-28(16-26-12-8-6-9-13-26)18-32(44)31(17-27-14-10-7-11-15-27)41-37(47)48-21-30-19-38-23-50-30/h6-15,19,22-25,28,31-33,44H,16-18,20-21H2,1-5H3,(H,39,45)(H,41,47)(H,42,46)/t28-,31-,32-,33-/m0/s1"
+  },
+  {
+    "id": "327",
+    "name": "Spinosyn A",
+    "iupac": "(1S,2R,5S,7R,9R,10S,14R,15S,19S)-15-[(2R,5S,6R)-5-(dimethylamino)-6-methyloxan-2-yl]oxy-19-ethyl-14-methyl-7-[(2R,3R,4R,5S,6S)-3,4,5-trimethoxy-6-methyloxan-2-yl]oxy-20-oxatetracyclo[10.10.0.02,10.05,9]docosa-3,11-diene-13,21-dione",
+    "formula": "C41H65NO10",
+    "cas": "131929-60-7",
+    "cid": "443059",
+    "smiles": "CC[C@H]1CCC[C@@H]([C@H](C(=O)C2=C[C@H]3[C@@H]4C[C@@H](C[C@H]4C=C[C@H]3[C@@H]2CC(=O)O1)O[C@H]5[C@@H]([C@@H]([C@H]([C@@H](O5)C)OC)OC)OC)C)O[C@H]6CC[C@@H]([C@H](O6)C)N(C)C",
+    "inchi": "InChI=1S/C41H65NO10/c1-10-26-12-11-13-34(52-36-17-16-33(42(5)6)23(3)48-36)22(2)37(44)32-20-30-28(31(32)21-35(43)50-26)15-14-25-18-27(19-29(25)30)51-41-40(47-9)39(46-8)38(45-7)24(4)49-41/h14-15,20,22-31,33-34,36,38-41H,10-13,16-19,21H2,1-9H3/t22-,23-,24+,25-,26+,27-,28-,29-,30-,31+,33+,34+,36+,38+,39-,40-,41+/m1/s1"
+  },
+  {
+    "id": "328",
+    "name": "Erythromycin",
+    "iupac": "(3R,4S,5S,6R,7R,9R,11R,12R,13S,14R)-6-[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-14-ethyl-7,12,13-trihydroxy-4-[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy-3,5,7,9,11,13-hexamethyl-oxacyclotetradecane-2,10-dione",
+    "formula": "C37H67NO13",
+    "cas": "114-07-8",
+    "cid": "12560",
+    "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+    "inchi": "InChI=1S/C37H67NO13/c1-14-25-37(10,45)30(41)20(4)27(39)18(2)16-35(8,44)32(51-34-28(40)24(38(11)12)15-19(3)47-34)21(5)29(22(6)33(43)49-25)50-26-17-36(9,46-13)31(42)23(7)48-26/h18-26,28-32,34,40-42,44-45H,14-17H2,1-13H3/t18-,19-,20+,21+,22-,23+,24+,25-,26+,28-,29+,30-,31+,32-,34+,35-,36-,37-/m1/s1"
+  },
+  {
+    "id": "329",
+    "name": "Clarithromycin",
+    "iupac": "(3R,4S,5S,6R,7R,9R,11R,12R,13S,14R)-6-[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-14-ethyl-12,13-dihydroxy-4-[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy-7-methoxy-3,5,7,9,11,13-hexamethyl-oxacyclotetradecane-2,10-dione",
+    "formula": "C38H69NO13",
+    "cas": "81103-11-9",
+    "cid": "84029",
+    "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)OC)C)C)O)(C)O",
+    "inchi": "InChI=1S/C38H69NO13/c1-15-26-38(10,45)31(42)21(4)28(40)19(2)17-37(9,47-14)33(52-35-29(41)25(39(11)12)16-20(3)48-35)22(5)30(23(6)34(44)50-26)51-27-18-36(8,46-13)32(43)24(7)49-27/h19-27,29-33,35,41-43,45H,15-18H2,1-14H3/t19-,20-,21+,22+,23-,24+,25+,26-,27+,29-,30+,31-,32+,33-,35+,36-,37-,38-/m1/s1"
+  },
+  {
+    "id": "330",
+    "name": "Azithromycin",
+    "iupac": "(2R,3S,4R,5R,8R,10R,11R,12S,13S,14R)-11-[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-2-ethyl-3,4,10-trihydroxy-13-[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy-3,5,6,8,10,12,14-heptamethyl-1-oxa-6-azacyclopentadecan-15-one",
+    "formula": "C38H72N2O12",
+    "cas": "83905-01-5",
+    "cid": "447043",
+    "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](N(C[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O",
+    "inchi": "InChI=1S/C38H72N2O12/c1-15-27-38(10,46)31(42)24(6)40(13)19-20(2)17-36(8,45)33(52-35-29(41)26(39(11)12)16-21(3)48-35)22(4)30(23(5)34(44)50-27)51-28-18-37(9,47-14)32(43)25(7)49-28/h20-33,35,41-43,45-46H,15-19H2,1-14H3/t20-,21-,22+,23-,24-,25+,26+,27-,28+,29-,30+,31-,32+,33-,35+,36-,37-,38-/m1/s1"
+  },
+  {
+    "id": "331",
+    "name": "Narasin",
+    "iupac": "(2R)-2-[(2R,3S,5S,6R)-6-[(2S,3S,4S,6R)-6-[(3S,5S,7R,9S,10S,12R,15R)-3-[(2R,5R,6S)-5-ethyl-5-hydroxy-6-methyloxan-2-yl]-15-hydroxy-3,10,12-trimethyl-4,6,8-trioxadispiro[4.1.57.35]pentadec-13-en-9-yl]-3-hydroxy-4-methyl-5-oxooctan-2-yl]-3,5-dimethyloxan-2-yl]butanoic acid",
+    "formula": "C43H72O11",
+    "cas": "55134-13-9",
+    "cid": "65452",
+    "smiles": "CC[C@H]([C@H]1[C@H](C[C@@H]([C@@H](O1)[C@@H](C)[C@@H]([C@H](C)C(=O)[C@H](CC)[C@@H]2[C@H](C[C@H]([C@]3(O2)C=C[C@H]([C@@]4(O3)CC[C@@](O4)(C)[C@H]5CC[C@@]([C@@H](O5)C)(CC)O)O)C)C)O)C)C)C(=O)O",
+    "inchi": "InChI=1S/C43H72O11/c1-12-30(35(46)27(8)34(45)28(9)36-23(4)21-24(5)37(51-36)31(13-2)39(47)48)38-25(6)22-26(7)42(52-38)18-15-32(44)43(54-42)20-19-40(11,53-43)33-16-17-41(49,14-3)29(10)50-33/h15,18,23-34,36-38,44-45,49H,12-14,16-17,19-22H2,1-11H3,(H,47,48)/t23-,24-,25-,26+,27-,28-,29-,30-,31+,32+,33+,34+,36+,37+,38-,40-,41+,42-,43-/m0/s1"
+  },
+  {
+    "id": "332",
+    "name": "PFHxDA",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-hentriacontafluorohexadecanoic acid",
+    "formula": "C16HF31O2",
+    "cas": "67905-19-5",
+    "cid": "106027",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C16HF31O2/c17-2(18,1(48)49)3(19,20)4(21,22)5(23,24)6(25,26)7(27,28)8(29,30)9(31,32)10(33,34)11(35,36)12(37,38)13(39,40)14(41,42)15(43,44)16(45,46)47/h(H,48,49)"
+  },
+  {
+    "id": "333",
+    "name": "Glycyrrhizic acid",
+    "iupac": "(2S,3S,4S,5R,6R)-6-[(2S,3R,4S,5S,6S)-2-[[(3S,4aR,6aR,6bS,8aS,11S,12aR,14aR,14bS)-11-carboxy-4,4,6a,6b,8a,11,14b-heptamethyl-14-oxo-2,3,4a,5,6,7,8,9,10,12,12a,14a-dodecahydro-1H-picen-3-yl]oxy]-6-carboxy-4,5-dihydroxyoxan-3-yl]oxy-3,4,5-trihydroxyoxane-2-carboxylic acid",
+    "formula": "C42H62O16",
+    "cas": "1405-86-3",
+    "cid": "14982",
+    "smiles": "C[C@]12CC[C@](C[C@H]1C3=CC(=O)[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O[C@@H]6[C@@H]([C@H]([C@@H]([C@H](O6)C(=O)O)O)O)O[C@H]7[C@@H]([C@H]([C@@H]([C@H](O7)C(=O)O)O)O)O)C)(C)C(=O)O",
+    "inchi": "InChI=1S/C42H62O16/c1-37(2)21-8-11-42(7)31(20(43)16-18-19-17-39(4,36(53)54)13-12-38(19,3)14-15-41(18,42)6)40(21,5)10-9-22(37)55-35-30(26(47)25(46)29(57-35)33(51)52)58-34-27(48)23(44)24(45)28(56-34)32(49)50/h16,19,21-31,34-35,44-48H,8-15,17H2,1-7H3,(H,49,50)(H,51,52)(H,53,54)/t19-,21-,22-,23-,24-,25-,26-,27+,28-,29-,30+,31+,34-,35-,38+,39-,40-,41+,42+/m0/s1"
+  },
+  {
+    "id": "334",
+    "name": "Roxithromycin",
+    "iupac": "(3R,4S,5S,6R,7R,9R,10Z,11S,12R,13S,14R)-6-[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-14-ethyl-7,12,13-trihydroxy-4-[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy-10-(2-methoxyethoxymethoxyimino)-3,5,7,9,11,13-hexamethyl-oxacyclotetradecan-2-one",
+    "formula": "C41H76N2O15",
+    "cas": "80214-83-1",
+    "cid": "5480431",
+    "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](/C(=N/OCOCCOC)/[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+    "inchi": "InChI=1S/C41H76N2O15/c1-15-29-41(10,49)34(45)24(4)31(42-53-21-52-17-16-50-13)22(2)19-39(8,48)36(58-38-32(44)28(43(11)12)18-23(3)54-38)25(5)33(26(6)37(47)56-29)57-30-20-40(9,51-14)35(46)27(7)55-30/h22-30,32-36,38,44-46,48-49H,15-21H2,1-14H3/b42-31-/t22-,23-,24+,25+,26-,27+,28+,29-,30+,32-,33+,34-,35+,36-,38+,39-,40-,41-/m1/s1"
+  },
+  {
+    "id": "335",
+    "name": "Spiramycin",
+    "iupac": "2-[(4R,5S,6S,7R,9R,10R,11E,13E,16R)-6-[5-(4,5-dihydroxy-4,6-dimethyloxan-2-yl)oxy-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-10-[5-(dimethylamino)-6-methyloxan-2-yl]oxy-4-hydroxy-5-methoxy-9,16-dimethyl-2-oxo-1-oxacyclohexadeca-11,13-dien-7-yl]acetaldehyde",
+    "formula": "C43H74N2O14",
+    "cas": "8025-81-8",
+    "cid": "6419898",
+    "smiles": "C[C@@H]1C/C=C/C=C/[C@@H]([C@@H](C[C@@H]([C@@H]([C@H]([C@@H](CC(=O)O1)O)OC)OC2C(C(C(C(O2)C)OC3CC(C(C(O3)C)O)(C)O)N(C)C)O)CC=O)C)OC4CCC(C(O4)C)N(C)C",
+    "inchi": "InChI=1S/C43H74N2O14/c1-24-21-29(19-20-46)39(59-42-37(49)36(45(9)10)38(27(4)56-42)58-35-23-43(6,51)41(50)28(5)55-35)40(52-11)31(47)22-33(48)53-25(2)15-13-12-14-16-32(24)57-34-18-17-30(44(7)8)26(3)54-34/h12-14,16,20,24-32,34-42,47,49-51H,15,17-19,21-23H2,1-11H3/b13-12+,16-14+/t24-,25-,26?,27?,28?,29+,30?,31-,32+,34?,35?,36?,37?,38?,39+,40+,41?,42?,43?/m1/s1"
+  },
+  {
+    "id": "336",
+    "name": "Tilmicosin",
+    "iupac": "(4R,5S,6S,7R,9R,11E,13E,15R,16R)-6-[(2R,3R,4S,5S,6R)-4-(dimethylamino)-3,5-dihydroxy-6-methyloxan-2-yl]oxy-7-[2-[(3R,5S)-3,5-dimethylpiperidin-1-yl]ethyl]-16-ethyl-4-hydroxy-15-[[(2R,3R,4R,5R,6R)-5-hydroxy-3,4-dimethoxy-6-methyloxan-2-yl]oxymethyl]-5,9,13-trimethyl-1-oxacyclohexadeca-11,13-diene-2,10-dione",
+    "formula": "C46H80N2O13",
+    "cas": "108050-54-0",
+    "cid": "5282521",
+    "smiles": "CC[C@@H]1[C@H](/C=C(/C=C/C(=O)[C@@H](C[C@@H]([C@@H]([C@H]([C@@H](CC(=O)O1)O)C)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)C)O)N(C)C)O)CCN3C[C@@H](C[C@@H](C3)C)C)C)\\C)CO[C@H]4[C@@H]([C@@H]([C@@H]([C@H](O4)C)O)OC)OC",
+    "inchi": "InChI=1S/C46H80N2O13/c1-13-36-33(24-57-46-44(56-12)43(55-11)40(53)31(8)59-46)19-25(2)14-15-34(49)28(5)20-32(16-17-48-22-26(3)18-27(4)23-48)42(29(6)35(50)21-37(51)60-36)61-45-41(54)38(47(9)10)39(52)30(7)58-45/h14-15,19,26-33,35-36,38-46,50,52-54H,13,16-18,20-24H2,1-12H3/b15-14+,25-19+/t26-,27+,28-,29+,30-,31-,32+,33-,35-,36-,38+,39-,40-,41-,42-,43-,44-,45+,46-/m1/s1"
+  },
+  {
+    "id": "337",
+    "name": "PFOcDA",
+    "iupac": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18-pentatriacontafluorooctadecanoic acid",
+    "formula": "C18HF35O2",
+    "cas": "16517-11-6",
+    "cid": "167547",
+    "smiles": "C(=O)(C(C(C(C(C(C(C(C(C(C(C(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+    "inchi": "InChI=1S/C18HF35O2/c19-2(20,1(54)55)3(21,22)4(23,24)5(25,26)6(27,28)7(29,30)8(31,32)9(33,34)10(35,36)11(37,38)12(39,40)13(41,42)14(43,44)15(45,46)16(47,48)17(49,50)18(51,52)53/h(H,54,55)"
+  },
+  {
+    "id": "338",
+    "name": "Tylosin",
+    "iupac": "2-[(4R,5S,6S,7R,9R,11E,13E,15R,16R)-6-[(2R,3R,4R,5S,6R)-5-[(2S,4R,5S,6S)-4,5-dihydroxy-4,6-dimethyloxan-2-yl]oxy-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-16-ethyl-4-hydroxy-15-[[(2R,3R,4R,5R,6R)-5-hydroxy-3,4-dimethoxy-6-methyloxan-2-yl]oxymethyl]-5,9,13-trimethyl-2,10-dioxo-1-oxacyclohexadeca-11,13-dien-7-yl]acetaldehyde",
+    "formula": "C46H77NO17",
+    "cas": "1401-69-0",
+    "cid": "5280440",
+    "smiles": "CC[C@@H]1[C@H](/C=C(/C=C/C(=O)[C@@H](C[C@@H]([C@@H]([C@H]([C@@H](CC(=O)O1)O)C)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)C)O[C@H]3C[C@@]([C@H]([C@@H](O3)C)O)(C)O)N(C)C)O)CC=O)C)\\C)CO[C@H]4[C@@H]([C@@H]([C@@H]([C@H](O4)C)O)OC)OC",
+    "inchi": "InChI=1S/C46H77NO17/c1-13-33-30(22-58-45-42(57-12)41(56-11)37(52)26(5)60-45)18-23(2)14-15-31(49)24(3)19-29(16-17-48)39(25(4)32(50)20-34(51)62-33)64-44-38(53)36(47(9)10)40(27(6)61-44)63-35-21-46(8,55)43(54)28(7)59-35/h14-15,17-18,24-30,32-33,35-45,50,52-55H,13,16,19-22H2,1-12H3/b15-14+,23-18+/t24-,25+,26-,27-,28+,29+,30-,32-,33-,35+,36-,37-,38-,39-,40-,41-,42-,43+,44+,45-,46-/m1/s1"
+  },
+  {
+    "id": "339",
+    "name": "Tris(1,1,3-tribromo-2,2-dimethylpropyl) phosphate",
+    "iupac": "tris(1,1,3-tribromo-2,2-dimethylpropyl) phosphate",
+    "formula": "C15H24Br9O4P",
+    "cas": "134376-16-2",
+    "cid": "19432134",
+    "smiles": "CC(C)(CBr)C(OP(=O)(OC(C(C)(C)CBr)(Br)Br)OC(C(C)(C)CBr)(Br)Br)(Br)Br",
+    "inchi": "InChI=1S/C15H24Br9O4P/c1-10(2,7-16)13(19,20)26-29(25,27-14(21,22)11(3,4)8-17)28-15(23,24)12(5,6)9-18/h7-9H2,1-6H3"
+  },
+  {
+    "id": "340",
+    "name": "Valinomycin",
+    "iupac": "6,18,30-trimethyl-3,9,12,15,21,24,27,33,36-nona(propan-2-yl)-1,7,13,19,25,31-hexaoxa-4,10,16,22,28,34-hexazacyclohexatriacontane-2,5,8,11,14,17,20,23,26,29,32,35-dodecone",
+    "formula": "C54H90N6O18",
+    "cas": "2001-95-8",
+    "cid": "5649",
+    "smiles": "CC1C(=O)NC(C(=O)OC(C(=O)NC(C(=O)OC(C(=O)NC(C(=O)OC(C(=O)NC(C(=O)OC(C(=O)NC(C(=O)OC(C(=O)NC(C(=O)O1)C(C)C)C(C)C)C(C)C)C)C(C)C)C(C)C)C(C)C)C)C(C)C)C(C)C)C(C)C",
+    "inchi": "InChI=1S/C54H90N6O18/c1-22(2)34-49(67)73-31(19)43(61)55-38(26(9)10)53(71)77-41(29(15)16)47(65)59-36(24(5)6)51(69)75-33(21)45(63)57-39(27(11)12)54(72)78-42(30(17)18)48(66)60-35(23(3)4)50(68)74-32(20)44(62)56-37(25(7)8)52(70)76-40(28(13)14)46(64)58-34/h22-42H,1-21H3,(H,55,61)(H,56,62)(H,57,63)(H,58,64)(H,59,65)(H,60,66)"
+  },
+  {
+    "id": "341",
+    "name": "Vitamin B12",
+    "iupac": "cobalt(3+);[5-(5,6-dimethylbenzimidazol-1-yl)-4-hydroxy-2-(hydroxymethyl)oxolan-3-yl] 1-[3-[2,13,18-tris(2-amino-2-oxoethyl)-7,12,17-tris(3-amino-3-oxopropyl)-3,5,8,8,13,15,18,19-octamethyl-2,7,12,17-tetrahydro-1H-corrin-21-id-3-yl]propanoylamino]propan-2-yl phosphate;cyanide",
+    "formula": "C63H88CoN14O14P",
+    "cas": "68-19-9",
+    "cid": "184933",
+    "smiles": "CC1=CC2=C(C=C1C)N(C=N2)C3C(C(C(O3)CO)OP(=O)([O-])OC(C)CNC(=O)CCC4(C(C5C6(C(C(C(=N6)C(=C7C(C(C(=N7)C=C8C(C(C(=N8)C(=C4[N-]5)C)CCC(=O)N)(C)C)CCC(=O)N)(C)CC(=O)N)C)CCC(=O)N)(C)CC(=O)N)C)CC(=O)N)C)O.[C-]#N.[Co+3]",
+    "inchi": "InChI=1S/C62H90N13O14P.CN.Co/c1-29-20-39-40(21-30(29)2)75(28-70-39)57-52(84)53(41(27-76)87-57)89-90(85,86)88-31(3)26-69-49(83)18-19-59(8)37(22-46(66)80)56-62(11)61(10,25-48(68)82)36(14-17-45(65)79)51(74-62)33(5)55-60(9,24-47(67)81)34(12-15-43(63)77)38(71-55)23-42-58(6,7)35(13-16-44(64)78)50(72-42)32(4)54(59)73-56;1-2;/h20-21,23,28,31,34-37,41,52-53,56-57,76,84H,12-19,22,24-27H2,1-11H3,(H15,63,64,65,66,67,68,69,71,72,73,74,77,78,79,80,81,82,83,85,86);;/q;-1;+3/p-2"
+  },
+  {
+    "id": "342",
+    "name": "Vancomycin",
+    "iupac": "(1S,2R,18R,19R,22S,25R,28R,40S)-48-[(2S,3R,4S,5S,6R)-3-[(2S,4S,5S,6S)-4-amino-5-hydroxy-4,6-dimethyloxan-2-yl]oxy-4,5-dihydroxy-6-(hydroxymethyl)oxan-2-yl]oxy-22-(2-amino-2-oxoethyl)-5,15-dichloro-2,18,32,35,37-pentahydroxy-19-[[(2R)-4-methyl-2-(methylamino)pentanoyl]amino]-20,23,26,42,44-pentaoxo-7,13-dioxa-21,24,27,41,43-pentazaoctacyclo[26.14.2.23,6.214,17.18,12.129,33.010,25.034,39]pentaconta-3,5,8(48),9,11,14,16,29(45),30,32,34(39),35,37,46,49-pentadecaene-40-carboxylic acid",
+    "formula": "C66H75Cl2N9O24",
+    "cas": "1404-90-6",
+    "cid": "14969",
+    "smiles": "C[C@H]1[C@H]([C@@](C[C@@H](O1)O[C@@H]2[C@H]([C@@H]([C@H](O[C@H]2OC3=C4C=C5C=C3OC6=C(C=C(C=C6)[C@H]([C@H](C(=O)N[C@H](C(=O)N[C@H]5C(=O)N[C@@H]7C8=CC(=C(C=C8)O)C9=C(C=C(C=C9O)O)[C@H](NC(=O)[C@H]([C@@H](C1=CC(=C(O4)C=C1)Cl)O)NC7=O)C(=O)O)CC(=O)N)NC(=O)[C@@H](CC(C)C)NC)O)Cl)CO)O)O)(C)N)O",
+    "inchi": "InChI=1S/C66H75Cl2N9O24/c1-23(2)12-34(71-5)58(88)76-49-51(83)26-7-10-38(32(67)14-26)97-40-16-28-17-41(55(40)101-65-56(54(86)53(85)42(22-78)99-65)100-44-21-66(4,70)57(87)24(3)96-44)98-39-11-8-27(15-33(39)68)52(84)50-63(93)75-48(64(94)95)31-18-29(79)19-37(81)45(31)30-13-25(6-9-36(30)80)46(60(90)77-50)74-61(91)47(28)73-59(89)35(20-43(69)82)72-62(49)92/h6-11,13-19,23-24,34-35,42,44,46-54,56-57,65,71,78-81,83-87H,12,20-22,70H2,1-5H3,(H2,69,82)(H,72,92)(H,73,89)(H,74,91)(H,75,93)(H,76,88)(H,77,90)(H,94,95)/t24-,34+,35-,42+,44-,46+,47+,48-,49+,50-,51+,52+,53+,54-,56+,57+,65-,66-/m0/s1"
+  },
+  {
+    "id": "343",
+    "name": "Iodixanol",
+    "iupac": "5-[acetyl-[3-[N-acetyl-3,5-bis(2,3-dihydroxypropylcarbamoyl)-2,4,6-triiodoanilino]-2-hydroxypropyl]amino]-1-N,3-N-bis(2,3-dihydroxypropyl)-2,4,6-triiodobenzene-1,3-dicarboxamide",
+    "formula": "C35H44I6N6O15",
+    "cas": "92339-11-2",
+    "cid": "3724",
+    "smiles": "CC(=O)N(CC(CN(C1=C(C(=C(C(=C1I)C(=O)NCC(CO)O)I)C(=O)NCC(CO)O)I)C(=O)C)O)C2=C(C(=C(C(=C2I)C(=O)NCC(CO)O)I)C(=O)NCC(CO)O)I",
+    "inchi": "InChI=1S/C35H44I6N6O15/c1-13(52)46(30-26(38)20(32(59)42-3-15(54)9-48)24(36)21(27(30)39)33(60)43-4-16(55)10-49)7-19(58)8-47(14(2)53)31-28(40)22(34(61)44-5-17(56)11-50)25(37)23(29(31)41)35(62)45-6-18(57)12-51/h15-19,48-51,54-58H,3-12H2,1-2H3,(H,42,59)(H,43,60)(H,44,61)(H,45,62)"
+  },
+  {
+    "id": "24",
+    "name": "Bisphenol F",
+    "iupac": "4-[(4-hydroxyphenyl)methyl]phenol",
+    "formula": "C13H12O2",
+    "cas": "620-92-8",
+    "cid": "12111",
+    "smiles": "C1=CC(=CC=C1CC2=CC=C(C=C2)O)O",
+    "inchi": "InChI=1S/C13H12O2/c14-12-5-1-10(2-6-12)9-11-3-7-13(15)8-4-11/h1-8,14-15H,9H2"
+  },
+  {
+    "id": "27",
+    "name": "4-Octylphenol",
+    "iupac": "4-octylphenol",
+    "formula": "C14H22O",
+    "cas": "1806-26-4",
+    "cid": "15730",
+    "smiles": "CCCCCCCCC1=CC=C(C=C1)O",
+    "inchi": "InChI=1S/C14H22O/c1-2-3-4-5-6-7-8-13-9-11-14(15)12-10-13/h9-12,15H,2-8H2,1H3"
+  },
+  {
+    "id": "38",
+    "name": "4-nonylphenol",
+    "iupac": "4-nonylphenol",
+    "formula": "C15H24O",
+    "cas": "104-40-5",
+    "cid": "1752",
+    "smiles": "CCCCCCCCCC1=CC=C(C=C1)O",
+    "inchi": "InChI=1S/C15H24O/c1-2-3-4-5-6-7-8-9-14-10-12-15(16)13-11-14/h10-13,16H,2-9H2,1H3"
+  },
+  {
+    "id": "45",
+    "name": "Bisphenol A",
+    "iupac": "4-[2-(4-hydroxyphenyl)propan-2-yl]phenol",
+    "formula": "C15H16O2",
+    "cas": "80-05-7",
+    "cid": "6623",
+    "smiles": "CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O",
+    "inchi": "InChI=1S/C15H16O2/c1-15(2,11-3-7-13(16)8-4-11)12-5-9-14(17)10-6-12/h3-10,16-17H,1-2H3"
+  },
+  {
+    "id": "56",
+    "name": "Bisphenol B",
+    "iupac": "4-[2-(4-hydroxyphenyl)butan-2-yl]phenol",
+    "formula": "C16H18O2",
+    "cas": "77-40-7",
+    "cid": "66166",
+    "smiles": "CCC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O",
+    "inchi": "InChI=1S/C16H18O2/c1-3-16(2,12-4-8-14(17)9-5-12)13-6-10-15(18)11-7-13/h4-11,17-18H,3H2,1-2H3"
+  },
+  {
+    "id": "87",
+    "name": "Diethylstilbestrol",
+    "iupac": "4-[(E)-4-(4-hydroxyphenyl)hex-3-en-3-yl]phenol",
+    "formula": "C18H20O2",
+    "cas": "56-53-1",
+    "cid": "448537",
+    "smiles": "CC/C(=C(/CC)\\C1=CC=C(C=C1)O)/C2=CC=C(C=C2)O",
+    "inchi": "InChI=1S/C18H20O2/c1-3-17(13-5-9-15(19)10-6-13)18(4-2)14-7-11-16(20)12-8-14/h5-12,19-20H,3-4H2,1-2H3/b18-17+"
+  },
+  {
+    "id": "91",
+    "name": "Hexestrol",
+    "iupac": "4-[(3S,4R)-4-(4-hydroxyphenyl)hexan-3-yl]phenol",
+    "formula": "C18H22O2",
+    "cas": "84-16-2",
+    "cid": "192197",
+    "smiles": "CC[C@H](C1=CC=C(C=C1)O)[C@@H](CC)C2=CC=C(C=C2)O",
+    "inchi": "InChI=1S/C18H22O2/c1-3-17(13-5-9-15(19)10-6-13)18(4-2)14-7-11-16(20)12-8-14/h5-12,17-20H,3-4H2,1-2H3/t17-,18+"
+  },
+  {
+    "id": "114",
+    "name": "Estriol",
+    "iupac": "(8R,9S,13S,14S,16R,17R)-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,16,17-triol",
+    "formula": "C18H24O3",
+    "cas": "50-27-1",
+    "cid": "5756",
+    "smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1C[C@H]([C@@H]2O)O)CCC4=C3C=CC(=C4)O",
+    "inchi": "InChI=1S/C18H24O3/c1-18-7-6-13-12-5-3-11(19)8-10(12)2-4-14(13)15(18)9-16(20)17(18)21/h3,5,8,13-17,19-21H,2,4,6-7,9H2,1H3/t13-,14-,15+,16-,17+,18+/m1/s1"
+  }
+]

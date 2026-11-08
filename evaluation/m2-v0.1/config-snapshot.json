@@ -1,0 +1,457 @@
+{
+  "created_by": "M1 bootstrap",
+  "created_at": "2026-11-07T00:00:00+08:00",
+  "description": "M1/M2 configuration. M2 rules are versioned data; no instruments connected.",
+  "dictionaries": {
+    "thresholds": {
+      "mw_tolerance_da": {
+        "value": 0.1,
+        "status": "proposed",
+        "source": "M1 input-consistency policy, absolute tolerance"
+      },
+      "double_charge_mw": {
+        "value": 800,
+        "status": "to_tune",
+        "source": "SOP 2.3"
+      },
+      "strongest_base_pka": {
+        "value": 6,
+        "status": "to_tune",
+        "source": "SOP 3.1"
+      },
+      "strongest_acid_pka": {
+        "value": 5,
+        "status": "to_tune",
+        "source": "SOP 3.1"
+      },
+      "logd_range": {
+        "value": [
+          0,
+          5
+        ],
+        "status": "to_tune",
+        "source": "SOP 3.2"
+      },
+      "tpsa": {
+        "value": 140,
+        "status": "to_tune",
+        "source": "SOP 3.2"
+      },
+      "aromatic_rings": {
+        "value": 3,
+        "status": "to_tune",
+        "source": "SOP 3.2"
+      },
+      "screen_attempts": {
+        "value": 3,
+        "status": "original",
+        "source": "SOP 4.5"
+      },
+      "opt_rounds": {
+        "value": 2,
+        "status": "to_tune",
+        "source": "SOP 7"
+      }
+    },
+    "columns": [
+      {
+        "column_id": "C01",
+        "name": "Kinetex EVO C18",
+        "allowed_lines": [
+          "M01",
+          "M02"
+        ],
+        "ph_range": [
+          1,
+          12
+        ],
+        "status": "original",
+        "analytical_dimensions": {
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        }
+      },
+      {
+        "column_id": "C02",
+        "name": "Luna Omega Polar C18",
+        "allowed_lines": [
+          "M01"
+        ],
+        "ph_range": [
+          1.5,
+          8.5
+        ],
+        "status": "original",
+        "analytical_dimensions": {
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 3.0
+        }
+      },
+      {
+        "column_id": "C03",
+        "name": "Kinetex Phenyl-Hexyl",
+        "allowed_lines": [
+          "M01"
+        ],
+        "ph_range": [
+          1.5,
+          8.5
+        ],
+        "status": "to_confirm",
+        "analytical_dimensions": {
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        }
+      },
+      {
+        "column_id": "C04",
+        "name": "Kinetex C8",
+        "allowed_lines": [
+          "M01"
+        ],
+        "ph_range": [
+          1.5,
+          8.5
+        ],
+        "status": "original",
+        "analytical_dimensions": {
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 2.6
+        }
+      },
+      {
+        "column_id": "C05",
+        "name": "Gemini NX-C18",
+        "allowed_lines": [
+          "M01",
+          "M02"
+        ],
+        "ph_range": [
+          1,
+          12
+        ],
+        "status": "proposed",
+        "analytical_dimensions": {
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 3.0
+        }
+      },
+      {
+        "column_id": "C06",
+        "name": "Gemini C6-Phenyl",
+        "allowed_lines": [
+          "M01",
+          "M02"
+        ],
+        "ph_range": [
+          1,
+          12
+        ],
+        "status": "proposed",
+        "analytical_dimensions": {
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 3.0
+        }
+      }
+    ],
+    "mobile_phases": [
+      {
+        "id": "M01",
+        "name": "Acidic",
+        "a": "Water + 0.1% TFA",
+        "b": "Acetonitrile + 0.1% TFA",
+        "ph": 2.0,
+        "status": "original"
+      },
+      {
+        "id": "M02",
+        "name": "Basic",
+        "a": "Water + 0.1% ammonia",
+        "b": "Acetonitrile; ammonia addition unconfirmed",
+        "ph": 10.5,
+        "status": "to_confirm"
+      }
+    ],
+    "methods": {
+      "screening": {
+        "status": "to_tune",
+        "source": "SOP Appendix C",
+        "kind": "screening",
+        "instrument": "A",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 5
+          },
+          {
+            "t_min": 2,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5
+          },
+          {
+            "t_min": 3,
+            "B_pct": 5
+          }
+        ],
+        "injection": {
+          "conc_mg_mL": 1,
+          "volume_uL": 5
+        },
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        },
+        "execution_enabled": false
+      }
+    },
+    "rules": {
+      "identity": {
+        "comparison": "neutralized, desalted canonical isomeric SMILES; no tautomer collapsing",
+        "status": "proposed"
+      },
+      "m2": {
+        "version": "1.0",
+        "status": "to_tune",
+        "source": "SOP 3.1, 3.2; candidate alternates from 4.3",
+        "line_rules": [
+          {
+            "id": "L3",
+            "when": {
+              "has_acid": true,
+              "has_base": true
+            },
+            "class": "amphoteric",
+            "line": "M01",
+            "status": "to_tune"
+          },
+          {
+            "id": "L1",
+            "when": {
+              "has_acid": false,
+              "has_base": true
+            },
+            "class": "basic",
+            "line": "M02",
+            "status": "to_tune"
+          },
+          {
+            "id": "L2",
+            "when": {
+              "has_acid": true,
+              "has_base": false
+            },
+            "class": "acidic",
+            "line": "M01",
+            "status": "to_tune"
+          },
+          {
+            "id": "L4",
+            "when": {
+              "has_acid": false,
+              "has_base": false
+            },
+            "class": "neutral",
+            "line": "M01",
+            "status": "to_tune"
+          }
+        ],
+        "stability_rule": {
+          "id": "L5",
+          "exclude": {
+            "acid": "M01",
+            "base": "M02"
+          },
+          "fallback_order": [
+            "M01",
+            "M02"
+          ],
+          "status": "original"
+        },
+        "risk_rules": [
+          {
+            "id": "C-a",
+            "any": [
+              {
+                "field": "selected_logd",
+                "op": "lt",
+                "threshold": "logd_range",
+                "index": 0
+              },
+              {
+                "field": "tpsa",
+                "op": "gt",
+                "threshold": "tpsa"
+              }
+            ],
+            "label": "early",
+            "status": "to_tune"
+          },
+          {
+            "id": "C-c",
+            "any": [
+              {
+                "field": "selected_logd",
+                "op": "gt",
+                "threshold": "logd_range",
+                "index": 1
+              }
+            ],
+            "label": "late",
+            "status": "to_tune"
+          },
+          {
+            "id": "C-b",
+            "default": true,
+            "label": "moderate",
+            "status": "to_tune"
+          }
+        ],
+        "overlap_policy": {
+          "value": "first_matching_rule",
+          "status": "proposed",
+          "reason": "C-a precedes C-c when high TPSA and high logD overlap."
+        },
+        "first_column": "C01",
+        "start_with_candidate": false,
+        "candidate_rules": [
+          {
+            "id": "CA-ACID",
+            "line": "M01",
+            "risk": "C-a",
+            "columns": [
+              "C02"
+            ],
+            "status": "original"
+          },
+          {
+            "id": "CA-BASE",
+            "line": "M02",
+            "risk": "C-a",
+            "columns": [
+              "C05"
+            ],
+            "status": "proposed"
+          },
+          {
+            "id": "CC-ACID-AROMATIC",
+            "line": "M01",
+            "risk": "C-c",
+            "min_aromatic_threshold": "aromatic_rings",
+            "columns": [
+              "C03",
+              "C04"
+            ],
+            "status": "to_tune"
+          },
+          {
+            "id": "CC-ACID",
+            "line": "M01",
+            "risk": "C-c",
+            "columns": [
+              "C04",
+              "C03"
+            ],
+            "status": "to_tune"
+          },
+          {
+            "id": "CC-BASE",
+            "line": "M02",
+            "risk": "C-c",
+            "columns": [
+              "C06"
+            ],
+            "status": "proposed"
+          }
+        ],
+        "moderate_policy": {
+          "value": "defer_to_failure_type",
+          "status": "original",
+          "reason": "C-b has no unconditional fallback order; M3 must use the observed failure type."
+        }
+      }
+    },
+    "error_codes": {
+      "E01": {
+        "meaning": "Structure unresolved, inconsistent or unconfirmed",
+        "status": "original"
+      },
+      "E02": {
+        "meaning": "Property calculation incomplete; review or import values",
+        "status": "original"
+      },
+      "M2_NO_ALLOWED_LINE": {
+        "meaning": "Both mobile-phase lines excluded by stability; manual review",
+        "status": "proposed"
+      },
+      "M2_CONFIG_INVALID": {
+        "meaning": "M2 rule/column/mobile-phase configuration invalid or incompatible",
+        "status": "proposed"
+      },
+      "M2_LEGACY_CONFIG": {
+        "meaning": "Sample-bound configuration has no M2 rules; create a new sample with current config",
+        "status": "proposed"
+      }
+    },
+    "instruments": [
+      {
+        "id": "A",
+        "type": "Analytical LC-UV/MS",
+        "connection_mode": "unconfigured",
+        "status": "to_confirm"
+      },
+      {
+        "id": "B",
+        "type": "Preparative LC-MS",
+        "connection_mode": "unconfigured",
+        "status": "to_confirm"
+      },
+      {
+        "id": "C",
+        "type": "Multi-column analytical LC",
+        "connection_mode": "unconfigured",
+        "status": "to_confirm"
+      }
+    ],
+    "property_engine": {
+      "pka": "MolGpKa",
+      "logp": "RDKit Crippen",
+      "logd": "Henderson\u2013Hasselbalch, monoprotic only",
+      "status": "proposed",
+      "sanity_checks": [
+        {
+          "smarts": "[N;X3;!$(N-[C,S,P]=[O,S,N]);!$(N-a)]",
+          "type": "base",
+          "min_pka": 6,
+          "max_pka": 14,
+          "status": "proposed",
+          "reason": "Saturated, unconjugated amine prediction is outside the review window. This conservative heuristic flags a possible model error; it does not replace the prediction."
+        }
+      ]
+    }
+  },
+  "config_version_id": "CFG-4029fff3c55a"
+}

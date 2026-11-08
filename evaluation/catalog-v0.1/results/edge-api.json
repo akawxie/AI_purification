@@ -1,0 +1,615 @@
+[
+  {
+    "case": "SMRT-03",
+    "source_row": 1,
+    "sample_id": "S-7bf36e27eba6",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "E02_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "CCSC(=N)N",
+      "formula": "C3H8N2S",
+      "molecular_weight": 104.178,
+      "mono_mass": 104.040819,
+      "logp": 0.633,
+      "tpsa": 49.87,
+      "aromatic_rings": 0,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 105.048096,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 127.030037,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 122.074642,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 103.033543,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": [
+        {
+          "type": "acid",
+          "value": 12.1872,
+          "atom_index": 4,
+          "model_atom_index": 11,
+          "label": "N atom 4 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "base",
+          "value": 9.0139,
+          "atom_index": 4,
+          "model_atom_index": 4,
+          "label": "N atom 4 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "base",
+          "value": 5.7263,
+          "atom_index": 5,
+          "model_atom_index": 5,
+          "label": "N atom 5 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        }
+      ],
+      "strongest_base_pka": 9.0139,
+      "strongest_acid_pka": 12.1872,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "MolGpKa predictions need experimental validation for your chemical series; no per-molecule accuracy bound is available.",
+        "logD is withheld for zero or multiple detected sites: absence of a match does not prove neutrality, and microscopic pKa values cannot be substituted for sequential macroscopic constants."
+      ],
+      "pka_engine": {
+        "name": "MolGpKa",
+        "version": "4dc835219baad18c2e705274ac54d49597703966",
+        "weight_sha256": {
+          "acid": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+          "base": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d"
+        },
+        "runtime": "native PyTorch GCN compatibility 1.0",
+        "torch_version": "2.15.0"
+      },
+      "id": "PROP-a2e49246d758",
+      "compound_id": "CMP-e9b77536b0af",
+      "created_at": "2026-11-07T10:17:26.244973+00:00",
+      "calculated_at": "2026-11-07T10:17:26.244977+00:00"
+    },
+    "persisted_e02": true,
+    "pass": true,
+    "accept_status": 409
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": 2,
+    "sample_id": "S-eae365f74a86",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "ESTIMATED_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "COC(=O)N1CCN(C(=O)Cc2ccc(Cl)c(Cl)c2)[C@H](CN2CCCC2)C1",
+      "formula": "C19H25Cl2N3O3",
+      "molecular_weight": 414.333,
+      "mono_mass": 413.127297,
+      "logp": 2.9109,
+      "tpsa": 53.09,
+      "aromatic_rings": 1,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 414.134573,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 436.116515,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 431.16112,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 412.120021,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": [
+        {
+          "type": "base",
+          "value": 8.6481,
+          "atom_index": 21,
+          "model_atom_index": 21,
+          "label": "N atom 21 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        }
+      ],
+      "strongest_base_pka": 8.6481,
+      "strongest_acid_pka": null,
+      "logd_ph2_0": -3.7372,
+      "logd_ph10_5": 2.9048,
+      "status": "estimated_review_required",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "MolGpKa predictions need experimental validation for your chemical series; no per-molecule accuracy bound is available.",
+        "Estimated logD assumes one independent ionizable site and negligible partitioning of charged species; it is not a measured value."
+      ],
+      "pka_engine": {
+        "name": "MolGpKa",
+        "version": "4dc835219baad18c2e705274ac54d49597703966",
+        "weight_sha256": {
+          "acid": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+          "base": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d"
+        },
+        "runtime": "native PyTorch GCN compatibility 1.0",
+        "torch_version": "2.15.0"
+      },
+      "logd_method": "RDKit Crippen logP + monoprotic Henderson\u2013Hasselbalch estimate",
+      "id": "PROP-76c3ffd8d2f8",
+      "compound_id": "CMP-74f88faf9a52",
+      "created_at": "2026-11-07T10:17:26.261899+00:00",
+      "calculated_at": "2026-11-07T10:17:26.261902+00:00"
+    },
+    "persisted_e02": false,
+    "pass": true
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": 27,
+    "sample_id": "S-e328f0583ef8",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "E02_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "O[Si@](CCCN1CCCCC1)(c1ccc(F)cc1)C1CCCCC1",
+      "formula": "C20H32FNOSi",
+      "molecular_weight": 349.566,
+      "mono_mass": 349.223719,
+      "logp": 4.1808,
+      "tpsa": 23.47,
+      "aromatic_rings": 1,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 350.230996,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 372.212937,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 367.257542,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 348.216443,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": null,
+      "strongest_base_pka": null,
+      "strongest_acid_pka": null,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "E02: Local pKa prediction unavailable or outside supported chemistry. Import reviewed values with their source."
+      ],
+      "id": "PROP-7abb6c1083ef",
+      "compound_id": "CMP-d55b98ebdecf",
+      "created_at": "2026-11-07T10:17:26.272089+00:00",
+      "calculated_at": "2026-11-07T10:17:26.272091+00:00"
+    },
+    "persisted_e02": true,
+    "pass": true,
+    "accept_status": 409
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": 44,
+    "sample_id": "S-dc32e142131f",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "E02_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "C[C@@]12C(=O)OC(=O)[C@]1(C)[C@H]1CC[C@@H]2O1",
+      "formula": "C10H12O4",
+      "molecular_weight": 196.202,
+      "mono_mass": 196.073559,
+      "logp": 0.6436,
+      "tpsa": 52.6,
+      "aromatic_rings": 0,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 197.080835,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 219.062777,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 214.107382,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 195.066282,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": [],
+      "strongest_base_pka": null,
+      "strongest_acid_pka": null,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "MolGpKa predictions need experimental validation for your chemical series; no per-molecule accuracy bound is available.",
+        "logD is withheld for zero or multiple detected sites: absence of a match does not prove neutrality, and microscopic pKa values cannot be substituted for sequential macroscopic constants."
+      ],
+      "pka_engine": {
+        "name": "MolGpKa",
+        "version": "4dc835219baad18c2e705274ac54d49597703966",
+        "weight_sha256": {
+          "acid": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+          "base": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d"
+        },
+        "runtime": "native PyTorch GCN compatibility 1.0",
+        "torch_version": "2.15.0"
+      },
+      "id": "PROP-8fec2a475be4",
+      "compound_id": "CMP-55dfc90eedfd",
+      "created_at": "2026-11-07T10:17:26.285164+00:00",
+      "calculated_at": "2026-11-07T10:17:26.285166+00:00"
+    },
+    "persisted_e02": true,
+    "pass": true,
+    "accept_status": 409
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": 45,
+    "sample_id": "S-cb25a872e844",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "E02_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "NNC(=O)c1ccc(O)cc1",
+      "formula": "C7H8N2O2",
+      "molecular_weight": 152.153,
+      "mono_mass": 152.058577,
+      "logp": -0.0043,
+      "tpsa": 75.35,
+      "aromatic_rings": 1,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 153.065854,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 175.047795,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 170.0924,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 151.051301,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": [
+        {
+          "type": "acid",
+          "value": 11.5893,
+          "atom_index": 1,
+          "model_atom_index": 13,
+          "label": "N atom 1 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "acid",
+          "value": 8.3542,
+          "atom_index": 8,
+          "model_atom_index": 16,
+          "label": "O atom 8 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "base",
+          "value": 4.5365,
+          "atom_index": 0,
+          "model_atom_index": 0,
+          "label": "N atom 0 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "base",
+          "value": 4.7054,
+          "atom_index": 1,
+          "model_atom_index": 1,
+          "label": "N atom 1 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        }
+      ],
+      "strongest_base_pka": 4.7054,
+      "strongest_acid_pka": 8.3542,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "MolGpKa predictions need experimental validation for your chemical series; no per-molecule accuracy bound is available.",
+        "E02: pKa sanity check failed. The model prediction is retained for traceability, but logD and M2 handoff are blocked. Import independently reviewed values."
+      ],
+      "pka_engine": {
+        "name": "MolGpKa",
+        "version": "4dc835219baad18c2e705274ac54d49597703966",
+        "weight_sha256": {
+          "acid": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+          "base": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d"
+        },
+        "runtime": "native PyTorch GCN compatibility 1.0",
+        "torch_version": "2.15.0"
+      },
+      "validation_flags": [
+        {
+          "site": {
+            "type": "base",
+            "value": 4.5365,
+            "atom_index": 0,
+            "model_atom_index": 0,
+            "label": "N atom 0 (0-based parent index)",
+            "method": "MolGpKa microscopic prediction"
+          },
+          "reason": "Saturated, unconjugated amine prediction is outside the review window. This conservative heuristic flags a possible model error; it does not replace the prediction.",
+          "status": "proposed"
+        }
+      ],
+      "id": "PROP-ed621a40c137",
+      "compound_id": "CMP-621fd935827d",
+      "created_at": "2026-11-07T10:17:26.301184+00:00",
+      "calculated_at": "2026-11-07T10:17:26.301187+00:00"
+    },
+    "persisted_e02": true,
+    "pass": true,
+    "accept_status": 409
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": 313,
+    "sample_id": "S-3473374f6189",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "fail",
+        "message": "Could not parse a valid single-compound SMILES."
+      }
+    ],
+    "expected": "E01_BLOCKED",
+    "simulated_review_only": true,
+    "confirm_status": 409,
+    "pass": true
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": "synthetic-permanent-charge",
+    "sample_id": "S-609286ef2ac7",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "E02_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "C[N+](C)(C)C",
+      "formula": "C4H12N+",
+      "molecular_weight": 74.147,
+      "mono_mass": 74.096426,
+      "logp": 0.3224,
+      "tpsa": 0.0,
+      "aromatic_rings": 0,
+      "target_ions": [],
+      "pka_sites": null,
+      "strongest_base_pka": null,
+      "strongest_acid_pka": null,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "Permanent charge remains: standard neutral-parent adducts are withheld for manual review.",
+        "E02: Local pKa prediction unavailable or outside supported chemistry. Import reviewed values with their source."
+      ],
+      "id": "PROP-60119c8bcec5",
+      "compound_id": "CMP-94a8add39c20",
+      "created_at": "2026-11-07T10:17:26.315599+00:00",
+      "calculated_at": "2026-11-07T10:17:26.315601+00:00"
+    },
+    "persisted_e02": true,
+    "pass": true,
+    "accept_status": 409
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": "synthetic-metal",
+    "sample_id": "S-301b3bc0d6ad",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "expected": "E02_REVIEW_REQUIRED",
+    "simulated_review_only": true,
+    "confirm_status": 200,
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "[CH3][Mg][Br]",
+      "formula": "CH3BrMg",
+      "molecular_weight": 119.244,
+      "mono_mass": 117.926854,
+      "logp": 1.0486,
+      "tpsa": 0.0,
+      "aromatic_rings": 0,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 118.93413,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 140.916072,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 135.960677,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 116.919577,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": null,
+      "strongest_base_pka": null,
+      "strongest_acid_pka": null,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "E02: Local pKa prediction unavailable or outside supported chemistry. Import reviewed values with their source."
+      ],
+      "id": "PROP-09c791e8b688",
+      "compound_id": "CMP-cfa6ee1e0651",
+      "created_at": "2026-11-07T10:17:26.324436+00:00",
+      "calculated_at": "2026-11-07T10:17:26.324437+00:00"
+    },
+    "persisted_e02": true,
+    "pass": true,
+    "accept_status": 409
+  },
+  {
+    "case": "SMRT-03",
+    "source_row": "synthetic-large",
+    "sample_id": "S-7ebb536acb84",
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "fail",
+        "message": "M1 currently supports small molecules with at most 500 heavy atoms."
+      }
+    ],
+    "expected": "E01_BLOCKED",
+    "simulated_review_only": true,
+    "confirm_status": 409,
+    "pass": true
+  }
+]

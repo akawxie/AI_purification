@@ -1,0 +1,208 @@
+[
+  {
+    "case": "CHI-01",
+    "source_id": "CHEMBL5195422",
+    "input": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c(OCc3cccc(OC)c3)c2)cc1",
+    "human_confirmed": false,
+    "sample_id": "S-bac2ff06dc83",
+    "state": "REGISTERED",
+    "consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "parent_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c(OCc3cccc(OC)c3)c2)cc1",
+    "canonical_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c(OCc3cccc(OC)c3)c2)cc1",
+    "warnings": [],
+    "source": "syn_chemist / RDKit",
+    "reference_parent_key": "WBAMXRKWJLJJLR-UHFFFAOYSA-N",
+    "reference_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c(OCc3cccc(OC)c3)c2)cc1",
+    "reference_inchi_key": null,
+    "resolved_parent_key": "WBAMXRKWJLJJLR-UHFFFAOYSA-N",
+    "identity_match": true,
+    "connectivity_match": true,
+    "full_source_inchi_match": null,
+    "outcome": "IDENTITY_MATCH_AWAITING_REVIEW",
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c(OCc3cccc(OC)c3)c2)cc1",
+      "formula": "C32H32N2O12S2",
+      "molecular_weight": 700.744,
+      "mono_mass": 700.139666,
+      "logp": 3.8512,
+      "tpsa": 186.28,
+      "aromatic_rings": 4,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 701.146943,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 723.128884,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 718.173489,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 699.13239,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": [
+        {
+          "type": "acid",
+          "value": 2.874,
+          "atom_index": 13,
+          "model_atom_index": 55,
+          "label": "O atom 13 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "acid",
+          "value": 2.8598,
+          "atom_index": 22,
+          "model_atom_index": 60,
+          "label": "O atom 22 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        }
+      ],
+      "strongest_base_pka": null,
+      "strongest_acid_pka": 2.8598,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "MolGpKa predictions need experimental validation for your chemical series; no per-molecule accuracy bound is available.",
+        "logD is withheld for zero or multiple detected sites: absence of a match does not prove neutrality, and microscopic pKa values cannot be substituted for sequential macroscopic constants."
+      ],
+      "pka_engine": {
+        "name": "MolGpKa",
+        "version": "4dc835219baad18c2e705274ac54d49597703966",
+        "weight_sha256": {
+          "acid": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+          "base": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d"
+        },
+        "runtime": "native PyTorch GCN compatibility 1.0",
+        "torch_version": "2.15.0"
+      }
+    },
+    "elapsed_seconds": 0.015361958008725196
+  },
+  {
+    "case": "CHI-01",
+    "source_id": "CHEMBL3237245",
+    "input": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c3ccccc23)cc1",
+    "human_confirmed": false,
+    "sample_id": "S-24f15784a589",
+    "state": "REGISTERED",
+    "consistent": true,
+    "checks": [
+      {
+        "field": "smiles",
+        "status": "pass",
+        "message": "SMILES resolved and chemically validated."
+      }
+    ],
+    "parent_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c3ccccc23)cc1",
+    "canonical_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c3ccccc23)cc1",
+    "warnings": [],
+    "source": "syn_chemist / RDKit",
+    "reference_parent_key": "KWSIQJUNYMMCTB-UHFFFAOYSA-N",
+    "reference_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c3ccccc23)cc1",
+    "reference_inchi_key": null,
+    "resolved_parent_key": "KWSIQJUNYMMCTB-UHFFFAOYSA-N",
+    "identity_match": true,
+    "connectivity_match": true,
+    "full_source_inchi_match": null,
+    "outcome": "IDENTITY_MATCH_AWAITING_REVIEW",
+    "properties": {
+      "engine": {
+        "name": "RDKit",
+        "version": "2026.09.1"
+      },
+      "parent_smiles": "COc1ccc(S(=O)(=O)N(CC(=O)O)c2ccc(N(CC(=O)O)S(=O)(=O)c3ccc(OC)cc3)c3ccccc23)cc1",
+      "formula": "C28H26N2O10S2",
+      "molecular_weight": 614.654,
+      "mono_mass": 614.102887,
+      "logp": 3.4168,
+      "tpsa": 167.82,
+      "aromatic_rings": 4,
+      "target_ions": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 615.110163,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 637.092105,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 632.13671,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 613.095611,
+          "polarity": "neg"
+        }
+      ],
+      "pka_sites": [
+        {
+          "type": "acid",
+          "value": 2.9594,
+          "atom_index": 13,
+          "model_atom_index": 49,
+          "label": "O atom 13 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        },
+        {
+          "type": "acid",
+          "value": 2.9594,
+          "atom_index": 22,
+          "model_atom_index": 54,
+          "label": "O atom 22 (0-based parent index)",
+          "method": "MolGpKa microscopic prediction"
+        }
+      ],
+      "strongest_base_pka": null,
+      "strongest_acid_pka": 2.9594,
+      "logd_ph2_0": null,
+      "logd_ph10_5": null,
+      "status": "partial",
+      "ready_for_m2": false,
+      "warnings": [
+        "Target ions are theoretical candidates, not confirmed MS signals.",
+        "MolGpKa predictions need experimental validation for your chemical series; no per-molecule accuracy bound is available.",
+        "logD is withheld for zero or multiple detected sites: absence of a match does not prove neutrality, and microscopic pKa values cannot be substituted for sequential macroscopic constants."
+      ],
+      "pka_engine": {
+        "name": "MolGpKa",
+        "version": "4dc835219baad18c2e705274ac54d49597703966",
+        "weight_sha256": {
+          "acid": "e0cb05874937f17a4df6943f37beff1c76d14d760787c57d553ac56390147b39",
+          "base": "212021f43168208bd67a5c15750f9a176cf4d5906d73a85718f4b15ff8d4b95d"
+        },
+        "runtime": "native PyTorch GCN compatibility 1.0",
+        "torch_version": "2.15.0"
+      }
+    },
+    "elapsed_seconds": 0.014596791006624699
+  }
+]

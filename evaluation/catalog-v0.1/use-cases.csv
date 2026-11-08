@@ -1,0 +1,11 @@
+case_id,records_or_checks,observed_result,verdict
+MC-01,343,335 resolved; 310/343 full reference InChIKey matches (90.38%); 318 parent-SMILES-reference key matches,BELOW PROVISIONAL 95% IDENTITY TARGET
+MC-02,343,324 resolved; 323/343 full reference InChIKey matches (94.17%); 318 parent-SMILES-reference key matches,BELOW PROVISIONAL 95% IDENTITY TARGET
+MC-03,103,102 connectivity matches; 102 stereo-preserving parses; 10 source SMILES/InChI disagreements; 1 E01,PARTIAL; SOURCE QC REQUIRED
+KW-01,301,274 resolved; 204 match author SMILES parent; no human confirmations,IDENTITY REVIEW REQUIRED
+CHI-01,16,16 resolved; property statuses: {'partial': 16},COMPLETE PROPERTY/HANDOFF TARGET NOT MET
+VL-01,97,91 resolved; 6 E01; no independent structure reference,RESOLUTION TESTED; CORRECTNESS NOT EVALUATED
+SM-02,66,65 resolved; 57 mono + 9 diprotic; 41 provisional site comparisons,PROVISIONAL; SECOND REVIEW/M2 DECISION NOT EVALUATED
+SMRT-01,80038,80038 registered; 81 E01; 73127 E02; 6830 estimated; no uncaught errors,ROBUSTNESS PASS AT SERVICE LEVEL; SINGLE-DB/END-TO-END SCALE NOT EVALUATED
+SMRT-03,9,6 observed category representatives + 3 synthetic unsupported chemistry probes; all API blocking checks passed,9/9 PASS
+SUP-01…12,12,"Input choice, mass basis, image transcription consistency, invalid CAS, confirmation gates",12/12 PASS

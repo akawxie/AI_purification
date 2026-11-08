@@ -1,0 +1,155 @@
+[
+  {
+    "id": "58",
+    "name": "4-Hydroxyphenylacetic acid",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      4.91,
+      8.99
+    ],
+    "aqueous_pka": [
+      4.5,
+      10.19
+    ],
+    "source_charge": -2,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "59",
+    "name": "2-Amino-4-nitrophenol",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      3.07,
+      8.44
+    ],
+    "aqueous_pka": [
+      2.62,
+      6.82
+    ],
+    "source_charge": -1,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "60",
+    "name": "4-Amino-2-nitrophenol",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      2.82,
+      9.29
+    ],
+    "aqueous_pka": [
+      3.6,
+      7.59
+    ],
+    "source_charge": -1,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "61",
+    "name": "Morphine",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      7.53,
+      10.3
+    ],
+    "aqueous_pka": [
+      8.18,
+      9.26
+    ],
+    "source_charge": -1,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "62",
+    "name": "Piroxicam",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      1.57,
+      5.4
+    ],
+    "aqueous_pka": [
+      2.33,
+      5.07
+    ],
+    "source_charge": -1,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "63",
+    "name": "Chloropheniramine",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      2.61,
+      7.79
+    ],
+    "aqueous_pka": [
+      3.64,
+      9.27
+    ],
+    "source_charge": 0,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "64",
+    "name": "Nicotine",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      2.87,
+      7.58
+    ],
+    "aqueous_pka": [
+      3.13,
+      8.24
+    ],
+    "source_charge": 0,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "65",
+    "name": "p-Phenylenediamine",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      3.69,
+      6.91
+    ],
+    "aqueous_pka": [
+      2.89,
+      6.16
+    ],
+    "source_charge": 0,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  },
+  {
+    "id": "66",
+    "name": "Ranitidine",
+    "page": 35,
+    "table": 4,
+    "mixed_pka": [
+      2.9,
+      7.52
+    ],
+    "aqueous_pka": [
+      2.18,
+      8.38
+    ],
+    "source_charge": 0,
+    "independent_second_person_review": false,
+    "comparison_status": "NOT EVALUATED: sequential macro pKa cannot map directly to microscopic model sites"
+  }
+]
