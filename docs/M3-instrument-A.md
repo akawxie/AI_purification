@@ -44,7 +44,7 @@ Direct gateway calls are for integration testing and do not mutate a sample work
 
 Restart mock from saved M2 condition is available only when idle. It preserves M1/M2 and the original configuration/timing, archives the old session, resets counters and M4 readiness, and permits another scenario without a new sample. Earlier measurements remain in the audit/export.
 
-Before chemistry evaluation, orchestration compares returned run ID, full request and reported executed method with the persisted submission. A discrepancy escalates as `M3_METHOD_MISMATCH` and blocks M4. This verifies the mock contract; a future real adapter must return actual executed-method evidence and implement instrument-side acknowledgement/interlocks. A requested method is not proof that real hardware executed it.
+Before chemistry evaluation, orchestration compares returned run ID, full request and reported executed method with the persisted submission. A completed response must include explicit `result.executed_method`; missing evidence is rejected rather than inferred from the request. A discrepancy escalates as `M3_METHOD_MISMATCH` and blocks M4. The result view labels rejected responses as execution unverified and withholds their peak table. Exports preserve the original response alongside the submitted run ID. This verifies the mock contract; a future real adapter must return actual executed-method evidence and implement instrument-side acknowledgement/interlocks. A requested method is not proof that real hardware executed it.
 
 UI assets are versioned and served with Cache-Control: no-store so older HTML/JavaScript do not conceal the updated workflow after reload.
 

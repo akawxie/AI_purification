@@ -417,6 +417,7 @@ async function openM3(){
 function m3PeakTable(s){
   const run=s.last_run;
   if(!run)return '<p class="field-help">Instrument results will appear automatically after submission.</p>';
+  if(s.last_decision?.rule==='M3_METHOD_MISMATCH')return '<section><h3>Instrument response rejected</h3><p class="warning">The returned identity or executed method could not be verified. Measurements are excluded from this trial; the original response is retained in the evidence export.</p></section>';
   const result=run.result;
   if(!result)return `<section><h3>Instrument A result</h3><p>${esc(run.status)} · ${esc(run.error?.message||'No peak table was produced.')}</p></section>`;
   const target=result.target_peak;
@@ -447,6 +448,7 @@ function m3StageSummary(s){
     const req=s.pending_request;
     return `<h3>2 · Instrument A is running</h3>${methodSummary(req?.method||s.method,'Method sent to Instrument A')}<p>Run ${esc(s.active_run||'being submitted')} · ${esc(req?.run_kind||s.context.run_kind)} · ${num(req?.injection_uL||s.context.injection_uL)} µL</p><p role="status">Waiting for the instrument. Results will be retrieved and evaluated automatically. No further click is needed.</p>`;
   }
+  if(s.last_decision?.rule==='M3_METHOD_MISMATCH')return `<h3>3 · Instrument response requires review</h3>${methodSummary(s.pending_request?.method,'Submitted method · execution unverified')}<p>Submitted run ${esc(s.active_run)} · returned run ${esc(s.last_run?.run_id)}</p>${m3PeakTable(s)}<p class="warning">${esc(s.last_decision.reason)}</p>`;
   return `<h3>3 · Completed run and decision</h3>${methodSummary(s.last_run?.request.method,'Method used for this result')}<p>${esc(s.last_run?.request.run_kind)} · injection ${num(s.last_run?.request.injection_uL)} µL</p>${m3PeakTable(s)}${s.last_decision?`<p class="${['ready_m4','verify'].includes(s.last_decision.action)?'success-banner':'warning'}">${esc(s.last_decision.rule)}: ${esc(s.last_decision.reason)}</p>`:''}${m3NextMethod(s)}`;
 }
 

@@ -106,7 +106,7 @@ class M3Service:
         config=self.store.config(s['config_id']);ctx=session['context']
         pending=session['pending_request']
         if (run['run_id']!=session['active_run'] or run.get('request')!=pending
-            or (run.get('result') or {}).get('executed_method',pending['method'])!=pending['method']):
+            or (run['status']=='completed' and (run.get('result') or {}).get('executed_method')!=pending['method'])):
             verdict={'action':'escalate','rule':'M3_METHOD_MISMATCH','error_code':'M3_METHOD_MISMATCH',
                      'reason':'Returned run or method does not match the submitted recommendation. Review instrument data before proceeding; no M4 handoff is permitted.'}
         else:
@@ -136,7 +136,7 @@ class M3Service:
             self.store.guard(db,sid,s['revision'],s['state'])
             db.execute('UPDATE samples SET state=?,data=? WHERE id=?',(newstate,json.dumps(registration),sid))
             self.persist(db,sid,session)
-            self.store.decision(db,sid,s['config_id'],action.upper(),verdict['reason'],{'verdict':verdict,'run':run,'context':ctx},error=verdict.get('error_code'),module='M3',rule_ids=[verdict['rule']],input_refs={'run_id':run['run_id'],'property_set_id':session['property_set_id']},engine_version=DEFAULTS['version'])
+            self.store.decision(db,sid,s['config_id'],action.upper(),verdict['reason'],{'verdict':verdict,'run':run,'context':ctx,'submitted_run_id':session['active_run']},error=verdict.get('error_code'),module='M3',rule_ids=[verdict['rule']],input_refs={'run_id':session['active_run'],'property_set_id':session['property_set_id']},engine_version=DEFAULTS['version'])
         return self.response(sid)
     def router(self):
         router=APIRouter()

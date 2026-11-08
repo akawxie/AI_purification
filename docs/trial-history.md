@@ -14,3 +14,7 @@ The renderer only displays escaped content and expandable method details. It doe
 M3's `m3TrialRows(record, session, dictionary)` projects existing session run IDs and stored audit snapshots. Recommendations remain linked to the persisted submission, even if a mismatched response is returned. Archived sessions are visibly separate. The active recommendation appears without measurements until submitted; it becomes a run row, rather than creating a duplicate. Never use a previous successful row to satisfy the current module's readiness gate. Unexecuted M4 handoff predictions are not M3 instrument trials.
 
 Required verification for every adopting module: multiple conditions with distinct results, same-column/different-gradient trials, pending and failed/cancelled runs, unrun recommendation, restart/resume preservation, mismatched response, and unchanged readiness after viewing history.
+
+Evaluation records now include `output.submitted_run_id`, and their input run reference points to the submitted trial. The response retains its original returned ID in `output.run`. The adapter supports older records by correlating with the preceding submission; it never replaces the submitted identity with a rejected response ID. Rejected response payloads are not parsed into peak summaries. Failed and cancelled runs have explicit result labels.
+
+Run regression checks with `node --test frontend/tests/*.test.cjs`; these also verify that projecting history leaves saved inputs unchanged.

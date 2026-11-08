@@ -219,7 +219,7 @@ def test_recommended_sent_and_returned_method_match_each_run(tmp_path, scenario)
         assert recommended['gradient']!=v['m3']['screen_method']['gradient']
 
 
-@pytest.mark.parametrize('mismatch', ['method', 'executed_method', 'run_id', 'sample_id', 'injection'])
+@pytest.mark.parametrize('mismatch', ['method', 'executed_method', 'run_id', 'sample_id', 'injection', 'missing_executed_method', 'missing_result', 'missing_request'])
 def test_mismatched_instrument_response_blocks_m4(tmp_path,monkeypatch,mismatch):
     client,url,v,app=app_case(tmp_path)
     client.post(url+'/submit',json=submit_payload(v))
@@ -230,7 +230,10 @@ def test_mismatched_instrument_response_blocks_m4(tmp_path,monkeypatch,mismatch)
         elif mismatch=='executed_method':result['result']['executed_method']['flow_mL_min']=1.0
         elif mismatch=='run_id':result['run_id']='WRONG'
         elif mismatch=='sample_id':result['request']['sample_id']='OTHER'
-        else:result['request']['injection_uL']=10
+        elif mismatch=='injection':result['request']['injection_uL']=10
+        elif mismatch=='missing_executed_method':result['result'].pop('executed_method')
+        elif mismatch=='missing_result':result['result']=None
+        else:result.pop('request')
         return result
     monkeypatch.setattr(gateway,'get',wrong_result)
     v=client.post(url+'/poll').json()
@@ -238,11 +241,18 @@ def test_mismatched_instrument_response_blocks_m4(tmp_path,monkeypatch,mismatch)
     assert v['m3']['last_decision']['error_code']=='M3_METHOD_MISMATCH'
     assert v['sample']['state']=='ESCALATED'
     assert 'focused' not in v['m3']
+    audit=v['sample']['decisions'][-1]
+    assert audit['output']['submitted_run_id']==v['m3']['active_run']
+    assert audit['input_refs']['run_id']==v['m3']['active_run']
+    assert audit['output']['run']==v['m3']['last_run']
+    assert client.post(url+'/poll').json()==v
+    exported=client.get(url.replace('/m3','/export')).json()
+    assert exported['m3']['last_run']==v['m3']['last_run']
 
 
 def test_ui_resources_do_not_cache_obsolete_workflow(tmp_path):
     client=TestClient(create_app(Store(tmp_path/'cache.sqlite')))
-    for path in ['/', '/app.js?v=m3-flow-20261108-1', '/styles.css']:
+    for path in ['/', '/app.js?v=m3-flow-20261108-1', '/styles.css', '/trial-history.js']:
         response=client.get(path)
         assert response.status_code==200
         assert response.headers['cache-control']=='no-store'

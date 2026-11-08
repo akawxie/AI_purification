@@ -2,6 +2,7 @@
 
 M3 screening and focused-gradient decisions are now available with a persistent **mock Instrument A** gateway for 50 mm analytical HPLC columns. Start from a saved M2 condition, open Analytical screening, confirm mock preparation/loading and select a synthetic result scenario. Results are retrieved and evaluated automatically. Each view shows one method: recommended, submitted, or completed. A failed result leads to a separate next-run preparation view; earlier results keep their original method/run ID. Restart mock allows another scenario without repeating M1. The bottom-of-page trial history retains earlier recommendations, instrument measurements and outcomes, including archived mock sessions. M2’s lower-right Continue to M3 button opens screening after saving the first condition. No real instrument is contacted.
 
+- [M3 evidence-integrity regression checks](docs/m3-evidence-verification.md)
 - [Shared trial history for condition-testing modules](docs/trial-history.md)
 - [M3 workflow rebuild: tests and browser evidence](evaluation/m3-v0.1/workflow-rebuild/report.md)
 - [M3 architecture and API contract](docs/M3-instrument-A.md)
@@ -169,6 +170,8 @@ The numeric values above are **illustrative only**. Do not use this example as e
 ```bash
 .venv/bin/python -m pytest -q
 node --check frontend/app.js
+node --check frontend/trial-history.js
+node --test frontend/tests/*.test.cjs
 ```
 
 Tests cover each standalone identity input with controlled provider fixtures, multi-source agreement/conflict, molecular-weight bases, salt removal, stereochemistry/isotopes, invalid and ambiguous structures, stale revisions, server confirmation gates, immutable audit records, restart persistence, property-import provenance, ion masses, MolGpKa/upstream numerical parity, unsupported logD cases and known amine sanity failures. Network-provider fixtures test behavior without claiming that an external service is available. Browser checks exercise registration → resolution → confirmation → property review and mismatch recovery.
