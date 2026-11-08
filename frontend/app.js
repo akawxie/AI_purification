@@ -1,6 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const form = $('#registration-form');
+let m3View='result', m3PollTimer=null, m3PollEpoch=0, m3PollFailures=0, m3ActionBusy=false;
 let sample = null, imageId = '', dirty = false, busy = false, step = 0, m2Preview = null, activeConfigId = null;
 const field = name => form.elements.namedItem(name);
 const num = (value, digits = 2) => value == null ? '—' : Number(value).toFixed(digits);
@@ -54,6 +55,7 @@ async function perform(label, callback) {
 }
 
 function reset() {
+  stopM3Polling();m3PollFailures=0;
   sample = null; imageId = ''; dirty = false; step = 0; m2Preview = null;
   form.reset();
   for (const item of form.elements) item.disabled = false;
@@ -257,7 +259,7 @@ function refresh() {
 }
 
 function canEnterM2(){ return Boolean(sample?.properties?.ready_for_m2 && ['reviewed','estimated_reviewed'].includes(sample.properties.status)); }
-function go(n) { if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
+function go(n) { if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>Number(b.dataset.step)===3?openM2():go(Number(b.dataset.step))));
 $('#back-button').addEventListener('click',()=>step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
 $('#save-button').addEventListener('click',()=>{
@@ -407,20 +409,20 @@ let m3State=null, methodDictionary=null;
 const m3Scenarios={pass:'Pass · normal target peak',early:'Early elution · RT 0.50 min',late:'Late elution · RT 2.20 min',tailing:'Tailing · USP 2.50',fronting:'Fronting · USP 0.30',weak_uv:'Weak UV · height 300 mAU',saturated:'Saturated · height 2500 mAU',no_peak:'No target detected',void_peak:'EIC near dead time, no UV target',ms_only:'MS target only, no UV peak',poor_resolution:'Poor resolution · Rs 0.90',no_rs:'Rs unavailable, no neighboring UV peak',ambiguous:'Ambiguous EIC/UV assignment',instrument_failure:'Instrument failure · I-001',cancelled:'Cancelled run'};
 
 async function openM3(){
-  try{const v=await api(`/samples/${sample.id}/m3`);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;renderM3();$('#m3-message').textContent='';go(4);}
+  try{const v=await api(`/samples/${sample.id}/m3`);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;m3View=m3State?.last_run?'result':'setup';renderM3();$('#m3-message').textContent='';go(4);scheduleM3Polling();}
   catch(e){notice(e.message,true);}
 }
 
 
 function m3PeakTable(s){
   const run=s.last_run;
-  if(!run)return '<p class="field-help">The simulated peak table will appear here after you submit a result choice and check instrument status.</p>';
+  if(!run)return '<p class="field-help">Instrument results will appear automatically after submission.</p>';
   const result=run.result;
-  if(!result)return `<section><h3>Instrument A result</h3>${methodSummary(run.request.method, 'Submitted condition')}<p>${esc(run.status)} · ${esc(run.error?.message||'No peak table was produced.')}</p></section>`;
+  if(!result)return `<section><h3>Instrument A result</h3><p>${esc(run.status)} · ${esc(run.error?.message||'No peak table was produced.')}</p></section>`;
   const target=result.target_peak;
   const verification=run.request.run_kind==='focused_verify';
-  const limits=verification?`Verification: nearest-impurity Rs ≥ ${s.rules.rs}.`:`Screening: RT ${s.rules.rt.join('–')} min; USP tailing ${s.rules.tailing.join('–')}; height > ${s.rules.height[0]} and ≤ ${s.rules.height[1]} mAU. Rs measures separation from neighboring impurity peaks: Rs < 1.5 requires focused-gradient verification before M4; Rs ≥ 1.5 permits skipping that verification. If Rs is unavailable, the SOP uses the nearby-UV-peak check.`;
-  return `<section class="m3-results"><h3>Simulated Instrument A peak table</h3><p class="field-help">Completed run ${esc(run.run_id)} · measured condition ${esc(run.request.method.column_id)} / ${esc(run.request.method.mobile_phase_id)} · ${esc(run.request.run_kind)}. ${['running','dispatching'].includes(s.status)?'A newer run is pending; these are the previous completed measurements.':''}</p>${methodSummary(run.request.method, 'Tested condition')}<p>${esc(limits)}</p>
+  const limits=verification?`Verification: nearest-impurity Rs ≥ ${s.rules.rs}.`:`Screening: RT ${s.rules.rt.join('–')} min; USP tailing ${s.rules.tailing.join('–')}; height > ${s.rules.height[0]} and ≤ ${s.rules.height[1]} mAU. Rs measures separation from neighboring impurity peaks: Rs < ${s.rules.rs} requires focused-gradient verification before M4; Rs ≥ ${s.rules.rs} permits skipping that verification. If Rs is unavailable, the SOP uses the nearby-UV-peak check.`;
+  return `<section class="m3-results"><h3>Simulated Instrument A peak table</h3><p class="field-help">Completed run ${esc(run.run_id)} · measured condition ${esc(run.request.method.column_id)} / ${esc(run.request.method.mobile_phase_id)} · ${esc(run.request.run_kind)}. ${['running','dispatching'].includes(s.status)?'A newer run is pending; these are the previous completed measurements.':''}</p><p>${esc(limits)}</p>
     ${result.peak_tables.map(t=>`<h4>${esc(t.channel)}</h4><div class="peak-table-scroll"><table class="property-table"><thead><tr><th>Peak</th><th>RT (min)</th><th>Area (%)</th><th>Height (mAU)</th><th>USP tailing</th><th>Rs prev / next</th><th>Target</th></tr></thead><tbody>${t.peaks.map(p=>`<tr><td>${esc(p.peak_no)}</td><td>${num(p.rt_min)}</td><td>${num(p.area_pct)}</td><td>${num(p.height_mAU)}</td><td>${num(p.tailing)} (${esc(p.tailing_type)})</td><td>${num(p.rs_prev)} / ${num(p.rs_next)}</td><td>${target?.channel===t.channel && target.peak_no===p.peak_no?'MS-confirmed target':'—'}</td></tr>`).join('')||'<tr><td colspan="7">No UV peaks reported.</td></tr>'}</tbody></table></div>`).join('')}
     <p class="field-help">MS EIC: ${result.eic.map(e=>`${esc(e.adduct)} ${num(e.mz,4)} m/z — ${e.found?`found at ${num(e.rt_min)} min`:'not found'}`).join('; ')}. All measurements shown here are synthetic.</p>
     ${s.last_decision && !['ready_m4','verify','halve'].includes(s.last_decision.action)?'<p class="warning">This result does not qualify for M4. Follow the next action below; a passing screening result is required before calculating a focused gradient.</p>':''}</section>`;
@@ -428,16 +430,24 @@ function m3PeakTable(s){
 
 
 function m3NextMethod(s){
-  if(!s.last_run || !['awaiting_load','running','dispatching'].includes(s.status))return '';
+  if(!s.last_run || s.status!=='awaiting_load')return '';
   const old=s.last_run.request, next=s.method;
-  const hardwareChanged=JSON.stringify([old.method.column_id,old.method.column,old.method.mobile_phase_id,old.method.flow_mL_min,old.method.column_temp_C])!==JSON.stringify([next.column_id,next.column,next.mobile_phase_id,next.flow_mL_min,next.column_temp_C]);
-  const changes=[];
-  if(old.method.column_id!==next.column_id)changes.push(`Column: ${old.method.column_id} → ${next.column_id}`);
-  if(old.method.mobile_phase_id!==next.mobile_phase_id)changes.push(`Mobile phase: ${old.method.mobile_phase_id} → ${next.mobile_phase_id}`);
-  if(old.injection_uL!==s.context.injection_uL)changes.push(`Injection: ${num(old.injection_uL)} → ${num(s.context.injection_uL)} µL`);
-  if(JSON.stringify(old.method.gradient)!==JSON.stringify(next.gradient))changes.push('Gradient changed; see the gradient or technical method details below.');
-  if(old.run_kind!==s.context.run_kind)changes.push(`Run type: ${old.run_kind} → ${s.context.run_kind}`);
-  return `<section class="next-method"><h3>${s.status==='awaiting_load'?'Next recommended run':'Current run · results pending'}</h3><p>Condition ${s.context.tried.length}/3 · ${esc(s.context.run_kind)} · ${num(s.context.injection_uL)} µL</p>${hardwareChanged?methodSummary(next,'Next column and mobile phase'):'<p>Same column and mobile phase as the tested condition above.</p>'}${changes.length?`<ul>${changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</section>`;
+  return `<section class="next-method"><h3>Next action</h3><p>${esc(old.method.column_id)} / ${esc(old.method.mobile_phase_id)} → <strong>${esc(next.column_id)} · ${esc(next.column.name)} / ${esc(next.mobile_phase_id)}</strong> · ${esc(s.context.run_kind)} · ${num(s.context.injection_uL)} µL</p><button id="m3-next" class="primary">Review & run this recommendation →</button><p class="field-help">This recommendation has not been run yet. The measurements above belong only to the completed run.</p></section>`;
+}
+function m3Stage(s){
+  if(!s)return 'initialize';
+  if(['running','dispatching'].includes(s.status))return 'waiting';
+  if(s.status==='awaiting_load' && (!s.last_run || m3View==='setup'))return 'setup';
+  return 'result';
+}
+function m3StageSummary(s){
+  const stage=m3Stage(s);
+  if(stage==='setup')return `<h3>1 · Review the method to send</h3>${methodSummary(s.method,'Recommended method')}<p>${esc(s.context.run_kind)} · condition ${s.context.tried.length}/3 · injection ${num(s.context.injection_uL)} µL</p>${s.last_run?'<button id="m3-previous-result" class="quiet">← Review previous result and decision</button>':''}`;
+  if(stage==='waiting'){
+    const req=s.pending_request;
+    return `<h3>2 · Instrument A is running</h3>${methodSummary(req?.method||s.method,'Method sent to Instrument A')}<p>Run ${esc(s.active_run||'being submitted')} · ${esc(req?.run_kind||s.context.run_kind)} · ${num(req?.injection_uL||s.context.injection_uL)} µL</p><p role="status">Waiting for the instrument. Results will be retrieved and evaluated automatically. No further click is needed.</p>`;
+  }
+  return `<h3>3 · Completed run and decision</h3>${methodSummary(s.last_run?.request.method,'Method used for this result')}<p>${esc(s.last_run?.request.run_kind)} · injection ${num(s.last_run?.request.injection_uL)} µL</p>${m3PeakTable(s)}${s.last_decision?`<p class="${['ready_m4','verify'].includes(s.last_decision.action)?'success-banner':'warning'}">${esc(s.last_decision.rule)}: ${esc(s.last_decision.reason)}</p>`:''}${m3NextMethod(s)}`;
 }
 
 function renderM3(){
@@ -452,36 +462,58 @@ function renderM3(){
     <label>UV–MS delay (min)<input id="a-delay" type="number" value="0.02" min="0" step="0.01"></label>
     <p class="field-help">UV–MS delay: relative transit time between the UV and MS signals. Used to pair EIC and UV peaks when software has not assigned the target. It does not change the RT/height/tailing thresholds.</p></details>
     <button id="m3-start" class="primary">Initialize mock screening</button>`:`
-    <p class="pill purple">${esc(s.status)} · ${esc(sample.state)}</p>
-    <p>${s.last_run?`Last evaluated run: ${esc(s.last_run.request.method.column_id)} / ${esc(s.last_run.request.method.mobile_phase_id)} · ${esc(s.last_run.request.run_kind)} · ${num(s.last_run.request.injection_uL)} µL`:`Condition ${s.context.tried.length}/3: ${esc(s.context.condition.column_id)} / ${esc(s.context.condition.line)} · ${esc(s.context.run_kind)} · ${num(s.context.injection_uL)} µL`}</p>
-    ${!s.last_run?methodSummary(s.method, 'Condition to run'):''}
-    ${m3PeakTable(s)}
-    ${s.last_decision?`<p class="${['ready_m4','verify'].includes(s.last_decision.action)?'success-banner':'warning'}">${esc(s.last_decision.rule)}: ${esc(s.last_decision.reason)}</p>`:''}
-    ${m3NextMethod(s)}
+    <p class="pill purple">${esc({awaiting_load:'Ready for next run',running:'Instrument running',dispatching:'Submitting method',ready_m4:'Passed · ready for handoff',escalated:'Manual review required'}[s.status]||s.status)}</p>
+    ${m3StageSummary(s)}
     ${s.status==='ready_m4'?'<p>Analytical method ready for M4. No preparative instrument submission occurs in this version.</p>':''}
-    ${['ready_m4','awaiting_load','running'].includes(s.status) && ['ready_m4','verify','halve'].includes(s.last_decision?.action) && (s.focused||s.context.focused)?(()=>{const f=s.focused||s.context.focused;return `<section><h3>Focused gradient</h3><p>${num(f.start_B_pct)}–${num(f.end_B_pct)}% B over ${num(f.duration_min)} min · estimated elution ${num(f.elution_B_pct)}% B</p><table class="property-table"><thead><tr><th>Time (min)</th><th>B (%)</th></tr></thead><tbody>${f.gradient.map(g=>`<tr><td>${num(g.t_min)}</td><td>${num(g.B_pct)}</td></tr>`).join('')}</tbody></table><p class="field-help">Includes a 95% B wash for three dead volumes. Derived from the supplied mock timing values.</p></section>`;})():''}
-    ${s.status==='awaiting_load'?`<label>Vial position<input id="a-position" value="P1-A1"></label><label>Actual concentration (mg/mL)<input id="a-conc" type="number" value="1" step="0.1"></label><label>Actual solution volume (mL)<input id="a-volume" type="number" value="1" step="0.1"></label>
+    ${m3Stage(s)!=='waiting' && ['ready_m4','awaiting_load'].includes(s.status) && ['ready_m4','verify','halve'].includes(s.last_decision?.action) && (s.focused||s.context.focused)?(()=>{const f=s.focused||s.context.focused;return `<section><h3>Focused gradient</h3><p>${num(f.start_B_pct)}–${num(f.end_B_pct)}% B over ${num(f.duration_min)} min · estimated elution ${num(f.elution_B_pct)}% B</p><table class="property-table"><thead><tr><th>Time (min)</th><th>B (%)</th></tr></thead><tbody>${f.gradient.map(g=>`<tr><td>${num(g.t_min)}</td><td>${num(g.B_pct)}</td></tr>`).join('')}</tbody></table><p class="field-help">Includes a 95% B wash for three dead volumes. Derived from the supplied mock timing values.</p></section>`;})():''}
+    ${m3Stage(s)==='setup'?`<h3>2 · Prepare, choose mock response & submit</h3><label>Vial position<input id="a-position" value="P1-A1"></label><label>Actual concentration (mg/mL)<input id="a-conc" type="number" value="1" step="0.1"></label><label>Actual solution volume (mL)<input id="a-volume" type="number" value="1" step="0.1"></label>
     <label class="confirmation"><input id="a-prepared" type="checkbox">Solution prepared for this mock run</label><label class="confirmation"><input id="a-loaded" type="checkbox">Vial loaded for this mock run</label>
     <label>Synthetic result scenario<select id="a-scenario"><option value="">Choose a scenario…</option>${Object.entries(m3Scenarios).filter(([key])=>s.context.run_kind==='focused_verify'?['pass','poor_resolution','no_rs','ambiguous','no_peak','instrument_failure','cancelled'].includes(key):s.context.run_kind==='wash_diagnosis'?['pass','no_peak','instrument_failure','cancelled'].includes(key):true).map(([key,label])=>`<option value="${key}">${esc(label)}</option>`).join('')}</select></label>
     <p class="field-help">Each scenario returns its own simulated UV/MS data. The next action depends on the run type, current condition and retry history; scenario names do not override the rules.</p>
-    <button id="m3-submit" class="primary" disabled>Submit mock run</button>`:''}
-    ${['running','dispatching'].includes(s.status)?'<button id="m3-poll" class="primary">Check instrument status & evaluate result</button>':''}
-    ${s.last_run?`<details><summary>Instrument result · synthetic</summary><pre class="m2-json">${esc(JSON.stringify(s.last_run,null,2))}</pre></details>`:''}
+    <button id="m3-submit" class="primary" disabled>Send recommended method & run simulation</button>`:''}
+
+    ${s.last_run && m3Stage(s)==='result'?`<details><summary>Raw completed result · synthetic</summary><pre class="m2-json">${esc(JSON.stringify(s.last_run,null,2))}</pre></details>`:''}
     ${s.mock && !['running','dispatching'].includes(s.status)?'<p class="field-help">Try another outcome without repeating M1. Restart preserves previous runs and resets M4 readiness.</p><button id="m3-restart" class="secondary">Restart mock from saved M2 condition</button>':''}
-    <details><summary>Technical method payload</summary><pre class="m2-json">${esc(JSON.stringify(s.method,null,2))}</pre></details>
+    <details><summary>Technical method payload</summary><pre class="m2-json">${esc(JSON.stringify(m3Stage(s)==='result'?s.last_run?.request.method:s.pending_request && m3Stage(s)==='waiting'?s.pending_request.method:s.method,null,2))}</pre></details>
     <button id="m3-export" class="secondary">Export sample and M3 evidence ↓</button>`);
   $('#m3-start')?.addEventListener('click',()=>m3Action('start',{expected_revision:sample.revision,dead_time_min:Number($('#a-t0').value),dwell_volume_mL:Number($('#a-dwell').value),uv_ms_delay_min:Number($('#a-delay').value)}));
   $('#a-scenario')?.addEventListener('change',()=>{$('#m3-submit').disabled=!$('#a-scenario').value;});
   $('#m3-submit')?.addEventListener('click',()=>m3Action('submit',{expected_revision:sample.revision,solution_prepared:$('#a-prepared').checked,vial_loaded:$('#a-loaded').checked,actual_volume_mL:Number($('#a-volume').value),vial:{position:$('#a-position').value,conc_mg_mL:Number($('#a-conc').value),solvent:sample.registration.solvent},scenario:$('#a-scenario').value}));
   $('#m3-restart')?.addEventListener('click',()=>m3Action('restart',{expected_revision:sample.revision}));
-  $('#m3-poll')?.addEventListener('click',()=>m3Action('poll',{}));
+  $('#m3-next')?.addEventListener('click',()=>{m3View='setup';renderM3();window.scrollTo({top:0,behavior:'instant'});});
+  $('#m3-previous-result')?.addEventListener('click',()=>{m3View='result';renderM3();window.scrollTo({top:0,behavior:'instant'});});
   $('#m3-export')?.addEventListener('click',()=>{window.location.href=`/api/samples/${sample.id}/export`;});
 }
+function stopM3Polling(){clearTimeout(m3PollTimer);m3PollTimer=null;m3PollEpoch++;}
+function scheduleM3Polling(){
+  clearTimeout(m3PollTimer);
+  if(step!==4 || m3ActionBusy || !['running','dispatching'].includes(m3State?.status))return;
+  const sid=sample.id,session=m3State.id,epoch=m3PollEpoch;
+  m3PollTimer=setTimeout(async()=>{
+    if(epoch!==m3PollEpoch || sample?.id!==sid || m3State?.id!==session || step!==4)return;
+    try{
+      const v=await api(`/samples/${sid}/m3/poll`,'POST',{});
+      if(epoch!==m3PollEpoch || sample?.id!==sid || m3State?.id!==session || step!==4)return;
+      sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;m3PollFailures=0;m3View='result';renderM3();refresh();
+      $('#m3-message').textContent=v.instrument?`Instrument: ${v.instrument.status}`:'Result received and evaluated.';
+      if(!['running','dispatching'].includes(m3State.status))window.scrollTo({top:0,behavior:'instant'});
+    }catch(e){
+      if(epoch!==m3PollEpoch || sample?.id!==sid)return;
+      m3PollFailures++;$('#m3-message').textContent=`Connection/status check failed: ${e.message}. Retrying automatically; no new run will be submitted.`;
+    }
+    if(epoch===m3PollEpoch)scheduleM3Polling();
+  },Math.min(10000,1000*2**Math.min(m3PollFailures,4)));
+}
 async function m3Action(action,body){
+  if(m3ActionBusy)return;
+  stopM3Polling();m3ActionBusy=true;const sid=sample.id;
   const buttons=[...$('#m3-panel').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
-  try{const v=await api(`/samples/${sample.id}/m3/${action}`,'POST',body);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;renderM3();$('#m3-message').textContent=v.instrument?`Instrument: ${v.instrument.status}`:'Saved.';}
-  catch(e){$('#m3-message').textContent=e.message;}
-  finally{buttons.forEach(b=>b.disabled=false);refresh();}
+  try{
+    const v=await api(`/samples/${sid}/m3/${action}`,'POST',body);
+    if(sample?.id!==sid)return;
+    sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;m3View='setup';renderM3();if(step===4)window.scrollTo({top:0,behavior:'instant'});$('#m3-message').textContent=action==='submit'?'Method submitted. Waiting automatically for results.':'Saved.';
+  }catch(e){if(sample?.id===sid)$('#m3-message').textContent=e.message;}
+  finally{m3ActionBusy=false;buttons.forEach(b=>b.disabled=false);refresh();scheduleM3Polling();}
 }
 
 $('#nav-m3').addEventListener('click',openM3);

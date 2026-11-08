@@ -1,15 +1,3 @@
-> Method display correction (2026-11-08): Show the tested method once with its result. Before any result exists, show the condition to run. After a verdict requests another run, show a separate next-run section; repeat full column/mobile-phase details only if those hardware/phase settings change. Reinjection and gradient-only changes show a compact difference. A passed terminal result has no duplicate current-method card. Manual regression: successful run → one card; changed column → labelled tested/next cards; reinjection → one card plus changed injection volume; pending next run → prior result remains explicitly labelled.
-
-> Method dictionary and mock restart update (2026-11-08): M2/M3 method displays spell out column names; M3 shows column dimensions, particles, mobile-phase A/B composition, pH, flow and temperature from the sample's bound configuration. Method dictionary beside Rule configuration provides editable tables and publishes a new version for future samples only. Existing samples and mock restarts retain their original version. Changes do not install columns or validate solvent recipes.
-
-> M3's Restart mock from saved M2 condition button is available only when no run is pending. It archives the previous session, preserves M1/M2 and timing, resets condition/retry counters, and removes M4 readiness. Select another mock scenario and submit normally. Previous runs remain in exports and audit decisions.
-
-> Rs explanation: initial screening checks RT/tailing/height. After that passes, Rs governs whether focused-gradient verification is required; Rs below 1.5 does not permit immediate M4 handoff. Missing Rs uses the SOP nearby-UV-peak check for skipping verification. Verification itself requires reported Rs.
-
-> Latest M3 UI update (2026-11-08): M3 is now a main-workflow page, not a modal. Back returns to M2; sidebar navigation remains available. A passed M3 enables Review M4 handoff, which displays the analytical method and explicitly states that M4 scaling is not implemented. This view does not submit Instrument B or alter workflow state. Reload/history reopen existing M3 work. The full scenario selector is restored for screening/reinjection, with relevant subsets for wash/focused verification. Peak tables and EIC remain visible for every returned result; errors/no-peak cases explicitly show absent data. Timing inputs are under Advanced · Instrument and column timing, with definitions and effects. Mock timing is not calibration.
-
-> M3 result UI update (2026-11-08): The normal mock UI now offers two explicit choices—Passing result and Failing result—with no preselection. Screening failure uses RT=0.50 min; passing screening uses RT=1.20 min, USP tailing=1.10, height=800 mAU. After polling, UV254/UV220 peak tables, target identity, EIC and rule limits appear above the gradient. Failure blocks M4 and does not generate a focused gradient. For focused verification the failing fixture uses Rs=0.9; a failed wash has no target. Detailed diagnostic scenarios remain available through the mock API for the existing expert test cases.
-
 # M3 人工测试说明
 
 日期：2026-11-08。测试对象为模拟仪器与软件决策，不执行真实 HPLC。请将“软件规则通过”与“实验色谱性能”分开记录；后者本版本未验证。
@@ -19,10 +7,19 @@
 1. 使用独立数据库：在项目目录运行 `PURIFICATION_DATA_DIR=/tmp/purification-m3-expert .venv/bin/uvicorn purification.main:app --host 127.0.0.1 --port 8786`。不要在真实样本上制造模拟运行。打开 http://127.0.0.1:8786/ 。
 2. 新建 aspirin 示例，解析一致后计算性质；第3步审核并勾选接受估算。第4步保存首条件。进入 Continue to M3 · mock Instrument A。
 3. 初始化时保留模拟时序 t0=0.28 min、dwell=0.15 mL、UV–MS delay=0.02 min。记录这些是模拟输入，并非测量值。
-4. 先不勾选“Solution prepared / Vial loaded”，点击提交：必须阻断，不能有新运行。再填写位置 P1-A1、1 mg/mL、1 mL，勾选两项，选择场景并提交。
-5. 点击检查状态；不足3秒时可显示 queued/running/processing，之后 completed 并自动评价。记录样本ID、run_id、条件计数、规则、下一步、截图及导出文件。后续每针都重新确认准备/装载。已提交不能再次创建同一针；重复检查终态不能重复增加决定或次数。
+4. 先检查 Recommended method：只能有一张条件卡，核对柱名/尺寸、流动相 A/B、pH、流速、温度及进样体积。先选择场景但不勾选“Solution prepared / Vial loaded”，点击提交：必须阻断，不能有新运行。再填写位置 P1-A1、1 mg/mL、1 mL，勾选两项，点击 Send recommended method & run simulation。
+5. 不要再点击任何检查按钮。页面应自动显示 Method sent to Instrument A，约3–5秒后显示 Completed run and decision、该次运行的 Method used for this result、UV254/UV220 峰表与判定。正常通过只能有一张完整条件卡。记录样本ID、run_id、条件计数、规则、下一步、截图及导出文件。
+6. 失败后，在结果页看到旧运行的实际条件和 Next action 推荐摘要。点击 Review & run this recommendation →，才进入新条件的准备页；此页应显示新条件，不能混入旧峰表。可点击 Review previous result and decision 返回核对。后续每针都重新选择场景并确认准备/装载。
+7. 重载/离开再进入 M3，应恢复同一 pending run 并自动读取；不能产生新 run_id。断网后恢复，应自动重试状态读取，不重新进样。终态重载不能重复追加评价。
+8. 通过后 Review M4 handoff 可用；失败、等待或验证未通过时不可用。成功后可点击 Restart mock from saved M2 condition，再选失败场景；M1/M2不重做，M4锁定，旧证据仍保留。
 
-## 场景表（每条从新样本开始，除非明确连续运行）
+## 必测的条件对应关系
+
+先用 early → pass 连续两针：第一针 C01/M01 返回 RT=0.50，F1 推荐 C02/M01；第一针结果只能标为 C01。进入推荐准备页核对 C02；提交后等待页、第二针结果页、导出 last_run.request.method 和 last_run.result.executed_method 必须全为 C02，第二针 RT=1.20，允许 M4。两针 run_id 必须不同。任何把旧 C01 结果标为 C02、同页重复完整条件卡、需要手动点击状态按钮的情况均判 FAIL。
+
+再用 poor_resolution → pass 验证：下一针柱/流动相可能相同，但梯度应从 screening 换成 focused_verify；检查导出中的 gradient 与该次推荐完全一致。不能只比较 C/M 编号。
+
+## 场景表（每条先 Restart mock，除非明确连续运行）
 
 |用例|输入场景|预期|
 |---|---|---|

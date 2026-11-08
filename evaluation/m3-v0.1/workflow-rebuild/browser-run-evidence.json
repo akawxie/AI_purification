@@ -1,0 +1,1543 @@
+{
+  "sample_id": "S-12baf79be8aa",
+  "state": "PREP_PLANNED",
+  "session": {
+    "id": "M3-1d3ecec0b292",
+    "mock": true,
+    "config_id": "CFG-4029fff3c55a",
+    "property_set_id": "PROP-62bfd5771826",
+    "rules": {
+      "version": "m3-1.0",
+      "rt": [
+        0.8,
+        1.8
+      ],
+      "tailing": [
+        0.5,
+        2.0
+      ],
+      "height": [
+        500,
+        2000
+      ],
+      "rs": 1.5,
+      "pair_tolerance_min": 0.05,
+      "neighbor_min": 0.2,
+      "window_B": 10,
+      "slope_B_per_Vm": 1,
+      "max_conditions": 3,
+      "max_reinject": 1,
+      "max_wash": 1,
+      "max_halving": 1,
+      "max_saturation_retries": 1,
+      "status": "SOP defaults to tune; saturation retry cap is proposed"
+    },
+    "timing": {
+      "dead_time_min": 0.28,
+      "dwell_volume_mL": 0.15,
+      "uv_ms_delay_min": 0.02
+    },
+    "screen_method": {
+      "flow_mL_min": 1.5,
+      "column_temp_C": 40,
+      "gradient": [
+        {
+          "t_min": 0,
+          "B_pct": 5
+        },
+        {
+          "t_min": 2,
+          "B_pct": 95
+        },
+        {
+          "t_min": 2.5,
+          "B_pct": 95
+        },
+        {
+          "t_min": 2.6,
+          "B_pct": 5
+        },
+        {
+          "t_min": 3,
+          "B_pct": 5
+        }
+      ],
+      "detection": {
+        "uv_nm": [
+          220,
+          254
+        ],
+        "ms": {
+          "polarity": "pos_neg",
+          "scan_mz": [
+            100,
+            1000
+          ]
+        }
+      },
+      "method_kind": "screening",
+      "column_id": "C01",
+      "column": {
+        "name": "Kinetex EVO C18",
+        "id_mm": 4.6,
+        "length_mm": 50,
+        "particle_um": 2.6
+      },
+      "mobile_phase_id": "M01"
+    },
+    "method": {
+      "flow_mL_min": 1.5,
+      "column_temp_C": 40,
+      "gradient": [
+        {
+          "t_min": 0,
+          "B_pct": 5
+        },
+        {
+          "t_min": 2,
+          "B_pct": 95
+        },
+        {
+          "t_min": 2.5,
+          "B_pct": 95
+        },
+        {
+          "t_min": 2.6,
+          "B_pct": 5
+        },
+        {
+          "t_min": 3,
+          "B_pct": 5
+        }
+      ],
+      "detection": {
+        "uv_nm": [
+          220,
+          254
+        ],
+        "ms": {
+          "polarity": "pos_neg",
+          "scan_mz": [
+            100,
+            1000
+          ]
+        }
+      },
+      "method_kind": "screening",
+      "column_id": "C02",
+      "column": {
+        "name": "Luna Omega Polar C18",
+        "id_mm": 4.6,
+        "length_mm": 50,
+        "particle_um": 3.0
+      },
+      "mobile_phase_id": "M01"
+    },
+    "status": "ready_m4",
+    "context": {
+      "condition": {
+        "column_id": "C02",
+        "line": "M01",
+        "column_name": "Luna Omega Polar C18"
+      },
+      "tried": [
+        {
+          "line": "M01",
+          "column_id": "C01",
+          "column_name": "Kinetex EVO C18",
+          "rule_id": "FIRST_COLUMN",
+          "column_status": "original",
+          "ph_range": [
+            1,
+            12
+          ],
+          "attempt_no": 1,
+          "id": "COND-ab48eaaf0490",
+          "sample_id": "S-12baf79be8aa",
+          "created_at": "2026-11-07T16:51:41.257559+00:00",
+          "config_version_id": "CFG-4029fff3c55a"
+        },
+        {
+          "column_id": "C02",
+          "line": "M01",
+          "column_name": "Luna Omega Polar C18"
+        }
+      ],
+      "run_kind": "screening",
+      "reinject": 0,
+      "wash": 0,
+      "halving": 0,
+      "saturation": 0,
+      "injection_uL": 5
+    },
+    "runs": [
+      "A-MOCK-0e15ae88a4bc",
+      "A-MOCK-7a0dd1c6eac8"
+    ],
+    "last_decision": {
+      "action": "ready_m4",
+      "rule": "SCREEN_PASS",
+      "reason": "Calculate focused gradient; verification may be skipped under SOP 4.6.",
+      "focused": {
+        "elution_B_pct": 41.9,
+        "start_B_pct": 31.9,
+        "end_B_pct": 51.9,
+        "duration_min": 5.6000000000000005,
+        "gradient": [
+          {
+            "t_min": 0,
+            "B_pct": 31.9
+          },
+          {
+            "t_min": 5.6000000000000005,
+            "B_pct": 51.9
+          },
+          {
+            "t_min": 5.7,
+            "B_pct": 95
+          },
+          {
+            "t_min": 6.54,
+            "B_pct": 95
+          }
+        ],
+        "dead_volume_mL": 0.42000000000000004,
+        "halvings": 0,
+        "timing": {
+          "dead_time_min": 0.28,
+          "dwell_volume_mL": 0.15,
+          "uv_ms_delay_min": 0.02
+        }
+      },
+      "screen_rt": 1.2
+    },
+    "previous_sessions": [
+      {
+        "id": "M3-fde745eb7055",
+        "mock": true,
+        "config_id": "CFG-4029fff3c55a",
+        "property_set_id": "PROP-62bfd5771826",
+        "rules": {
+          "version": "m3-1.0",
+          "rt": [
+            0.8,
+            1.8
+          ],
+          "tailing": [
+            0.5,
+            2.0
+          ],
+          "height": [
+            500,
+            2000
+          ],
+          "rs": 1.5,
+          "pair_tolerance_min": 0.05,
+          "neighbor_min": 0.2,
+          "window_B": 10,
+          "slope_B_per_Vm": 1,
+          "max_conditions": 3,
+          "max_reinject": 1,
+          "max_wash": 1,
+          "max_halving": 1,
+          "max_saturation_retries": 1,
+          "status": "SOP defaults to tune; saturation retry cap is proposed"
+        },
+        "timing": {
+          "dead_time_min": 0.28,
+          "dwell_volume_mL": 0.15,
+          "uv_ms_delay_min": 0.02
+        },
+        "screen_method": {
+          "flow_mL_min": 1.5,
+          "column_temp_C": 40,
+          "gradient": [
+            {
+              "t_min": 0,
+              "B_pct": 5
+            },
+            {
+              "t_min": 2,
+              "B_pct": 95
+            },
+            {
+              "t_min": 2.5,
+              "B_pct": 95
+            },
+            {
+              "t_min": 2.6,
+              "B_pct": 5
+            },
+            {
+              "t_min": 3,
+              "B_pct": 5
+            }
+          ],
+          "detection": {
+            "uv_nm": [
+              220,
+              254
+            ],
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            }
+          },
+          "method_kind": "screening",
+          "column_id": "C01",
+          "column": {
+            "name": "Kinetex EVO C18",
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "particle_um": 2.6
+          },
+          "mobile_phase_id": "M01"
+        },
+        "method": {
+          "flow_mL_min": 1.5,
+          "column_temp_C": 40,
+          "gradient": [
+            {
+              "t_min": 0,
+              "B_pct": 5
+            },
+            {
+              "t_min": 2,
+              "B_pct": 95
+            },
+            {
+              "t_min": 2.5,
+              "B_pct": 95
+            },
+            {
+              "t_min": 2.6,
+              "B_pct": 5
+            },
+            {
+              "t_min": 3,
+              "B_pct": 5
+            }
+          ],
+          "detection": {
+            "uv_nm": [
+              220,
+              254
+            ],
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            }
+          },
+          "method_kind": "screening",
+          "column_id": "C01",
+          "column": {
+            "name": "Kinetex EVO C18",
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "particle_um": 2.6
+          },
+          "mobile_phase_id": "M01"
+        },
+        "status": "ready_m4",
+        "context": {
+          "condition": {
+            "line": "M01",
+            "column_id": "C01",
+            "column_name": "Kinetex EVO C18",
+            "rule_id": "FIRST_COLUMN",
+            "column_status": "original",
+            "ph_range": [
+              1,
+              12
+            ],
+            "attempt_no": 1,
+            "id": "COND-ab48eaaf0490",
+            "sample_id": "S-12baf79be8aa",
+            "created_at": "2026-11-07T16:51:41.257559+00:00",
+            "config_version_id": "CFG-4029fff3c55a"
+          },
+          "tried": [
+            {
+              "line": "M01",
+              "column_id": "C01",
+              "column_name": "Kinetex EVO C18",
+              "rule_id": "FIRST_COLUMN",
+              "column_status": "original",
+              "ph_range": [
+                1,
+                12
+              ],
+              "attempt_no": 1,
+              "id": "COND-ab48eaaf0490",
+              "sample_id": "S-12baf79be8aa",
+              "created_at": "2026-11-07T16:51:41.257559+00:00",
+              "config_version_id": "CFG-4029fff3c55a"
+            }
+          ],
+          "run_kind": "screening",
+          "reinject": 0,
+          "wash": 0,
+          "halving": 0,
+          "saturation": 0,
+          "injection_uL": 5
+        },
+        "runs": [
+          "A-MOCK-579d7e91b185"
+        ],
+        "last_decision": {
+          "action": "ready_m4",
+          "rule": "SCREEN_PASS",
+          "reason": "Calculate focused gradient; verification may be skipped under SOP 4.6.",
+          "focused": {
+            "elution_B_pct": 41.9,
+            "start_B_pct": 31.9,
+            "end_B_pct": 51.9,
+            "duration_min": 5.6000000000000005,
+            "gradient": [
+              {
+                "t_min": 0,
+                "B_pct": 31.9
+              },
+              {
+                "t_min": 5.6000000000000005,
+                "B_pct": 51.9
+              },
+              {
+                "t_min": 5.7,
+                "B_pct": 95
+              },
+              {
+                "t_min": 6.54,
+                "B_pct": 95
+              }
+            ],
+            "dead_volume_mL": 0.42000000000000004,
+            "halvings": 0,
+            "timing": {
+              "dead_time_min": 0.28,
+              "dwell_volume_mL": 0.15,
+              "uv_ms_delay_min": 0.02
+            }
+          },
+          "screen_rt": 1.2
+        },
+        "pending_request": {
+          "request_id": "74fdf5ad-60d6-5a31-b2fe-a6266ccce188",
+          "sample_id": "S-12baf79be8aa",
+          "run_kind": "screening",
+          "attempt_no": 1,
+          "vial": {
+            "position": "P1-A1",
+            "conc_mg_mL": 1.0,
+            "solvent": "DMSO"
+          },
+          "injection_uL": 5.0,
+          "method": {
+            "method_kind": "screening",
+            "column_id": "C01",
+            "column": {
+              "name": "Kinetex EVO C18",
+              "id_mm": 4.6,
+              "length_mm": 50,
+              "particle_um": 2.6
+            },
+            "mobile_phase_id": "M01",
+            "flow_mL_min": 1.5,
+            "column_temp_C": 40.0,
+            "gradient": [
+              {
+                "t_min": 0.0,
+                "B_pct": 5.0
+              },
+              {
+                "t_min": 2.0,
+                "B_pct": 95.0
+              },
+              {
+                "t_min": 2.5,
+                "B_pct": 95.0
+              },
+              {
+                "t_min": 2.6,
+                "B_pct": 5.0
+              },
+              {
+                "t_min": 3.0,
+                "B_pct": 5.0
+              }
+            ],
+            "detection": {
+              "uv_nm": [
+                220,
+                254
+              ],
+              "ms": {
+                "polarity": "pos_neg",
+                "scan_mz": [
+                  100,
+                  1000
+                ]
+              }
+            }
+          },
+          "targets": [
+            {
+              "adduct": "[M+H]+",
+              "mz": 181.049535,
+              "polarity": "pos"
+            },
+            {
+              "adduct": "[M+Na]+",
+              "mz": 203.031477,
+              "polarity": "pos"
+            },
+            {
+              "adduct": "[M+NH4]+",
+              "mz": 198.076082,
+              "polarity": "pos"
+            },
+            {
+              "adduct": "[M-H]-",
+              "mz": 179.034982,
+              "polarity": "neg"
+            }
+          ],
+          "scenario": "pass",
+          "callback_url": null
+        },
+        "active_run": "A-MOCK-579d7e91b185",
+        "last_run": {
+          "run_id": "A-MOCK-579d7e91b185",
+          "status": "completed",
+          "mock": true,
+          "request": {
+            "attempt_no": 1,
+            "callback_url": null,
+            "injection_uL": 5.0,
+            "method": {
+              "column": {
+                "id_mm": 4.6,
+                "length_mm": 50,
+                "name": "Kinetex EVO C18",
+                "particle_um": 2.6
+              },
+              "column_id": "C01",
+              "column_temp_C": 40.0,
+              "detection": {
+                "ms": {
+                  "polarity": "pos_neg",
+                  "scan_mz": [
+                    100,
+                    1000
+                  ]
+                },
+                "uv_nm": [
+                  220,
+                  254
+                ]
+              },
+              "flow_mL_min": 1.5,
+              "gradient": [
+                {
+                  "B_pct": 5.0,
+                  "t_min": 0.0
+                },
+                {
+                  "B_pct": 95.0,
+                  "t_min": 2.0
+                },
+                {
+                  "B_pct": 95.0,
+                  "t_min": 2.5
+                },
+                {
+                  "B_pct": 5.0,
+                  "t_min": 2.6
+                },
+                {
+                  "B_pct": 5.0,
+                  "t_min": 3.0
+                }
+              ],
+              "method_kind": "screening",
+              "mobile_phase_id": "M01"
+            },
+            "request_id": "74fdf5ad-60d6-5a31-b2fe-a6266ccce188",
+            "run_kind": "screening",
+            "sample_id": "S-12baf79be8aa",
+            "scenario": "pass",
+            "targets": [
+              {
+                "adduct": "[M+H]+",
+                "mz": 181.049535,
+                "polarity": "pos"
+              },
+              {
+                "adduct": "[M+Na]+",
+                "mz": 203.031477,
+                "polarity": "pos"
+              },
+              {
+                "adduct": "[M+NH4]+",
+                "mz": 198.076082,
+                "polarity": "pos"
+              },
+              {
+                "adduct": "[M-H]-",
+                "mz": 179.034982,
+                "polarity": "neg"
+              }
+            ],
+            "vial": {
+              "conc_mg_mL": 1.0,
+              "position": "P1-A1",
+              "solvent": "DMSO"
+            }
+          },
+          "created_at_epoch": 1794070422.824848,
+          "started_at": "2026-11-07T16:53:43.824848+00:00",
+          "completed_at": "2026-11-07T16:53:45.824848+00:00",
+          "result": {
+            "synthetic": true,
+            "peak_tables": [
+              {
+                "channel": "UV254",
+                "peaks": [
+                  {
+                    "peak_no": 1,
+                    "rt_min": 1.2,
+                    "area": 1234.0,
+                    "area_pct": 85.0,
+                    "height_mAU": 800.0,
+                    "width_min": 0.04,
+                    "tailing": 1.1,
+                    "tailing_type": "USP",
+                    "rs_prev": 2.0,
+                    "rs_next": null,
+                    "ms_mz": [
+                      181.049535
+                    ]
+                  }
+                ]
+              },
+              {
+                "channel": "UV220",
+                "peaks": [
+                  {
+                    "peak_no": 1,
+                    "rt_min": 1.2,
+                    "area": 1234.0,
+                    "area_pct": 85.0,
+                    "height_mAU": 800.0,
+                    "width_min": 0.04,
+                    "tailing": 1.1,
+                    "tailing_type": "USP",
+                    "rs_prev": 2.0,
+                    "rs_next": null,
+                    "ms_mz": [
+                      181.049535
+                    ]
+                  }
+                ]
+              }
+            ],
+            "eic": [
+              {
+                "adduct": "[M+H]+",
+                "mz": 181.049535,
+                "polarity": "pos",
+                "found": true,
+                "rt_min": 1.22,
+                "intensity": 3100000.0
+              },
+              {
+                "adduct": "[M+Na]+",
+                "mz": 203.031477,
+                "polarity": "pos",
+                "found": true,
+                "rt_min": 1.22,
+                "intensity": 3100000.0
+              },
+              {
+                "adduct": "[M+NH4]+",
+                "mz": 198.076082,
+                "polarity": "pos",
+                "found": true,
+                "rt_min": 1.22,
+                "intensity": 3100000.0
+              },
+              {
+                "adduct": "[M-H]-",
+                "mz": 179.034982,
+                "polarity": "neg",
+                "found": true,
+                "rt_min": 1.22,
+                "intensity": 3100000.0
+              }
+            ],
+            "target_peak": {
+              "channel": "UV254",
+              "peak_no": 1,
+              "matched_by": "software"
+            },
+            "raw_files": [
+              "mock://instrument-a/A-MOCK-579d7e91b185/result.json"
+            ],
+            "software": {
+              "name": "Synthetic Instrument A",
+              "version": "1.0"
+            }
+          }
+        },
+        "focused": {
+          "elution_B_pct": 41.9,
+          "start_B_pct": 31.9,
+          "end_B_pct": 51.9,
+          "duration_min": 5.6000000000000005,
+          "gradient": [
+            {
+              "t_min": 0,
+              "B_pct": 31.9
+            },
+            {
+              "t_min": 5.6000000000000005,
+              "B_pct": 51.9
+            },
+            {
+              "t_min": 5.7,
+              "B_pct": 95
+            },
+            {
+              "t_min": 6.54,
+              "B_pct": 95
+            }
+          ],
+          "dead_volume_mL": 0.42000000000000004,
+          "halvings": 0,
+          "timing": {
+            "dead_time_min": 0.28,
+            "dwell_volume_mL": 0.15,
+            "uv_ms_delay_min": 0.02
+          }
+        }
+      }
+    ],
+    "pending_request": {
+      "request_id": "1700254b-fd7a-56d0-aa1f-d5fd02163ced",
+      "sample_id": "S-12baf79be8aa",
+      "run_kind": "screening",
+      "attempt_no": 2,
+      "vial": {
+        "position": "P1-A1",
+        "conc_mg_mL": 1.0,
+        "solvent": "DMSO"
+      },
+      "injection_uL": 5.0,
+      "method": {
+        "method_kind": "screening",
+        "column_id": "C02",
+        "column": {
+          "name": "Luna Omega Polar C18",
+          "id_mm": 4.6,
+          "length_mm": 50,
+          "particle_um": 3.0
+        },
+        "mobile_phase_id": "M01",
+        "flow_mL_min": 1.5,
+        "column_temp_C": 40.0,
+        "gradient": [
+          {
+            "t_min": 0.0,
+            "B_pct": 5.0
+          },
+          {
+            "t_min": 2.0,
+            "B_pct": 95.0
+          },
+          {
+            "t_min": 2.5,
+            "B_pct": 95.0
+          },
+          {
+            "t_min": 2.6,
+            "B_pct": 5.0
+          },
+          {
+            "t_min": 3.0,
+            "B_pct": 5.0
+          }
+        ],
+        "detection": {
+          "uv_nm": [
+            220,
+            254
+          ],
+          "ms": {
+            "polarity": "pos_neg",
+            "scan_mz": [
+              100,
+              1000
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "adduct": "[M+H]+",
+          "mz": 181.049535,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+Na]+",
+          "mz": 203.031477,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M+NH4]+",
+          "mz": 198.076082,
+          "polarity": "pos"
+        },
+        {
+          "adduct": "[M-H]-",
+          "mz": 179.034982,
+          "polarity": "neg"
+        }
+      ],
+      "scenario": "pass",
+      "callback_url": null
+    },
+    "active_run": "A-MOCK-7a0dd1c6eac8",
+    "last_run": {
+      "run_id": "A-MOCK-7a0dd1c6eac8",
+      "status": "completed",
+      "mock": true,
+      "request": {
+        "attempt_no": 2,
+        "callback_url": null,
+        "injection_uL": 5.0,
+        "method": {
+          "column": {
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "name": "Luna Omega Polar C18",
+            "particle_um": 3.0
+          },
+          "column_id": "C02",
+          "column_temp_C": 40.0,
+          "detection": {
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            },
+            "uv_nm": [
+              220,
+              254
+            ]
+          },
+          "flow_mL_min": 1.5,
+          "gradient": [
+            {
+              "B_pct": 5.0,
+              "t_min": 0.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.5
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 2.6
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 3.0
+            }
+          ],
+          "method_kind": "screening",
+          "mobile_phase_id": "M01"
+        },
+        "request_id": "1700254b-fd7a-56d0-aa1f-d5fd02163ced",
+        "run_kind": "screening",
+        "sample_id": "S-12baf79be8aa",
+        "scenario": "pass",
+        "targets": [
+          {
+            "adduct": "[M+H]+",
+            "mz": 181.049535,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M+Na]+",
+            "mz": 203.031477,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M+NH4]+",
+            "mz": 198.076082,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M-H]-",
+            "mz": 179.034982,
+            "polarity": "neg"
+          }
+        ],
+        "vial": {
+          "conc_mg_mL": 1.0,
+          "position": "P1-A1",
+          "solvent": "DMSO"
+        }
+      },
+      "created_at_epoch": 1794102150.904323,
+      "started_at": "2026-11-08T01:42:31.904323+00:00",
+      "completed_at": "2026-11-08T01:42:33.904323+00:00",
+      "result": {
+        "synthetic": true,
+        "executed_method": {
+          "column": {
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "name": "Luna Omega Polar C18",
+            "particle_um": 3.0
+          },
+          "column_id": "C02",
+          "column_temp_C": 40.0,
+          "detection": {
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            },
+            "uv_nm": [
+              220,
+              254
+            ]
+          },
+          "flow_mL_min": 1.5,
+          "gradient": [
+            {
+              "B_pct": 5.0,
+              "t_min": 0.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.5
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 2.6
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 3.0
+            }
+          ],
+          "method_kind": "screening",
+          "mobile_phase_id": "M01"
+        },
+        "peak_tables": [
+          {
+            "channel": "UV254",
+            "peaks": [
+              {
+                "peak_no": 1,
+                "rt_min": 1.2,
+                "area": 1234.0,
+                "area_pct": 85.0,
+                "height_mAU": 800.0,
+                "width_min": 0.04,
+                "tailing": 1.1,
+                "tailing_type": "USP",
+                "rs_prev": 2.0,
+                "rs_next": null,
+                "ms_mz": [
+                  181.049535
+                ]
+              }
+            ]
+          },
+          {
+            "channel": "UV220",
+            "peaks": [
+              {
+                "peak_no": 1,
+                "rt_min": 1.2,
+                "area": 1234.0,
+                "area_pct": 85.0,
+                "height_mAU": 800.0,
+                "width_min": 0.04,
+                "tailing": 1.1,
+                "tailing_type": "USP",
+                "rs_prev": 2.0,
+                "rs_next": null,
+                "ms_mz": [
+                  181.049535
+                ]
+              }
+            ]
+          }
+        ],
+        "eic": [
+          {
+            "adduct": "[M+H]+",
+            "mz": 181.049535,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M+Na]+",
+            "mz": 203.031477,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M+NH4]+",
+            "mz": 198.076082,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M-H]-",
+            "mz": 179.034982,
+            "polarity": "neg",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          }
+        ],
+        "target_peak": {
+          "channel": "UV254",
+          "peak_no": 1,
+          "matched_by": "software"
+        },
+        "raw_files": [
+          "mock://instrument-a/A-MOCK-7a0dd1c6eac8/result.json"
+        ],
+        "software": {
+          "name": "Synthetic Instrument A",
+          "version": "1.0"
+        }
+      }
+    },
+    "focused": {
+      "elution_B_pct": 41.9,
+      "start_B_pct": 31.9,
+      "end_B_pct": 51.9,
+      "duration_min": 5.6000000000000005,
+      "gradient": [
+        {
+          "t_min": 0,
+          "B_pct": 31.9
+        },
+        {
+          "t_min": 5.6000000000000005,
+          "B_pct": 51.9
+        },
+        {
+          "t_min": 5.7,
+          "B_pct": 95
+        },
+        {
+          "t_min": 6.54,
+          "B_pct": 95
+        }
+      ],
+      "dead_volume_mL": 0.42000000000000004,
+      "halvings": 0,
+      "timing": {
+        "dead_time_min": 0.28,
+        "dwell_volume_mL": 0.15,
+        "uv_ms_delay_min": 0.02
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "A-MOCK-0e15ae88a4bc",
+      "status": "completed",
+      "mock": true,
+      "request": {
+        "attempt_no": 1,
+        "callback_url": null,
+        "injection_uL": 5.0,
+        "method": {
+          "column": {
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "name": "Kinetex EVO C18",
+            "particle_um": 2.6
+          },
+          "column_id": "C01",
+          "column_temp_C": 40.0,
+          "detection": {
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            },
+            "uv_nm": [
+              220,
+              254
+            ]
+          },
+          "flow_mL_min": 1.5,
+          "gradient": [
+            {
+              "B_pct": 5.0,
+              "t_min": 0.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.5
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 2.6
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 3.0
+            }
+          ],
+          "method_kind": "screening",
+          "mobile_phase_id": "M01"
+        },
+        "request_id": "7b618ecd-3106-5f5f-b5dd-fa92f3d6ca7f",
+        "run_kind": "screening",
+        "sample_id": "S-12baf79be8aa",
+        "scenario": "early",
+        "targets": [
+          {
+            "adduct": "[M+H]+",
+            "mz": 181.049535,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M+Na]+",
+            "mz": 203.031477,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M+NH4]+",
+            "mz": 198.076082,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M-H]-",
+            "mz": 179.034982,
+            "polarity": "neg"
+          }
+        ],
+        "vial": {
+          "conc_mg_mL": 1.0,
+          "position": "P1-A1",
+          "solvent": "DMSO"
+        }
+      },
+      "created_at_epoch": 1794102076.8505049,
+      "started_at": "2026-11-08T01:41:17.850505+00:00",
+      "completed_at": "2026-11-08T01:41:19.850505+00:00",
+      "result": {
+        "synthetic": true,
+        "executed_method": {
+          "column": {
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "name": "Kinetex EVO C18",
+            "particle_um": 2.6
+          },
+          "column_id": "C01",
+          "column_temp_C": 40.0,
+          "detection": {
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            },
+            "uv_nm": [
+              220,
+              254
+            ]
+          },
+          "flow_mL_min": 1.5,
+          "gradient": [
+            {
+              "B_pct": 5.0,
+              "t_min": 0.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.5
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 2.6
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 3.0
+            }
+          ],
+          "method_kind": "screening",
+          "mobile_phase_id": "M01"
+        },
+        "peak_tables": [
+          {
+            "channel": "UV254",
+            "peaks": [
+              {
+                "peak_no": 1,
+                "rt_min": 0.5,
+                "area": 1234.0,
+                "area_pct": 85.0,
+                "height_mAU": 800.0,
+                "width_min": 0.04,
+                "tailing": 1.1,
+                "tailing_type": "USP",
+                "rs_prev": 2.0,
+                "rs_next": null,
+                "ms_mz": [
+                  181.049535
+                ]
+              }
+            ]
+          },
+          {
+            "channel": "UV220",
+            "peaks": [
+              {
+                "peak_no": 1,
+                "rt_min": 0.5,
+                "area": 1234.0,
+                "area_pct": 85.0,
+                "height_mAU": 800.0,
+                "width_min": 0.04,
+                "tailing": 1.1,
+                "tailing_type": "USP",
+                "rs_prev": 2.0,
+                "rs_next": null,
+                "ms_mz": [
+                  181.049535
+                ]
+              }
+            ]
+          }
+        ],
+        "eic": [
+          {
+            "adduct": "[M+H]+",
+            "mz": 181.049535,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 0.52,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M+Na]+",
+            "mz": 203.031477,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 0.52,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M+NH4]+",
+            "mz": 198.076082,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 0.52,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M-H]-",
+            "mz": 179.034982,
+            "polarity": "neg",
+            "found": true,
+            "rt_min": 0.52,
+            "intensity": 3100000.0
+          }
+        ],
+        "target_peak": {
+          "channel": "UV254",
+          "peak_no": 1,
+          "matched_by": "software"
+        },
+        "raw_files": [
+          "mock://instrument-a/A-MOCK-0e15ae88a4bc/result.json"
+        ],
+        "software": {
+          "name": "Synthetic Instrument A",
+          "version": "1.0"
+        }
+      }
+    },
+    {
+      "run_id": "A-MOCK-7a0dd1c6eac8",
+      "status": "completed",
+      "mock": true,
+      "request": {
+        "attempt_no": 2,
+        "callback_url": null,
+        "injection_uL": 5.0,
+        "method": {
+          "column": {
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "name": "Luna Omega Polar C18",
+            "particle_um": 3.0
+          },
+          "column_id": "C02",
+          "column_temp_C": 40.0,
+          "detection": {
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            },
+            "uv_nm": [
+              220,
+              254
+            ]
+          },
+          "flow_mL_min": 1.5,
+          "gradient": [
+            {
+              "B_pct": 5.0,
+              "t_min": 0.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.5
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 2.6
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 3.0
+            }
+          ],
+          "method_kind": "screening",
+          "mobile_phase_id": "M01"
+        },
+        "request_id": "1700254b-fd7a-56d0-aa1f-d5fd02163ced",
+        "run_kind": "screening",
+        "sample_id": "S-12baf79be8aa",
+        "scenario": "pass",
+        "targets": [
+          {
+            "adduct": "[M+H]+",
+            "mz": 181.049535,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M+Na]+",
+            "mz": 203.031477,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M+NH4]+",
+            "mz": 198.076082,
+            "polarity": "pos"
+          },
+          {
+            "adduct": "[M-H]-",
+            "mz": 179.034982,
+            "polarity": "neg"
+          }
+        ],
+        "vial": {
+          "conc_mg_mL": 1.0,
+          "position": "P1-A1",
+          "solvent": "DMSO"
+        }
+      },
+      "created_at_epoch": 1794102150.904323,
+      "started_at": "2026-11-08T01:42:31.904323+00:00",
+      "completed_at": "2026-11-08T01:42:33.904323+00:00",
+      "result": {
+        "synthetic": true,
+        "executed_method": {
+          "column": {
+            "id_mm": 4.6,
+            "length_mm": 50,
+            "name": "Luna Omega Polar C18",
+            "particle_um": 3.0
+          },
+          "column_id": "C02",
+          "column_temp_C": 40.0,
+          "detection": {
+            "ms": {
+              "polarity": "pos_neg",
+              "scan_mz": [
+                100,
+                1000
+              ]
+            },
+            "uv_nm": [
+              220,
+              254
+            ]
+          },
+          "flow_mL_min": 1.5,
+          "gradient": [
+            {
+              "B_pct": 5.0,
+              "t_min": 0.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.0
+            },
+            {
+              "B_pct": 95.0,
+              "t_min": 2.5
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 2.6
+            },
+            {
+              "B_pct": 5.0,
+              "t_min": 3.0
+            }
+          ],
+          "method_kind": "screening",
+          "mobile_phase_id": "M01"
+        },
+        "peak_tables": [
+          {
+            "channel": "UV254",
+            "peaks": [
+              {
+                "peak_no": 1,
+                "rt_min": 1.2,
+                "area": 1234.0,
+                "area_pct": 85.0,
+                "height_mAU": 800.0,
+                "width_min": 0.04,
+                "tailing": 1.1,
+                "tailing_type": "USP",
+                "rs_prev": 2.0,
+                "rs_next": null,
+                "ms_mz": [
+                  181.049535
+                ]
+              }
+            ]
+          },
+          {
+            "channel": "UV220",
+            "peaks": [
+              {
+                "peak_no": 1,
+                "rt_min": 1.2,
+                "area": 1234.0,
+                "area_pct": 85.0,
+                "height_mAU": 800.0,
+                "width_min": 0.04,
+                "tailing": 1.1,
+                "tailing_type": "USP",
+                "rs_prev": 2.0,
+                "rs_next": null,
+                "ms_mz": [
+                  181.049535
+                ]
+              }
+            ]
+          }
+        ],
+        "eic": [
+          {
+            "adduct": "[M+H]+",
+            "mz": 181.049535,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M+Na]+",
+            "mz": 203.031477,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M+NH4]+",
+            "mz": 198.076082,
+            "polarity": "pos",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          },
+          {
+            "adduct": "[M-H]-",
+            "mz": 179.034982,
+            "polarity": "neg",
+            "found": true,
+            "rt_min": 1.22,
+            "intensity": 3100000.0
+          }
+        ],
+        "target_peak": {
+          "channel": "UV254",
+          "peak_no": 1,
+          "matched_by": "software"
+        },
+        "raw_files": [
+          "mock://instrument-a/A-MOCK-7a0dd1c6eac8/result.json"
+        ],
+        "software": {
+          "name": "Synthetic Instrument A",
+          "version": "1.0"
+        }
+      }
+    }
+  ]
+}

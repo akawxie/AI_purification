@@ -1,6 +1,7 @@
 """Persistent synthetic Instrument A gateway. No hardware/network dispatch."""
 import json
 import time
+from copy import deepcopy
 from datetime import datetime, timezone
 from uuid import UUID
 from typing import Literal
@@ -62,7 +63,7 @@ def synthetic_result(req,run_id):
           'rs_prev':None if sc=='no_rs' else .9 if sc=='poor_resolution' else 2.,'rs_next':None,'ms_mz':[req['targets'][0]['mz']]}
     absent=sc in ['no_peak','void_peak','ms_only'];peaks=[] if absent else [peak]
     if sc in ['poor_resolution','ambiguous']:peaks.append({**peak,'peak_no':2,'rt_min':rt+.02,'area_pct':15.})
-    return {'synthetic':True,'peak_tables':[{'channel':c,'peaks':peaks} for c in ['UV254','UV220']],
+    return {'synthetic':True,'executed_method':deepcopy(req['method']),'peak_tables':[{'channel':c,'peaks':peaks} for c in ['UV254','UV220']],
             'eic':[dict(t,found=sc!='no_peak',rt_min=rt+.02 if sc!='void_peak' else .28,intensity=3.1e6 if sc!='no_peak' else 0) for t in req['targets']],
             'target_peak':None if absent or sc=='ambiguous' else {'channel':'UV254','peak_no':1,'matched_by':'software'},
             'raw_files':[f'mock://instrument-a/{run_id}/result.json'],'software':{'name':'Synthetic Instrument A','version':'1.0'}}

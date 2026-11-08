@@ -104,7 +104,13 @@ class M3Service:
         run=self.gateway.get(session['active_run'])
         if run['status'] in ['queued','running','processing']:return {**self.response(sid),'instrument':run}
         config=self.store.config(s['config_id']);ctx=session['context']
-        verdict=decide(run['result'],session,config,s['properties'],s['registration']['stability'],s['m2_decision']['output'].get('candidates',[])) if run['status']=='completed' else {'action':'escalate','rule':run.get('error',{}).get('code','I-CANCELLED'),'reason':run.get('error',{}).get('message','Mock run cancelled; no chemistry verdict.'),'error_code':run.get('error',{}).get('code','I-CANCELLED')}
+        pending=session['pending_request']
+        if (run['run_id']!=session['active_run'] or run.get('request')!=pending
+            or (run.get('result') or {}).get('executed_method',pending['method'])!=pending['method']):
+            verdict={'action':'escalate','rule':'M3_METHOD_MISMATCH','error_code':'M3_METHOD_MISMATCH',
+                     'reason':'Returned run or method does not match the submitted recommendation. Review instrument data before proceeding; no M4 handoff is permitted.'}
+        else:
+            verdict=decide(run['result'],session,config,s['properties'],s['registration']['stability'],s['m2_decision']['output'].get('candidates',[])) if run['status']=='completed' else {'action':'escalate','rule':run.get('error',{}).get('code','I-CANCELLED'),'reason':run.get('error',{}).get('message','Mock run cancelled; no chemistry verdict.'),'error_code':run.get('error',{}).get('code','I-CANCELLED')}
         action=verdict['action'];session.update(last_decision=verdict,last_run=run)
         newstate='SCREENING';session['status']='awaiting_load'
         if action=='escalate':session['status']='escalated';newstate='ESCALATED'

@@ -189,3 +189,60 @@ def test_restart_mock_preserves_prior_pass_and_reuses_m1(tmp_path):
     failed=client.post(url+'/poll').json();assert failed['sample']['state']=='SCREENING'
     assert failed['m3']['last_decision']['rule']=='F1'
     assert failed['m3']['previous_sessions'][0]['last_run']['run_id']==old['last_run']['run_id']
+
+
+@pytest.mark.parametrize('scenario', ['early', 'poor_resolution', 'weak_uv', 'no_peak'])
+def test_recommended_sent_and_returned_method_match_each_run(tmp_path, scenario):
+    client,url,v,app=app_case(tmp_path)
+    prior_run=None
+    for chosen in [scenario, 'pass']:
+        recommended=copy.deepcopy(v['m3']['method'])
+        injection=v['m3']['context']['injection_uL']
+        kind=v['m3']['context']['run_kind']
+        sent=client.post(url+'/submit',json=submit_payload(v,chosen)).json()
+        rid=sent['m3']['active_run']
+        actual=client.get('/mock/instrument-a/api/v1/runs/'+rid).json()
+        assert actual['request']['method']==recommended
+        assert actual['request']['injection_uL']==injection
+        assert actual['request']['run_kind']==kind
+        assert actual['result']['executed_method']==recommended
+        assert rid!=prior_run
+        v=client.post(url+'/poll').json()
+        assert v['m3']['last_run']==actual
+        assert client.post(url+'/poll').json()==v
+        prior_run=rid
+    if scenario=='early':
+        assert recommended['column_id']=='C02'
+        assert v['m3']['status']=='ready_m4'
+    if scenario=='poor_resolution':
+        assert kind=='focused_verify'
+        assert recommended['gradient']!=v['m3']['screen_method']['gradient']
+
+
+@pytest.mark.parametrize('mismatch', ['method', 'executed_method', 'run_id', 'sample_id', 'injection'])
+def test_mismatched_instrument_response_blocks_m4(tmp_path,monkeypatch,mismatch):
+    client,url,v,app=app_case(tmp_path)
+    client.post(url+'/submit',json=submit_payload(v))
+    gateway=app.state.instrument_a;original=gateway.get
+    def wrong_result(rid):
+        result=original(rid)
+        if mismatch=='method':result['request']['method']['column_id']='C02'
+        elif mismatch=='executed_method':result['result']['executed_method']['flow_mL_min']=1.0
+        elif mismatch=='run_id':result['run_id']='WRONG'
+        elif mismatch=='sample_id':result['request']['sample_id']='OTHER'
+        else:result['request']['injection_uL']=10
+        return result
+    monkeypatch.setattr(gateway,'get',wrong_result)
+    v=client.post(url+'/poll').json()
+    assert v['m3']['status']=='escalated'
+    assert v['m3']['last_decision']['error_code']=='M3_METHOD_MISMATCH'
+    assert v['sample']['state']=='ESCALATED'
+    assert 'focused' not in v['m3']
+
+
+def test_ui_resources_do_not_cache_obsolete_workflow(tmp_path):
+    client=TestClient(create_app(Store(tmp_path/'cache.sqlite')))
+    for path in ['/', '/app.js?v=m3-flow-20261108-1', '/styles.css']:
+        response=client.get(path)
+        assert response.status_code==200
+        assert response.headers['cache-control']=='no-store'

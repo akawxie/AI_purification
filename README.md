@@ -1,17 +1,8 @@
-> Method dictionary and mock restart update (2026-11-08): M2/M3 method displays spell out column names; M3 shows column dimensions, particles, mobile-phase A/B composition, pH, flow and temperature from the sample's bound configuration. Method dictionary beside Rule configuration provides editable tables and publishes a new version for future samples only. Existing samples and mock restarts retain their original version. Changes do not install columns or validate solvent recipes.
-
-> M3's Restart mock from saved M2 condition button is available only when no run is pending. It archives the previous session, preserves M1/M2 and timing, resets condition/retry counters, and removes M4 readiness. Select another mock scenario and submit normally. Previous runs remain in exports and audit decisions.
-
-> Rs explanation: initial screening checks RT/tailing/height. After that passes, Rs governs whether focused-gradient verification is required; Rs below 1.5 does not permit immediate M4 handoff. Missing Rs uses the SOP nearby-UV-peak check for skipping verification. Verification itself requires reported Rs.
-
-> Latest M3 UI update (2026-11-08): M3 is now a main-workflow page, not a modal. Back returns to M2; sidebar navigation remains available. A passed M3 enables Review M4 handoff, which displays the analytical method and explicitly states that M4 scaling is not implemented. This view does not submit Instrument B or alter workflow state. Reload/history reopen existing M3 work. The full scenario selector is restored for screening/reinjection, with relevant subsets for wash/focused verification. Peak tables and EIC remain visible for every returned result; errors/no-peak cases explicitly show absent data. Timing inputs are under Advanced · Instrument and column timing, with definitions and effects. Mock timing is not calibration.
-
-> M3 result UI update (2026-11-08): The normal mock UI now offers two explicit choices—Passing result and Failing result—with no preselection. Screening failure uses RT=0.50 min; passing screening uses RT=1.20 min, USP tailing=1.10, height=800 mAU. After polling, UV254/UV220 peak tables, target identity, EIC and rule limits appear above the gradient. Failure blocks M4 and does not generate a focused gradient. For focused verification the failing fixture uses Rs=0.9; a failed wash has no target. Detailed diagnostic scenarios remain available through the mock API for the existing expert test cases.
-
 # M1–M3 local prototype (v0.3.0)
 
-M3 screening and focused-gradient decisions are now available with a persistent **mock Instrument A** gateway for 50 mm analytical HPLC columns. Start from a saved M2 condition, open Analytical screening, confirm mock preparation/loading and select a synthetic result scenario. No real instrument is contacted.
+M3 screening and focused-gradient decisions are now available with a persistent **mock Instrument A** gateway for 50 mm analytical HPLC columns. Start from a saved M2 condition, open Analytical screening, confirm mock preparation/loading and select a synthetic result scenario. Results are retrieved and evaluated automatically. Each view shows one method: recommended, submitted, or completed. A failed result leads to a separate next-run preparation view; earlier results keep their original method/run ID. Restart mock allows another scenario without repeating M1. No real instrument is contacted.
 
+- [M3 workflow rebuild: tests and browser evidence](evaluation/m3-v0.1/workflow-rebuild/report.md)
 - [M3 architecture and API contract](docs/M3-instrument-A.md)
 - [M3 test report](evaluation/m3-v0.1/report.md)
 - [M3 human testing instructions](docs/expert-testing-m3.md)

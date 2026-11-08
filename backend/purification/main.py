@@ -155,6 +155,12 @@ def create_app(store=None):
     store = store or Store()
     orchestrator = Orchestrator(store)
     app = FastAPI(title="Purification Decision System", version="0.3.0")
+    @app.middleware("http")
+    async def fresh_local_ui(request, call_next):
+        response = await call_next(request)
+        if request.url.path in ['/', '/index.html', '/app.js', '/styles.css']:
+            response.headers['Cache-Control'] = 'no-store'
+        return response
     app.state.store = store
     from .instrument_a import MockA
     from .m3_service import M3Service

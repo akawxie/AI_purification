@@ -1,0 +1,2 @@
+PASS: single method card across pass, failure, next preparation and waiting; no stale result in new run; no manual polling control.
+PASS: auto-poll completes and stops; navigation cancels; transient failures retry without resubmission; stale responses ignored.
