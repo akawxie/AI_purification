@@ -49,3 +49,15 @@
 导出检查：m3.rules、timing、config_id、property_set_id、method、runs、last_run、last_decision 都存在；所有模拟数据有明确标记。准备和装载的 Task 确认早于 SUBMIT_MOCK_A 决定。当前确认身份来自 local-os，非网页登录认证。历史Task为追加事件，早期pending记录保留，后续confirmed证明已确认。
 
 重复计算测试见 backend/tests/test_m3.py；执行 `.venv/bin/python -m pytest -q`。断点恢复自动测试模拟“网关已受理但进程中断”，再次poll只能恢复同一运行。手工审查结果请记录到 evaluation/m3-v0.1/manual-results-template.csv，填写PASS/FAIL/BLOCKED、实际结果、证据路径及执行人。该模板目前未由独立专家执行。
+
+
+## 新增：试验记录与 M2 导航（2026-11-08）
+
+1. 第4步 M2 保存首条件后，右下角应显示 Continue to M3 →；点击必须进入 M3，不应下载 JSON，也不应自动进样。尚未保存时仍是 Save first-condition decision；无可用条件并升级人工处理时不能进入 M3。
+2. M3 初始化后，滚到页面末尾：M3 trial history 应有一条 Recommended · not run，结果为 Not run。提交后同一推荐显示 In progress / Awaiting instrument result，不能重复增加一条未运行记录。
+3. 连续 early → pass：记录应按顺序保留 C01/M01 的 RT=0.50/F1 和 C02/M01 的 RT=1.20/通过。中间失败后、尚未发送 C02 时应有单独的 C02 未运行行。核对每行 run_id 对应导出中的结果。
+4. 展开 Method details，核对柱尺寸、流速、温度、A/B 配方及梯度；聚焦验证/重进样即使柱号相同，也必须以不同运行记录保留梯度/进样量。
+5. Restart mock 后，旧行标注 archived，新会话有新的未运行推荐，M4仍须重新通过。刷新后记录不丢失、不重复。
+6. 仪器失败、取消、无目标峰及方法不匹配不能显示为通过；不匹配的响应不得替换原始推荐方法或被当作有效测量。历史通过记录不能解锁当前未通过的会话。
+
+自动化与浏览器复测证据：[trial-history-update/report.md](../evaluation/m3-v0.1/trial-history-update/report.md)。

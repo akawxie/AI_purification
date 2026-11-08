@@ -48,6 +48,16 @@ Before chemistry evaluation, orchestration compares returned run ID, full reques
 
 UI assets are versioned and served with Cache-Control: no-store so older HTML/JavaScript do not conceal the updated workflow after reload.
 
+## Trial history
+
+A compact panel at the bottom of M3 lists every submitted trial and the current unrun recommendation, oldest first. It preserves archived mock sessions and unrun recommendations abandoned by restart. Each row shows the column/phase, run type, injection, instrument run ID, target RT/height/USP tailing/Rs and rule outcome. Method details expand to show column dimensions, solvent A/B, flow, temperature and the gradient. Pending and unrun rows never show invented measurements. A focused prediction for M4 that is not scheduled for verification remains in the handoff section; it is not an instrument trial.
+
+History is reconstructed from persisted M3 sessions and audit snapshots, so existing samples work without migration and reading history never polls or resubmits the instrument. It does not affect readiness. The underlying evidence remains in JSON exports. This is a user-facing trial summary, not the previously removed raw decision log.
+
+All future modules that try alternative conditions must use the [shared trial-history pattern](trial-history.md).
+
+M2's lower-right button changes from Save first-condition decision to Continue to M3 once a condition is saved. If M2 escalates without an eligible condition, it remains blocked with Manual review required; the separate export button remains available.
+
 ## Decisions and limits
 
 SOP thresholds: RT 0.8–1.8 min inclusive, USP tailing 0.5–2 inclusive, height >500 and ≤2000 mAU. F5 precedes retention failures, then shape, then low height. Saturation is checked after retention/shape. Rs is not a screening pass criterion. EIC fallback pairs within 0.05 min after the supplied UV–MS delay; ambiguous assignment escalates. Asymmetry is not silently treated as USP tailing.

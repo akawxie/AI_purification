@@ -1,7 +1,8 @@
 # M1–M3 local prototype (v0.3.0)
 
-M3 screening and focused-gradient decisions are now available with a persistent **mock Instrument A** gateway for 50 mm analytical HPLC columns. Start from a saved M2 condition, open Analytical screening, confirm mock preparation/loading and select a synthetic result scenario. Results are retrieved and evaluated automatically. Each view shows one method: recommended, submitted, or completed. A failed result leads to a separate next-run preparation view; earlier results keep their original method/run ID. Restart mock allows another scenario without repeating M1. No real instrument is contacted.
+M3 screening and focused-gradient decisions are now available with a persistent **mock Instrument A** gateway for 50 mm analytical HPLC columns. Start from a saved M2 condition, open Analytical screening, confirm mock preparation/loading and select a synthetic result scenario. Results are retrieved and evaluated automatically. Each view shows one method: recommended, submitted, or completed. A failed result leads to a separate next-run preparation view; earlier results keep their original method/run ID. Restart mock allows another scenario without repeating M1. The bottom-of-page trial history retains earlier recommendations, instrument measurements and outcomes, including archived mock sessions. M2’s lower-right Continue to M3 button opens screening after saving the first condition. No real instrument is contacted.
 
+- [Shared trial history for condition-testing modules](docs/trial-history.md)
 - [M3 workflow rebuild: tests and browser evidence](evaluation/m3-v0.1/workflow-rebuild/report.md)
 - [M3 architecture and API contract](docs/M3-instrument-A.md)
 - [M3 test report](evaluation/m3-v0.1/report.md)

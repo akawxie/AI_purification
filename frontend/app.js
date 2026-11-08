@@ -225,8 +225,8 @@ function refreshActions() {
   if($('#open-m2')) $('#open-m2').disabled=busy || !canEnterM2();
   const primary=$('#primary-button');
   primary.hidden=step===5;
-  primary.innerHTML=step===4?'Review M4 handoff →':step===3?(m2Locked()?'Export decision ↓':'Save first-condition decision →'):step===0?(confirmed?'View structure <span>→</span>':'Resolve & review <span>→</span>'):step===1?(confirmed?'View properties <span>→</span>':'Calculate properties <span>→</span>'):'Continue to M2 <span>→</span>';
-  primary.disabled=busy || (step===4 && m3State?.status!=='ready_m4') || (step===2 && !canEnterM2()) || (step===3 && !m2Locked() && (!m2Preview || !['ready'].includes(m2Preview.status) && m2Preview.error_code!=='M2_NO_ALLOWED_LINE')) || (step===1 && !confirmed && (!sample?.resolution?.consistent || dirty));
+  primary.innerHTML=step===4?'Review M4 handoff →':step===3?(sample?.condition?'Continue to M3 →':m2Locked()?'Manual review required':'Save first-condition decision →'):step===0?(confirmed?'View structure <span>→</span>':'Resolve & review <span>→</span>'):step===1?(confirmed?'View properties <span>→</span>':'Calculate properties <span>→</span>'):'Continue to M2 <span>→</span>';
+  primary.disabled=busy || (step===3 && m2Locked() && !sample?.condition) || (step===4 && m3State?.status!=='ready_m4') || (step===2 && !canEnterM2()) || (step===3 && !m2Locked() && (!m2Preview || !['ready'].includes(m2Preview.status) && m2Preview.error_code!=='M2_NO_ALLOWED_LINE')) || (step===1 && !confirmed && (!sample?.resolution?.consistent || dirty));
   document.querySelectorAll('[data-step]').forEach(button=>{
     const n=Number(button.dataset.step); button.className=`step ${n===step?'active':n<step?'done':''}`;
     button.disabled=busy || (n===1 && (!sample?.resolution || dirty)) || (n>=2 && !confirmed) || (n===3 && !canEnterM2());
@@ -271,7 +271,7 @@ $('#primary-button').addEventListener('click',()=>{
   if(step===4){openM4();return;}
   if(step===5)return;
   if(step===3){
-    if(m2Locked()){window.location.href=`/api/samples/${sample.id}/export`;return;}
+    if(m2Locked()){if(sample?.condition)openM3();return;}
     perform('Saving decision…',async()=>{sample=await api(`/samples/${sample.id}/m2/select`,'POST',{expected_revision:sample.revision,property_set_id:sample.properties.id});m2Preview=sample.m2_decision.output;renderM2();notice(sample.state==='SCREENING'?'First condition selected; solution preparation pending. No instrument run has been submitted.':sample.m2_decision.explanation);});return;
   }
   if(step===2){ openM2(); return; }
@@ -475,7 +475,7 @@ function renderM3(){
     ${s.last_run && m3Stage(s)==='result'?`<details><summary>Raw completed result · synthetic</summary><pre class="m2-json">${esc(JSON.stringify(s.last_run,null,2))}</pre></details>`:''}
     ${s.mock && !['running','dispatching'].includes(s.status)?'<p class="field-help">Try another outcome without repeating M1. Restart preserves previous runs and resets M4 readiness.</p><button id="m3-restart" class="secondary">Restart mock from saved M2 condition</button>':''}
     <details><summary>Technical method payload</summary><pre class="m2-json">${esc(JSON.stringify(m3Stage(s)==='result'?s.last_run?.request.method:s.pending_request && m3Stage(s)==='waiting'?s.pending_request.method:s.method,null,2))}</pre></details>
-    <button id="m3-export" class="secondary">Export sample and M3 evidence ↓</button>`);
+    <button id="m3-export" class="secondary">Export sample and M3 evidence ↓</button>${renderTrialHistory(m3TrialRows(sample,s,methodDictionary),'M3 trial history')}`);
   $('#m3-start')?.addEventListener('click',()=>m3Action('start',{expected_revision:sample.revision,dead_time_min:Number($('#a-t0').value),dwell_volume_mL:Number($('#a-dwell').value),uv_ms_delay_min:Number($('#a-delay').value)}));
   $('#a-scenario')?.addEventListener('change',()=>{$('#m3-submit').disabled=!$('#a-scenario').value;});
   $('#m3-submit')?.addEventListener('click',()=>m3Action('submit',{expected_revision:sample.revision,solution_prepared:$('#a-prepared').checked,vial_loaded:$('#a-loaded').checked,actual_volume_mL:Number($('#a-volume').value),vial:{position:$('#a-position').value,conc_mg_mL:Number($('#a-conc').value),solvent:sample.registration.solvent},scenario:$('#a-scenario').value}));

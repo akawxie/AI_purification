@@ -158,7 +158,7 @@ def create_app(store=None):
     @app.middleware("http")
     async def fresh_local_ui(request, call_next):
         response = await call_next(request)
-        if request.url.path in ['/', '/index.html', '/app.js', '/styles.css']:
+        if request.url.path in ['/', '/index.html', '/app.js', '/trial-history.js', '/styles.css']:
             response.headers['Cache-Control'] = 'no-store'
         return response
     app.state.store = store

@@ -1,0 +1,2 @@
+PASS: pending / unrun / two completed methods, peak summaries, restart archives, mismatch provenance, HTML escaping; no duplicate full method cards.
+PASS: M2 saved condition navigates to M3; no-condition escalation stays blocked; unsaved condition still requires saving.
