@@ -252,7 +252,7 @@ def test_mismatched_instrument_response_blocks_m4(tmp_path,monkeypatch,mismatch)
 
 def test_ui_resources_do_not_cache_obsolete_workflow(tmp_path):
     client=TestClient(create_app(Store(tmp_path/'cache.sqlite')))
-    for path in ['/', '/app.js?v=m3-flow-20261108-1', '/styles.css', '/trial-history.js']:
+    for path in ['/', '/app.js?v=m3-flow-20261108-1', '/styles.css', '/trial-history.js', '/m4.js']:
         response=client.get(path)
         assert response.status_code==200
         assert response.headers['cache-control']=='no-store'

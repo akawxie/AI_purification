@@ -25,3 +25,8 @@ button.module{width:100%;border:0;background:transparent;text-align:left;font-fa
 .trial-history td { line-height:1.7; }
 .trial-history th[scope="row"] { background:transparent; color:var(--ink); min-width:95px; max-width:130px; }
 .trial-history details { margin-top:8px; }
+
+/* Keep tube identity and verdict explanations separate at narrow widths. */
+.m5-fractions small { display:block; margin-top:.35rem; line-height:1.5; }
+.m5-fractions td, .m5-fractions th { vertical-align:top; overflow-wrap:anywhere; }
+.m5-fractions details { margin-bottom:.6rem; }

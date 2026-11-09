@@ -55,7 +55,7 @@ async function perform(label, callback) {
 }
 
 function reset() {
-  stopM3Polling();m3PollFailures=0;
+  stopM5Polling();stopM3Polling();m3PollFailures=0;
   sample = null; imageId = ''; dirty = false; step = 0; m2Preview = null;
   form.reset();
   for (const item of form.elements) item.disabled = false;
@@ -215,17 +215,18 @@ function refreshActions() {
   $('#save-button').hidden=step!==0 || confirmed;
   $('#save-button').disabled=busy;
   $('#back-button').hidden=step===0;
-  $('#back-button').textContent=step===5?'← Analytical screening':step===4?'← First conditions':step===3?'← Property profile':step===2?'← Structure review':'← Back to details';
+  $('#back-button').textContent=step===6?'← Method transfer':step===5?'← Analytical screening':step===4?'← First conditions':step===3?'← Property profile':step===2?'← Structure review':'← Back to details';
   $('#back-button').disabled=busy;
   $('#export-record').hidden=step<2;
   $('#export-record').disabled=busy || !sample;
   $('#nav-m2').disabled=busy || !canEnterM2();
   $('#nav-m3').disabled=busy || !sample?.condition;
-  $('#nav-m4').disabled=busy || sample?.state!=='PREP_PLANNED';
+  $('#nav-m5').disabled=busy || !sample?.decisions?.some(d=>d.module==='M4' && d.output.status==='ready');
+  $('#nav-m4').disabled=busy || (sample?.state!=='PREP_PLANNED' && !sample?.decisions?.some(d=>d.module==='M4'));
   if($('#open-m2')) $('#open-m2').disabled=busy || !canEnterM2();
   const primary=$('#primary-button');
-  primary.hidden=step===5;
-  primary.innerHTML=step===4?'Review M4 handoff →':step===3?(sample?.condition?'Continue to M3 →':m2Locked()?'Manual review required':'Save first-condition decision →'):step===0?(confirmed?'View structure <span>→</span>':'Resolve & review <span>→</span>'):step===1?(confirmed?'View properties <span>→</span>':'Calculate properties <span>→</span>'):'Continue to M2 <span>→</span>';
+  primary.hidden=step>=5;
+  primary.innerHTML=step===4?'Calculate M4 method →':step===3?(sample?.condition?'Continue to M3 →':m2Locked()?'Manual review required':'Save first-condition decision →'):step===0?(confirmed?'View structure <span>→</span>':'Resolve & review <span>→</span>'):step===1?(confirmed?'View properties <span>→</span>':'Calculate properties <span>→</span>'):'Continue to M2 <span>→</span>';
   primary.disabled=busy || (step===3 && m2Locked() && !sample?.condition) || (step===4 && m3State?.status!=='ready_m4') || (step===2 && !canEnterM2()) || (step===3 && !m2Locked() && (!m2Preview || !['ready'].includes(m2Preview.status) && m2Preview.error_code!=='M2_NO_ALLOWED_LINE')) || (step===1 && !confirmed && (!sample?.resolution?.consistent || dirty));
   document.querySelectorAll('[data-step]').forEach(button=>{
     const n=Number(button.dataset.step); button.className=`step ${n===step?'active':n<step?'done':''}`;
@@ -234,16 +235,16 @@ function refreshActions() {
 }
 
 function refresh() {
-  $('.page-heading h1').textContent=step===4?'Analytical screening':step===5?'Method transfer handoff':'Sample registration';
-  $('.page-heading .eyebrow').textContent=step===4?'M03 / INSTRUMENT A':step===5?'M04 / HANDOFF':'M01 / EXPERIMENT SETUP';
-  $('.page-heading .subtitle').textContent=step===4?'Review measured results and the next recommended action.':step===5?'Review the approved analytical method before preparative scaling.':'A clear starting point for your next purification.';
+  $('.page-heading h1').textContent=step===6?'Prep and fraction purity':step===4?'Analytical screening':step===5?'Preparative method transfer':'Sample registration';
+  $('.page-heading .eyebrow').textContent=step===6?'M05 / INSTRUMENTS B + C':step===4?'M03 / INSTRUMENT A':step===5?'M04 / METHOD TRANSFER':'M01 / EXPERIMENT SETUP';
+  $('.page-heading .subtitle').textContent=step===6?'Collect fractions, track tubes and review purity evidence.':step===4?'Review measured results and the next recommended action.':step===5?'Scale the qualified analytical method and estimate material requirements.':'A clear starting point for your next purification.';
   $('.stepper').hidden=step>=4;
   $('.workflow-tabs').hidden=step>=4;
   $('#example-button').hidden=step>=4;
 
   $('#registration-panel').hidden=step!==0; $('#review-panel').hidden=step!==1; $('#properties-panel').hidden=step!==2;
   $('#m2-panel').hidden=step!==3;
-  $('#m3-panel').hidden=step!==4; $('#m4-panel').hidden=step!==5;
+  $('#m3-panel').hidden=step!==4; $('#m4-panel').hidden=step!==5; $('#m5-panel').hidden=step!==6; $('#nav-m5').classList.toggle('active',step===6);
   $('#nav-m3').classList.toggle('active',step===4); $('#nav-m4').classList.toggle('active',step===5);
   $('#nav-m1').classList.toggle('active',step<3); $('#nav-m2').classList.toggle('active',step===3);
   const confirmed=Boolean(sample?.compound);
@@ -254,14 +255,19 @@ function refresh() {
   refreshActions(); refreshSidebar();
   if(step>=4){
     $('#status-title').textContent=sample?.state==='PREP_PLANNED'?'M3 passed · handoff ready':'M3 screening';
-    $('#status-copy').textContent=sample?.state==='PREP_PLANNED'?'Review the M4 handoff using the next-step button. M4 calculations are not yet available.':'Review Instrument A results. Previous steps remain accessible; returning does not reset or resubmit runs.';
+    $('#status-copy').textContent=sample?.state==='PREP_PLANNED'?'Continue to M4 to calculate and save a preparative plan.':'Review Instrument A results. Previous steps remain accessible; returning does not reset or resubmit runs.';
+    if(step===6){$('#status-title').textContent=m5Data?.m5?.status==='complete'?'M5 complete · M6 pending':'M5 prep and purity';$('#status-copy').textContent=m5Data?.m5?.last_decision?.reason||'Confirm preparation and transfer tasks before instrument submission.';}
+    if(step===5 && m4Data?.plan){
+      $('#status-title').textContent=m4Data.plan.status==='ready'?'M4 plan saved':'M4 · manual review';
+      $('#status-copy').textContent=m4Data.plan.status==='ready'?'Preparative calculation saved. Instrument B has not been started.':m4Data.plan.reason;
+    }
   }
 }
 
 function canEnterM2(){ return Boolean(sample?.properties?.ready_for_m2 && ['reviewed','estimated_reviewed'].includes(sample.properties.status)); }
-function go(n) { if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
+function go(n) { if(n!==6) stopM5Polling(); if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>Number(b.dataset.step)===3?openM2():go(Number(b.dataset.step))));
-$('#back-button').addEventListener('click',()=>step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
+$('#back-button').addEventListener('click',()=>step===6?openM4():step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
 $('#save-button').addEventListener('click',()=>{
   if(!form.reportValidity())return;
   perform('Saving…',async()=>{if(await save()) notice('Registration saved. Resolve and review the compound to continue.');});
@@ -269,7 +275,7 @@ $('#save-button').addEventListener('click',()=>{
 $('#export-record').addEventListener('click',()=>{ if(sample && !busy) window.location.href=`/api/samples/${sample.id}/export`; });
 $('#primary-button').addEventListener('click',()=>{
   if(step===4){openM4();return;}
-  if(step===5)return;
+  if(step>=5)return;
   if(step===3){
     if(m2Locked()){if(sample?.condition)openM3();return;}
     perform('Saving decision…',async()=>{sample=await api(`/samples/${sample.id}/m2/select`,'POST',{expected_revision:sample.revision,property_set_id:sample.properties.id});m2Preview=sample.m2_decision.output;renderM2();notice(sample.state==='SCREENING'?'First condition selected; solution preparation pending. No instrument run has been submitted.':sample.m2_decision.explanation);});return;
@@ -294,7 +300,7 @@ $('#example-button').addEventListener('click',()=>{
 $('#history-button').addEventListener('click',async()=>{
   $('#history-dialog').showModal(); $('#history-list').innerHTML='<p class="empty-state">Loading…</p>';
   try {const records=await api('/samples');$('#history-list').innerHTML=records.map(s=>`<button class="history-entry" data-id="${esc(s.id)}">${esc(s.task_name)}<small>${esc(s.id)} · ${esc(s.state)} · ${esc(humanTime(s.updated_at))}</small></button>`).join('') || '<p class="empty-state">No samples saved yet.</p>';
-    document.querySelectorAll('.history-entry').forEach(b=>b.addEventListener('click',async()=>{if(dirty&&!confirm('Open this sample and discard unsaved changes?'))return;$('#history-dialog').close();await perform('Loading sample…',async()=>{loadIntoForm(await api(`/samples/${b.dataset.id}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);});}));
+    document.querySelectorAll('.history-entry').forEach(b=>b.addEventListener('click',async()=>{if(dirty&&!confirm('Open this sample and discard unsaved changes?'))return;$('#history-dialog').close();await perform('Loading sample…',async()=>{loadIntoForm(await api(`/samples/${b.dataset.id}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);});}));
   }catch(e){$('#history-list').textContent=e.message;}
 });
 $('#close-history').addEventListener('click',()=>$('#history-dialog').close());
@@ -305,7 +311,7 @@ async function init(){
   const last=localStorage.getItem('purification_sample'); reset();
   try {const health=await api('/health');$('#connection').textContent='● Engine online';$('#connection').className='pill green';
     if(!health.capabilities.image_ocr_configured) $('#correction-details').insertAdjacentHTML('afterbegin','<p class="field-help">Automatic image recognition is not configured. Manual transcription is available.</p>');
-    if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
+    if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
   }catch(e){$('#connection').textContent='Engine unavailable';$('#connection').className='pill red';notice(e.message,true);}
 }
 init();
@@ -466,7 +472,7 @@ function renderM3(){
     <button id="m3-start" class="primary">Initialize mock screening</button>`:`
     <p class="pill purple">${esc({awaiting_load:'Ready for next run',running:'Instrument running',dispatching:'Submitting method',ready_m4:'Passed · ready for handoff',escalated:'Manual review required'}[s.status]||s.status)}</p>
     ${m3StageSummary(s)}
-    ${s.status==='ready_m4'?'<p>Analytical method ready for M4. No preparative instrument submission occurs in this version.</p>':''}
+    ${s.status==='ready_m4'?'<p>Analytical method ready for M4. Continue through M4 to M5 for mock preparation and purity testing.</p>':''}
     ${m3Stage(s)!=='waiting' && ['ready_m4','awaiting_load'].includes(s.status) && ['ready_m4','verify','halve'].includes(s.last_decision?.action) && (s.focused||s.context.focused)?(()=>{const f=s.focused||s.context.focused;return `<section><h3>Focused gradient</h3><p>${num(f.start_B_pct)}–${num(f.end_B_pct)}% B over ${num(f.duration_min)} min · estimated elution ${num(f.elution_B_pct)}% B</p><table class="property-table"><thead><tr><th>Time (min)</th><th>B (%)</th></tr></thead><tbody>${f.gradient.map(g=>`<tr><td>${num(g.t_min)}</td><td>${num(g.B_pct)}</td></tr>`).join('')}</tbody></table><p class="field-help">Includes a 95% B wash for three dead volumes. Derived from the supplied mock timing values.</p></section>`;})():''}
     ${m3Stage(s)==='setup'?`<h3>2 · Prepare, choose mock response & submit</h3><label>Vial position<input id="a-position" value="P1-A1"></label><label>Actual concentration (mg/mL)<input id="a-conc" type="number" value="1" step="0.1"></label><label>Actual solution volume (mL)<input id="a-volume" type="number" value="1" step="0.1"></label>
     <label class="confirmation"><input id="a-prepared" type="checkbox">Solution prepared for this mock run</label><label class="confirmation"><input id="a-loaded" type="checkbox">Vial loaded for this mock run</label>
@@ -523,13 +529,12 @@ $('#nav-m3').addEventListener('click',openM3);
 async function openM4(){
   try{
     const v=await api(`/samples/${sample.id}/m3`);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;
-    if(sample.state!=='PREP_PLANNED' || m3State?.status!=='ready_m4'){notice('M3 must pass before reviewing the M4 handoff.',true);return;}
-    const f=m3State.focused;
-    $('#m4-panel').innerHTML=`<p class="eyebrow">M04 / METHOD TRANSFER</p><h2>Analytical method ready for transfer</h2><p class="success-banner">M3 passed · ${esc(m3State.context.condition.column_id)} / ${esc(m3State.context.condition.line)}</p>${methodSummary(m3State.method)}<p>Focused gradient: ${num(f.start_B_pct)}–${num(f.end_B_pct)}% B over ${num(f.duration_min)} min.</p><p>Source run: ${esc(m3State.last_run.run_id)} · synthetic Instrument A data</p><p class="warning">M4 calculation is not implemented yet. This is the handoff review only: no preparative method has been calculated and nothing will be sent to Instrument B.</p><p>Next implementation: analytical-to-preparative method scaling using the preparative column, flow and system delay volumes.</p><button id="m4-export" class="secondary">Export analytical handoff ↓</button>`;
-    $('#m4-export').addEventListener('click',()=>{window.location.href=`/api/samples/${sample.id}/export`;});go(5);
+    m4Data=await api(`/samples/${sample.id}/m4`);sample=m4Data.sample;m4Preview=null;
+    renderM4();go(5);
   }catch(e){notice(e.message,true);}
 }
 $('#nav-m4').addEventListener('click',openM4);
+$('#nav-m5').addEventListener('click',openM5);
 
 function methodSummary(method, title='Column and mobile phase'){
   if(!method)return '';

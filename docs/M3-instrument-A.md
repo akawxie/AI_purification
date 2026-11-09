@@ -40,7 +40,7 @@ Direct gateway calls are for integration testing and do not mutate a sample work
 2. **Submit and wait:** the backend constructs the request from that saved recommendation, including run kind, injection volume and gradient. The page shows only Method sent to Instrument A and waits automatically. No manual status-check button or old peak table appears here.
 3. **Review the completed run:** one Method used for this result card accompanies that run ID's UV254/UV220 tables, EIC and decision. Its technical payload is also that completed method, not the next recommendation.
 4. **If another run is required:** a compact Next action names the recommendation and explicitly says it has not run. **Review & run this recommendation →** opens a separate preparation view. **Review previous result and decision** returns to the evidence. Sending this new method produces a new run ID and new results. Results from C01 must never be relabelled C02.
-5. **On qualified success:** show the focused-gradient prediction and enable Review M4 handoff. This remains a handoff view; M4 calculations and Instrument B execution are not implemented.
+5. **On qualified success:** show the focused-gradient prediction and enable Review M4 handoff. M4 now calculates and saves the preparative plan; see [M4 method transfer](M4-method-transfer.md). Instrument B execution remains unimplemented.
 
 Restart mock from saved M2 condition is available only when idle. It preserves M1/M2 and the original configuration/timing, archives the old session, resets counters and M4 readiness, and permits another scenario without a new sample. Earlier measurements remain in the audit/export.
 
@@ -68,7 +68,7 @@ Saturation dilution is capped at one retry per condition (`M3_SATURATION`, propo
 
 Focused gradient uses corrected RT, ±10% B clipped to 5–95%, 1% B/dead-volume and a final 95% B wash of 3 dead volumes. A 0.1-min ramp to wash is an implementation default. Measured timing is required for real use; UI values 0.28 min / 0.15 mL / 0.02 min are illustrative mock values. Verify if Rs<1.5, or if Rs unavailable and another peak lies within ±0.2 min. Focused verification requires reported Rs, with one slope-halving retry before trying another compatible condition. Method re-equilibration and hardware-specific pressure/interlock mapping are not validated by this mock.
 
-The optional legacy direct-3-min-gradient scale-up mode, raw-file manual adapter, automated degradation identification, real gateway connection and M4–M7 are not implemented. Public retention datasets do not provide this full UV/MS/peak-shape contract; synthetic tests verify software behavior, not scientific method performance.
+The optional legacy direct-3-min-gradient scale-up mode, raw-file manual adapter, automated degradation identification, real gateway connection and M5–M7 are not implemented. Public retention datasets do not provide this full UV/MS/peak-shape contract; synthetic tests verify software behavior, not scientific method performance.
 
 ## Timing ownership for real integration
 

@@ -1,4 +1,16 @@
-# M1–M3 local prototype (v0.3.0)
+# M1–M5 local prototype (v0.5.0)
+
+M5 now runs the simulated preparation/collection/purity loop from a saved M4 plan. Confirm B preparation and loading, collect tracked tubes, confirm aliquots and C positions, then inspect per-tube purity verdicts and bounded signal retests. The workflow stops at the M6 evaluation handoff. All A/B/C runs and report files are synthetic; no hardware is contacted.
+
+- [M5 workflow, API, policies and verification](docs/M5-prep-purity.md)
+
+## M4 preparative planning
+
+M4 now calculates and saves preparative plans from a passing M3 session. Open **Method transfer**, enter an explicit mock Instrument B dwell volume, review the recovery assumption, then calculate and save. The plan includes SOP column pairing, scaled flow/load/gradient, dwell compensation, injection-count and material estimates, and an exportable calculation trace. E09 flags insufficient estimated material. Plans remain simulation-only; M5 provides the mock execution workflow.
+
+- [M4 calculation contract, verification and manual test steps](docs/M4-method-transfer.md)
+
+## M3 analytical screening
 
 M3 screening and focused-gradient decisions are now available with a persistent **mock Instrument A** gateway for 50 mm analytical HPLC columns. Start from a saved M2 condition, open Analytical screening, confirm mock preparation/loading and select a synthetic result scenario. Results are retrieved and evaluated automatically. Each view shows one method: recommended, submitted, or completed. A failed result leads to a separate next-run preparation view; earlier results keep their original method/run ID. Restart mock allows another scenario without repeating M1. The bottom-of-page trial history retains earlier recommendations, instrument measurements and outcomes, including archived mock sessions. M2’s lower-right Continue to M3 button opens screening after saving the first condition. No real instrument is contacted.
 

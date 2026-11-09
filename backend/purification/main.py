@@ -154,11 +154,11 @@ class Orchestrator:
 def create_app(store=None):
     store = store or Store()
     orchestrator = Orchestrator(store)
-    app = FastAPI(title="Purification Decision System", version="0.3.0")
+    app = FastAPI(title="Purification Decision System", version="0.5.0")
     @app.middleware("http")
     async def fresh_local_ui(request, call_next):
         response = await call_next(request)
-        if request.url.path in ['/', '/index.html', '/app.js', '/trial-history.js', '/styles.css']:
+        if request.url.path in ['/', '/index.html', '/app.js', '/trial-history.js', '/m4.js', '/m5.js', '/styles.css']:
             response.headers['Cache-Control'] = 'no-store'
         return response
     app.state.store = store
@@ -166,6 +166,17 @@ def create_app(store=None):
     from .m3_service import M3Service
     gateway = MockA(store)
     m3 = M3Service(store, gateway, current_actor)
+    from .m4_service import M4Service
+    m4 = M4Service(store, m3, current_actor)
+    app.include_router(m4.router(), tags=["M4 method transfer"])
+    from .instrument_bc import MockBC
+    from .m5_service import M5Service
+    b, c = MockBC(store, 'B'), MockBC(store, 'C')
+    m5 = M5Service(store, m4, b, c, current_actor)
+    app.state.instrument_b, app.state.instrument_c = b, c
+    app.include_router(m5.router(), tags=["M5 prep and purity"])
+    app.include_router(b.router(), prefix="/mock/instrument-b", tags=["MOCK B"])
+    app.include_router(c.router(), prefix="/mock/instrument-c", tags=["MOCK C"])
     app.state.instrument_a = gateway
     app.include_router(gateway.router(), prefix="/mock/instrument-a", tags=["MOCK Instrument A"])
     app.include_router(m3.router(), tags=["M3 screening"])
@@ -173,7 +184,7 @@ def create_app(store=None):
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "module": "M1/M2/M3", "capabilities": capabilities(), "config_version_id": store.config_id}
+        return {"status": "ok", "module": "M1/M2/M3/M4/M5", "capabilities": capabilities(), "config_version_id": store.config_id}
 
     @app.get("/api/config")
     def config():
@@ -258,6 +269,10 @@ def create_app(store=None):
         sample = store.get(sample_id)
         sample["config_snapshot"] = store.config(sample["config_id"])
         sample["m3"] = m3.get(sample_id)
+        sample["m4"] = m4.get(sample_id)["plan"]
+        sample["m4_history"] = m4.get(sample_id)["plans"]
+        sample["m5"] = m5.current(sample_id)
+        sample["m5_history"] = m5.history(sample_id)
         return JSONResponse(sample, headers={"Content-Disposition": f'attachment; filename="{sample["id"]}.json"'})
 
     @app.post("/api/images", status_code=201)
