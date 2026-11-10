@@ -70,7 +70,7 @@ class Resolver:
     async def name(self, value):
         smiles = await resolve_opsin_name(quote(value, safe=""))
         if smiles:
-            return smiles, "syn_chemist / OPSIN"
+            return smiles, "OPSIN (bundled provider)"
         return await self.pubchem(value)
 
     async def pubchem(self, value):
@@ -97,7 +97,7 @@ class Resolver:
         result = await asyncio.wait_for(ocr.smiles_from_image(raw, mime), timeout=90)
         if not result.smiles:
             raise ValueError(result.warning or "Could not resolve the image.")
-        return result.smiles, "syn_chemist / Gemini Vision OCR"
+        return result.smiles, "Gemini Vision OCR (bundled provider)"
 
 
 async def resolve_inputs(inputs, config, resolver=None):
@@ -110,7 +110,7 @@ async def resolve_inputs(inputs, config, resolver=None):
         label = "image" if kind == "image_id" else kind
         try:
             if kind == "smiles":
-                raw, source = value, "syn_chemist / RDKit"
+                raw, source = value, "RDKit (bundled normalization)"
             elif kind == "name":
                 raw, source = await resolver.name(value)
             elif kind == "cas":
@@ -185,7 +185,7 @@ def basic_properties(parent, config):
 
 def functional_group_analysis(parent):
     return {
-        "source": "syn_chemist.app.pipeline.verify.detect_functional_groups",
+        "source": "purification.providers.groups.detect_functional_groups",
         "rules_sha256": digest(FUNCTIONAL_GROUPS),
         "rdkit_version": rdBase.rdkitVersion,
         "basis": "confirmed free-parent SMILES",

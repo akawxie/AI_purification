@@ -281,7 +281,7 @@ def create_app(store=None):
         if len(raw) > 5 * 1024 * 1024:
             raise HTTPException(413, "Image exceeds 5 MB.")
         # Preserve original bytes for traceability; use the validated/downscaled
-        # image only during OCR. Content validation is reused from syn_chemist.
+        # image only during OCR. Content validation is provided by the bundled adapter.
         _validate_image(raw)
         image_id = hashlib.sha256(raw).hexdigest()
         folder = DATA / "images"

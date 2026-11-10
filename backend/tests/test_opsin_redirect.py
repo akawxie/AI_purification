@@ -5,7 +5,7 @@ import pytest
 from purification.chemistry import Resolver, resolve_inputs
 from purification.models import CompoundInputs
 from purification.storage import Store
-from app.pipeline import naming
+from purification.providers import naming
 
 
 def install_transport(monkeypatch, handler):
@@ -29,7 +29,7 @@ async def test_opsin_redirect_resolves_without_pubchem(monkeypatch, status):
     install_transport(monkeypatch, handler)
     smiles, source = await Resolver().name('ethanol')
     assert smiles == 'CCO'
-    assert source == 'syn_chemist / OPSIN'
+    assert source == 'OPSIN (bundled provider)'
     assert len(visited) == 2
 
 
@@ -63,4 +63,4 @@ async def test_redirect_does_not_bypass_consistency(monkeypatch, tmp_path, extra
                                   Store(tmp_path / 'test.sqlite3').config())
     assert not result['consistent']
     assert any(c['status'] == 'fail' for c in result['checks'])
-    assert any(e['source'] == 'syn_chemist / OPSIN' for e in result['evidence'])
+    assert any(e['source'] == 'OPSIN (bundled provider)' for e in result['evidence'])

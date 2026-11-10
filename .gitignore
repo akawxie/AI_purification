@@ -10,4 +10,5 @@ vendor/MolGpKa/
 *.sqlite
 *.sqlite3
 *.log
+~$*
 

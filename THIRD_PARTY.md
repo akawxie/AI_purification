@@ -2,7 +2,7 @@
 
 | Component | Source | How used |
 | --- | --- | --- |
-| syn_chemist | `../syn_chemist`, MIT licence in its `LICENSE` | Runtime imports of canonical SMILES, OPSIN provider, Gemini OCR, image-content validation |
+| syn_chemist | Locally bundled excerpts, MIT licence in `LICENSE.syn_chemist` | Canonical SMILES, OPSIN, Gemini OCR/parser, image validation, retry helper and functional-group SMARTS in `backend/purification/providers/` |
 | MolGpKa | https://github.com/Xundrug/MolGpKa, commit `4dc835219baad18c2e705274ac54d49597703966` | Published model weights, atom features, SMARTS site patterns; native PyTorch compatibility forward in this project |
 
 The full MolGpKa licence is retained at `vendor/MolGpKa/LICENSE.md`. That checkout is reproducible with `scripts/setup.sh` and ignored by the parent project's Git configuration. Its source files are not modified.
@@ -38,3 +38,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Bundled helper snapshot (2026-11-10)
+
+Adapted from the local syn_chemist checkout at HEAD `30df7d2fc8dfee99a12d9aaf2b6bfb6bbbde5ff2` (including its working-tree OPSIN redirect repair). Selected helpers only: `pipeline/naming.py`, `pipeline/verify.py`, `llm/gemini_vision.py`, `llm/_retry.py`, and `api/molecule_image.py`. Unrelated routes, model judges, SQL cache decorators and sibling settings were removed. Project-local settings replace upstream configuration. The complete upstream MIT notice is retained in `LICENSE.syn_chemist`. These files are maintained here and require no upstream repository at runtime.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p vendor
 MODEL_COMMIT=4dc835219baad18c2e705274ac54d49597703966
 if [[ ! -d vendor/MolGpKa/.git ]]; then
   git clone https://github.com/Xundrug/MolGpKa.git vendor/MolGpKa

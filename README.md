@@ -54,7 +54,7 @@ bash scripts/run.sh
 
 Open **http://127.0.0.1:8765**. API documentation: **http://127.0.0.1:8765/docs**.
 
-For a fresh checkout, install `uv` and Git, keep `syn_chemist` beside this directory, then run:
+For a fresh checkout, install `uv` and Git, then run (no sibling repositories are required):
 
 ```bash
 bash scripts/setup.sh
@@ -66,13 +66,14 @@ Optional environment settings:
 
 | Variable | Purpose |
 | --- | --- |
-| `SYN_CHEMIST_ROOT` | Existing `syn_chemist` checkout; defaults to the sibling directory |
 | `PURIFICATION_DATA_DIR` | Database and original image storage; defaults to this project's `data/` |
 | `PURIFICATION_PORT` | Local HTTP port, default 8765 |
 | `GOOGLE_API_KEY` | Enables the reused Gemini structure-image OCR provider |
-| `GEMINI_VISION_MODEL` | Uses syn_chemist's configured vision model; no model version is silently substituted |
+| `GEMINI_VISION_MODEL` | Optional OCR model override; default `gemini-2.5-flash-lite` |
 
-The reused syn_chemist settings also read its existing `backend/.env`. Secrets are never returned by the health endpoint. Keep credentials out of source control. Any legacy provider-cache path is redirected into this app's data directory. OPSIN reuses the upstream HTTP/retry implementation but bypasses its legacy naive-datetime cache decorator, which is incompatible with the installed SQLAlchemy version. The adapter imports the shared implementation directly. The shared OPSIN provider now follows redirects (maximum 5), including the Cambridge-to-EMBL-EBI service move; see the targeted repair report below.
+Provider code is bundled under `backend/purification/providers`. Optional credentials are read from this checkout's root `.env` or process environment only; copy `.env.example` to `.env` and supply your own key to enable OCR. No sibling `.env`, Python path or cache is used. `SYN_CHEMIST_ROOT` is no longer needed. Historical audit records keep their original provenance; new results identify the bundled providers. OPSIN retains bounded redirects and retries.
+
+For GitHub deployment, clone this repository, run `bash scripts/setup.sh`, then `bash scripts/run.sh`. Setup installs dependencies and downloads the pinned public MolGpKa models; it requires internet access. The supported deployment is a source checkout with an editable install, not a standalone wheel. Keep the entire checkout (including `config/`, `frontend/` and downloaded `vendor/MolGpKa/`) on the host. Back up `data/` separately. Do not commit `.env` or database files.
 
 ## M1 workflow
 
@@ -91,7 +92,7 @@ Saved samples survive server restarts and are available through **Saved samples*
 - Stereoisomers and isotope labels remain distinct. An unspecified stereocentre does not equal an explicitly specified one. Atom-map labels are removed. Tautomers are not collapsed into a single identity.
 - Only recognized salts are stripped. Ambiguous multi-component organic mixtures are rejected instead of silently choosing the largest molecule. Permanent charge is retained; neutral-parent target-ion assumptions are then withheld.
 - Molecular-weight comparisons use an explicit basis: free-parent average MW, free-parent monoisotopic mass, or average MW of the first resolved submitted structure including counterions. This does not infer salt stoichiometry from the free-text salt-form field. Supply the complete salt SMILES when checking salt mass. The initial **±0.1 Da absolute tolerance** is a proposed M1 policy in `config/m1.json`, not a validated SOP threshold or proof of identity.
-- Images use syn_chemist's content validation and Gemini OCR. If OCR is unavailable or wrong, the operator can transcribe/correct the image with a reason. The original image and correction remain linked; a matching transcription is **not** automated proof that the pixels represent that structure. The operator must compare them visually.
+- Images use bundled content validation and Gemini OCR. If OCR is unavailable or wrong, the operator can transcribe/correct the image with a reason. The original image and correction remain linked; a matching transcription is **not** automated proof that the pixels represent that structure. The operator must compare them visually.
 - Editing inputs invalidates stale resolution results. Revision checks prevent another tab or delayed provider response from confirming old data. The server enforces these checks independently of the UI.
 
 ## Calculators and scientific limitations
@@ -100,10 +101,10 @@ Calculator availability was checked on **2026-11-07**. The initial specification
 
 | Property or operation | Implementation actually used |
 | --- | --- |
-| SMILES normalization | Existing `syn_chemist/backend/app/pipeline/naming.py`, backed by RDKit |
-| Name → structure | Existing syn_chemist OPSIN web provider, then PubChem PUG REST fallback |
+| SMILES normalization | Bundled `purification.providers.naming`, backed by RDKit |
+| Name → structure | Bundled OPSIN web provider, then PubChem PUG REST fallback |
 | CAS → structure | CAS checksum validation + PubChem PUG REST; not the licensed CAS Registry |
-| Structure image → SMILES | Existing syn_chemist GeminiVisionOCR + image validation, when configured; otherwise explicit manual transcription |
+| Structure image → SMILES | Bundled GeminiVisionOCR + image validation, when configured; otherwise explicit manual transcription |
 | Salt removal / free parent | RDKit SaltRemover + Uncharger, without tautomer collapsing |
 | Formula, average MW, monoisotopic mass, TPSA, aromatic rings | RDKit; exact version saved on each PropertySet |
 | logP | RDKit Crippen fragment estimate |
@@ -168,7 +169,7 @@ The numeric values above are **illustrative only**. Do not use this example as e
 
 - `backend/purification/main.py`: API and orchestrator; only the orchestrator changes workflow state.
 - `chemistry.py`: input resolution, identity checks, RDKit descriptors and theoretical ions.
-- `bridge.py`: direct adapter to the existing syn_chemist implementation.
+- `bridge.py`: application paths and bundled-provider exports.
 - `predictor.py`: local MolGpKa inference, configurable sanity checks, guarded logD estimate.
 - `storage.py`: SQLite persistence, optimistic revisions, append-only configurations/decisions/resolutions/compounds/property history.
 - `models.py`: validated API contracts.
@@ -198,7 +199,7 @@ For M2, consume the reviewed `PropertySet` and sample stability, then implement 
 
 ## Third-party code
 
-syn_chemist is reused in place under its MIT licence. MolGpKa is downloaded into `vendor/MolGpKa`, pinned at the revision above; its upstream licence and source are retained. RDKit, PyTorch, PyTorch Geometric, FastAPI and the other dependencies retain their own licences. See [THIRD_PARTY.md](THIRD_PARTY.md).
+Selected syn_chemist helpers are bundled under its MIT licence; see `LICENSE.syn_chemist`. No checkout or runtime dependency on syn_chemist remains. MolGpKa is downloaded into `vendor/MolGpKa`, pinned at the revision above; its upstream licence and source are retained. RDKit, PyTorch, PyTorch Geometric, FastAPI and the other dependencies retain their own licences. See [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Catalog-based M1 evaluation
 
