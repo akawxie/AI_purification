@@ -2,7 +2,7 @@
 from copy import deepcopy
 from math import isfinite
 
-RULES = {'version':'m5-1.0','tube_volume_mL':5,'low_load_fraction':.25,
+RULES = {'version':'m5-1.1','tube_volume_mL':5,'low_load_fraction':.01,
          'low_load_min_capacity_multiple':2,'height_min_exclusive':300,'height_max':2000,
          'tailing':[.8,1.8],'max_height_retests':1,'max_no_collection_retries':1,
          'purity_policy':'Every column and both UV channels must pass (provisional).',

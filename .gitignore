@@ -11,4 +11,5 @@ vendor/MolGpKa/
 *.sqlite3
 *.log
 ~$*
+.claude/
 

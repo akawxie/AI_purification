@@ -82,6 +82,17 @@ class PropertyImport(RevisionRequest):
     logd_ph10_5: float = Field(ge=-30, le=30)
 
 
+class PropertyReview(RevisionRequest):
+    property_set_id: str
+    pka_sites: list[PkaSite] = Field(max_length=100)
+    logd_ph2_0: float = Field(ge=-30, le=30)
+    logd_ph10_5: float = Field(ge=-30, le=30)
+    tpsa: float = Field(ge=0)
+    logp: float = Field(ge=-30, le=30)
+    aromatic_rings: int = Field(ge=0)
+    all_sites_reviewed: Literal[True]
+
+
 class M2Selection(RevisionRequest):
     property_set_id: str
     selected_by: str = Field(default="server-resolved", min_length=1, max_length=150)

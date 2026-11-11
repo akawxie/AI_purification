@@ -27,8 +27,8 @@ function renderM4(){
       eligible?`<p>Transfer the qualified ${esc(m3State.method.column_id)} method to its SOP preparative column. Instrument A dwell volume: ${num(m3State.timing.dwell_volume_mL,3)} mL (saved mock timing).</p>
       <form id="m4-form"><label>Instrument B dwell volume (mL)<input id="m4-dwell" type="number" min="0" max="100" step="any" required></label>
       <p class="field-help">Enter a simulation value explicitly. Real use requires measured system dwell volumes.</p>
-      <label>Assumed recovery (%)<input id="m4-recovery" type="number" min="0.001" max="100" step="any" value="80" required></label>
-      <p class="field-help">SOP provisional default: 80%. Load capacity uses 0.5 mg on the 4.6 × 50 mm analytical column.</p>
+      <label>Assumed recovery (%)<input id="m4-recovery" type="number" min="0.001" max="100" step="any" value="${Number(((m4Data.defaults?.recovery_fraction??0.8)*100).toPrecision(6))}" required></label>
+      <p class="field-help">The default recovery and the analytical load come from the rule configuration (SOP 5.7 and 4.6; 80% and 0.5 mg in the SOP).</p>
       <button class="primary" type="submit">Calculate preparative plan</button></form><div id="m4-preview"></div>`:
       '<p>Complete the current M3 session before calculating another plan. Earlier plans remain available below.</p>'}
     <p id="m4-message" role="status"></p><button id="m4-export" class="secondary">Export plan and evidence ↓</button>

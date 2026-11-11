@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Purification · Sample & first conditions</title>
   <meta name="description" content="Chromatography purification sample registration, structure verification and property review.">
-  <link rel="stylesheet" href="/styles.css?v=trial-history-20261108-1"><script src="/trial-history.js?v=trial-history-20261108-1" defer></script><script src="/m5.js?v=m5-20261108-1" defer></script><script src="/m4.js?v=m4-20261108-1" defer></script><script src="/app.js?v=trial-history-20261108-1" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=simple-20261111-1"><script src="/trial-history.js?v=trial-history-20261108-1" defer></script><script src="/m5.js?v=m5-20261108-1" defer></script><script src="/m4.js?v=simple-20261111-1" defer></script><script src="/rules.js?v=simple-20261111-1" defer></script><script src="/app.js?v=simple-20261111-1" defer></script>
 </head>
 <body>
   <aside class="rail">
@@ -23,7 +23,7 @@
     <div class="rail-bottom"><div class="local-note"><span class="online-dot"></span> Local development workspace</div><small>M1–M5 available · A/B/C simulation. M6–M7 planned.</small><button class="quiet full" id="history-button">◷ &nbsp; Saved samples</button></div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div>Workspace <span class="slash">/</span> <strong>Purification setup</strong></div><div class="topbar-right"><span class="pill" id="connection">Connecting…</span><button id="mobile-history" class="quiet" aria-label="Saved samples">◷</button><button id="dictionary-button" class="quiet">Method dictionary</button><button id="config-button" class="quiet">Rule configuration</button><button id="new-button" class="quiet">＋ New sample</button><div class="avatar" title="Local operator">LC</div></div></header>
+    <header class="topbar"><div>Workspace <span class="slash">/</span> <strong>Purification setup</strong></div><div class="topbar-right"><span class="pill" id="connection">Connecting…</span><button id="mobile-history" class="quiet" aria-label="Saved samples">◷</button><a id="help-button" class="quiet" href="/help.html" target="_blank" rel="noopener" title="Field guide: which inputs change the method">Help</a><button id="dictionary-button" class="quiet">Method dictionary</button><button id="config-button" class="quiet">Rule configuration</button><button id="new-button" class="quiet">＋ New sample</button><div class="avatar" title="Local operator">LC</div></div></header>
     <main>
       <div class="page-heading"><div><p class="eyebrow">M01 &nbsp; / &nbsp; EXPERIMENT SETUP</p><h1>Sample registration</h1><p class="subtitle">A clear starting point for your next purification.</p></div><div class="heading-actions"><button type="button" id="clear-button" class="secondary" title="Start a fresh registration; saved samples remain in history">Clear</button><button id="example-button" class="secondary">Load example <span>↗</span></button></div></div>
       <div class="workflow-tabs"><span class="selected">▤ &nbsp; Task configuration</span><span class="muted">♧ &nbsp; Execution & verification <span class="small-tag">Not started</span></span></div>
@@ -86,10 +86,12 @@
   <dialog id="history-dialog"><div class="dialog-heading"><h2>Saved samples</h2><button class="quiet" id="close-history" aria-label="Close saved samples">✕</button></div><div id="history-list"></div></dialog>
 
 <dialog id="dictionary-dialog"><div class="dialog-heading"><h2>Column & mobile-phase dictionary</h2><button id="close-dictionary" class="quiet">Close</button></div><p>Publish a new configuration version for future samples. Existing samples and mock restarts keep their saved version. IDs are stable rule references; changing a label does not install hardware or validate a solvent recipe.</p><div id="dictionary-content"></div><label>Change reason<input id="dictionary-reason" maxlength="2000"></label><button id="dictionary-publish" class="primary">Publish dictionary version</button><p id="dictionary-message" role="status"></p></dialog>
-<dialog id="config-dialog"><div class="dialog-heading"><h2>Versioned M2 rules</h2><button class="quiet" id="close-config">Close</button></div>
-<p class="field-help">Publishing applies to new samples only. Existing samples retain their bound configuration. Use replay to inspect proposed differences.</p>
-<label>Configuration snapshot (JSON)<textarea id="config-json" rows="18" spellcheck="false"></textarea></label>
-<label>Published by<input id="config-author" maxlength="150"></label><label>Change reason<input id="config-reason" maxlength="2000"></label>
+<dialog id="config-dialog"><div class="dialog-heading"><h2>Rule configuration</h2><button class="quiet" id="close-config">Close</button></div>
+<p class="field-help">Publishing creates a new version for new samples only. Existing samples keep the version they were registered under. Rules follow the SOP, step by step. <span id="config-version"></span></p>
+<div class="mode-toggle" role="group" aria-label="Editor mode"><button type="button" id="config-mode-form" class="secondary" aria-pressed="true">Guided editor</button><button type="button" id="config-mode-json" class="secondary" aria-pressed="false">Raw JSON</button></div>
+<div id="config-form" class="rules-form"></div>
+<label id="config-json-wrap" hidden>Configuration snapshot (JSON)<span class="field-help">The exact document the backend stores. Switching back to the guided editor keeps your edits.</span><textarea id="config-json" rows="18" spellcheck="false"></textarea></label>
+<div class="rules-publish"><label>Published by<input id="config-author" maxlength="150"></label><label>Change reason<input id="config-reason" maxlength="2000" placeholder="What changed, and why"></label></div>
 <button id="publish-config" class="primary">Publish new configuration</button><p id="config-message" role="status"></p>
 <section class="card"><h2>Compare rule versions · advanced</h2><p class="field-help">Use this to evaluate rule changes, such as logD thresholds. Publish edits above before comparing; unsaved edits are not used.</p><p id="config-compare-context" class="field-help"></p><label>Alternative published configuration<select id="config-compare-target" disabled></select></label><button id="config-compare-button" class="secondary" disabled>Compare decisions</button><div id="config-compare-result" role="status"></div></section></dialog>
 </body>

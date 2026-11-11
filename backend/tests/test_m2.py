@@ -166,3 +166,22 @@ def test_dictionary_publication_validation_and_saved_binding(tmp_path):
     assert result.json()['created_by'].startswith('local-os:')
     assert store.get(sample['id'])['config_id']==old
     assert store.config(old)['dictionaries']['columns'][0]['name']=='Kinetex EVO C18'
+
+
+def test_previous_bundled_solvent_default_advances_without_rewriting_history(tmp_path):
+    from purification.chemistry import digest
+    import json
+    store = Store(tmp_path/'upgrade.sqlite')
+    current_id = store.config_id
+    previous = store.config()
+    previous.pop('config_version_id')
+    next(p for p in previous['dictionaries']['mobile_phases'] if p['id']=='M02')['b']='Acetonitrile; ammonia addition unconfirmed'
+    old_id = 'CFG-'+digest(previous)[:12]
+    previous['config_version_id']=old_id
+    with store.connect() as db:
+        db.execute('INSERT INTO configs VALUES (?,?)',(old_id,json.dumps(previous)))
+        db.execute("UPDATE settings SET value=? WHERE key='active_config'",(old_id,))
+    reopened = Store(store.path)
+    assert reopened.config_id == current_id
+    assert reopened.config(old_id) == previous
+    assert next(p for p in reopened.config()['dictionaries']['mobile_phases'] if p['id']=='M02')['b']=='Acetonitrile'

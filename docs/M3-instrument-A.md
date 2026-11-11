@@ -6,7 +6,7 @@ Implemented 2026-11-08, app v0.3.0. M3 applies SOP §4 to software-reported peak
 
 Complete M1 approval and save an M2 condition. Choose **Continue to M3 · mock Instrument A** or **Analytical screening** in the sidebar. Initialize timing, confirm preparation and vial placement, review the recommended method, select a synthetic scenario, and click **Send recommended method & run simulation**. The page retrieves and evaluates results automatically. Repeat only when M3 requests another run. Export includes the M3 session, rules/timing snapshot, instrument results, and append-only decisions.
 
-Each session freezes SOP rule defaults (`m3-1.0`) separately from its original M1/M2 ConfigVersion, preserving existing samples. These M3 defaults are currently code-defined, not editable through the M2 configuration JSON editor. The snapshot and engine version are exported. M2 threshold publication/replay does not retrospectively change an M3 session.
+Each session freezes SOP rule defaults (`m3-1.1`) separately from its original M1/M2 ConfigVersion, preserving existing samples. These M3 defaults are currently code-defined, not editable through the M2 configuration JSON editor. The snapshot and engine version are exported. M2 threshold publication/replay does not retrospectively change an M3 session.
 
 States: SCREENING → FOCUSING if verification needed → PREP_PLANNED on pass; condition changes return to SCREENING; stop conditions lead to ESCALATED. When verification is skipped, the calculation and transition to PREP_PLANNED occur in one decision. M4 execution is not implemented.
 
@@ -66,7 +66,7 @@ Three distinct column/line conditions maximum; injection adjustment and wash do 
 
 Saturation dilution is capped at one retry per condition (`M3_SATURATION`, proposed) to prevent an unbounded loop. Missing/ambiguous required data produces proposed `M3_DATA_REVIEW`. These are documented application extensions, not original E-code definitions.
 
-Focused gradient uses corrected RT, ±10% B clipped to 5–95%, 1% B/dead-volume and a final 95% B wash of 3 dead volumes. A 0.1-min ramp to wash is an implementation default. Measured timing is required for real use; UI values 0.28 min / 0.15 mL / 0.02 min are illustrative mock values. Verify if Rs<1.5, or if Rs unavailable and another peak lies within ±0.2 min. Focused verification requires reported Rs, with one slope-halving retry before trying another compatible condition. Method re-equilibration and hardware-specific pressure/interlock mapping are not validated by this mock.
+Focused gradient uses corrected RT, −20/+10% B clipped to 5–95%, 1% B/dead-volume and a final 95% B wash of 3 dead volumes. A 0.1-min ramp to wash is an implementation default. Measured timing is required for real use; UI values 0.28 min / 0.15 mL / 0.02 min are illustrative mock values. Verify if Rs<1.5, or if Rs unavailable and another peak lies within ±0.2 min. Focused verification requires reported Rs, with one slope-halving retry before trying another compatible condition. Method re-equilibration and hardware-specific pressure/interlock mapping are not validated by this mock.
 
 The optional legacy direct-3-min-gradient scale-up mode, raw-file manual adapter, automated degradation identification, real gateway connection and M5–M7 are not implemented. Public retention datasets do not provide this full UV/MS/peak-shape contract; synthetic tests verify software behavior, not scientific method performance.
 

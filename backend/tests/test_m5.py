@@ -39,7 +39,7 @@ def purity(client,url,v,scenario='pass'):
 
 def test_low_load_boundary():
     plan={'load_mg':20}
-    assert initial_load(plan,40)['load_mg']==5
+    assert initial_load(plan,40)['load_mg']==pytest.approx(.2)
     assert initial_load(plan,39.99)['load_mg']==20
     assert initial_load(plan,100,False)['run_kind']=='prep_full'
 
@@ -71,7 +71,7 @@ def test_full_workflow_gates_persistence_reports_and_m6_handoff(tmp_path):
     client,url,v,app=setup(tmp_path)
     assert v['sample']['state']=='PREP_PLANNED'
     assert v['m5']['pending_task']['status']=='pending'
-    assert v['m5']['load']['load_mg']==pytest.approx(v['plan']['load_mg']*.25)
+    assert v['m5']['load']['load_mg']==pytest.approx(v['plan']['load_mg']*.01)
     bad=bbody(v);bad['solution_prepared']=False
     assert client.post(url+'/submit-b',json=bad).status_code==422
     assert client.post(url+'/submit-b',json=bbody(v,actual_volume_mL=.0001)).status_code==422

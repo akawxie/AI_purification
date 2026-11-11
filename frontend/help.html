@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purification Field Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
+/* Layout: one reading column of reference sections; wide tables scroll inside their own frame; a to-scale logD strip is the one drawn element. */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --fg:#16242b; --muted:#56676f; --line:#d5dde1;
+  --accent:#0b6e75; --accent-soft:#e0f0f1;
+  --acid:#b4472e; --acid-soft:#f8e6e0; --base:#2f5fa8; --base-soft:#e3ebf7;
+  --warn:#8a5a00; --warn-soft:#fbf0d6;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f181c; --surface:#17232a; --fg:#e4ecef; --muted:#9aabb3; --line:#2c3b43;
+  --accent:#5cc4cb; --accent-soft:#16363a;
+  --acid:#f08c72; --acid-soft:#3a211b; --base:#8fb4ee; --base-soft:#1b2a44;
+  --warn:#e9bd5c; --warn-soft:#352a12; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f181c; --surface:#17232a; --fg:#e4ecef; --muted:#9aabb3; --line:#2c3b43;
+  --accent:#5cc4cb; --accent-soft:#16363a;
+  --acid:#f08c72; --acid-soft:#3a211b; --base:#8fb4ee; --base-soft:#1b2a44;
+  --warn:#e9bd5c; --warn-soft:#352a12; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:60rem;margin:0 auto;padding-block:2.5rem 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:2.75rem}
+header{display:flex;flex-direction:column;gap:.75rem}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
+h2{font-family:var(--display);font-size:1.4rem;line-height:1.25;margin:0;text-wrap:balance;font-weight:600}
+h3{font-family:var(--display);font-size:1.05rem;margin:0;font-weight:600}
+p{margin:0;max-width:68ch}
+.lede{font-size:1.1rem;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{font-size:.875rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;background:var(--surface)}
+nav a:hover{border-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:1rem;min-width:0}
+ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem;max-width:70ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:40rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td:first-child{font-weight:500}
+code,.mono{font-family:var(--mono);font-size:.85em}
+code{background:var(--accent-soft);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;white-space:nowrap}
+.yes{background:var(--accent-soft);color:var(--accent)}
+.no{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.acid{background:var(--acid-soft);color:var(--acid)}
+.base{background:var(--base-soft);color:var(--base)}
+.note{background:var(--warn-soft);color:var(--fg);border-radius:8px;padding:.9rem 1rem;font-size:.95rem}
+.note strong{color:var(--warn)}
+.strip{display:flex;flex-direction:column;gap:.4rem}
+.bar{display:flex;height:2.4rem;border-radius:6px;overflow:hidden;font-size:.8rem;font-weight:600}
+.bar div{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 .3rem;text-align:center}
+.early{flex:3;background:var(--base-soft);color:var(--base)}
+.mid{flex:5;background:var(--accent-soft);color:var(--accent)}
+.late{flex:3;background:var(--acid-soft);color:var(--acid)}
+.ticks{position:relative;height:1.2rem;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.cap{font-size:.85rem;color:var(--muted)}
+.smi{display:flex;gap:.4rem;align-items:flex-start}
+.smi code{flex:1;min-width:0}
+button.cp{font:inherit;font-size:.72rem;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:4px;padding:.1rem .45rem;cursor:pointer;white-space:nowrap}
+button.cp:hover{color:var(--accent);border-color:var(--accent)}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Chromatography Purification Decision System · v0.5.0</div>
+  <h1>Which inputs decide the method, and which only check your work</h1>
+  <p class="lede">Three things change the recommended first condition: the structure, the reviewed pKa / logD / TPSA values, and the acid and base stability flags. Everything else is an identity cross-check or feeds the mass and purity calculations later.</p>
+  <nav aria-label="Sections">
+    <a href="#identity">Identity</a><a href="#sample">Sample &amp; delivery</a><a href="#properties">Property profile</a><a href="#later">Screening to purity</a><a href="#examples">Test examples</a><a href="#limits">Known limits</a>
+  </nav>
+</header>
+
+<section id="identity">
+  <h2>Step 1 · Compound identity</h2>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>Required</th><th>What it does</th><th>Changes the method?</th></tr>
+    <tr><td>Task name</td><td><span class="tag yes">Yes</span></td><td>Label only; auto-filled</td><td>No</td></tr>
+    <tr><td>SMILES, name, CAS, structure image</td><td><span class="tag yes">At least one</span></td><td>Defines the structure. All properties are derived from it.</td><td>Yes, through the properties</td></tr>
+    <tr><td>Molecular weight and "check weight against"</td><td><span class="tag no">Optional</span></td><td>Cross-check against the parent average, parent monoisotopic, or submitted-form average mass. Cannot identify a structure by itself.</td><td>No. A difference over ±0.5 Da blocks registration.</td></tr>
+    <tr><td>Image recognition model</td><td><span class="tag no">With an image</span></td><td>Chooses Gemini, Qwen or DeepSeek. There is no fallback between them.</td><td>No</td></tr>
+    <tr><td>Manual image transcription and reason</td><td><span class="tag no">Optional</span></td><td>Replaces the recognised structure. Needs an attached image and a written reason.</td><td>Same as SMILES</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Every identifier supplied must resolve, and all must agree.</strong> They are compared as the desalted, neutralised parent structure. A failed lookup is a failure, not agreement.</li>
+    <li><strong>Stereochemistry and isotopes are compared strictly.</strong> A flat SMILES against the CAS number of a single stereoisomer is rejected as a conflict. Tautomers are not merged.</li>
+    <li><strong>Never rely on an image alone.</strong> In testing, Gemini misplaced the ethynyl and hydroxyl groups on a levonorgestrel drawing. The CAS number caught it. Pair every image with a CAS number or name.</li>
+    <li><strong>Lookups leave the machine.</strong> Names go to OPSIN and PubChem, CAS numbers to PubChem, images to the chosen model. A SMILES-only registration stays local.</li>
+  </ul>
+</section>
+
+<section id="sample">
+  <h2>Step 1 · Sample and delivery</h2>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>Required</th><th>Used in</th><th>Effect</th></tr>
+    <tr><td>Salt form</td><td><span class="tag yes">Yes</span></td><td>Record</td><td>None. Salts are stripped from the structure; this text is not parsed for stoichiometry.</td></tr>
+    <tr><td>Crude amount (mg)</td><td><span class="tag yes">Yes</span></td><td>M4, M5</td><td>Material budget. M4 raises E09 when the required crude exceeds it. M5 makes a 1% low-load first injection when crude is at least twice the nominal load.</td></tr>
+    <tr><td>Solvent</td><td><span class="tag yes">Yes</span></td><td>Task text</td><td>None on the method</td></tr>
+    <tr><td>Concentration (mg/mL)</td><td><span class="tag yes">Yes</span></td><td>M4, M5</td><td>Converts load in mg into injection volume</td></tr>
+    <tr><td>Target purity (%)</td><td><span class="tag yes">Yes</span></td><td>M5</td><td>Pass threshold for every tube, in both UV channels, on both check columns</td></tr>
+    <tr><td>Delivery amount (mg)</td><td><span class="tag yes">Yes</span></td><td>M4</td><td>Required crude = delivery ÷ (target UV area fraction × recovery). Must not exceed the crude amount.</td></tr>
+    <tr><td>Acid stability, base stability</td><td><span class="tag no">Default unknown</span></td><td>M2, M3</td><td><strong>Changes the method.</strong> Acid-sensitive removes the acidic line; base-sensitive removes the basic line. Both sensitive leaves no line and the sample is escalated.</td></tr>
+    <tr><td>Heat stability, light stability</td><td><span class="tag no">Default unknown</span></td><td>M2</td><td>Handling warning only</td></tr>
+    <tr><td>Notes</td><td><span class="tag no">Optional</span></td><td>Record</td><td>None</td></tr>
+  </table></div>
+  <p class="note"><strong>Unknown is not stable.</strong> An unknown stability flag lets the line through with a warning. If a compound is known to be labile, it has to be marked sensitive for the rules to act on it.</p>
+</section>
+
+<section id="properties">
+  <h2>Step 3 · Property profile</h2>
+  <p>This is where the method is decided. The app predicts pKa sites, estimates logP, and derives logD at pH 2.0 and pH 10.5 for single-site compounds. A reviewer must approve the values before the first-condition module unlocks.</p>
+
+  <h3>Mobile-phase line</h3>
+  <div class="tbl"><table>
+    <tr><th>Reviewed values</th><th>Class</th><th>Line chosen</th></tr>
+    <tr><td>Strongest base pKa ≥ 6, no acid pKa ≤ 5</td><td>Basic</td><td><span class="tag base">M02 · pH 10.5</span> water + 0.1% ammonia / acetonitrile</td></tr>
+    <tr><td>Strongest acid pKa ≤ 5, no base pKa ≥ 6</td><td>Acidic</td><td><span class="tag acid">M01 · pH 2.0</span> water / acetonitrile + 0.1% TFA</td></tr>
+    <tr><td>Both</td><td>Amphoteric</td><td><span class="tag acid">M01 · pH 2.0</span></td></tr>
+    <tr><td>Neither</td><td>Neutral</td><td><span class="tag acid">M01 · pH 2.0</span></td></tr>
+  </table></div>
+
+  <h3>Retention risk</h3>
+  <p>Risk is read from logD at the pH of the chosen line. TPSA above 140 Å² also counts as early, and early wins if both apply.</p>
+  <div class="strip" role="img" aria-label="logD scale: below 0 is early elution risk, 0 to 5 is moderate, above 5 is late elution risk">
+    <div class="bar"><div class="early">Early · C-a</div><div class="mid">Moderate · C-b</div><div class="late">Late · C-c</div></div>
+    <div class="ticks"><span style="left:0%">−3</span><span style="left:27.27%">0</span><span style="left:72.73%">5</span><span style="left:100%">8</span></div>
+    <div class="cap">logD at the selected line's pH</div>
+  </div>
+
+  <h3>Columns</h3>
+  <div class="tbl"><table>
+    <tr><th>Line and risk</th><th>First column</th><th>Backup order after an M3 failure</th></tr>
+    <tr><td>Any</td><td>C01 Kinetex EVO C18</td><td>—</td></tr>
+    <tr><td>Acidic line, early</td><td>C01</td><td>C02 Luna Omega Polar C18</td></tr>
+    <tr><td>Basic line, early</td><td>C01</td><td>C05 Gemini NX-C18</td></tr>
+    <tr><td>Acidic line, late, ≥ 3 aromatic rings</td><td>C01</td><td>C03 Phenyl-Hexyl, then C04 C8</td></tr>
+    <tr><td>Acidic line, late, &lt; 3 aromatic rings</td><td>C01</td><td>C04 C8, then C03 Phenyl-Hexyl</td></tr>
+    <tr><td>Basic line, late</td><td>C01</td><td>C06 Gemini C6-Phenyl</td></tr>
+    <tr><td>Moderate</td><td>C01</td><td>Decided by the type of failure seen in M3</td></tr>
+  </table></div>
+
+  <ul>
+    <li><strong>The first column never changes.</strong> Properties move the line and the backup order only.</li>
+    <li><strong>Most compounds will not get an automatic logD.</strong> Of 335 reference compounds tested, 75 produced an estimate that can be accepted with the checkbox. 166 have several ionisable sites, 88 have none detected, 5 failed the amine sanity check, and one was rejected as multi-component.</li>
+    <li><strong>Three ways to approve.</strong> Tick the acceptance box (single-site compounds with no flag), edit inline and save, or import reviewed values as JSON with their source.</li>
+    <li><strong>Inline approval is refused</strong> while a flagged pKa is unchanged, when no pKa prediction exists and no sites are entered, or when either logD value is missing.</li>
+    <li><strong>Editing a pKa does not recalculate logD.</strong> Review both together.</li>
+    <li><strong>Target ions are theoretical.</strong> M3 and M5 use them to find the peak and to trigger collection.</li>
+  </ul>
+</section>
+
+<section id="later">
+  <h2>Screening, transfer and purity</h2>
+  <div class="tbl"><table>
+    <tr><th>Module</th><th>Inputs to understand</th><th>What they control</th></tr>
+    <tr><td>M3 · Analytical screening</td><td>Dead time 0.28 min, dwell volume 0.15 mL, UV–MS delay 0.02 min; two "prepared / loaded" confirmations</td><td>The focused gradient (elution %B −20 / +10, clipped to 5–95). The confirmations are mandatory gates. At most three conditions are tried.</td></tr>
+    <tr><td>M3 · Pass window</td><td>Set in Rule configuration (SOP 4.2)</td><td>Retention 0.8–1.8 min, USP tailing 0.5–2.0, height above 500 and up to 2000 mAU, resolution ≥ 1.5</td></tr>
+    <tr><td>M4 · Preparative transfer</td><td>Instrument B dwell volume (required, no default); recovery (default 80%)</td><td>Dwell sets the initial hold. Recovery sets required crude and the number of injections. Nominal load is 21.24 mg on a 21.2 × 100 mm column.</td></tr>
+    <tr><td>M5 · Collection and purity</td><td>Collector delay; Instrument C position for each tube</td><td>Delay shifts the collection windows. Each tube needs a unique position. Purity must meet the target in both UV channels on both columns.</td></tr>
+  </table></div>
+  <p class="note"><strong>The scenario dropdown is the simulated result, not a setting.</strong> All instruments in this version are mock. Choosing a scenario picks which outcome the mock instrument reports, which is how the failure-switching rules are exercised.</p>
+</section>
+
+<section id="examples">
+  <h2>Test examples</h2>
+  <p>Each row exercises one branch. Values in the last column are what the rules produce for that input.</p>
+  <div class="tbl"><table>
+    <tr><th>Branch</th><th>Compound and input</th><th>Expected</th></tr>
+    <tr><td>Neutral, moderate</td><td>Levonorgestrel<div class="smi"><code>CC[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@H]34)[C@@H]1CC[C@@]2(O)C#C</code><button class="cp" type="button">Copy</button></div></td><td>Acidic line, C01, logD 3.88, no backups listed</td></tr>
+    <tr><td>Identity conflict</td><td>The same SMILES with the name <code>norethisterone</code></td><td>Blocked: 13-ethyl against 13-methyl</td></tr>
+    <tr><td>Stereo conflict</td><td>Levonorgestrel SMILES without stereo marks, with CAS <code>797-63-7</code></td><td>Blocked</td></tr>
+    <tr><td>All identifiers agree</td><td>Hydrocodone: name <code>hydrocodone</code>, CAS <code>125-29-1</code>, MW <code>299.37</code></td><td>Basic line (base pKa 8.37), C01, moderate</td></tr>
+    <tr><td>Stability override</td><td>Hydrocodone with base stability set to sensitive</td><td>Forced onto the acidic line</td></tr>
+    <tr><td>Basic, late</td><td>Toremifene, CAS <code>89778-26-7</code></td><td>Basic line, backup C06</td></tr>
+    <tr><td>Acidic, early</td><td>Moniliformin<div class="smi"><code>C1=C(C(=O)C1=O)O</code><button class="cp" type="button">Copy</button></div></td><td>Acidic line, backup C02</td></tr>
+    <tr><td>Neutral, early</td><td>Patulin, CAS <code>149-29-1</code></td><td>Acidic line, logD −0.30, backup C02</td></tr>
+    <tr><td>Late, aromatic</td><td>Difenacoum, CAS <code>56073-07-5</code></td><td>Backups C03 then C04 (5 aromatic rings)</td></tr>
+    <tr><td>Late, non-aromatic</td><td>Ergocalciferol, CAS <code>50-14-6</code></td><td>Backups C04 then C03</td></tr>
+    <tr><td>Several sites</td><td>Nicotinic acid<div class="smi"><code>C1=CC(=CN=C1)C(=O)O</code><button class="cp" type="button">Copy</button></div></td><td>No logD; M2 locked until reviewed values are entered</td></tr>
+    <tr><td>No sites</td><td>Trimethyl phosphate<div class="smi"><code>COP(=O)(OC)OC</code><button class="cp" type="button">Copy</button></div></td><td>No logD; needs inline logD or import</td></tr>
+    <tr><td>Sanity flag</td><td>Tetracycline, CAS <code>60-54-8</code></td><td>Flagged amine pKa; inline approval refused until corrected</td></tr>
+  </table></div>
+</section>
+
+<section id="limits">
+  <h2>Known limits</h2>
+  <ul>
+    <li><strong>Thresholds are provisional.</strong> The pKa cut-offs (5 and 6), the logD band (0 to 5), TPSA 140 and the three-ring rule are all marked "to tune" in the configuration.</li>
+    <li><strong>Zwitterions drawn with charges are not recognised.</strong> L-carnitine entered in its charged form is classed as neutral with one site at pKa 11.4; the carboxylate is missed. Review such compounds by hand.</li>
+    <li><strong>logD uses a single-site model.</strong> That is why compounds with several ionisable sites get no automatic estimate.</li>
+    <li><strong>The basic line is still marked "to confirm"</strong> in the rule set.</li>
+    <li><strong>Practise on a throwaway database.</strong> Start a second copy of the app with a separate data directory so test registrations do not mix with real samples.</li>
+  </ul>
+</section>
+
+<footer>Verified against the running app: the levonorgestrel, hydrocodone and conflict rows, and one Gemini image reading. The toremifene, patulin, difenacoum, ergocalciferol and tetracycline rows were classified offline from their SMILES, so their CAS lookups were not exercised. Qwen and DeepSeek image recognition were not tested.</footer>
+</div>
+
+<script>
+document.querySelectorAll('button.cp').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.parentElement.querySelector('code');
+    function sel(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+    try{navigator.clipboard.writeText(code.textContent).then(function(){b.textContent='Copied';},sel);}catch(e){sel();}
+    setTimeout(function(){b.textContent='Copy';},1600);
+  });
+});
+</script>
+</body>
+</html>

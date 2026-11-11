@@ -2,8 +2,8 @@
 from copy import deepcopy
 from .m2 import compatible
 
-DEFAULTS = {'version':'m3-1.0','rt':[0.8,1.8],'tailing':[0.5,2.0],'height':[500,2000],
- 'rs':1.5,'pair_tolerance_min':0.05,'neighbor_min':0.2,'window_B':10,'slope_B_per_Vm':1,
+DEFAULTS = {'version':'m3-1.1','rt':[0.8,1.8],'tailing':[0.5,2.0],'height':[500,2000],
+ 'rs':1.5,'pair_tolerance_min':0.05,'neighbor_min':0.2,'window_B':10,'window_B_below':20,'slope_B_per_Vm':1,
  'max_conditions':3,'max_reinject':1,'max_wash':1,'max_halving':1,
  'max_saturation_retries':1,'status':'SOP defaults to tune; saturation retry cap is proposed'}
 
@@ -32,7 +32,7 @@ def focused(rt, method, timing, rules, halve=0):
     g=method['gradient']; corrected=rt-t0-td
     if corrected<g[0]['t_min'] or corrected>g[1]['t_min']:raise ValueError('Corrected RT is outside the initial gradient; review timing.')
     be=g[0]['B_pct']+(g[1]['B_pct']-g[0]['B_pct'])*(corrected-g[0]['t_min'])/(g[1]['t_min']-g[0]['t_min'])
-    low=max(5,be-rules['window_B']);high=min(95,be+rules['window_B'])
+    low=max(5,be-rules.get('window_B_below', rules['window_B']));high=min(95,be+rules['window_B'])
     duration=(high-low)*t0/rules['slope_B_per_Vm']*(2**halve)
     return {'elution_B_pct':be,'start_B_pct':low,'end_B_pct':high,'duration_min':duration,
             'gradient':[{'t_min':0,'B_pct':low},{'t_min':duration,'B_pct':high},
@@ -67,7 +67,7 @@ def decide(result, session, config, properties, stability, candidates):
             if line=='M01' and base:options=[('C01','M02')]
             elif line=='M02':options=[('C05','M02')]
         options += [(c['column_id'],c['line']) for c in candidates]
-        if len(ctx['tried'])>=rules['max_conditions']:return stop('E03','Three screening conditions exhausted.')
+        if len(ctx['tried'])>=rules['max_conditions']:return stop('E03','Three screening conditions exhausted.' if rules['max_conditions']==3 else f"{rules['max_conditions']} screening conditions exhausted.")
         columns={c['column_id']:c for c in config['dictionaries']['columns']}
         for col,line in options:
             ph=2 if line=='M01' else 10.5

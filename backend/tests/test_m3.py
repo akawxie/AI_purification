@@ -40,8 +40,8 @@ def test_boundaries(key,value,rule):
 def test_focus_math():
     c,s,r=setup_case();f=focused(1.2,r['method'],s['timing'],s['rules'])
     assert f['elution_B_pct']==pytest.approx(41.9)
-    assert f['duration_min']==pytest.approx(5.6)
-    assert focused(1.2,r['method'],s['timing'],s['rules'],1)['duration_min']==pytest.approx(11.2)
+    assert f['duration_min']==pytest.approx(8.4)
+    assert focused(1.2,r['method'],s['timing'],s['rules'],1)['duration_min']==pytest.approx(16.8)
 
 
 def test_limits_and_priorities():
@@ -167,7 +167,7 @@ def test_selected_failure_blocks_focus_and_m4_until_passing_result(tmp_path):
     client.post(url+'/submit',json=submit_payload(failed,'pass'))
     passed=client.post(url+'/poll').json()
     assert passed['sample']['state']=='PREP_PLANNED'
-    assert passed['m3']['focused']['duration_min']==pytest.approx(5.6)
+    assert passed['m3']['focused']['duration_min']==pytest.approx(8.4)
     assert passed['m3']['last_run']['result']['peak_tables'][0]['peaks'][0]['rt_min']==1.2
 
 
@@ -256,3 +256,16 @@ def test_ui_resources_do_not_cache_obsolete_workflow(tmp_path):
         response=client.get(path)
         assert response.status_code==200
         assert response.headers['cache-control']=='no-store'
+
+
+def test_asymmetric_focus_window_and_floor():
+    c,s,r=setup_case()
+    f=focused(1.2,r['method'],s['timing'],s['rules'])
+    assert f['start_B_pct']==pytest.approx(21.9)
+    assert f['end_B_pct']==pytest.approx(51.9)
+    f=focused(.5,r['method'],s['timing'],s['rules'])
+    assert f['start_B_pct']==5
+    assert f['end_B_pct']==pytest.approx(f['elution_B_pct']+10)
+    # Existing sessions keep their snapshotted symmetric rule.
+    del s['rules']['window_B_below']
+    assert focused(1.2,r['method'],s['timing'],s['rules'])['duration_min']==pytest.approx(5.6)

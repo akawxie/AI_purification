@@ -80,7 +80,7 @@ For GitHub deployment, clone this repository, run `bash scripts/setup.sh`, then 
 1. Enter sample and delivery information plus **any one** of SMILES, common/IUPAC name, CAS number, or structure image. Molecular weight is optional corroborating information and cannot identify a structure by itself.
 2. Resolve all supplied identifiers independently. The server compares canonical, desalted, neutralized **isomeric** parent SMILES. Any failed lookup or disagreement blocks confirmation. Conflicting input can be corrected or removed, then checked again.
 3. Visually review the generated structure, stereochemistry, and original image if supplied. Enter the reviewer's name and confirm. This records `REGISTERED → STRUCTURE_CONFIRMED`, locks the registration, and computes properties.
-4. Review the properties and their provenance. Explicitly accept supported estimates, or import independently reviewed pKa/logD values. The output is marked `ready_for_m2` only when complete and reviewed. Export includes the sample, compound, current properties, decisions, and bound configuration snapshot.
+4. Review the properties and their provenance. Calculated values are shown for review. Accept the estimates as before, or use **Edit** beside pKa, logD, TPSA, logP or aromatic ring count and click **Save & approve changes** before continuing to M2. Changing pKa does not automatically recalculate logD; review both. Inline approval is refused while a pKa that failed the sanity check is unchanged, or when no pKa prediction exists; correct the flagged value or use the JSON import. Independently reviewed JSON imports remain available. The output is marked `ready_for_m2` only when complete and reviewed. Export includes the sample, compound, current properties, decisions, and bound configuration snapshot.
 
 The sample stays `STRUCTURE_CONFIRMED`: M2 has not selected a condition and screening has not begun. M2–M7 are visibly planned, not simulated instrument execution.
 
@@ -91,7 +91,7 @@ Saved samples survive server restarts and are available through **Saved samples*
 - More than one input is allowed, but every supplied input must resolve. Provider failure is never treated as agreement.
 - Stereoisomers and isotope labels remain distinct. An unspecified stereocentre does not equal an explicitly specified one. Atom-map labels are removed. Tautomers are not collapsed into a single identity.
 - Only recognized salts are stripped. Ambiguous multi-component organic mixtures are rejected instead of silently choosing the largest molecule. Permanent charge is retained; neutral-parent target-ion assumptions are then withheld.
-- Molecular-weight comparisons use an explicit basis: free-parent average MW, free-parent monoisotopic mass, or average MW of the first resolved submitted structure including counterions. This does not infer salt stoichiometry from the free-text salt-form field. Supply the complete salt SMILES when checking salt mass. The initial **±0.1 Da absolute tolerance** is a proposed M1 policy in `config/m1.json`, not a validated SOP threshold or proof of identity.
+- Molecular-weight comparisons use an explicit basis: free-parent average MW, free-parent monoisotopic mass, or average MW of the first resolved submitted structure including counterions. This does not infer salt stoichiometry from the free-text salt-form field. Supply the complete salt SMILES when checking salt mass. The initial **±0.5 Da absolute tolerance** is a proposed M1 policy in `config/m1.json`, not a validated SOP threshold or proof of identity.
 - Images use bundled content validation and Gemini OCR. If OCR is unavailable or wrong, the operator can transcribe/correct the image with a reason. The original image and correction remain linked; a matching transcription is **not** automated proof that the pixels represent that structure. The operator must compare them visually.
 - Editing inputs invalidates stale resolution results. Revision checks prevent another tab or delayed provider response from confirming old data. The server enforces these checks independently of the UI.
 
@@ -184,6 +184,7 @@ The numeric values above are **illustrative only**. Do not use this example as e
 .venv/bin/python -m pytest -q
 node --check frontend/app.js
 node --check frontend/trial-history.js
+node --check frontend/rules.js
 node --test frontend/tests/*.test.cjs
 ```
 
@@ -227,6 +228,8 @@ Steps 3 and 4 no longer request typed reviewer names. The server assigns `local-
 
 
 ### Rule comparison UI update (2026-11-08)
+
+Rule configuration opens as a guided editor that follows the SOP step by step (Appendix D first, values the app adds last). Each rule is a sentence with its numbers editable in place, tagged with its SOP section (hover the tag for the stored setting it drives). Rarely changed settings are marked `advanced` in the catalogue and stay in Raw JSON. The catalogue behind it is `backend/purification/rule_catalog.py`; it also overlays published values onto the M3, M4 and M5 defaults when a session starts, so screening pass limits, focused-gradient settings, load and recovery assumptions and fraction limits are versioned with the configuration. Versions published before a rule existed fall back to the module default. Raw JSON remains available in the same dialog.
 
 Comparison has moved from Step 4 into Rule configuration → Compare rule versions · advanced. Open an approved sample first. Only versions different from the sample's bound configuration can be selected; the control is disabled when none exist. Publishing refreshes the available versions. Unsaved JSON edits are not compared. Manual verification: one-version disabled state; publish a second version in an isolated test database; compare the original sample; verify no saved sample/condition changes and inspect the collapsed technical details.
 

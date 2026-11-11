@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from .storage import identifier, now
 from .models import RevisionRequest
 from .m3 import DEFAULTS, decide
+from .rule_catalog import module_rules
 from .instrument_a import RunRequest, Vial
 
 class Start(BaseModel):
@@ -39,7 +40,7 @@ class M3Service:
         config=self.store.config(s['config_id']);cond=s['condition'];reference=config['dictionaries']['methods']['screening'];col=next(c for c in config['dictionaries']['columns'] if c['column_id']==cond['column_id'])
         method={k:deepcopy(reference[k]) for k in ['flow_mL_min','column_temp_C','gradient','detection']}
         method.update(method_kind='screening',column_id=cond['column_id'],column={'name':col['name'],**col['analytical_dimensions']},mobile_phase_id=cond['line'])
-        session={'id':identifier('M3'),'mock':True,'config_id':s['config_id'],'property_set_id':s['properties']['id'],'rules':deepcopy(DEFAULTS),
+        session={'id':identifier('M3'),'mock':True,'config_id':s['config_id'],'property_set_id':s['properties']['id'],'rules':module_rules(config,'M3',DEFAULTS),
          'timing':req.model_dump(exclude={'expected_revision'}),'screen_method':method,'method':deepcopy(method),'status':'awaiting_load',
          'context':{'condition':cond,'tried':[cond],'run_kind':'screening','reinject':0,'wash':0,'halving':0,'saturation':0,'injection_uL':5},'runs':[],'last_decision':None}
         with self.store.connect() as db:

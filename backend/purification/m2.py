@@ -24,6 +24,8 @@ def validate_config(config):
     bounds = thresholds['logd_range']['value']
     if not isinstance(bounds, list) or len(bounds) != 2 or not all(map(finite, bounds)) or bounds[0] >= bounds[1]:
         raise ValueError('logD bounds must be finite and increasing.')
+    from .rule_catalog import validate_thresholds
+    validate_thresholds(thresholds)
     if thresholds['tpsa']['value'] < 0 or thresholds['aromatic_rings']['value'] < 0:
         raise ValueError('TPSA and aromatic thresholds must be non-negative.')
     for column in cols.values():

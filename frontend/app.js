@@ -2,6 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const form = $('#registration-form');
 let m3View='result', m3PollTimer=null, m3PollEpoch=0, m3PollFailures=0, m3ActionBusy=false;
+let propertyDirty = false;
 let sample = null, imageId = '', dirty = false, busy = false, step = 0, m2Preview = null, activeConfigId = null;
 const field = name => form.elements.namedItem(name);
 const num = (value, digits = 2) => value == null ? '—' : Number(value).toFixed(digits);
@@ -162,9 +163,18 @@ function renderReview() {
 
 function metric(title, value, unit) { return `<div class="metric"><small>${title}</small><strong>${esc(value)}</strong><span>${unit}</span></div>`; }
 
+function editableValue(value, key, label) {
+  const limits = key==='aromatic_rings' ? 'min="0" step="1"' : key==='tpsa' ? 'min="0" step="any"' : `min="-30" max="${key.startsWith('pka_')?40:30}" step="any"`;
+  return `<span data-property-value><span data-property-display>${num(value)}</span> ${sample.state==='STRUCTURE_CONFIRMED' ? `<button type="button" class="property-edit-button" data-edit-property aria-label="Edit ${esc(label)}" title="Edit ${esc(label)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5M3 21l5-1L21 7a2.1 2.1 0 0 0-5-5L3 15z"/></svg></button><input data-property-input="${key}" aria-label="${esc(label)}" type="number" ${limits} value="${esc(value)}" required hidden>` : ''}</span>`;
+}
+function editableMetric(title, value, unit, key) {
+  return `<div class="metric"><small>${title}</small><strong>${editableValue(value,key,title)}</strong><span>${unit}</span></div>`;
+}
+
 function renderProperties() {
   const p = sample?.properties;
   if (!p) { $('#properties-panel').innerHTML = ''; return; }
+  propertyDirty = false;
   const sites = p.pka_sites;
   const importTemplate = {parent_smiles: p.parent_smiles, engine_name: '', engine_version: '', source_reference: '', entered_by: '', all_sites_reviewed: true,
     pka_sites: (sites || []).map(s => ({type:s.type,value:s.value,label:s.label})), logd_ph2_0: p.logd_ph2_0, logd_ph10_5: p.logd_ph10_5};
@@ -173,15 +183,16 @@ function renderProperties() {
     <div class="m2-handoff"><p>M2 uses this saved property set directly; no export or upload is needed. Complete and approve the property profile below to unlock M2.</p><button id="open-m2" class="primary">Review first conditions →</button></div>
     <section class="card"><div class="card-heading"><div><span class="section-number">01</span><h2>Compound profile</h2></div><span class="pill ${p.ready_for_m2 ? 'green' : 'amber'}">${p.ready_for_m2 ? 'Reviewed' : 'Review required'}</span></div>
       <div class="molecule">${sample.resolution.svg}</div><div class="smiles-output">${esc(p.parent_smiles)}</div>
-      <div class="metrics">${metric('Molecular formula',p.formula,'Free parent')}${metric('Molecular weight',num(p.molecular_weight,3),'Da · average')}${metric('Monoisotopic mass',num(p.mono_mass,5),'Da')}${metric('TPSA',num(p.tpsa),'Å²')}${metric('Aromatic rings',p.aromatic_rings,'RDKit ring count')}${metric('logP',num(p.logp),'RDKit Crippen estimate')}</div>
+      <div class="metrics">${metric('Molecular formula',p.formula,'Free parent')}${metric('Molecular weight',num(p.molecular_weight,3),'Da · average')}${metric('Monoisotopic mass',num(p.mono_mass,5),'Da')}${editableMetric('TPSA',p.tpsa,'Å²','tpsa')}${editableMetric('Aromatic rings',p.aromatic_rings,'RDKit ring count','aromatic_rings')}${editableMetric('logP',p.logp,'RDKit Crippen estimate','logp')}</div>
       <p class="property-meta">Calculated with ${esc(p.engine.name)} ${esc(p.engine.version)} · ${esc(humanTime(p.calculated_at || sample.compound.confirmed_at))}</p>
     </section>
     <section class="card"><div class="card-heading"><div><span class="section-number">02</span><h2>Ionization & lipophilicity</h2></div><span class="pill purple">${esc(p.pka_engine?.name || 'Pending')}</span></div>
-      <div class="field-pair">${metric('logD at pH 2.0',num(p.logd_ph2_0),p.logd_method === 'Reviewed external values' ? 'Reviewed source' : 'Estimated · acidic line')}${metric('logD at pH 10.5',num(p.logd_ph10_5),p.logd_method === 'Reviewed external values' ? 'Reviewed source' : 'Estimated · basic line')}</div>
-      <table class="property-table"><thead><tr><th>Ionizable site</th><th>Type</th><th>pKa</th></tr></thead><tbody>${sites?.length ? sites.map(s => `<tr><td>${esc(s.label)}</td><td>${esc(s.type)}</td><td>${num(s.value)}</td></tr>`).join('') : `<tr><td colspan="3">${sites ? 'No ionizable sites detected by this calculator; review coverage.' : 'pKa prediction unavailable.'}</td></tr>`}</tbody></table>
+      <div class="field-pair">${editableMetric('logD at pH 2.0',p.logd_ph2_0,p.logd_ph2_0 == null ? 'Not estimated · review required' : ['Reviewed external values','User-reviewed values'].includes(p.logd_method) ? 'Reviewed value' : 'Estimated · acidic line','logd_ph2_0')}${editableMetric('logD at pH 10.5',p.logd_ph10_5,p.logd_ph10_5 == null ? 'Not estimated · review required' : ['Reviewed external values','User-reviewed values'].includes(p.logd_method) ? 'Reviewed value' : 'Estimated · basic line','logd_ph10_5')}</div>
+      <table class="property-table"><thead><tr><th>Ionizable site</th><th>Type</th><th>pKa</th></tr></thead><tbody>${sites?.length ? sites.map((s,i) => `<tr><td>${esc(s.label)}</td><td>${esc(s.type)}</td><td>${editableValue(s.value,`pka_${i}`,`pKa · ${s.label}`)}</td></tr>`).join('') : `<tr><td colspan="3">${sites ? 'No ionizable sites detected by this calculator; review coverage.' : 'pKa prediction unavailable.'}</td></tr>`}</tbody></table>
       <p class="property-meta">Strongest acid: ${num(p.strongest_acid_pka)} &nbsp; · &nbsp; Strongest base: ${num(p.strongest_base_pka)}<br>${esc(p.logd_method || 'logD not calculated')}<br>${esc(p.pka_engine ? `pKa model: ${p.pka_engine.name} · ${p.pka_engine.version}` : '')}</p>
       ${p.warnings.map(w => `<div class="warning">${esc(w)}</div>`).join('')}
       ${p.status === 'estimated_review_required' ? `<label class="confirmation"><input type="checkbox" id="estimate-checkbox"><span>I have reviewed the calculator assumptions and accept these estimates for first-condition selection.</span></label><p class="field-help">Checking this box saves your approval and unlocks M2.</p>` : ''}
+      <div id="property-edit-actions" hidden><p class="field-help">Review your changes before saving. Changing pKa does not recalculate logD; check both logD values. Original calculations remain in history.</p><button id="save-property-edits" class="primary">Save & approve changes</button> <button id="cancel-property-edits" class="secondary">Cancel changes</button></div>
       <details><summary>Import or enter reviewed pKa / logD values</summary><p class="field-help">Supply this JSON contract from ACD, ChemAxon, another documented calculator, or measured data. Enter the exact confirmed free-parent SMILES, source/version and reviewer. An empty pKa list means you reviewed all sites and found none.</p><label>Property import (JSON)<textarea id="property-json" rows="14" spellcheck="false">${esc(JSON.stringify(importTemplate,null,2))}</textarea></label><label>Load a JSON file<input id="property-file" type="file" accept="application/json,.json"></label><button id="import-properties" class="secondary">Validate & import properties</button></details>
     </section>
     <section class="card"><div class="card-heading"><div><span class="section-number">03</span><h2>Target ions</h2></div><span class="pill">Theoretical</span></div><table class="property-table"><thead><tr><th>Adduct</th><th>m/z</th><th>Polarity</th></tr></thead><tbody>${p.target_ions.map(i => `<tr><td>${esc(i.adduct)}</td><td>${num(i.mz,5)}</td><td>${i.polarity === 'pos' ? 'Positive' : 'Negative'}</td></tr>`).join('') || '<tr><td colspan="3">Manual review required for this charged parent.</td></tr>'}</tbody></table></section>
@@ -200,6 +211,34 @@ function renderProperties() {
     });
     // On failure, leave approval unchecked so a retry is explicit.
     if ($('#estimate-checkbox')) $('#estimate-checkbox').checked = false;
+  });
+  $('#properties-panel').querySelectorAll('[data-edit-property]').forEach(button => button.addEventListener('click', () => {
+    const wrapper = button.closest('[data-property-value]');
+    wrapper.querySelector('[data-property-display]').hidden = true;
+    button.hidden = true;
+    const input = wrapper.querySelector('input'); input.hidden = false; input.focus();
+    propertyDirty = true;
+    $('#property-edit-actions').hidden = false;
+    const approval = $('#estimate-checkbox');
+    if(approval) { approval.checked = false; approval.disabled = true; }
+    refreshActions();
+  }));
+  $('#cancel-property-edits').addEventListener('click', () => { renderProperties(); refreshActions(); });
+  $('#save-property-edits').addEventListener('click', () => {
+    const values = Object.fromEntries(['logd_ph2_0','logd_ph10_5','tpsa','logp','aromatic_rings'].map(k=>[k,p[k]]));
+    values.pka_sites = (sites || []).map(s=>({type:s.type,label:s.label,value:s.value}));
+    for(const input of $('#properties-panel').querySelectorAll('[data-property-input]')) {
+      if(input.hidden) continue;
+      if(!input.reportValidity()) return;
+      const key = input.dataset.propertyInput, value = Number(input.value);
+      if(key.startsWith('pka_')) values.pka_sites[Number(key.slice(4))].value = value;
+      else values[key] = value;
+    }
+    if(values.logd_ph2_0 == null || values.logd_ph10_5 == null) { notice('Enter both logD values (pH 2.0 and pH 10.5) before saving; neither was estimated for this compound.', true); return; }
+    perform('Saving reviewed changes…', async () => {
+      sample = await api(`/samples/${sample.id}/properties/review`, 'POST', {...values,expected_revision:sample.revision,property_set_id:p.id,all_sites_reviewed:true});
+      renderProperties(); notice('Reviewed changes saved. Continue to M2.');
+    });
   });
   $('#property-file')?.addEventListener('change', async e => { const f=e.target.files[0]; if(f) $('#property-json').value=await f.text(); });
   $('#import-properties')?.addEventListener('click', () => perform('Importing properties…', async () => {
@@ -278,7 +317,7 @@ function refresh() {
   }
 }
 
-function canEnterM2(){ return Boolean(sample?.properties?.ready_for_m2 && ['reviewed','estimated_reviewed'].includes(sample.properties.status)); }
+function canEnterM2(){ return !propertyDirty && Boolean(sample?.properties?.ready_for_m2 && ['reviewed','estimated_reviewed'].includes(sample.properties.status)); }
 function go(n) { if(n!==6) stopM5Polling(); if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>Number(b.dataset.step)===3?openM2():go(Number(b.dataset.step))));
 $('#back-button').addEventListener('click',()=>step===6?openM4():step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
@@ -393,17 +432,45 @@ function renderM2(configs=[]){
 }
 $('#nav-m1').addEventListener('click',()=>go(sample?.properties?2:0));
 $('#nav-m2').addEventListener('click',openM2);
+let configDraft=null, configPublished=null, configMode='form', ruleCatalog=null;
+function showConfigDraft(){
+  configPublished=structuredClone(configDraft);activeConfigId=configDraft.config_version_id;
+  $('#config-version').textContent=`Active version: ${configDraft.config_version_id}.`;
+  $('#config-json').value=JSON.stringify(configDraft,null,2);
+  try{$('#config-form').innerHTML=rulesFormHtml(configDraft,ruleCatalog);setConfigMode('form');}
+  catch(e){setConfigMode('json');$('#config-message').textContent='This configuration cannot be shown in the guided editor; edit it as JSON.';}
+}
+function setConfigMode(mode){
+  configMode=mode;
+  $('#config-form').hidden=mode!=='form';$('#config-json-wrap').hidden=mode!=='json';
+  $('#config-mode-form').setAttribute('aria-pressed',String(mode==='form'));$('#config-mode-json').setAttribute('aria-pressed',String(mode==='json'));
+}
+// The guided form and the JSON text are two views of one draft; switching carries edits across.
+$('#config-mode-json').addEventListener('click',()=>{
+  if(configMode==='json')return;
+  try{$('#config-json').value=JSON.stringify(applyRuleEdits(configDraft,collectRuleEdits($('#config-form')),ruleCatalog.rules),null,2);$('#config-message').textContent='';setConfigMode('json');}
+  catch(e){$('#config-message').textContent=e.message;}
+});
+$('#config-mode-form').addEventListener('click',()=>{
+  if(configMode==='form')return;
+  try{const parsed=JSON.parse($('#config-json').value);$('#config-form').innerHTML=rulesFormHtml(parsed,ruleCatalog);configDraft=parsed;$('#config-message').textContent='';setConfigMode('form');}
+  catch(e){$('#config-message').textContent=e instanceof SyntaxError?`The JSON is not valid: ${e.message}`:'This configuration cannot be shown in the guided editor; fix the JSON or publish it from here.';}
+});
+bindRulesForm($('#config-form'));
 $('#config-button').addEventListener('click',async()=>{
-  try{const c=await api('/config');activeConfigId=c.config_version_id;$('#config-json').value=JSON.stringify(c,null,2);$('#config-message').textContent='';await refreshConfigComparison();$('#config-dialog').showModal();}
+  try{ruleCatalog??=await api('/rule-catalog');configDraft=await api('/config');$('#config-message').textContent='';$('#config-reason').value='';showConfigDraft();await refreshConfigComparison();$('#config-dialog').showModal();}
   catch(e){notice(e.message,true);}
 });
 $('#close-config').addEventListener('click',()=>$('#config-dialog').close());
 $('#publish-config').addEventListener('click',async()=>{
   const button=$('#publish-config');button.disabled=true;
   try{
-    const config=JSON.parse($('#config-json').value);
-    const c=await api('/configs','POST',{expected_active_config_id:activeConfigId,published_by:$('#config-author').value.trim(),change_reason:$('#config-reason').value.trim(),config});
-    activeConfigId=c.config_version_id;$('#config-json').value=JSON.stringify(c,null,2);$('#config-message').textContent=`Published ${c.config_version_id}. New samples use this version; existing samples are unchanged.`;
+    const reason=$('#config-reason').value.trim();
+    if(!reason)throw new Error('Enter a change reason.');
+    const config=configMode==='form'?applyRuleEdits(configDraft,collectRuleEdits($('#config-form')),ruleCatalog.rules):JSON.parse($('#config-json').value);
+    if(JSON.stringify(config)===JSON.stringify(configPublished))throw new Error('Nothing has changed.');
+    configDraft=await api('/configs','POST',{expected_active_config_id:activeConfigId,published_by:$('#config-author').value.trim()||'local rule editor',change_reason:reason,config});
+    showConfigDraft();$('#config-reason').value='';$('#config-message').textContent=`Published ${configDraft.config_version_id}. New samples use this version; existing samples are unchanged.`;
     await refreshConfigComparison();
   }catch(e){$('#config-message').textContent=e.message;}
   finally{button.disabled=false;}
@@ -439,7 +506,7 @@ let m3State=null, methodDictionary=null;
 const m3Scenarios={pass:'Pass · normal target peak',early:'Early elution · RT 0.50 min',late:'Late elution · RT 2.20 min',tailing:'Tailing · USP 2.50',fronting:'Fronting · USP 0.30',weak_uv:'Weak UV · height 300 mAU',saturated:'Saturated · height 2500 mAU',no_peak:'No target detected',void_peak:'EIC near dead time, no UV target',ms_only:'MS target only, no UV peak',poor_resolution:'Poor resolution · Rs 0.90',no_rs:'Rs unavailable, no neighboring UV peak',ambiguous:'Ambiguous EIC/UV assignment',instrument_failure:'Instrument failure · I-001',cancelled:'Cancelled run'};
 
 async function openM3(){
-  try{const v=await api(`/samples/${sample.id}/m3`);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;m3View=m3State?.last_run?'result':'setup';renderM3();$('#m3-message').textContent='';go(4);scheduleM3Polling();}
+  try{const v=await api(`/samples/${sample.id}/m3`);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;m3View=m3State?.last_run?'result':'setup';renderM3();$('#m3-message').textContent='';notice('');go(4);scheduleM3Polling();}
   catch(e){notice(e.message,true);}
 }
 
@@ -554,7 +621,7 @@ async function openM4(){
   try{
     const v=await api(`/samples/${sample.id}/m3`);sample=v.sample;m3State=v.m3;methodDictionary=v.method_dictionary;
     m4Data=await api(`/samples/${sample.id}/m4`);sample=m4Data.sample;m4Preview=null;
-    renderM4();go(5);
+    renderM4();notice('');go(5);
   }catch(e){notice(e.message,true);}
 }
 $('#nav-m4').addEventListener('click',openM4);

@@ -7,12 +7,13 @@ from .models import Model
 from .storage import identifier, now
 from .m3 import target
 from .m4 import DEFAULTS, calculate, paired_column
+from .rule_catalog import module_rules
 
 
 class Preview(Model):
     expected_revision: int = Field(ge=1)
     prep_dwell_mL: float = Field(ge=0, le=100)
-    recovery_fraction: float = Field(default=0.8, gt=0, le=1)
+    recovery_fraction: float | None = Field(default=None, gt=0, le=1)
 
 
 class Save(Preview):
@@ -28,7 +29,7 @@ class M4Service:
         plans = [d['output'] for d in sample['decisions'] if d['module'] == 'M4']
         current = next((p for p in reversed(plans) if session and p['source']['session_id'] == session['id']), None)
         return {'sample': sample, 'plan': current, 'plans': plans,
-                'defaults': {'recovery_fraction': DEFAULTS['recovery_fraction']}}
+                'defaults': {'recovery_fraction': module_rules(self.store.config(sample['config_id']), 'M4', DEFAULTS)['recovery_fraction']}}
 
     def preview(self, sid, req):
         s = self.store.get(sid); session = self.m3.get(sid)
@@ -49,17 +50,19 @@ class M4Service:
             analytical = deepcopy(session['method'])
             analytical['gradient'] = deepcopy(session['focused']['gradient'])
             analytical['method_kind'] = 'focused'
+            rules = module_rules(self.store.config(s['config_id']), 'M4', DEFAULTS)
+            recovery = req.recovery_fraction if req.recovery_fraction is not None else rules['recovery_fraction']
             plan = calculate(analytical, paired_column(analytical),
                 {'analytical_dwell_mL': session['timing']['dwell_volume_mL'], 'prep_dwell_mL': req.prep_dwell_mL},
                 {k: s['registration'][k] for k in ['crude_mg', 'deliver_mg', 'conc_mg_mL', 'solvent']},
-                peak.get('area_pct') if peak else None, req.recovery_fraction)
+                peak.get('area_pct') if peak else None, recovery, rules)
         except (ValueError, KeyError, TypeError) as exc:
             raise HTTPException(422, f'M4 needs review: {exc}') from exc
         plan['source'] = {'session_id': session['id'], 'screening_run_id': source['run_id'],
                           'qualified_run_id': session['last_run']['run_id'], 'area_channel': channel,
                           'config_id': s['config_id'], 'property_set_id': session['property_set_id'],
                           'focused_verified': session['last_decision']['rule'] == 'FOCUSED_PASS', 'synthetic': True}
-        plan['inputs'] = req.model_dump(include={'prep_dwell_mL', 'recovery_fraction'})
+        plan['inputs'] = {'prep_dwell_mL': req.prep_dwell_mL, 'recovery_fraction': recovery}
         return plan
 
     def save(self, sid, req):

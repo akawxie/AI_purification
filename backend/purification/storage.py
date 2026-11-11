@@ -40,9 +40,15 @@ class Store:
                     db.execute(f"CREATE TRIGGER IF NOT EXISTS {table}_no_{action} BEFORE {action} ON {table} BEGIN SELECT RAISE(ABORT, 'append-only record'); END;")
             config = json.loads((ROOT / "config/m1.json").read_text())
             seed_id = "CFG-" + digest(config)[:12]
+            # Upgrade only the previous bundled default, preserving custom configs
+            # and existing samples' immutable configuration snapshots.
+            previous = json.loads(json.dumps(config))
+            next(phase for phase in previous['dictionaries']['mobile_phases'] if phase['id'] == 'M02')['b'] = 'Acetonitrile; ammonia addition unconfirmed'
+            previous_seed_id = "CFG-" + digest(previous)[:12]
             config.update(config_version_id=seed_id)
             db.execute("INSERT OR IGNORE INTO configs VALUES (?, ?)", (seed_id, json.dumps(config)))
             db.execute("INSERT OR IGNORE INTO settings VALUES ('active_config', ?)", (seed_id,))
+            db.execute("UPDATE settings SET value=? WHERE key='active_config' AND value=?", (seed_id, previous_seed_id))
             for table in ('resolutions','properties','decisions','conditions','tasks'):
                 db.execute(f"CREATE INDEX IF NOT EXISTS {table}_sample_idx ON {table}(sample_id)")
 

@@ -14,7 +14,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .bridge import DATA, ROOT, _validate_image, capabilities
 from .chemistry import basic_properties, canonical, digest, parent_structure, resolve_inputs
-from .models import StructureProceedRequest, ConfirmRequest, PropertyImport, Registration, RevisionRequest, UpdateRegistration, M2Selection, ConfigPublication, M2ReplayRequest
+from .models import StructureProceedRequest, ConfirmRequest, PropertyImport, PropertyReview, Registration, RevisionRequest, UpdateRegistration, M2Selection, ConfigPublication, M2ReplayRequest
 from .m2 import decide_m2, replay_m2, ENGINE_VERSION
 from .predictor import enrich_properties
 from .storage import Store, identifier, now
@@ -194,6 +194,11 @@ def create_app(store=None):
     def samples():
         return store.list()
 
+    @app.get("/api/rule-catalog")
+    def rule_catalog():
+        from .rule_catalog import catalog
+        return catalog()
+
     @app.get("/api/configs")
     def configs():
         with store.connect() as db:
@@ -244,6 +249,51 @@ def create_app(store=None):
     @app.post("/api/samples/{sample_id}/confirm")
     async def confirm(sample_id: str, request: StructureProceedRequest):
         return await orchestrator.confirm(sample_id, request)
+
+    @app.post("/api/samples/{sample_id}/properties/review")
+    def review_properties(sample_id: str, request: PropertyReview):
+        sample = store.get(sample_id)
+        original = sample["properties"]
+        if not original or original["id"] != request.property_set_id:
+            raise HTTPException(409, "The property set changed. Reload before saving.")
+        values = request.model_dump(exclude={"expected_revision", "property_set_id", "all_sites_reviewed"})
+        submitted, predicted = values["pka_sites"], original.get("pka_sites")
+        key = lambda site: (site["type"], site["label"], site["value"])
+        # A missing prediction is not evidence of neutrality: saving it as an
+        # empty reviewed list would silently classify the compound as neutral.
+        if predicted is None and not submitted:
+            raise HTTPException(422, "pKa prediction is unavailable for this compound, so there are no sites to review here. Import reviewed pKa/logD values with their source instead.")
+        flags = original.get("validation_flags") or []
+        kept = [f["site"]["label"] for f in flags if key(f["site"]) in {key(s) for s in submitted}]
+        if kept:
+            raise HTTPException(422, f"The pKa for {', '.join(kept)} failed the sanity check and is unchanged. Correct it before approving, or import independently reviewed values with their source.")
+        sites_changed = [key(s) for s in submitted] != [key(s) for s in predicted or []]
+        if predicted and len(predicted) == len(submitted) and all(o["type"] == s["type"] and o["label"] == s["label"] for o, s in zip(predicted, submitted)):
+            # Inline edits change values only; keep each site's atom index and note edited values.
+            values["pka_sites"] = [o if o["value"] == s["value"] else {**o, "value": s["value"], "method": "User-reviewed value", "predicted_value": o["value"]}
+                                   for o, s in zip(predicted, submitted)]
+        acids = [s["value"] for s in values["pka_sites"] if s["type"] == "acid"]
+        bases = [s["value"] for s in values["pka_sites"] if s["type"] == "base"]
+        ready = bool(original["target_ions"])
+        props = {**original, **values, "id": identifier("PROP"), "created_at": now(),
+                 "strongest_acid_pka": min(acids) if acids else None,
+                 "strongest_base_pka": max(bases) if bases else None,
+                 "status": "reviewed" if ready else "partial", "ready_for_m2": ready,
+                 "logd_method": "User-reviewed values",
+                 "review": {"reviewed_by": current_actor(), "source_property_set_id": original["id"],
+                            "changed_fields": [k for k, v in values.items() if (sites_changed if k == "pka_sites" else original.get(k) != v)]},
+                 "warnings": ["Values reviewed by the user; original calculations and warnings remain in property history."]}
+        if not ready:
+            props["warnings"].append("Target ions require manual handling; M2 handoff remains blocked.")
+        if flags:
+            # The flagged values were replaced; keep the flags as history, not as a live block.
+            props["review"]["resolved_validation_flags"] = props.pop("validation_flags")
+        with store.connect() as db:
+            store.guard(db, sample_id, request.expected_revision, "STRUCTURE_CONFIRMED")
+            store.append(db, "properties", sample_id, props)
+            store.decision(db, sample_id, sample["config_id"], "REVIEW_PROPERTIES",
+                           f"Property values reviewed by {current_actor()}.", {"property_set_id": props["id"], "review": props["review"]})
+        return store.get(sample_id)
 
     @app.post("/api/samples/{sample_id}/properties/import")
     def import_properties(sample_id: str, request: PropertyImport):

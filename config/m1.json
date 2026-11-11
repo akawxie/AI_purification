@@ -4,11 +4,6 @@
   "description": "M1/M2 configuration. M2 rules are versioned data; no instruments connected.",
   "dictionaries": {
     "thresholds": {
-      "mw_tolerance_da": {
-        "value": 0.5,
-        "status": "proposed",
-        "source": "M1 input-consistency policy, absolute tolerance"
-      },
       "double_charge_mw": {
         "value": 800,
         "status": "to_tune",
@@ -42,15 +37,113 @@
         "status": "to_tune",
         "source": "SOP 3.2"
       },
+      "uv_eic_pair_min": {
+        "value": 0.05,
+        "status": "to_tune",
+        "source": "SOP 4.1"
+      },
+      "screen_rt_min": {
+        "value": [
+          0.8,
+          1.8
+        ],
+        "status": "to_tune",
+        "source": "SOP 4.2"
+      },
+      "screen_tailing": {
+        "value": [
+          0.5,
+          2.0
+        ],
+        "status": "to_tune",
+        "source": "SOP 4.2"
+      },
+      "screen_height_mAU": {
+        "value": [
+          500,
+          2000
+        ],
+        "status": "to_tune",
+        "source": "SOP 4.2"
+      },
       "screen_attempts": {
         "value": 3,
         "status": "original",
         "source": "SOP 4.5"
       },
+      "focus_window_pct": {
+        "value": [
+          20,
+          10
+        ],
+        "status": "to_tune",
+        "source": "SOP 4.6.1"
+      },
+      "focus_slope": {
+        "value": 1,
+        "status": "to_tune",
+        "source": "SOP 4.6.1"
+      },
+      "verify_rs": {
+        "value": 1.5,
+        "status": "to_tune",
+        "source": "SOP 4.6.2"
+      },
+      "neighbor_window_min": {
+        "value": 0.2,
+        "status": "to_tune",
+        "source": "SOP 4.6.2"
+      },
+      "analytical_capacity_mg": {
+        "value": 0.5,
+        "status": "to_tune",
+        "source": "SOP 4.6"
+      },
+      "recovery_fraction": {
+        "value": 0.8,
+        "status": "to_tune",
+        "source": "SOP 5.7"
+      },
+      "low_load_min_multiple": {
+        "value": 2,
+        "status": "to_tune",
+        "source": "SOP 6.1"
+      },
+      "low_load_fraction": {
+        "value": 0.01,
+        "status": "to_tune",
+        "source": "SOP 6.1"
+      },
+      "tube_volume_mL": {
+        "value": 5,
+        "status": "original",
+        "source": "SOP 6.2"
+      },
+      "fraction_tailing": {
+        "value": [
+          0.8,
+          1.8
+        ],
+        "status": "to_tune",
+        "source": "SOP 6.3"
+      },
+      "fraction_height_mAU": {
+        "value": [
+          300,
+          2000
+        ],
+        "status": "to_tune",
+        "source": "SOP 6.3"
+      },
       "opt_rounds": {
         "value": 2,
         "status": "to_tune",
         "source": "SOP 7"
+      },
+      "mw_tolerance_da": {
+        "value": 0.5,
+        "status": "proposed",
+        "source": "M1 input-consistency policy, absolute tolerance"
       }
     },
     "columns": [
@@ -173,7 +266,7 @@
         "id": "M02",
         "name": "Basic",
         "a": "Water + 0.1% ammonia",
-        "b": "Acetonitrile; ammonia addition unconfirmed",
+        "b": "Acetonitrile",
         "ph": 10.5,
         "status": "to_confirm"
       }

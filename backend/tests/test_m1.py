@@ -199,3 +199,83 @@ def test_image_correction_explains_missing_reason(client, registration):
     result = client.post('/api/samples', json=registration)
     assert result.status_code == 422
     assert 'Enter a correction reason' in result.text
+
+
+def test_edit_properties_save_reload_and_m2_handoff(client, store, registration, monkeypatch):
+    monkeypatch.setattr('purification.main.enrich_properties', lambda p, config: p)
+    value = resolve_sample(client, registration)
+    value = client.post(f"/api/samples/{value['id']}/confirm", json=confirm_body(value)).json()
+    original = value['properties']
+    url = f"/api/samples/{value['id']}"
+    body = dict(expected_revision=value['revision'], property_set_id=original['id'],
+                pka_sites=[dict(type='acid', value=4.2, label='Reviewed acid')],
+                logd_ph2_0=2.1, logd_ph10_5=-2.3, tpsa=123.4, logp=3.2,
+                aromatic_rings=2, all_sites_reviewed=True)
+    for invalid in ({'logd_ph2_0':None}, {'logd_ph10_5':31}, {'tpsa':-1},
+                    {'aromatic_rings':1.5}, {'all_sites_reviewed':False}):
+        assert client.post(url+'/properties/review', json={**body, **invalid}).status_code == 422
+    response = client.post(url+'/properties/review', json=body)
+    assert response.status_code == 200, response.text
+    saved = response.json()
+    p = saved['properties']
+    assert p['ready_for_m2'] and p['strongest_acid_pka'] == 4.2
+    assert p['strongest_base_pka'] is None
+    assert p['review']['source_property_set_id'] == original['id']
+    assert p['target_ions'] == original['target_ions']
+    assert Store(store.path).get(value['id'])['properties'] == p
+    with store.connect() as db:
+        old = json.loads(db.execute('SELECT data FROM properties WHERE id=?', (original['id'],)).fetchone()[0])
+    assert old == original
+    assert client.post(url+'/properties/review', json=body).status_code == 409
+    selected = client.post(url+'/m2/select', json={'expected_revision':saved['revision'], 'property_set_id':p['id']})
+    assert selected.status_code == 200, selected.text
+    assert selected.json()['condition']['line'] == 'M01'
+    assert client.post(url+'/properties/review', json={**body, 'expected_revision':selected.json()['revision'], 'property_set_id':p['id']}).status_code == 409
+
+
+def _review_setup(client, registration, monkeypatch, enrich):
+    monkeypatch.setattr('purification.main.enrich_properties', enrich)
+    value = resolve_sample(client, registration)
+    value = client.post(f"/api/samples/{value['id']}/confirm", json=confirm_body(value)).json()
+    p = value['properties']
+    body = dict(expected_revision=value['revision'], property_set_id=p['id'],
+                pka_sites=[dict(type=s['type'], label=s['label'], value=s['value']) for s in p['pka_sites'] or []],
+                logd_ph2_0=1.0, logd_ph10_5=-1.0, tpsa=p['tpsa'], logp=p['logp'],
+                aromatic_rings=p['aromatic_rings'], all_sites_reviewed=True)
+    return f"/api/samples/{value['id']}/properties/review", body, p
+
+
+def test_review_rejects_missing_pka_prediction_saved_as_no_sites(client, registration, monkeypatch):
+    url, body, original = _review_setup(client, registration, monkeypatch, lambda p, config: p)
+    assert original['pka_sites'] is None
+    response = client.post(url, json=body)
+    assert response.status_code == 422 and 'prediction is unavailable' in response.text
+
+
+def test_review_requires_flagged_pka_to_change_and_keeps_site_provenance(client, registration, monkeypatch):
+    flagged = dict(type='base', value=1.7, atom_index=2, model_atom_index=2, label='N atom 2', method='MolGpKa microscopic prediction')
+    other = dict(type='acid', value=4.0, atom_index=5, model_atom_index=9, label='O atom 5', method='MolGpKa microscopic prediction')
+    def enrich(p, config):
+        p.update(pka_sites=[flagged, other], validation_flags=[dict(site=flagged, reason='implausible', status='proposed')])
+        return p
+    url, body, original = _review_setup(client, registration, monkeypatch, enrich)
+    unchanged = client.post(url, json=body)
+    assert unchanged.status_code == 422 and 'N atom 2' in unchanged.text and 'sanity check' in unchanged.text
+    body['pka_sites'][0]['value'] = 10.7
+    saved = client.post(url, json=body)
+    assert saved.status_code == 200, saved.text
+    p = saved.json()['properties']
+    assert p['pka_sites'][0] == {**flagged, 'value': 10.7, 'method': 'User-reviewed value', 'predicted_value': 1.7}
+    assert p['pka_sites'][1] == other
+    assert p['strongest_base_pka'] == 10.7 and p['ready_for_m2']
+    assert 'validation_flags' not in p and p['review']['resolved_validation_flags'][0]['site'] == flagged
+    assert sorted(p['review']['changed_fields']) == ['logd_ph10_5', 'logd_ph2_0', 'pka_sites']
+
+
+def test_review_does_not_report_unchanged_sites_as_changed(client, registration, monkeypatch):
+    site = dict(type='acid', value=3.4, atom_index=12, model_atom_index=20, label='O atom 12', method='MolGpKa microscopic prediction')
+    url, body, original = _review_setup(client, registration, monkeypatch, lambda p, config: {**p, 'pka_sites': [site]})
+    saved = client.post(url, json=body)
+    assert saved.status_code == 200, saved.text
+    p = saved.json()['properties']
+    assert p['pka_sites'] == [site] and 'pka_sites' not in p['review']['changed_fields']

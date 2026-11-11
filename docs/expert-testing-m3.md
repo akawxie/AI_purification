@@ -23,7 +23,7 @@
 
 |用例|输入场景|预期|
 |---|---|---|
-|A01|pass|C01/M01，直接 PREP_PLANNED；41.9%B估算洗脱、31.9–51.9%B窗口、5.6min斜坡|
+|A01|pass|C01/M01，直接 PREP_PLANNED；41.9%B估算洗脱、21.9–51.9%B窗口、8.4min斜坡|
 |A02|early → pass|F1 换 C02/M01，条件计数2，然后成功|
 |A03|early → early|aspirin 无强碱性位点；C02 仍早出峰则 E05|
 |A04|late → late → late|C01→C04→C03；两种晚出峰备选均失败，E06|
@@ -36,7 +36,7 @@
 |A11|void_peak|按早出峰 F1|
 |A12|ms_only → ms_only|按弱UV，一次重进样后 E04|
 |A13|poor_resolution → pass|FOCUSING，验证通过 PREP_PLANNED；不增加条件计数|
-|A14|poor_resolution → poor_resolution → pass|一次斜率减半，11.2min窗口；第三针通过|
+|A14|poor_resolution → poor_resolution → pass|一次斜率减半，16.8min窗口；第三针通过|
 |A15|poor_resolution 连续3针|减半仍失败，取兼容候选；aspirin 无候选则转人工|
 |A16|no_rs|无邻近峰则允许跳过验证，仍计算聚焦梯度|
 |A17|ambiguous|EIC/UV配对不唯一，M3_DATA_REVIEW|

@@ -10,6 +10,7 @@ from pydantic import Field
 from .models import Model, RevisionRequest
 from .storage import identifier, now
 from .m5 import RULES, initial_load, purity_method, tube_verdict
+from .rule_catalog import module_rules
 from .instrument_bc import BCRequest
 
 
@@ -84,13 +85,14 @@ class M5Service:
         v=self.m4.get(sid);sample=v['sample'];plan=v['plan']
         if sample['state']!='PREP_PLANNED' or not plan or plan['status']!='ready' or self.current(sid):
             raise HTTPException(409,'Save a current ready M4 plan before starting a new M5 session.')
-        load=initial_load(plan,sample['registration']['crude_mg'],req.low_load_enabled)
+        rules=module_rules(self.store.config(sample['config_id']),'M5',RULES)
+        load=initial_load(plan,sample['registration']['crude_mg'],req.low_load_enabled,rules)
         s={'id':identifier('M5'),'plan_id':plan['id'],'config_id':sample['config_id'],'status':'awaiting_b',
-           'rules':deepcopy(RULES),'plan':deepcopy(plan),'purity_method':purity_method(plan['method']['mobile_phase_id']),
+           'rules':rules,'plan':deepcopy(plan),'purity_method':purity_method(plan['method']['mobile_phase_id']),
            'target_purity_pct':sample['registration']['target_purity_pct'],'load':load,'reserved_crude_mg':0,
            'no_collection_retries':0,'runs':[],'fractions':{},'pending_items':[],
            'collection':{'trigger':'ms_target_ion','targets':deepcopy(sample['properties']['target_ions']),
-                         'tube_volume_mL':5,'require_uv':False,**req.model_dump(include={'collector_delay_min','mz_window','intensity_threshold'})},
+                         'tube_volume_mL':rules['tube_volume_mL'],'require_uv':False,**req.model_dump(include={'collector_delay_min','mz_window','intensity_threshold'})},
            'mock':True}
         with self.store.connect() as db:
             self.store.guard(db,sid,req.expected_revision,'PREP_PLANNED')
