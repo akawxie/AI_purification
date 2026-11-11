@@ -15,6 +15,7 @@ class Stability(Model):
 
 
 class CompoundInputs(Model):
+    ocr_provider: Literal["gemini", "qwen", "deepseek"] = "gemini"
     smiles: str = Field(default="", max_length=20000)
     name: str = Field(default="", max_length=500)
     cas: str = Field(default="", max_length=30)
@@ -41,8 +42,11 @@ class Registration(Model):
     def check_delivery(self):
         if self.deliver_mg > self.crude_mg:
             raise ValueError("Delivery mass cannot exceed crude mass. Check the registration amounts.")
-        if self.inputs.image_correction and (not self.inputs.image_id or not self.inputs.image_correction_reason):
-            raise ValueError("An image correction requires the original image and a correction reason.")
+        if self.inputs.image_correction:
+            if not self.inputs.image_id:
+                raise ValueError("Attach the original structure image before using an image transcription. For SMILES-only entry, use Structure SMILES instead.")
+            if not self.inputs.image_correction_reason:
+                raise ValueError("Enter a correction reason below the transcribed SMILES, for example: Gemini returned invalid SMILES; manually transcribed from the image.")
         return self
 
 

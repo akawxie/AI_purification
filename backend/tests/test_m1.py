@@ -175,3 +175,27 @@ def test_registration_constraints_and_image_validation(client, registration):
     assert client.post('/api/samples',json={**registration,"target_purity_pct":101}).status_code == 422
     assert client.post('/api/images',files={'file':('x.png',b'not an image','image/png')}).status_code == 415
     assert client.get('/api/images/not-a-hash').status_code == 404
+
+
+def test_manual_image_correction_bypasses_ocr(client, registration, tmp_path, monkeypatch):
+    import purification.chemistry as chemistry
+    monkeypatch.setattr(chemistry, 'DATA', tmp_path)
+    (tmp_path / 'images').mkdir()
+    image_id = 'a' * 64
+    (tmp_path / 'images' / image_id).write_bytes(b'original retained')
+    async def no_ocr(*args):
+        raise AssertionError('Manual transcription must bypass OCR')
+    monkeypatch.setattr(chemistry.Resolver, 'image', no_ocr)
+    registration['inputs'] = {'image_id': image_id,
+        'image_correction': 'C#CC1(O)CCC2C3CCC4=CC(=O)CCC4C3CCC21CC',
+        'image_correction_reason': 'wrong smiles earlier'}
+    result = resolve_sample(client, registration)
+    assert result['resolution']['consistent']
+    assert result['resolution']['evidence'][0]['source'] == 'Operator image transcription'
+
+
+def test_image_correction_explains_missing_reason(client, registration):
+    registration['inputs'] = {'image_id': 'a' * 64, 'image_correction': 'CCO'}
+    result = client.post('/api/samples', json=registration)
+    assert result.status_code == 422
+    assert 'Enter a correction reason' in result.text

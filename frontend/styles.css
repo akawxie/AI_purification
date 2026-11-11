@@ -34,3 +34,5 @@ label.checkbox-row > input[type="checkbox"]:focus-visible { outline:3px solid #b
 .m5-fractions small { display:block; margin-top:.35rem; line-height:1.5; }
 .m5-fractions td, .m5-fractions th { vertical-align:top; overflow-wrap:anywhere; }
 .m5-fractions details { margin-bottom:.6rem; }
+
+.heading-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}.page-heading{gap:16px;flex-wrap:wrap}

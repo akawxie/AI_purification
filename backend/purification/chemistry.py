@@ -67,6 +67,9 @@ def valid_cas(cas):
 
 
 class Resolver:
+    def __init__(self, ocr_provider="gemini"):
+        self.ocr_provider = ocr_provider
+
     async def name(self, value):
         smiles = await resolve_opsin_name(quote(value, safe=""))
         if smiles:
@@ -91,17 +94,21 @@ class Resolver:
             raise ValueError("Original image is missing. Upload it again.")
         from .bridge import _validate_image
         raw, mime = _validate_image(path.read_bytes())
-        ocr = GeminiVisionOCR()
+        from .providers.vision import create_ocr
+        ocr = create_ocr(self.ocr_provider)
         if not ocr.is_configured:
-            raise ValueError("Image recognition is not configured. Transcribe the image into the correction field, record why, and visually review it before confirming.")
-        result = await asyncio.wait_for(ocr.smiles_from_image(raw, mime), timeout=90)
+            raise ValueError(ocr.configuration_error)
+        try:
+            result = await asyncio.wait_for(ocr.smiles_from_image(raw, mime), timeout=90)
+        except asyncio.TimeoutError as exc:
+            raise ValueError("Image OCR timed out after 90 seconds. Check connectivity and retry; this is not a conflicting-structure result.") from exc
         if not result.smiles:
             raise ValueError(result.warning or "Could not resolve the image.")
-        return result.smiles, "Gemini Vision OCR (bundled provider)"
+        return result.smiles, f"{self.ocr_provider} / {ocr._model_name} (image OCR)"
 
 
 async def resolve_inputs(inputs, config, resolver=None):
-    resolver = resolver or Resolver()
+    resolver = resolver or Resolver(inputs.get("ocr_provider", "gemini"))
     evidence, checks, warnings = [], [], []
     for kind in ("smiles", "name", "cas", "image_id"):
         value = inputs.get(kind)

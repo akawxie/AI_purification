@@ -1,10 +1,4 @@
-"""Gemini Vision: OCR (SMILES extraction) and direct vision judge (image → module analysis).
-
-Two distinct roles:
-- GeminiVisionOCR: image → SMILES (feeds the existing SMILES pipeline).
-- GeminiVisionJudge: image → structured module analysis (FGA / retro / conditions),
-  bypassing the SMILES intermediate entirely.
-"""
+"""Bundled chemical-structure OCR; see LICENSE.syn_chemist."""
 from __future__ import annotations
 
 import json
@@ -82,6 +76,7 @@ class GeminiVisionOCR:
         self._configured = False
         self._client = None
         self._model_name: str = ""
+        self.configuration_error = "Image OCR not configured: set GOOGLE_API_KEY in this project’s root .env and restart the server. No API request was sent. Alternatively, transcribe the image into the correction field."
         if settings.google_api_key:
             try:
                 from google import genai  # type: ignore[import-not-found]
@@ -89,8 +84,10 @@ class GeminiVisionOCR:
                 self._client = genai.Client(api_key=settings.google_api_key)
                 self._model_name = settings.gemini_vision_model
                 self._configured = True
+            except ImportError:
+                self.configuration_error = "Image OCR dependency missing: run scripts/setup.sh and restart the server. No API request was sent."
             except Exception:
-                self._configured = False
+                self.configuration_error = "Image OCR client initialization failed. Check the local API configuration and restart the server. No API request was sent."
 
     @property
     def is_configured(self) -> bool:
@@ -99,7 +96,7 @@ class GeminiVisionOCR:
     async def smiles_from_image(self, image_bytes: bytes, mime: str) -> OCRResult:
         if not self._configured or self._client is None:
             raise RuntimeError(
-                "GOOGLE_API_KEY is not set or google-genai not installed."
+                self.configuration_error
             )
         from google.genai import types  # type: ignore[import-not-found]
 
@@ -115,7 +112,10 @@ class GeminiVisionOCR:
                 config=types.GenerateContentConfig(temperature=0.0),
             )
 
-        resp, _retries = await with_retry(_call)
+        try:
+            resp, _retries = await with_retry(_call)
+        except Exception as exc:
+            raise ValueError(ocr_failure_message(exc)) from exc
         raw = (getattr(resp, "text", "") or "").strip()
         return parse_ocr_response(raw)
 
@@ -139,3 +139,76 @@ def parse_ocr_response(raw: str) -> OCRResult:
     )
 
 
+
+
+def ocr_failure_message(exc):
+    """Safe diagnostics: never expose SDK response bodies or credentials."""
+    import asyncio
+    import httpx
+    if isinstance(exc, (asyncio.TimeoutError, httpx.TimeoutException)):
+        return "Image OCR timed out. Check connectivity and retry; no structure was recognized."
+    code = str(getattr(exc, 'code', '') or getattr(exc, 'status_code', ''))
+    reasons = {
+        '400': 'request rejected; check the configured model and image format',
+        '401': 'authentication failed; check the selected provider API key',
+        '403': 'access denied; check API key permissions and project access',
+        '404': 'model or endpoint unavailable; check the selected provider model',
+        '429': 'quota or rate limit reached; check quota/billing or retry later',
+    }
+    if code in reasons:
+        return f"Image OCR API error (HTTP {code}): {reasons[code]}."
+    if code.isdigit() and 500 <= int(code) <= 599:
+        return f"Image OCR provider unavailable (HTTP {code}). Retry later."
+    if isinstance(exc, (httpx.RequestError, ConnectionError)):
+        return "Image OCR connection failed. Check network, proxy and TLS settings, then retry."
+    return "Image OCR request failed before a usable response was received. Check provider configuration and connectivity, then retry."
+
+
+class ChatVisionOCR:
+    """Qwen and DeepSeek image input through their Chat Completions APIs."""
+    def __init__(self, provider):
+        self.name = provider
+        self._key = getattr(settings, f'{provider}_api_key')
+        self._model_name = getattr(settings, f'{provider}_vision_model')
+        self._base_url = getattr(settings, f'{provider}_base_url')
+        self.is_configured = bool(self._key)
+        self.configuration_error = f"Image OCR not configured: set {provider.upper()}_API_KEY in this project’s root .env and restart. No API request was sent."
+
+    async def smiles_from_image(self, image_bytes, mime):
+        import base64
+        import httpx
+        if not self.is_configured:
+            raise ValueError(self.configuration_error)
+        body = {'model': self._model_name, 'messages': [{'role': 'user', 'content': [
+            {'type': 'text', 'text': _OCR_PROMPT},
+            {'type': 'image_url', 'image_url': {'url': f'data:{mime};base64,' + base64.b64encode(image_bytes).decode()}}
+        ]}]}
+        if self.name == 'qwen':
+            body['enable_thinking'] = False
+        try:
+            async with httpx.AsyncClient(timeout=80) as client:
+                response = await client.post(self._base_url.rstrip('/') + '/chat/completions',
+                    headers={'Authorization': f'Bearer {self._key}'}, json=body)
+                response.raise_for_status()
+                raw = response.json()['choices'][0]['message']['content']
+                if not isinstance(raw, str):
+                    raise ValueError('Unexpected response format')
+        except Exception as exc:
+            if isinstance(exc, httpx.HTTPStatusError):
+                exc.status_code = exc.response.status_code
+            raise ValueError(f'{self.name}: {ocr_failure_message(exc)}') from exc
+        return parse_ocr_response(raw)
+
+
+def create_ocr(provider='gemini'):
+    if provider == 'gemini':
+        return GeminiVisionOCR()
+    if provider in ('qwen', 'deepseek'):
+        return ChatVisionOCR(provider)
+    raise ValueError('Unknown image OCR provider.')
+
+
+def ocr_options():
+    return [{'id': p, 'model': getattr(settings, f'{p}_vision_model'),
+             'configured': bool(getattr(settings, 'google_api_key' if p == 'gemini' else f'{p}_api_key'))}
+            for p in ('gemini', 'qwen', 'deepseek')]

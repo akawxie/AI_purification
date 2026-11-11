@@ -74,12 +74,12 @@ function payload() {
     target_purity_pct: numeric('target_purity_pct'), deliver_mg: numeric('deliver_mg'), notes: field('notes').value,
     stability: Object.fromEntries(['acid','base','heat','light'].map(k => [k, field(`stability_${k}`).value])),
     inputs: {smiles: field('smiles').value.trim(), name: field('name').value.trim(), cas: field('cas').value.trim(),
-      image_id: imageId, image_correction: field('image_correction').value.trim(), image_correction_reason: field('image_correction_reason').value.trim(),
+      ...(imageId ? {ocr_provider: field('ocr_provider').value} : {}), image_id: imageId, image_correction: field('image_correction').value.trim(), image_correction_reason: field('image_correction_reason').value.trim(),
       molecular_weight: numeric('molecular_weight'), mass_basis: field('mass_basis').value}
   };
 }
 
-function markDirty() { dirty = true; refreshActions(); refreshSidebar(); }
+function markDirty() { dirty = true; notice(''); refreshActions(); refreshSidebar(); }
 form.addEventListener('input', markDirty);
 form.addEventListener('change', markDirty);
 form.addEventListener('submit', event => event.preventDefault());
@@ -87,6 +87,7 @@ form.addEventListener('submit', event => event.preventDefault());
 function loadIntoForm(value) {
   sample = value; dirty = false; m2Preview = null;
   const data = value.registration;
+  field('ocr_provider').value = data.inputs.ocr_provider || 'gemini';
   for (const [key, val] of Object.entries(data)) if (field(key)) field(key).value = val ?? '';
   for (const [key, val] of Object.entries(data.inputs)) if (field(key)) field(key).value = val ?? '';
   for (const [key, val] of Object.entries(data.stability)) field(`stability_${key}`).value = val;
@@ -99,6 +100,17 @@ async function save() {
   if (sample && !dirty) return true;
   if (!form.reportValidity()) { step = 0; return false; }
   const data = payload();
+  if (data.inputs.image_correction) {
+    const missingImage = !imageId;
+    const missingReason = !data.inputs.image_correction_reason;
+    if (missingImage || missingReason) {
+      $('#correction-details').open = true;
+      (missingImage ? $('#image-file') : field('image_correction_reason')).focus();
+      throw new Error(missingImage
+        ? 'Attach the original structure image before using an image transcription. For SMILES-only entry, use Structure SMILES instead.'
+        : 'Enter a correction reason below the transcribed SMILES, for example: “Gemini returned invalid SMILES; manually transcribed from the image.”');
+    }
+  }
   if (data.deliver_mg > data.crude_mg) throw new Error('Delivery amount cannot exceed crude loading amount.');
   const result = sample ? await api(`/samples/${sample.id}`, 'PUT', {...data, expected_revision: sample.revision}) : await api('/samples', 'POST', data);
   loadIntoForm(result);
@@ -136,7 +148,7 @@ function renderReview() {
   if (!r) { $('#review-panel').innerHTML = ''; return; }
   const confirmed = Boolean(sample.compound);
   $('#review-panel').innerHTML = `
-    ${!r.consistent ? '<div class="error-banner"><strong>Inputs need attention.</strong> Fix or remove conflicting evidence in Sample details, then resolve again.</div>' : ''}
+    ${!r.consistent ? '<div class="error-banner"><strong>Inputs need attention.</strong> See the specific checks below. Correct unresolved inputs or retry a failed service in Sample details.</div>' : ''}
     <section class="card"><div class="card-heading"><div><span class="section-number">01</span><h2>Review the resolved structure</h2></div><span class="pill ${r.consistent ? 'green' : 'red'}">${r.consistent ? 'Inputs consistent' : 'E01 · Needs attention'}</span></div>
       <p class="field-help">Check atoms, bonds, stereochemistry, and salt removal as needed. Conflicting or unresolved inputs must be corrected before continuing.</p>
       ${r.svg ? `<div class="molecule">${r.svg}</div><label>Canonical free-parent SMILES</label><div class="smiles-output">${esc(r.parent_smiles)}</div>` : ''}
@@ -241,6 +253,7 @@ function refresh() {
   $('.stepper').hidden=step>=4;
   $('.workflow-tabs').hidden=step>=4;
   $('#example-button').hidden=step>=4;
+  $('#clear-button').hidden=step>=3;
 
   $('#registration-panel').hidden=step!==0; $('#review-panel').hidden=step!==1; $('#properties-panel').hidden=step!==2;
   $('#m2-panel').hidden=step!==3;
@@ -251,6 +264,7 @@ function refresh() {
   for(const item of form.elements) item.disabled=busy || confirmed;
   $('#remove-image') && ($('#remove-image').disabled=busy || confirmed);
   $('#example-button').disabled=busy;
+  $('#clear-button').disabled=busy;
   $('#new-button').disabled=busy;
   refreshActions(); refreshSidebar();
   if(step>=4){
@@ -291,6 +305,13 @@ $('#primary-button').addEventListener('click',()=>{
     else {sample=await api(`/samples/${sample.id}/confirm`,'POST',{expected_revision:sample.revision,resolution_id:sample.resolution.id,reviewed_structure:false});renderReview();renderProperties();go(2);}
   });
 });
+$('#clear-button').addEventListener('click',()=>{
+  if(busy)return;
+  if(dirty && !confirm('Clear this registration and discard unsaved changes? Saved samples will remain in history.'))return;
+  reset();
+  notice('Ready for manual input. Default settings restored; saved samples remain in history.');
+  field('smiles').focus();
+});
 $('#new-button').addEventListener('click',()=>{if(dirty && !confirm('Start a new sample and discard unsaved changes?'))return;reset();});
 $('#example-button').addEventListener('click',()=>{
   if(dirty && !confirm('Replace unsaved inputs with the aspirin example?'))return;
@@ -310,7 +331,10 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
 async function init(){
   const last=localStorage.getItem('purification_sample'); reset();
   try {const health=await api('/health');$('#connection').textContent='● Engine online';$('#connection').className='pill green';
-    if(!health.capabilities.image_ocr_configured) $('#correction-details').insertAdjacentHTML('afterbegin','<p class="field-help">Automatic image recognition is not configured. Manual transcription is available.</p>');
+    for(const option of health.capabilities.image_ocr_providers || []) {
+      const item = field('ocr_provider').querySelector(`[value="${option.id}"]`);
+      if(item) item.textContent = `${option.id} · ${option.model} · ${option.configured ? 'Key configured (connection untested)' : 'API key missing'}`;
+    }
     if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
   }catch(e){$('#connection').textContent='Engine unavailable';$('#connection').className='pill red';notice(e.message,true);}
 }

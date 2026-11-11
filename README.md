@@ -229,3 +229,28 @@ Steps 3 and 4 no longer request typed reviewer names. The server assigns `local-
 ### Rule comparison UI update (2026-11-08)
 
 Comparison has moved from Step 4 into Rule configuration → Compare rule versions · advanced. Open an approved sample first. Only versions different from the sample's bound configuration can be selected; the control is disabled when none exist. Publishing refreshes the available versions. Unsaved JSON edits are not compared. Manual verification: one-version disabled state; publish a second version in an isolated test database; compare the original sample; verify no saved sample/condition changes and inspect the collapsed technical details.
+
+### Switching structure-image recognition models
+
+M1 has an **Image recognition model** selector beside image upload/paste. Choose
+Gemini (`gemini-2.5-flash-lite`), Qwen (`qwen3-vl-plus`), or DeepSeek
+(`deepseek-flash`), then click **Resolve & review**. The choice is saved with the
+registration; recognized evidence records the provider and configured model.
+Existing registrations without a selection default to Gemini. Manual image
+correction takes priority; clear that correction to test automatic recognition.
+
+Keep all credentials in the project-root `.env` (see `.env.example`):
+`GOOGLE_API_KEY`, `QWEN_API_KEY`, and `DEEPSEEK_API_KEY`. Restart the backend after
+changing this file. Model overrides are `GEMINI_VISION_MODEL`,
+`QWEN_VISION_MODEL`, and `DEEPSEEK_VISION_MODEL`. Qwen's base URL must match the
+region of its key; the example defaults to Beijing and lists Singapore too.
+Keys remain server-side. The selector's configuration status does not establish
+API connectivity; an actual recognition request reports API/connection errors.
+There is no automatic fallback to another provider.
+
+DeepSeek API image-input documentation: https://api-docs.deepseek.com/guides/vision/
+The documented API identifier is `deepseek-flash`; this is distinct from the
+separately published DeepSeek-OCR models. Model output must be checked against
+the original structure, especially stereochemistry; valid SMILES alone does not
+prove faithful recognition. Provider tests use mocked responses, not a live
+chemical-structure accuracy benchmark.

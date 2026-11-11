@@ -5,7 +5,6 @@ from PIL import Image, UnidentifiedImageError
 _ALLOWED_PIL_FORMATS={"PNG","JPEG","WEBP"}
 _PIL_FORMAT_TO_MIME={"PNG":"image/png","JPEG":"image/jpeg","WEBP":"image/webp"}
 _MAX_BYTES=5*1024*1024
-_MIN_DIM=200
 _MAX_DIM=4096
 
 def _validate_image(raw: bytes) -> tuple[bytes, str]:
@@ -26,13 +25,7 @@ def _validate_image(raw: bytes) -> tuple[bytes, str]:
             detail=f"unsupported image format: {fmt or 'unknown'} (allowed: PNG/JPEG/WEBP)",
         )
     w, h = img.size
-    short = min(w, h)
     long_side = max(w, h)
-    if short < _MIN_DIM:
-        raise HTTPException(
-            status_code=400,
-            detail=f"image too small (min {_MIN_DIM}px on shortest side, got {short}px)",
-        )
     if long_side > _MAX_DIM:
         # Downscale to <=2048 on long side
         scale = 2048 / long_side

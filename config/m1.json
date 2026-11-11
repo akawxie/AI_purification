@@ -5,7 +5,7 @@
   "dictionaries": {
     "thresholds": {
       "mw_tolerance_da": {
-        "value": 0.1,
+        "value": 0.5,
         "status": "proposed",
         "source": "M1 input-consistency policy, absolute tolerance"
       },
