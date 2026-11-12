@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Human",
+    "start": 0.41,
+    "end": 0.52,
+    "id": "w0"
+  },
+  {
+    "text": "check",
+    "start": 0.52,
+    "end": 0.87,
+    "id": "w1"
+  },
+  {
+    "text": "number",
+    "start": 1.13,
+    "end": 1.66,
+    "id": "w2"
+  },
+  {
+    "text": "two",
+    "start": 1.66,
+    "end": 1.74,
+    "id": "w3"
+  },
+  {
+    "text": "a",
+    "start": 1.96,
+    "end": 2.06,
+    "id": "w4"
+  },
+  {
+    "text": "chemist",
+    "start": 2.19,
+    "end": 2.49,
+    "id": "w5"
+  },
+  {
+    "text": "reviews",
+    "start": 2.49,
+    "end": 2.92,
+    "id": "w6"
+  },
+  {
+    "text": "these",
+    "start": 2.92,
+    "end": 3.23,
+    "id": "w7"
+  },
+  {
+    "text": "predictions",
+    "start": 3.23,
+    "end": 3.91,
+    "id": "w8"
+  },
+  {
+    "text": "and",
+    "start": 3.91,
+    "end": 4.01,
+    "id": "w9"
+  },
+  {
+    "text": "accepts",
+    "start": 4.1,
+    "end": 4.5,
+    "id": "w10"
+  },
+  {
+    "text": "them",
+    "start": 4.53,
+    "end": 4.78,
+    "id": "w11"
+  },
+  {
+    "text": "nothing",
+    "start": 4.8,
+    "end": 5.3,
+    "id": "w12"
+  },
+  {
+    "text": "is",
+    "start": 5.3,
+    "end": 5.4,
+    "id": "w13"
+  },
+  {
+    "text": "decided",
+    "start": 5.46,
+    "end": 5.94,
+    "id": "w14"
+  },
+  {
+    "text": "before",
+    "start": 5.94,
+    "end": 6.29,
+    "id": "w15"
+  },
+  {
+    "text": "that",
+    "start": 6.39,
+    "end": 6.67,
+    "id": "w16"
+  }
+]

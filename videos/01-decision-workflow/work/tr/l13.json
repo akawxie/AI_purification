@@ -1,0 +1,50 @@
+[
+  {
+    "text": "CHEM",
+    "start": 0.09,
+    "end": 0.28,
+    "id": "w0"
+  },
+  {
+    "text": "Informatics",
+    "start": 0.36,
+    "end": 1.05,
+    "id": "w1"
+  },
+  {
+    "text": "prediction",
+    "start": 1.21,
+    "end": 1.77,
+    "id": "w2"
+  },
+  {
+    "text": "proposes.",
+    "start": 1.82,
+    "end": 2.69,
+    "id": "w3"
+  },
+  {
+    "text": "Rules",
+    "start": 2.88,
+    "end": 3.16,
+    "id": "w4"
+  },
+  {
+    "text": "decide.",
+    "start": 3.24,
+    "end": 3.77,
+    "id": "w5"
+  },
+  {
+    "text": "Results",
+    "start": 4.14,
+    "end": 4.52,
+    "id": "w6"
+  },
+  {
+    "text": "correct.",
+    "start": 4.52,
+    "end": 5.19,
+    "id": "w7"
+  }
+]

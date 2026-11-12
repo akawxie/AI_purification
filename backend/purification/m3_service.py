@@ -54,6 +54,8 @@ class M3Service:
         sample=self.store.get(sid);old=self.get(sid)
         if not old or not old.get('mock') or old['status'] in ['running','dispatching'] or sample['state'] not in ['SCREENING','FOCUSING','PREP_PLANNED','ESCALATED']:
             raise HTTPException(409,'Only an idle mock session can restart; finish any pending run first.')
+        if any(d['module']=='M7' and d['output'].get('locked_method') for d in sample['decisions']):
+            raise HTTPException(409,'A locked production workflow cannot restart analytical screening.')
         archived=deepcopy(old);history=archived.pop('previous_sessions',[])
         cond=sample['condition'];method=deepcopy(old['screen_method'])
         new={'id':identifier('M3'),'mock':True,'config_id':old['config_id'],'property_set_id':old['property_set_id'],

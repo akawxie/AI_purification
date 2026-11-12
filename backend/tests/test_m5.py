@@ -230,3 +230,42 @@ def test_reviewed_collection_retry_freezes_changed_settings(tmp_path):
     assert v['m5']['runs'][0]['request']==first
     assert v['m5']['runs'][1]['request']['payload']['collection']['intensity_threshold']==4e6
     f=next(iter(v['m5']['fractions'].values()));assert f['max_intensity']>=4e6
+
+
+def test_printable_report_preserves_retest_evidence_and_does_not_mutate(tmp_path):
+    client,url,v,app=setup(tmp_path)
+    report_url=url+'/sessions/'+v['m5']['id']+'/report'
+    assert 'No fractions recorded yet.' in client.get(report_url).text
+    v=collect(client,url,v)
+    v=purity(client,url,v,'low_signal')
+    v=purity(client,url,v,'pass')
+    before=client.get(url).json()
+    report=client.get(report_url)
+    assert report.status_code==200
+    assert report.headers['content-type'].startswith('text/html')
+    assert report.headers['cache-control']=='no-store'
+    assert 'SIMULATED RESULTS' in report.text
+    assert 'Attempt 1' in report.text and 'Attempt 2' in report.text
+    for f in v['m5']['fractions'].values():
+        assert f['tube_id'] in report.text
+        for a in f['attempts']:assert a['run_id'] in report.text
+    assert client.get(url).json()==before
+    assert client.get(url+'/sessions/UNKNOWN/report').status_code==404
+    fresh=TestClient(create_app(Store(app.state.store.path)))
+    assert fresh.get(report_url).text==report.text
+
+
+def test_printable_report_escapes_input_and_uses_saved_rules(tmp_path):
+    from purification.m5_report import render_report
+    client,url,v,app=setup(tmp_path)
+    v=collect(client,url,v)
+    v=purity(client,url,v,'partial')
+    s=copy.deepcopy(v['m5'])
+    s['plan']['method']['column']['name']='<script>alert("x")</script>'
+    s['rules']['tailing']=[.6,1.6]
+    s['rules']['height_max']=1700
+    before=copy.deepcopy(s)
+    report=render_report(v['sample'],s)
+    assert '<script>' not in report and '&lt;script&gt;' in report
+    assert '0.6–1.6' in report and '≤1700' in report
+    assert s==before

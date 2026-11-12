@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 54px; text-align: center; opacity: 0; visibility: hidden; font-family: Inter, sans-serif; font-size: 44px; line-height: 1.2; letter-spacing: -0.01em; color: #1B1B1F; }
+    .cap span { display: inline-block; padding: 10px 30px 12px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(27, 27, 31, 0.22); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div class="cap" id="cap0"><span>This is the purification assistant,</span></div>
+    <div class="cap" id="cap1"><span>running on a test setup.</span></div>
+    <div class="cap" id="cap2"><span>Let's take one real compound from</span></div>
+    <div class="cap" id="cap3"><span>registration to the first preparative run.</span></div>
+    <div class="cap" id="cap4"><span>First, the sample:</span></div>
+    <div class="cap" id="cap5"><span>how much crude we have,</span></div>
+    <div class="cap" id="cap6"><span>the solvent and concentration,</span></div>
+    <div class="cap" id="cap7"><span>the purity we need,</span></div>
+    <div class="cap" id="cap8"><span>and how much to deliver.</span></div>
+    <div class="cap" id="cap9"><span>Next, tell the app what the</span></div>
+    <div class="cap" id="cap10"><span>compound is.</span></div>
+    <div class="cap" id="cap11"><span>We start with a drawing of</span></div>
+    <div class="cap" id="cap12"><span>the structure, and its expected molecular</span></div>
+    <div class="cap" id="cap13"><span>weight.</span></div>
+    <div class="cap" id="cap14"><span>An AI model reads the drawing.</span></div>
+    <div class="cap" id="cap15"><span>The first reading is wrong:</span></div>
+    <div class="cap" id="cap16"><span>the weight is sixteen units off,</span></div>
+    <div class="cap" id="cap17"><span>so the app stops.</span></div>
+    <div class="cap" id="cap18"><span>We try again.</span></div>
+    <div class="cap" id="cap19"><span>Wrong again, by two units this</span></div>
+    <div class="cap" id="cap20"><span>time.</span></div>
+    <div class="cap" id="cap21"><span>So we switch to another model.</span></div>
+    <div class="cap" id="cap22"><span>This time the weight matches,</span></div>
+    <div class="cap" id="cap23"><span>and every automatic check passes.</span></div>
+    <div class="cap" id="cap24"><span>Human check number one.</span></div>
+    <div class="cap" id="cap25"><span>Compare the structure with the original.</span></div>
+    <div class="cap" id="cap26"><span>Here, the 3D arrangement at two</span></div>
+    <div class="cap" id="cap27"><span>positions is wrong:</span></div>
+    <div class="cap" id="cap28"><span>same weight, different compound.</span></div>
+    <div class="cap" id="cap29"><span>No automatic check caught it.</span></div>
+    <div class="cap" id="cap30"><span>After three failed attempts,</span></div>
+    <div class="cap" id="cap31"><span>we go back and enter the</span></div>
+    <div class="cap" id="cap32"><span>CAS number and the name instead.</span></div>
+    <div class="cap" id="cap33"><span>Both agree, and now the structure</span></div>
+    <div class="cap" id="cap34"><span>is right.</span></div>
+    <div class="cap" id="cap35"><span>From the structure,</span></div>
+    <div class="cap" id="cap36"><span>the app predicts the properties that</span></div>
+    <div class="cap" id="cap37"><span>drive retention:</span></div>
+    <div class="cap" id="cap38"><span>a neutral molecule,</span></div>
+    <div class="cap" id="cap39"><span>fairly greasy, with a logD near</span></div>
+    <div class="cap" id="cap40"><span>four.</span></div>
+    <div class="cap" id="cap41"><span>Human check number two.</span></div>
+    <div class="cap" id="cap42"><span>A chemist reviews these predictions and</span></div>
+    <div class="cap" id="cap43"><span>accepts them.</span></div>
+    <div class="cap" id="cap44"><span>Nothing is decided before that.</span></div>
+    <div class="cap" id="cap45"><span>Now the rules choose the starting</span></div>
+    <div class="cap" id="cap46"><span>point:</span></div>
+    <div class="cap" id="cap47"><span>low pH, on the standard C18</span></div>
+    <div class="cap" id="cap48"><span>column.</span></div>
+    <div class="cap" id="cap49"><span>Human check number three.</span></div>
+    <div class="cap" id="cap50"><span>Before each run,</span></div>
+    <div class="cap" id="cap51"><span>someone confirms the solution is prepared</span></div>
+    <div class="cap" id="cap52"><span>and the vial is loaded.</span></div>
+    <div class="cap" id="cap53"><span>Run one.</span></div>
+    <div class="cap" id="cap54"><span>Retention time, peak shape and height</span></div>
+    <div class="cap" id="cap55"><span>all pass.</span></div>
+    <div class="cap" id="cap56"><span>But a second peak sits right</span></div>
+    <div class="cap" id="cap57"><span>beside the target.</span></div>
+    <div class="cap" id="cap58"><span>So the app does not move</span></div>
+    <div class="cap" id="cap59"><span>on.</span></div>
+    <div class="cap" id="cap60"><span>It designs a gentler,</span></div>
+    <div class="cap" id="cap61"><span>focused gradient around the target,</span></div>
+    <div class="cap" id="cap62"><span>and asks for one more run.</span></div>
+    <div class="cap" id="cap63"><span>Run two:</span></div>
+    <div class="cap" id="cap64"><span>the peaks are now well apart.</span></div>
+    <div class="cap" id="cap65"><span>The analytical method is ready.</span></div>
+    <div class="cap" id="cap66"><span>Human check number four.</span></div>
+    <div class="cap" id="cap67"><span>To scale up,</span></div>
+    <div class="cap" id="cap68"><span>the app needs one measured value</span></div>
+    <div class="cap" id="cap69"><span>from the preparative system:</span></div>
+    <div class="cap" id="cap70"><span>the dwell volume.</span></div>
+    <div class="cap" id="cap71"><span>It then calculates the preparative method:</span></div>
+    <div class="cap" id="cap72"><span>a larger column,</span></div>
+    <div class="cap" id="cap73"><span>about thirty-two millilitres a minute,</span></div>
+    <div class="cap" id="cap74"><span>and twenty-one milligrams per injection.</span></div>
+    <div class="cap" id="cap75"><span>A chemist reviews the assumptions and</span></div>
+    <div class="cap" id="cap76"><span>saves the plan.</span></div>
+    <div class="cap" id="cap77"><span>The preparative step starts with a</span></div>
+    <div class="cap" id="cap78"><span>small test injection,</span></div>
+    <div class="cap" id="cap79"><span>to protect the sample.</span></div>
+    <div class="cap" id="cap80"><span>That is where today's demo ends.</span></div>
+    <div class="cap" id="cap81"><span>Still under development:</span></div>
+    <div class="cap" id="cap82"><span>connecting real instruments,</span></div>
+    <div class="cap" id="cap83"><span>mass-triggered fraction collection,</span></div>
+    <div class="cap" id="cap84"><span>purity testing of each fraction,</span></div>
+    <div class="cap" id="cap85"><span>and the final optimization and production</span></div>
+    <div class="cap" id="cap86"><span>steps.</span></div>
+    <div class="cap" id="cap87"><span>Every instrument result shown here is</span></div>
+    <div class="cap" id="cap88"><span>simulated.</span></div>
+    <div class="cap" id="cap89"><span>The app handles the routine decisions.</span></div>
+    <div class="cap" id="cap90"><span>People confirm the structure,</span></div>
+    <div class="cap" id="cap91"><span>the properties, the sample,</span></div>
+    <div class="cap" id="cap92"><span>and the scale-up.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [[0.46, 2.28], [2.3, 3.96], [3.98, 5.62], [5.64, 7.785], [9.235, 10.665], [10.685, 12.175], [12.195, 13.805], [13.825, 15.265], [15.285, 17.035], [18.385, 19.815], [19.835, 20.945], [20.965, 22.065], [22.085, 24.065], [24.085, 24.785], [25.885, 28.055], [28.075, 29.405], [29.425, 31.205], [31.225, 32.449], [33.619, 34.309], [34.329, 36.189], [36.209, 36.909], [38.094, 40.194], [40.214, 41.834], [41.854, 43.951], [45.3, 46.7], [46.72, 48.91], [48.93, 50.89], [50.91, 51.77], [51.79, 54.01], [54.03, 55.895], [57.085, 58.625], [58.645, 59.805], [59.825, 61.865], [61.885, 63.425], [63.445, 64.145], [65.413, 66.453], [66.473, 67.903], [67.923, 69.033], [69.053, 70.353], [70.373, 72.253], [72.273, 72.973], [74.28, 75.81], [75.83, 77.95], [77.97, 78.65], [78.67, 80.88], [82.04, 83.67], [83.69, 84.22], [84.24, 86.46], [86.48, 87.18], [88.411, 89.841], [89.861, 90.921], [90.941, 92.931], [92.951, 94.355], [95.705, 96.555], [96.575, 98.815], [98.835, 99.535], [99.555, 101.465], [101.485, 102.619], [103.799, 105.039], [105.059, 105.469], [105.489, 106.819], [106.839, 109.109], [109.129, 110.616], [111.827, 112.637], [112.657, 114.117], [114.137, 115.828], [117.368, 119.068], [119.088, 119.608], [119.628, 121.118], [121.138, 123.728], [123.748, 124.448], [125.038, 127.478], [127.498, 128.828], [128.848, 130.778], [130.798, 133.088], [133.108, 135.268], [135.288, 136.176], [137.336, 138.986], [139.006, 140.256], [140.276, 141.561], [142.791, 145.221], [145.241, 146.761], [146.781, 148.341], [148.361, 150.321], [150.341, 152.351], [152.371, 155.101], [155.121, 155.781], [155.801, 159.541], [159.561, 160.261], [160.468, 163.128], [163.148, 164.678], [164.698, 166.878], [166.898, 167.622]].forEach(([start, end], k) => {
+      const el = "#cap" + k;
+      tl.set(el, { visibility: "visible" }, start);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, start);
+      tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, end - 0.1);
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

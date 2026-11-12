@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #refine-stage { position: absolute; inset: 0; }
+    .eyebrow { position: absolute; left: 120px; top: 60px; font-size: 32px; font-weight: 700; color: #0071B3; }
+    .title { position: absolute; left: 120px; top: 102px; font-size: 60px; letter-spacing: -0.025em; }
+    .sub { position: absolute; top: 216px; font-size: 38px; font-weight: 700; opacity: 0; }
+    #refine-s1 { left: 120px; } #refine-s2 { left: 1090px; }
+    #refine-plot { position: absolute; left: 180px; top: 290px; width: 800px; height: 520px; }
+    .lab { position: absolute; font-size: 28px; white-space: nowrap; opacity: 0; }
+    #refine-yl { left: 120px; top: 282px; color: #5F5F6B; opacity: 1; }
+    #refine-gen { left: 372px; top: 322px; color: #5F5F6B; }
+    #refine-elu { left: 280px; top: 448px; font-weight: 700; }
+    #refine-foc { left: 180px; top: 836px; font-size: 32px; color: #4000A5; font-weight: 700; }
+    .col { position: absolute; opacity: 0; }
+    #refine-col-a { left: 1150px; top: 588px; width: 60px; height: 112px; }
+    #refine-col-p { left: 1420px; top: 300px; width: 180px; height: 400px; }
+    #refine-arrow { position: absolute; left: 1260px; top: 600px; width: 120px; height: 60px; opacity: 0; }
+    .cl { position: absolute; top: 716px; font-size: 28px; color: #5F5F6B; text-align: center; opacity: 0; line-height: 1.25; }
+    #refine-la { left: 1080px; width: 200px; } #refine-lp { left: 1390px; width: 240px; }
+    .num { position: absolute; left: 1660px; font-size: 30px; opacity: 0; line-height: 1.25; }
+    .num b { display: block; font-size: 46px; font-weight: 700; color: #7523FF; letter-spacing: -0.02em; white-space: nowrap; }
+    #refine-n1 { top: 340px; } #refine-n2 { top: 500px; }
+  </style>
+  <div id="root" data-composition-id="refine" data-width="1920" data-height="1080">
+    <div id="refine-stage">
+      <div class="eyebrow">Run results</div>
+      <div class="title">The result shapes the method</div>
+      <div class="sub" id="refine-s1">Focused gradient</div>
+      <div class="sub" id="refine-s2">Scale to preparative</div>
+      <svg id="refine-plot" viewBox="0 0 800 520" fill="none">
+        <rect id="refine-band" x="0" y="221.3" width="800" height="138" fill="#7523FF" opacity="0"/>
+        <path d="M0 0 V461 H800" stroke="#1B1B1F" stroke-width="3"/>
+        <g font-family="Inter, sans-serif" font-size="28" fill="#5F5F6B" text-anchor="middle"><text x="14" y="500">0</text><text x="177.8" y="500">2</text><text x="355.6" y="500">4</text><text x="533.3" y="500">6</text><text x="700" y="500">8 min</text></g>
+        <path id="refine-gl" d="M0,437 L177.8,23" stroke="#5F5F6B" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+        <circle id="refine-dot" cx="72.9" cy="267.3" r="13" fill="#1B1B1F" opacity="0"/>
+        <path id="refine-fl" d="M0,359.3 L746.7,221.3" stroke="#7523FF" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+      </svg>
+      <div class="lab" id="refine-yl">%B</div>
+      <div class="lab" id="refine-gen">test run: 5 to 95 %B in 2 min</div>
+      <div class="lab" id="refine-elu">← the target elutes near 42 %B</div>
+      <div class="lab" id="refine-foc">Focused: 22 to 52 %B over 8.4 min</div>
+      <svg class="col" id="refine-col-a" viewBox="0 0 60 112"><rect x="22" y="0" width="16" height="12" fill="#1B1B1F"/><rect x="17" y="10" width="26" height="92" rx="4" fill="#E8F2F8" stroke="#1B1B1F" stroke-width="3"/><rect x="22" y="100" width="16" height="12" fill="#1B1B1F"/></svg>
+      <svg id="refine-arrow" viewBox="0 0 120 60"><path d="M4 30 H104 M80 8 L106 30 L80 52" fill="none" stroke="#7523FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="col" id="refine-col-p" viewBox="0 0 180 400"><rect x="62" y="0" width="56" height="26" fill="#1B1B1F"/><rect x="30" y="22" width="120" height="356" rx="10" fill="#F1E9FF" stroke="#1B1B1F" stroke-width="4"/><rect x="62" y="374" width="56" height="26" fill="#1B1B1F"/></svg>
+      <div class="cl" id="refine-la">Analytical<br>4.6 × 50 mm</div>
+      <div class="cl" id="refine-lp">Preparative<br>21.2 × 150 mm</div>
+      <div class="num" id="refine-n1">Flow<b>1.5 → 32</b>mL/min</div>
+      <div class="num" id="refine-n2">Load<b>0.5 → 32</b>mg per run</div>
+    </div>
+  </div>
+  <script>
+/*HEAD*/
+    stage("#refine-stage");
+    draw("#refine-gl", at("l12", 2), 0.8); show("#refine-gen", at("l12", 2) + 0.5);
+    tl.fromTo("#refine-dot", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, at("l12", 7));
+    show("#refine-elu", at("l12", 7) + 0.15, { from: { x: 16 } });
+    show("#refine-s1", at("l12", 11) - 0.2);
+    tl.to("#refine-band", { opacity: 0.12, duration: 0.5 }, at("l12", 11));
+    draw("#refine-fl", at("l12", 11), 1.3); show("#refine-foc", at("l12", 13) + 0.2);
+    show("#refine-s2", at("l12", 18) - 0.1); show("#refine-col-a", at("l12", 18)); show("#refine-la", at("l12", 18) + 0.1);
+    show("#refine-arrow", at("l12", 20), { from: { x: -20 } });
+    tl.fromTo("#refine-col-p", { opacity: 0, scale: 0.3, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "expo.out" }, at("l12", 20) + 0.15);
+    show("#refine-lp", at("l12", 24) - 0.2); show("#refine-n1", at("l12", 24), { from: { x: 20 } }); show("#refine-n2", at("l12", 24) + 0.35, { from: { x: 20 } });
+    window.__timelines["refine"] = tl;
+  </script>
+</template>

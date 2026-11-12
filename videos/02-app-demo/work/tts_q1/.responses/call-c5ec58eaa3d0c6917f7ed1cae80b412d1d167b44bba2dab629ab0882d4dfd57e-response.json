@@ -1,0 +1,23 @@
+{
+  "data": {
+    "audio": "https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio%2Feffect%2F07445ee30b738ba0f46fe620420d582d_1794452452576_4724.wav?Expires=1794538852&OSSAccessKeyId=LTAI5t6b6ytykqLxpkHbMvhN&Signature=r8GSL2cUuXJxlad7OTrGsHZth6A%3D",
+    "status": 2,
+    "ced": ""
+  },
+  "extra_info": {
+    "audio_length": 11308,
+    "audio_sample_rate": 44100,
+    "audio_size": 998540,
+    "bitrate": 128000,
+    "word_count": 193,
+    "invisible_character_ratio": 0,
+    "usage_characters": 193,
+    "audio_format": "wav",
+    "audio_channel": 1
+  },
+  "trace_id": "07445ee30b738ba0f46fe620420d582d",
+  "base_resp": {
+    "status_code": 0,
+    "status_msg": "success"
+  }
+}

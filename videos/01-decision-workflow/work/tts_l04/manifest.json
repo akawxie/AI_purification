@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "It starts with the structure. From it, the system predicts what drives retention: how acidic or basic the molecule is, and how polar. This kind of calculation is called cheminformatics.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "l04.wav"
+      }
+    }
+  ]
+}

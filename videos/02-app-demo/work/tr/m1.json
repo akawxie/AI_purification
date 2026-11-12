@@ -1,0 +1,116 @@
+[
+  {
+    "text": "Run",
+    "start": 0.31,
+    "end": 0.5,
+    "id": "w0"
+  },
+  {
+    "text": "1.",
+    "start": 0.5,
+    "end": 1.08,
+    "id": "w1"
+  },
+  {
+    "text": "Retention",
+    "start": 1.18,
+    "end": 1.69,
+    "id": "w2"
+  },
+  {
+    "text": "time,",
+    "start": 1.69,
+    "end": 2.09,
+    "id": "w3"
+  },
+  {
+    "text": "peak",
+    "start": 2.09,
+    "end": 2.15,
+    "id": "w4"
+  },
+  {
+    "text": "shape,",
+    "start": 2.36,
+    "end": 2.83,
+    "id": "w5"
+  },
+  {
+    "text": "and",
+    "start": 2.83,
+    "end": 3.03,
+    "id": "w6"
+  },
+  {
+    "text": "height",
+    "start": 3.03,
+    "end": 3.44,
+    "id": "w7"
+  },
+  {
+    "text": "all",
+    "start": 3.44,
+    "end": 3.62,
+    "id": "w8"
+  },
+  {
+    "text": "pass,",
+    "start": 3.68,
+    "end": 4.16,
+    "id": "w9"
+  },
+  {
+    "text": "but",
+    "start": 4.16,
+    "end": 4.44,
+    "id": "w10"
+  },
+  {
+    "text": "a",
+    "start": 4.44,
+    "end": 4.52,
+    "id": "w11"
+  },
+  {
+    "text": "second",
+    "start": 4.67,
+    "end": 5.05,
+    "id": "w12"
+  },
+  {
+    "text": "peak",
+    "start": 5.1,
+    "end": 5.43,
+    "id": "w13"
+  },
+  {
+    "text": "sits",
+    "start": 5.43,
+    "end": 5.79,
+    "id": "w14"
+  },
+  {
+    "text": "right",
+    "start": 5.82,
+    "end": 6.09,
+    "id": "w15"
+  },
+  {
+    "text": "beside",
+    "start": 6.09,
+    "end": 6.44,
+    "id": "w16"
+  },
+  {
+    "text": "the",
+    "start": 6.44,
+    "end": 6.56,
+    "id": "w17"
+  },
+  {
+    "text": "target.",
+    "start": 6.62,
+    "end": 7.06,
+    "id": "w18"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "Next, tell the app what the compound is. We start with a drawing of the structure, and its expected molecular weight.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "c1.wav"
+      }
+    }
+  ]
+}

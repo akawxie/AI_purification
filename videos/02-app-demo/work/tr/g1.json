@@ -1,0 +1,170 @@
+[
+  {
+    "text": "Human",
+    "start": 0.31,
+    "end": 0.42,
+    "id": "w0"
+  },
+  {
+    "text": "check",
+    "start": 0.42,
+    "end": 0.84,
+    "id": "w1"
+  },
+  {
+    "text": "number",
+    "start": 0.84,
+    "end": 1.21,
+    "id": "w2"
+  },
+  {
+    "text": "one.",
+    "start": 1.21,
+    "end": 1.72,
+    "id": "w3"
+  },
+  {
+    "text": "Compare",
+    "start": 1.73,
+    "end": 2.02,
+    "id": "w4"
+  },
+  {
+    "text": "the",
+    "start": 2.02,
+    "end": 2.16,
+    "id": "w5"
+  },
+  {
+    "text": "structure",
+    "start": 2.16,
+    "end": 2.69,
+    "id": "w6"
+  },
+  {
+    "text": "with",
+    "start": 2.69,
+    "end": 2.93,
+    "id": "w7"
+  },
+  {
+    "text": "the",
+    "start": 2.93,
+    "end": 3.11,
+    "id": "w8"
+  },
+  {
+    "text": "original.",
+    "start": 3.11,
+    "end": 3.66,
+    "id": "w9"
+  },
+  {
+    "text": "Here,",
+    "start": 3.94,
+    "end": 4.24,
+    "id": "w10"
+  },
+  {
+    "text": "the",
+    "start": 4.5,
+    "end": 4.56,
+    "id": "w11"
+  },
+  {
+    "text": "3D",
+    "start": 4.56,
+    "end": 4.9,
+    "id": "w12"
+  },
+  {
+    "text": "arrangement",
+    "start": 4.9,
+    "end": 5.49,
+    "id": "w13"
+  },
+  {
+    "text": "at",
+    "start": 5.49,
+    "end": 5.6,
+    "id": "w14"
+  },
+  {
+    "text": "two",
+    "start": 5.6,
+    "end": 5.92,
+    "id": "w15"
+  },
+  {
+    "text": "positions",
+    "start": 5.92,
+    "end": 6.4,
+    "id": "w16"
+  },
+  {
+    "text": "is",
+    "start": 6.4,
+    "end": 6.51,
+    "id": "w17"
+  },
+  {
+    "text": "wrong.",
+    "start": 6.51,
+    "end": 6.8,
+    "id": "w18"
+  },
+  {
+    "text": "Same",
+    "start": 6.8,
+    "end": 7.35,
+    "id": "w19"
+  },
+  {
+    "text": "weight,",
+    "start": 7.35,
+    "end": 7.62,
+    "id": "w20"
+  },
+  {
+    "text": "different",
+    "start": 7.63,
+    "end": 8.2,
+    "id": "w21"
+  },
+  {
+    "text": "compound.",
+    "start": 8.24,
+    "end": 9.04,
+    "id": "w22"
+  },
+  {
+    "text": "No",
+    "start": 9.04,
+    "end": 9.19,
+    "id": "w23"
+  },
+  {
+    "text": "automatic",
+    "start": 9.19,
+    "end": 9.81,
+    "id": "w24"
+  },
+  {
+    "text": "check",
+    "start": 9.9,
+    "end": 10.23,
+    "id": "w25"
+  },
+  {
+    "text": "caught",
+    "start": 10.23,
+    "end": 10.4,
+    "id": "w26"
+  },
+  {
+    "text": "it.",
+    "start": 10.66,
+    "end": 10.84,
+    "id": "w27"
+  }
+]

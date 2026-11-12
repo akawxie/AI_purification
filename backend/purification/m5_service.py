@@ -5,11 +5,12 @@ from math import isfinite
 from uuid import uuid5, NAMESPACE_URL
 from typing import Literal
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 from pydantic import Field
 from .models import Model, RevisionRequest
 from .storage import identifier, now
 from .m5 import RULES, initial_load, purity_method, tube_verdict
+from .m5_report import render_report
 from .rule_catalog import module_rules
 from .instrument_bc import BCRequest
 
@@ -42,7 +43,7 @@ class TubePosition(Model):
 class SubmitC(RevisionRequest):
     transfer_confirmed: Literal[True]
     items: list[TubePosition] = Field(min_length=1,max_length=100)
-    scenario: Literal['pass','mixed','low_signal','persistent_low','saturated','persistent_saturation','partial','instrument_failure','cancelled']='pass'
+    scenario: Literal['pass','fail','mixed','low_signal','persistent_low','saturated','persistent_saturation','partial','instrument_failure','cancelled']='pass'
 
 
 class M5Service:
@@ -123,6 +124,10 @@ class M5Service:
         for key in ['collector_delay_min','mz_window']:
             if getattr(req,key) is not None:s['collection'][key]=getattr(req,key)
         if 'intensity_threshold' in req.model_fields_set:s['collection']['intensity_threshold']=req.intensity_threshold
+        workflow=next((d['output'] for d in reversed(sample['decisions']) if d['module'] in ['M6','M7']),{})
+        locked=workflow.get('locked_method')
+        if locked and (s['plan']['method']!=locked['method'] or s['load']['load_mg']!=locked['load_mg'] or s['collection']!=locked['collection'] or s['purity_method']!=locked['purity_method']):
+            raise HTTPException(409,'Production parameters must match the locked method before dispatch.')
         concentration=sample['registration']['conc_mg_mL'];load=s['load']['load_mg'];volume=load/concentration
         reserved=sum(x['reserved_crude_mg'] for x in self.history(sid))
         if reserved+load>sample['registration']['crude_mg']+1e-9:raise HTTPException(409,'Insufficient unreserved crude for another injection (E09).')
@@ -250,6 +255,12 @@ class M5Service:
         def c(sid:str,req:SubmitC):return self.submit_c(sid,req)
         @router.post('/api/samples/{sid}/m5/poll')
         def poll(sid:str):return self.poll(sid)
+        @router.get('/api/samples/{sid}/m5/sessions/{session_id}/report',response_class=HTMLResponse)
+        def session_report(sid:str,session_id:str):
+            sample=self.store.get(sid)
+            session=next((s for s in self.history(sid) if s['id']==session_id),None)
+            if session is None:raise HTTPException(404,'Recorded M5 session not found.')
+            return HTMLResponse(render_report(sample,session),headers={'Cache-Control':'no-store'})
         @router.get('/api/samples/{sid}/m5/reports/{run_id}/{tube_id}')
         def report(sid:str,run_id:str,tube_id:str):
             self.store.get(sid)

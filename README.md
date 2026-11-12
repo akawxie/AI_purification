@@ -1,7 +1,8 @@
-# M1–M5 local prototype (v0.5.0)
+# M1–M7 local prototype (v0.7.0)
 
-M5 now runs the simulated preparation/collection/purity loop from a saved M4 plan. Confirm B preparation and loading, collect tracked tubes, confirm aliquots and C positions, then inspect per-tube purity verdicts and bounded signal retests. The workflow stops at the M6 evaluation handoff. All A/B/C runs and report files are synthetic; no hardware is contacted.
+M5 now runs the simulated preparation/collection/purity loop from a saved M4 plan. Confirm B preparation and loading, collect tracked tubes, confirm aliquots and C positions, then inspect per-tube purity verdicts and bounded signal retests. M5 includes a current-verdict summary and a printable saved-results report with all purity attempts and retests. M6 adds recovery review and bounded optimization. M7 adds load qualification, method locking, repeated B/C cycles, qualified-fraction pooling and simulated delivery. All A/B/C runs and report files are synthetic; no hardware is contacted.
 
+- [M6/M7 workflow, API, policies and remaining production work](docs/M6-M7-evaluation-production.md)
 - [M5 workflow, API, policies and verification](docs/M5-prep-purity.md)
 
 ## M4 preparative planning
@@ -82,7 +83,7 @@ For GitHub deployment, clone this repository, run `bash scripts/setup.sh`, then 
 3. Visually review the generated structure, stereochemistry, and original image if supplied. Enter the reviewer's name and confirm. This records `REGISTERED → STRUCTURE_CONFIRMED`, locks the registration, and computes properties.
 4. Review the properties and their provenance. Calculated values are shown for review. Accept the estimates as before, or use **Edit** beside pKa, logD, TPSA, logP or aromatic ring count and click **Save & approve changes** before continuing to M2. Changing pKa does not automatically recalculate logD; review both. Inline approval is refused while a pKa that failed the sanity check is unchanged, or when no pKa prediction exists; correct the flagged value or use the JSON import. Independently reviewed JSON imports remain available. The output is marked `ready_for_m2` only when complete and reviewed. Export includes the sample, compound, current properties, decisions, and bound configuration snapshot.
 
-The sample stays `STRUCTURE_CONFIRMED`: M2 has not selected a condition and screening has not begun. M2–M7 are visibly planned, not simulated instrument execution.
+The sample stays `STRUCTURE_CONFIRMED`: M2 has not selected a condition and screening has not begun. Continue through M2–M7 for the simulated instrument and delivery workflow.
 
 Saved samples survive server restarts and are available through **Saved samples**. The browser remembers only the last sample ID. Unsaved field edits are not automatically persisted. Confirmed registrations are immutable through the API; start a new sample to revise a confirmed target.
 
@@ -192,11 +193,11 @@ Tests cover each standalone identity input with controlled provider fixtures, mu
 
 ## Scope and next steps
 
-This is a **local development M1 build**, not a production lab deployment. Operator names are attribution fields, not authenticated identities. User accounts/roles, deployment hardening, full config publishing/replay, manual transfer queues, instrument gateways/mocks, and M2–M7 are not implemented. The server binds to loopback by default; do not expose it to the lab network without adding authentication and deployment controls.
+This is a **local development M1–M7 prototype**, not a production lab deployment. Operator names are attribution fields, not authenticated identities. Real instrument gateways, raw-data integration, validated scientific rules, customer chromatograms, user accounts/roles and deployment hardening remain unimplemented. The server binds to loopback by default.
 
 Name/CAS lookups require network access and submit those identifiers to OPSIN/PubChem. Configured image OCR submits the image to Gemini. SMILES processing and property prediction run locally. The app does not silently switch providers when OCR or pKa prediction fails.
 
-For M2, consume the reviewed `PropertySet` and sample stability, then implement versioned line/candidate-selection rule tables. Preserve the current state until the chosen first condition and its Decision are persisted. Validate pKa/logD against representative lab compounds before allowing unattended method decisions.
+Before laboratory deployment, validate pKa/logD and chromatography rules against representative lab compounds and connect qualified instrument adapters. See the M6/M7 documentation for implementation boundaries.
 
 ## Third-party code
 

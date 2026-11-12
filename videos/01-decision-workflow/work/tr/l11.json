@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Second",
+    "start": 0.34,
+    "end": 0.63,
+    "id": "w0"
+  },
+  {
+    "text": "run,",
+    "start": 0.63,
+    "end": 1.15,
+    "id": "w1"
+  },
+  {
+    "text": "it",
+    "start": 1.15,
+    "end": 1.36,
+    "id": "w2"
+  },
+  {
+    "text": "passes.",
+    "start": 1.36,
+    "end": 2.04,
+    "id": "w3"
+  },
+  {
+    "text": "Three",
+    "start": 2.37,
+    "end": 2.55,
+    "id": "w4"
+  },
+  {
+    "text": "tries",
+    "start": 2.56,
+    "end": 2.98,
+    "id": "w5"
+  },
+  {
+    "text": "at",
+    "start": 3.12,
+    "end": 3.22,
+    "id": "w6"
+  },
+  {
+    "text": "most,",
+    "start": 3.31,
+    "end": 3.79,
+    "id": "w7"
+  },
+  {
+    "text": "then",
+    "start": 3.79,
+    "end": 4.03,
+    "id": "w8"
+  },
+  {
+    "text": "a",
+    "start": 4.03,
+    "end": 4.09,
+    "id": "w9"
+  },
+  {
+    "text": "chemist",
+    "start": 4.32,
+    "end": 4.5,
+    "id": "w10"
+  },
+  {
+    "text": "takes",
+    "start": 4.5,
+    "end": 4.8,
+    "id": "w11"
+  },
+  {
+    "text": "over.",
+    "start": 4.8,
+    "end": 5.24,
+    "id": "w12"
+  }
+]

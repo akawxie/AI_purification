@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "Now the result shapes the method. The retention time sets a focused gradient around the target, and the method is scaled up to the preparative column.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "l12.wav"
+      }
+    }
+  ]
+}

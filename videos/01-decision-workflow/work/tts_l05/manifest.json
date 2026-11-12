@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "Then the expert rules take over. Acidity and basicity pick the mobile phase. Polarity predicts where the peak will land.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "l05.wav"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #close-stage { position: absolute; inset: 0; }
+    #close-ring { position: absolute; left: 160px; top: 170px; width: 620px; height: 620px; }
+    #close-center { position: absolute; left: 160px; top: 432px; width: 620px; text-align: center; font-size: 60px; letter-spacing: -0.02em; line-height: 1.1; }
+    .close-row { position: absolute; left: 900px; font-size: 50px; letter-spacing: -0.025em; white-space: nowrap; opacity: 0; }
+    .close-row b { font-weight: 700; }
+    #close-r1 { top: 220px; } #close-r1 b { color: #7523FF; }
+    #close-r2 { top: 318px; } #close-r2 b { color: #4000A5; }
+    #close-r3 { top: 416px; } #close-r3 b { color: #0071B3; }
+    #close-rule { position: absolute; left: 900px; top: 580px; width: 860px; height: 4px; background: #1B1B1F; opacity: 0; }
+    #close-last { position: absolute; left: 900px; top: 620px; width: 900px; font-size: 68px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="close-stage">
+      <svg id="close-ring" viewBox="0 0 620 620" fill="none" stroke-width="34" stroke-linecap="round">
+        <path id="close-arc-a" d="M330,80.9 A230,230 0 0 1 518.5,407.2" stroke="#7523FF" opacity="0.2"/>
+        <path id="close-arc-b" d="M498.4,441.9 A230,230 0 0 1 121.6,441.9" stroke="#4000A5" opacity="0.2"/>
+        <path id="close-arc-c" d="M101.5,407.2 A230,230 0 0 1 290,80.9" stroke="#0071B3" opacity="0.2"/>
+      </svg>
+      <div id="close-center">Decision<br>loop</div>
+      <div class="close-row" id="close-r1"><b>Cheminformatics prediction</b> proposes.</div>
+      <div class="close-row" id="close-r2"><b>Rules</b> decide.</div>
+      <div class="close-row" id="close-r3"><b>Results</b> correct.</div>
+      <div id="close-rule"></div>
+      <div id="close-last">Every decision can be explained.</div>
+    </div>
+  </div>
+  <script>
+    const C = {"l13": {"at": 0.45, "w": [0.54, 1.66, 2.27, 3.33, 3.69, 4.59, 4.97], "end": 5.837}, "l14": {"at": 6.187, "w": [6.297, 6.517, 7.207, 7.467, 7.807, 8.187, 8.347, 8.487], "end": 9.194}}, DUR = 11.594, D = {"dots": [{"x": 368.4, "y": 492, "k": 0, "hero": ""}, {"x": 437.4, "y": 492, "k": 1, "hero": ""}, {"x": 438.5, "y": 515, "k": 2, "hero": ""}, {"x": 508.5, "y": 492, "k": 3, "hero": ""}, {"x": 521.0, "y": 492, "k": 4, "hero": ""}, {"x": 579.7, "y": 492, "k": 5, "hero": ""}, {"x": 608.0, "y": 492, "k": 6, "hero": ""}, {"x": 636.2, "y": 492, "k": 7, "hero": ""}, {"x": 652.0, "y": 515, "k": 8, "hero": ""}, {"x": 691.6, "y": 492, "k": 9, "hero": "pat"}, {"x": 702.9, "y": 515, "k": 10, "hero": ""}, {"x": 704.0, "y": 538, "k": 11, "hero": ""}, {"x": 707.4, "y": 561, "k": 12, "hero": ""}, {"x": 724.4, "y": 492, "k": 13, "hero": ""}, {"x": 724.4, "y": 515, "k": 14, "hero": ""}, {"x": 757.1, "y": 492, "k": 15, "hero": ""}, {"x": 769.6, "y": 492, "k": 16, "hero": ""}, {"x": 785.4, "y": 515, "k": 17, "hero": ""}, {"x": 796.7, "y": 492, "k": 18, "hero": ""}, {"x": 800.1, "y": 515, "k": 19, "hero": ""}, {"x": 809.1, "y": 538, "k": 20, "hero": ""}, {"x": 834.0, "y": 492, "k": 21, "hero": ""}, {"x": 836.2, "y": 515, "k": 22, "hero": ""}, {"x": 844.1, "y": 538, "k": 23, "hero": ""}, {"x": 850.9, "y": 561, "k": 24, "hero": ""}, {"x": 852.1, "y": 584, "k": 25, "hero": ""}, {"x": 869.0, "y": 492, "k": 26, "hero": ""}, {"x": 871.3, "y": 515, "k": 27, "hero": ""}, {"x": 900.6, "y": 492, "k": 28, "hero": ""}, {"x": 902.9, "y": 515, "k": 29, "hero": ""}, {"x": 909.7, "y": 492, "k": 30, "hero": ""}, {"x": 916.5, "y": 515, "k": 31, "hero": ""}, {"x": 926.6, "y": 538, "k": 32, "hero": ""}, {"x": 943.6, "y": 268, "k": 33, "hero": "hyd"}, {"x": 943.6, "y": 492, "k": 34, "hero": ""}, {"x": 951.5, "y": 515, "k": 35, "hero": ""}, {"x": 965.1, "y": 538, "k": 36, "hero": ""}, {"x": 973.0, "y": 492, "k": 37, "hero": ""}, {"x": 1011.4, "y": 492, "k": 38, "hero": ""}, {"x": 1012.5, "y": 515, "k": 39, "hero": ""}, {"x": 1015.9, "y": 538, "k": 40, "hero": ""}, {"x": 1053.2, "y": 492, "k": 41, "hero": ""}, {"x": 1060.0, "y": 515, "k": 42, "hero": ""}, {"x": 1065.6, "y": 538, "k": 43, "hero": ""}, {"x": 1088.2, "y": 492, "k": 44, "hero": ""}, {"x": 1095.0, "y": 515, "k": 45, "hero": ""}, {"x": 1096.1, "y": 538, "k": 46, "hero": ""}, {"x": 1108.6, "y": 492, "k": 47, "hero": ""}, {"x": 1118.7, "y": 515, "k": 48, "hero": ""}, {"x": 1123.3, "y": 538, "k": 49, "hero": ""}, {"x": 1140.2, "y": 268, "k": 50, "hero": ""}, {"x": 1159.4, "y": 492, "k": 51, "hero": ""}, {"x": 1167.3, "y": 492, "k": 52, "hero": ""}, {"x": 1185.4, "y": 515, "k": 53, "hero": ""}, {"x": 1193.3, "y": 492, "k": 54, "hero": ""}, {"x": 1208.0, "y": 515, "k": 55, "hero": ""}, {"x": 1210.3, "y": 538, "k": 56, "hero": ""}, {"x": 1222.7, "y": 492, "k": 57, "hero": ""}, {"x": 1231.7, "y": 515, "k": 58, "hero": ""}, {"x": 1239.7, "y": 538, "k": 59, "hero": ""}, {"x": 1252.1, "y": 492, "k": 60, "hero": ""}, {"x": 1304.1, "y": 492, "k": 61, "hero": ""}, {"x": 1335.7, "y": 492, "k": 62, "hero": ""}, {"x": 1344.7, "y": 268, "k": 63, "hero": ""}, {"x": 1356.0, "y": 515, "k": 64, "hero": ""}, {"x": 1375.2, "y": 492, "k": 65, "hero": ""}, {"x": 1383.2, "y": 515, "k": 66, "hero": ""}, {"x": 1427.2, "y": 268, "k": 67, "hero": ""}, {"x": 1446.4, "y": 492, "k": 68, "hero": ""}, {"x": 1519.9, "y": 492, "k": 69, "hero": "dif"}, {"x": 1588.8, "y": 492, "k": 70, "hero": ""}, {"x": 1590.0, "y": 515, "k": 71, "hero": ""}, {"x": 1605.8, "y": 538, "k": 72, "hero": ""}, {"x": 1689.4, "y": 492, "k": 73, "hero": ""}, {"x": 1734.6, "y": 492, "k": 74, "hero": ""}]};
+    const tl = gsap.timeline({ paused: true });
+    const at = (line, i) => C[line].w[i];
+    const show = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)", ...(o.from || {}) }, { opacity: o.to ?? 1, filter: "blur(0px)", x: 0, y: 0, duration: o.d || 0.4, ease: "power4.out", stagger: o.stagger || 0 }, t);
+    const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    const draw = (sel, t, d = 1) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+    const stage = (sel, first) => { if (!first) tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0); tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, DUR - 0.24); };
+    tl.fromTo("#close-stage", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0);
+    [["a", 0, "#close-r1"], ["b", 3, "#close-r2"], ["c", 5, "#close-r3"]].forEach(([k, w, row]) => {
+      tl.to("#close-arc-" + k, { opacity: 1, duration: 0.4, ease: "power2.out" }, at("l13", w));
+      show(row, at("l13", w), { from: { x: 30 } });
+    });
+    tl.fromTo("#close-ring", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 360, duration: 1.6, ease: "power2.inOut" }, at("l14", 0) - 0.1);
+    tl.fromTo("#close-rule", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "expo.out" }, at("l14", 2) - 0.2);
+    show("#close-last", at("l14", 3) - 0.1);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

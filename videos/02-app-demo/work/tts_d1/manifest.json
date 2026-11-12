@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "An AI model reads the drawing. The first reading is wrong: the weight is sixteen units off, so the app stops.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "d1.wav"
+      }
+    }
+  ]
+}

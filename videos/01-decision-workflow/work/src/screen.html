@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #screen-stage { position: absolute; inset: 0; }
+    .eyebrow { position: absolute; left: 60px; top: 50px; font-size: 32px; font-weight: 700; color: #0071B3; }
+    .title { position: absolute; left: 60px; top: 92px; font-size: 56px; letter-spacing: -0.025em; }
+    .node { position: absolute; left: 190px; width: 470px; height: 86px; border: 3px solid #1B1B1F; border-radius: 14px; background: #FFFFFF; font-size: 29px; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+    #screen-n1 { top: 230px; } #screen-n2 { top: 366px; } #screen-n3 { top: 502px; }
+    #screen-n4 { top: 648px; background: #7523FF; border-color: #7523FF; color: #FFFFFF; font-weight: 700; }
+    #screen-n5 { top: 784px; border-style: dashed; }
+    #screen-wires { position: absolute; left: 60px; top: 220px; width: 640px; height: 680px; }
+    #screen-no { position: absolute; left: 82px; top: 290px; height: 250px; white-space: nowrap; writing-mode: vertical-rl; font-size: 28px; color: #5F5F6B; opacity: 0; }
+    #screen-run1, #screen-run2 { position: absolute; left: 790px; top: 186px; font-size: 44px; letter-spacing: -0.02em; opacity: 0; }
+    #screen-run1 b, #screen-run2 b { font-weight: 700; }
+    #screen-run2 b { color: #7523FF; }
+    #screen-cnt1, #screen-cnt2 { position: absolute; right: 100px; top: 198px; font-size: 30px; color: #5F5F6B; opacity: 0; }
+    #screen-plot { position: absolute; left: 780px; top: 250px; width: 1040px; height: 560px; }
+    #screen-sim { position: absolute; right: 110px; top: 262px; font-size: 28px; color: #5F5F6B; opacity: 0; }
+    .plab { position: absolute; font-size: 30px; font-weight: 700; white-space: nowrap; opacity: 0; }
+    #screen-band-lab { left: 1066px; top: 258px; width: 330px; text-align: center; white-space: normal; line-height: 1.25; color: #4000A5; font-weight: 400; font-size: 28px; }
+    #screen-target { left: 980px; top: 452px; }
+    #screen-early { left: 980px; top: 494px; color: #B3261E; }
+    #screen-pred { left: 800px; top: 330px; color: #4000A5; font-weight: 400; font-size: 28px; }
+    #screen-ok { left: 1218px; top: 392px; color: #7523FF; }
+    .chip { position: absolute; top: 822px; width: 330px; height: 84px; opacity: 0; }
+    .chip svg { position: absolute; left: 0; top: 20px; width: 44px; height: 44px; }
+    .chip b { position: absolute; left: 58px; top: 4px; font-size: 30px; font-weight: 700; white-space: nowrap; }
+    .chip span { position: absolute; left: 58px; top: 44px; font-size: 28px; color: #5F5F6B; white-space: nowrap; }
+    #screen-c1 { left: 790px; } #screen-c2 { left: 1150px; } #screen-c3 { left: 1500px; }
+  </style>
+  <div id="root" data-composition-id="screen" data-width="1920" data-height="1080">
+    <div id="screen-stage">
+      <div class="eyebrow">Run results</div>
+      <div class="title">One short test run, judged by rules</div>
+      <svg id="screen-wires" viewBox="0 0 640 680" fill="none" stroke="#1B1B1F" stroke-width="3">
+        <path id="screen-w1" d="M365 96 V146 M365 232 V282" opacity="0"/>
+        <path id="screen-w2" d="M365 368 V428" opacity="0"/>
+        <path id="screen-loop" d="M130 325 H70 V53 H122 M108 41 L124 53 L108 65" stroke="#7523FF" stroke-width="5" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="screen-w3" d="M70 325 V607 H130" stroke-dasharray="8 8" opacity="0"/>
+      </svg>
+      <div id="screen-no">no: next condition</div>
+      <div class="node" id="screen-n1">3-minute test run</div>
+      <div class="node" id="screen-n2">Target found by its mass?</div>
+      <div class="node" id="screen-n3">Retention, shape, height OK?</div>
+      <div class="node" id="screen-n4">Pass → focused gradient</div>
+      <div class="node" id="screen-n5">3 failed: a chemist takes over</div>
+      <div id="screen-run1">Run 1 · <b>C18 column</b></div>
+      <div id="screen-run2">Run 2 · <b>polar C18 column</b></div>
+      <div id="screen-cnt1">condition 1 of 3</div>
+      <div id="screen-cnt2">condition 2 of 3</div>
+      <svg id="screen-plot" viewBox="0 0 1040 560" fill="none">
+        <rect id="screen-band" x="277.3" y="0" width="346.7" height="506" fill="#7523FF" opacity="0"/>
+        <path d="M0 507 H1040" stroke="#1B1B1F" stroke-width="3"/>
+        <g font-family="Inter, sans-serif" font-size="28" fill="#5F5F6B" text-anchor="middle"><text x="8" y="546">0</text><text x="346.7" y="546">1</text><text x="693.3" y="546">2</text><text x="1036" y="546" text-anchor="end">3 min</text></g>
+        <path id="screen-tr1" d="__TRACE1__" stroke="#1B1B1F" stroke-width="4" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+        <path id="screen-tr2" d="__TRACE2__" stroke="#7523FF" stroke-width="5" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+      </svg>
+      <div id="screen-sim">simulated runs, for illustration</div>
+      <div class="plab" id="screen-band-lab">pass window<br>0.8 to 1.8 min</div>
+      <div class="plab" id="screen-target">← target, m/z 155</div>
+      <div class="plab" id="screen-early">0.50 min: too early</div>
+      <div class="plab" id="screen-pred">predicted: early (logD −0.3)</div>
+      <div class="plab" id="screen-ok">1.20 min: in the window</div>
+      <div class="chip" id="screen-c1"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" stroke="#5F5F6B" stroke-width="3" fill="#fff"/><g class="bad" opacity="0"><circle cx="22" cy="22" r="22" fill="#B3261E"/><path d="M13 13l18 18M31 13L13 31" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><g class="good" opacity="0"><circle cx="22" cy="22" r="22" fill="#7523FF"/><path d="M11 22.5l7.5 7.5L33 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Retention time</b><span>0.8 to 1.8 min</span></div>
+      <div class="chip" id="screen-c2"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" stroke="#5F5F6B" stroke-width="3" fill="#fff"/><g class="good" opacity="0"><circle cx="22" cy="22" r="22" fill="#7523FF"/><path d="M11 22.5l7.5 7.5L33 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Peak shape</b><span>tailing 0.5 to 2.0</span></div>
+      <div class="chip" id="screen-c3"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" stroke="#5F5F6B" stroke-width="3" fill="#fff"/><g class="good" opacity="0"><circle cx="22" cy="22" r="22" fill="#7523FF"/><path d="M11 22.5l7.5 7.5L33 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Height</b><span>500 to 2000 mAU</span></div>
+    </div>
+  </div>
+  <script>
+/*HEAD*/
+    stage("#screen-stage");
+    const on = (n, t) => tl.to(n, { backgroundColor: "#F1E9FF", borderColor: "#7523FF", duration: 0.3 }, t);
+    const off = (n, t) => tl.to(n, { backgroundColor: "#FFFFFF", borderColor: "#1B1B1F", duration: 0.3 }, t);
+    // Run 1 on the standard C18 column
+    show("#screen-run1", at("l09", 6) - 0.2); show("#screen-cnt1", at("l09", 6)); show("#screen-sim", at("l09", 6) + 0.3);
+    show("#screen-n1", at("l09", 10) - 0.3, { from: { y: -14 } }); on("#screen-n1", at("l09", 10));
+    draw("#screen-tr1", at("l09", 10), 1.5);
+    tl.to("#screen-w1", { opacity: 1, duration: 0.3 }, at("l09", 14));
+    show("#screen-n2", at("l09", 14), { from: { y: -14 } }); off("#screen-n1", at("l09", 16)); on("#screen-n2", at("l09", 16));
+    show("#screen-target", at("l09", 17), { from: { x: 16 } });
+    show("#screen-n3", at("l09", 22) - 0.2, { from: { y: -14 } }); off("#screen-n2", at("l09", 22)); on("#screen-n3", at("l09", 22));
+    tl.to("#screen-band", { opacity: 0.12, duration: 0.5 }, at("l09", 23)); show("#screen-band-lab", at("l09", 23) + 0.2);
+    show("#screen-c1", at("l09", 23), { from: { y: 12 } }); show("#screen-c2", at("l09", 25), { from: { y: 12 } }); show("#screen-c3", at("l09", 28), { from: { y: 12 } });
+    // Too early, as predicted: switch the column
+    const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, t);
+    pop("#screen-c1 .bad", at("l10", 4)); show("#screen-early", at("l10", 4), { from: { x: 16 } });
+    show("#screen-pred", at("l10", 6), { from: { x: -16 } });
+    const sw = at("l10", 12);
+    draw("#screen-loop", sw - 0.2, 0.8); show("#screen-no", sw); off("#screen-n3", sw + 0.3); on("#screen-n1", sw + 0.5);
+    hide("#screen-run1", sw + 0.4); hide("#screen-cnt1", sw + 0.4); show("#screen-run2", sw + 0.6); show("#screen-cnt2", sw + 0.6);
+    hide("#screen-target", sw + 0.4); hide("#screen-early", sw + 0.4); hide("#screen-pred", sw + 0.4); hide("#screen-c1 .bad", sw + 0.4);
+    tl.to("#screen-tr1", { opacity: 0.2, duration: 0.5 }, sw + 0.4);
+    // Run 2 passes
+    draw("#screen-tr2", at("l11", 0) - 0.1, 1.2);
+    const ok = at("l11", 3);
+    show("#screen-ok", ok - 0.1, { from: { x: 16 } }); off("#screen-n1", ok - 0.4); on("#screen-n3", ok - 0.3);
+    pop("#screen-c1 .good", ok); pop("#screen-c2 .good", ok + 0.14); pop("#screen-c3 .good", ok + 0.28);
+    tl.to("#screen-w2", { opacity: 1, duration: 0.3 }, ok + 0.2); show("#screen-n4", ok + 0.3, { from: { y: -14 } });
+    tl.to("#screen-w3", { opacity: 1, duration: 0.3 }, at("l11", 4)); show("#screen-n5", at("l11", 4) + 0.15, { from: { y: -14 } });
+    window.__timelines["screen"] = tl;
+  </script>
+</template>

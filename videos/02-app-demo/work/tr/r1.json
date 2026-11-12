@@ -1,0 +1,80 @@
+[
+  {
+    "text": "The",
+    "start": 0.12,
+    "end": 0.18,
+    "id": "w0"
+  },
+  {
+    "text": "preparative",
+    "start": 0.26,
+    "end": 0.86,
+    "id": "w1"
+  },
+  {
+    "text": "step",
+    "start": 0.86,
+    "end": 0.96,
+    "id": "w2"
+  },
+  {
+    "text": "starts",
+    "start": 1.14,
+    "end": 1.48,
+    "id": "w3"
+  },
+  {
+    "text": "with",
+    "start": 1.48,
+    "end": 1.62,
+    "id": "w4"
+  },
+  {
+    "text": "a",
+    "start": 1.75,
+    "end": 1.79,
+    "id": "w5"
+  },
+  {
+    "text": "small",
+    "start": 1.79,
+    "end": 2.1,
+    "id": "w6"
+  },
+  {
+    "text": "test",
+    "start": 2.1,
+    "end": 2.35,
+    "id": "w7"
+  },
+  {
+    "text": "injection",
+    "start": 2.35,
+    "end": 2.87,
+    "id": "w8"
+  },
+  {
+    "text": "to",
+    "start": 3.06,
+    "end": 3.07,
+    "id": "w9"
+  },
+  {
+    "text": "protect",
+    "start": 3.07,
+    "end": 3.45,
+    "id": "w10"
+  },
+  {
+    "text": "the",
+    "start": 3.56,
+    "end": 3.62,
+    "id": "w11"
+  },
+  {
+    "text": "sample.",
+    "start": 3.62,
+    "end": 4.06,
+    "id": "w12"
+  }
+]

@@ -158,7 +158,7 @@ def create_app(store=None):
     @app.middleware("http")
     async def fresh_local_ui(request, call_next):
         response = await call_next(request)
-        if request.url.path in ['/', '/index.html', '/app.js', '/trial-history.js', '/m4.js', '/m5.js', '/styles.css']:
+        if request.url.path in ['/', '/index.html', '/app.js', '/trial-history.js', '/m4.js', '/m5.js', '/m6.js', '/styles.css']:
             response.headers['Cache-Control'] = 'no-store'
         return response
     app.state.store = store
@@ -173,6 +173,9 @@ def create_app(store=None):
     from .m5_service import M5Service
     b, c = MockBC(store, 'B'), MockBC(store, 'C')
     m5 = M5Service(store, m4, b, c, current_actor)
+    from .m6_service import M6Service
+    m6 = M6Service(store, m5, current_actor)
+    app.include_router(m6.router(), tags=["M6 evaluation and M7 production"])
     app.state.instrument_b, app.state.instrument_c = b, c
     app.include_router(m5.router(), tags=["M5 prep and purity"])
     app.include_router(b.router(), prefix="/mock/instrument-b", tags=["MOCK B"])
@@ -184,7 +187,7 @@ def create_app(store=None):
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "module": "M1/M2/M3/M4/M5", "capabilities": capabilities(), "config_version_id": store.config_id}
+        return {"status": "ok", "module": "M1/M2/M3/M4/M5/M6/M7", "capabilities": capabilities(), "config_version_id": store.config_id}
 
     @app.get("/api/config")
     def config():
@@ -323,6 +326,7 @@ def create_app(store=None):
         sample["m4_history"] = m4.get(sample_id)["plans"]
         sample["m5"] = m5.current(sample_id)
         sample["m5_history"] = m5.history(sample_id)
+        sample["production"] = m6.response(sample_id)["workflow"]
         return JSONResponse(sample, headers={"Content-Disposition": f'attachment; filename="{sample["id"]}.json"'})
 
     @app.post("/api/images", status_code=201)

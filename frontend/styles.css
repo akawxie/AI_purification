@@ -31,6 +31,7 @@ label.checkbox-row > input[type="checkbox"]:focus-visible { outline:3px solid #b
 .trial-history details { margin-top:8px; }
 
 /* Keep tube identity and verdict explanations separate at narrow widths. */
+.m5-fractions { min-width:680px; }
 .m5-fractions small { display:block; margin-top:.35rem; line-height:1.5; }
 .m5-fractions td, .m5-fractions th { vertical-align:top; overflow-wrap:anywhere; }
 .m5-fractions details { margin-bottom:.6rem; }
@@ -64,3 +65,13 @@ a.quiet{text-decoration:none;display:inline-block}
 .rule-row>.rules-sop,.rules-section h4 .rules-sop{white-space:nowrap;margin-left:0;cursor:help}.rules-section h4 .rules-sop{margin-left:8px;cursor:default}
 .rule-sentence .rule-changed{font-size:10px;margin-left:10px}.rules-first{max-width:420px}
 @media(max-width:700px){.rule-row{flex-direction:row}}
+/* Evaluation and production: keep long tube identities and actions contained. */
+#m6-panel { min-width:0; overflow-wrap:anywhere; }
+#m6-panel .actions { flex-wrap:wrap; margin:18px 0; }
+#m6-panel h3 { margin:18px 0 10px; }
+#m6-panel details { margin-top:18px; }
+#m6-panel .property-table { min-width:520px; }
+@media(max-width:700px){
+  .topbar { height:auto; min-height:76px; flex-wrap:wrap; gap:8px; padding-top:10px; padding-bottom:10px; }
+  .topbar-right { flex-wrap:wrap; gap:8px; min-width:0; max-width:100%; }
+}

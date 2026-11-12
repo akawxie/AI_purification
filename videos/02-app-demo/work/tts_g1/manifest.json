@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "Human check number one. Compare the structure with the original. Here, the three-D arrangement at two positions is wrong: same weight, different compound. No automatic check caught it.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "g1.wav"
+      }
+    }
+  ]
+}

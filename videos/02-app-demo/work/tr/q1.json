@@ -1,0 +1,170 @@
+[
+  {
+    "text": "It",
+    "start": 0.08,
+    "end": 0.13,
+    "id": "w0"
+  },
+  {
+    "text": "then",
+    "start": 0.26,
+    "end": 0.39,
+    "id": "w1"
+  },
+  {
+    "text": "calculates",
+    "start": 0.41,
+    "end": 1.08,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 1.08,
+    "end": 1.28,
+    "id": "w3"
+  },
+  {
+    "text": "preparative",
+    "start": 1.28,
+    "end": 2.03,
+    "id": "w4"
+  },
+  {
+    "text": "method,",
+    "start": 2.03,
+    "end": 2.54,
+    "id": "w5"
+  },
+  {
+    "text": "a",
+    "start": 2.54,
+    "end": 2.67,
+    "id": "w6"
+  },
+  {
+    "text": "larger",
+    "start": 2.67,
+    "end": 3.14,
+    "id": "w7"
+  },
+  {
+    "text": "column,",
+    "start": 3.14,
+    "end": 3.73,
+    "id": "w8"
+  },
+  {
+    "text": "about",
+    "start": 3.89,
+    "end": 4.05,
+    "id": "w9"
+  },
+  {
+    "text": "32",
+    "start": 4.05,
+    "end": 4.42,
+    "id": "w10"
+  },
+  {
+    "text": "milliliters",
+    "start": 4.42,
+    "end": 5.12,
+    "id": "w11"
+  },
+  {
+    "text": "a",
+    "start": 5.12,
+    "end": 5.3,
+    "id": "w12"
+  },
+  {
+    "text": "minute,",
+    "start": 5.3,
+    "end": 5.84,
+    "id": "w13"
+  },
+  {
+    "text": "and",
+    "start": 5.84,
+    "end": 6.1,
+    "id": "w14"
+  },
+  {
+    "text": "21",
+    "start": 6.1,
+    "end": 6.44,
+    "id": "w15"
+  },
+  {
+    "text": "milligrams",
+    "start": 6.44,
+    "end": 7.11,
+    "id": "w16"
+  },
+  {
+    "text": "per",
+    "start": 7.11,
+    "end": 7.28,
+    "id": "w17"
+  },
+  {
+    "text": "injection.",
+    "start": 7.37,
+    "end": 8.15,
+    "id": "w18"
+  },
+  {
+    "text": "A",
+    "start": 8.15,
+    "end": 8.22,
+    "id": "w19"
+  },
+  {
+    "text": "chemist",
+    "start": 8.51,
+    "end": 8.7,
+    "id": "w20"
+  },
+  {
+    "text": "reviews",
+    "start": 8.7,
+    "end": 9.18,
+    "id": "w21"
+  },
+  {
+    "text": "the",
+    "start": 9.18,
+    "end": 9.38,
+    "id": "w22"
+  },
+  {
+    "text": "assumptions",
+    "start": 9.38,
+    "end": 10.13,
+    "id": "w23"
+  },
+  {
+    "text": "and",
+    "start": 10.13,
+    "end": 10.33,
+    "id": "w24"
+  },
+  {
+    "text": "saves",
+    "start": 10.33,
+    "end": 10.67,
+    "id": "w25"
+  },
+  {
+    "text": "the",
+    "start": 10.67,
+    "end": 10.87,
+    "id": "w26"
+  },
+  {
+    "text": "plan.",
+    "start": 10.87,
+    "end": 11.36,
+    "id": "w27"
+  }
+]

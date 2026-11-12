@@ -1,0 +1,134 @@
+[
+  {
+    "text": "This",
+    "start": 0.12,
+    "end": 0.23,
+    "id": "w0"
+  },
+  {
+    "text": "is",
+    "start": 0.29,
+    "end": 0.36,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.36,
+    "end": 0.51,
+    "id": "w2"
+  },
+  {
+    "text": "purification",
+    "start": 0.58,
+    "end": 1.27,
+    "id": "w3"
+  },
+  {
+    "text": "assistant",
+    "start": 1.27,
+    "end": 1.78,
+    "id": "w4"
+  },
+  {
+    "text": "running",
+    "start": 1.96,
+    "end": 2.42,
+    "id": "w5"
+  },
+  {
+    "text": "on",
+    "start": 2.42,
+    "end": 2.55,
+    "id": "w6"
+  },
+  {
+    "text": "a",
+    "start": 2.59,
+    "end": 2.66,
+    "id": "w7"
+  },
+  {
+    "text": "test",
+    "start": 2.66,
+    "end": 2.99,
+    "id": "w8"
+  },
+  {
+    "text": "setup.",
+    "start": 2.99,
+    "end": 3.52,
+    "id": "w9"
+  },
+  {
+    "text": "Let's",
+    "start": 3.64,
+    "end": 3.83,
+    "id": "w10"
+  },
+  {
+    "text": "take",
+    "start": 3.83,
+    "end": 4.03,
+    "id": "w11"
+  },
+  {
+    "text": "one",
+    "start": 4.1,
+    "end": 4.27,
+    "id": "w12"
+  },
+  {
+    "text": "real",
+    "start": 4.27,
+    "end": 4.52,
+    "id": "w13"
+  },
+  {
+    "text": "compound",
+    "start": 4.52,
+    "end": 5.03,
+    "id": "w14"
+  },
+  {
+    "text": "from",
+    "start": 5.04,
+    "end": 5.27,
+    "id": "w15"
+  },
+  {
+    "text": "registration",
+    "start": 5.3,
+    "end": 5.96,
+    "id": "w16"
+  },
+  {
+    "text": "to",
+    "start": 5.96,
+    "end": 6.01,
+    "id": "w17"
+  },
+  {
+    "text": "the",
+    "start": 6.07,
+    "end": 6.17,
+    "id": "w18"
+  },
+  {
+    "text": "first",
+    "start": 6.17,
+    "end": 6.4,
+    "id": "w19"
+  },
+  {
+    "text": "preparative",
+    "start": 6.4,
+    "end": 6.95,
+    "id": "w20"
+  },
+  {
+    "text": "run.",
+    "start": 7.11,
+    "end": 7.25,
+    "id": "w21"
+  }
+]

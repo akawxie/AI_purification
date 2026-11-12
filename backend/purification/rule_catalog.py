@@ -71,8 +71,8 @@ CATALOG = [
          text='Fraction main-peak height is acceptable above {0} and up to {1} mAU.'),
     dict(key='purity_gradient', advanced=True, label='Purity method', group='step5', sop='SOP 6.3', module='M5', fixed=True, used='Not adjustable yet', status='to_tune',
          text='The purity method uses a 10 min gradient on two columns. Fixed in the mock Instrument C profile.'),
-    dict(key='opt_rounds', advanced=True, label='Optimization rounds', group='step6', sop='SOP 7', module='M6', used='Not used yet', kind='integer', default=2, min=0, max=10, status='to_tune',
-         text='Hand over (E08) after {0} optimization rounds. Recorded only: optimization is not implemented.'),
+    dict(key='opt_rounds', advanced=True, label='Optimization rounds', group='step6', sop='SOP 7', module='M6', engine='max_rounds', used='Optimization stop rule', kind='integer', default=2, min=0, max=10, status='to_tune',
+         text='Hand over (E08) after {0} optimization rounds.'),
     dict(key='mw_tolerance_da', advanced=True, label='Molecular-weight tolerance', group='app', sop='App policy', module='M1', used='Identity check', kind='number', default=0.5, min=0, status='proposed',
          text='An entered molecular weight must be within {0} Da of the calculated mass.'),
 ]

@@ -1,0 +1,884 @@
+{
+ "shots": [
+  {
+   "name": "form-empty",
+   "file": "01-form-empty.png",
+   "rects": {
+    "identity": [
+     349,
+     390,
+     157,
+     18
+    ],
+    "primary": [
+     1084,
+     662,
+     154,
+     37
+    ]
+   }
+  },
+  {
+   "name": "sample-delivery",
+   "file": "02-sample-delivery.png",
+   "rects": {
+    "crude": [
+     638,
+     339,
+     299,
+     42
+    ],
+    "conc": [
+     638,
+     422,
+     299,
+     42
+    ],
+    "purity": [
+     316,
+     506,
+     299,
+     42
+    ],
+    "deliver": [
+     638,
+     506,
+     299,
+     42
+    ],
+    "stability": [
+     316,
+     679,
+     620,
+     84
+    ]
+   }
+  },
+  {
+   "name": "image-attached",
+   "file": "03-image-attached.png",
+   "rects": {
+    "image": [
+     316,
+     312,
+     620,
+     96
+    ],
+    "weight": [
+     316,
+     10,
+     299,
+     42
+    ],
+    "provider": [
+     316,
+     94,
+     620,
+     43
+    ],
+    "drop": [
+     316,
+     194,
+     620,
+     103
+    ]
+   }
+  },
+  {
+   "name": "ocr-1-gemini-top",
+   "file": "04-ocr-1-gemini-top.png",
+   "rects": {
+    "structure": [
+     316,
+     98,
+     620,
+     268
+    ],
+    "original": [
+     316,
+     484,
+     620,
+     274
+    ],
+    "smiles": [
+     316,
+     417,
+     620,
+     47
+    ]
+   }
+  },
+  {
+   "name": "ocr-1-gemini-checks",
+   "file": "05-ocr-1-gemini-checks.png",
+   "rects": {
+    "checks": [
+     350,
+     367,
+     149,
+     18
+    ],
+    "fail": [
+     316,
+     465,
+     620,
+     51
+    ],
+    "structure": [
+     316,
+     -372,
+     620,
+     268
+    ],
+    "original": [
+     316,
+     14,
+     620,
+     274
+    ]
+   }
+  },
+  {
+   "name": "ocr-2-gemini-top",
+   "file": "06-ocr-2-gemini-top.png",
+   "rects": {
+    "structure": [
+     316,
+     98,
+     620,
+     268
+    ],
+    "original": [
+     316,
+     484,
+     620,
+     274
+    ],
+    "smiles": [
+     316,
+     417,
+     620,
+     47
+    ]
+   }
+  },
+  {
+   "name": "ocr-2-gemini-checks",
+   "file": "07-ocr-2-gemini-checks.png",
+   "rects": {
+    "checks": [
+     350,
+     367,
+     149,
+     18
+    ],
+    "fail": [
+     316,
+     465,
+     620,
+     51
+    ],
+    "structure": [
+     316,
+     -444,
+     620,
+     268
+    ],
+    "original": [
+     316,
+     -58,
+     620,
+     274
+    ]
+   }
+  },
+  {
+   "name": "switch-model",
+   "file": "08-switch-model.png",
+   "rects": {
+    "provider": [
+     316,
+     339,
+     620,
+     43
+    ],
+    "image": [
+     316,
+     557,
+     620,
+     96
+    ]
+   }
+  },
+  {
+   "name": "ocr-3-deepseek-top",
+   "file": "09-ocr-3-deepseek-top.png",
+   "rects": {
+    "structure": [
+     316,
+     97,
+     620,
+     268
+    ],
+    "original": [
+     316,
+     483,
+     620,
+     274
+    ],
+    "smiles": [
+     316,
+     416,
+     620,
+     47
+    ]
+   }
+  },
+  {
+   "name": "ocr-3-deepseek-checks",
+   "file": "10-ocr-3-deepseek-checks.png",
+   "rects": {
+    "checks": [
+     350,
+     367,
+     149,
+     18
+    ],
+    "fail": null,
+    "structure": [
+     316,
+     -372,
+     620,
+     268
+    ],
+    "original": [
+     316,
+     14,
+     620,
+     274
+    ]
+   }
+  },
+  {
+   "name": "fallback-cas-name",
+   "file": "11-fallback-cas-name.png",
+   "rects": {
+    "cas": [
+     638,
+     339,
+     299,
+     42
+    ],
+    "name": [
+     316,
+     339,
+     299,
+     42
+    ],
+    "weight": [
+     316,
+     445,
+     299,
+     42
+    ]
+   }
+  },
+  {
+   "name": "review-ok-top",
+   "file": "12-review-ok-top.png",
+   "rects": {
+    "structure": [
+     316,
+     97,
+     620,
+     268
+    ],
+    "smiles": [
+     316,
+     416,
+     620,
+     47
+    ]
+   }
+  },
+  {
+   "name": "review-ok-checks",
+   "file": "13-review-ok-checks.png",
+   "rects": {
+    "checks": [
+     350,
+     351,
+     149,
+     18
+    ],
+    "structure": [
+     316,
+     -130,
+     620,
+     268
+    ]
+   }
+  },
+  {
+   "name": "properties-top",
+   "file": "14-properties-top.png",
+   "rects": {
+    "metrics": [
+     316,
+     398,
+     620,
+     233
+    ],
+    "profile": [
+     349,
+     0,
+     133,
+     18
+    ]
+   }
+  },
+  {
+   "name": "properties-ion",
+   "file": "15-properties-ion.png",
+   "rects": {
+    "ion": [
+     350,
+     0,
+     176,
+     18
+    ],
+    "table": [
+     316,
+     177,
+     620,
+     91
+    ],
+    "accept": [
+     316,
+     577,
+     16,
+     16
+    ]
+   }
+  },
+  {
+   "name": "properties-accept-before",
+   "file": "16-properties-accept-before.png",
+   "rects": {
+    "accept": [
+     316,
+     352,
+     16,
+     16
+    ],
+    "label": [
+     316,
+     349,
+     620,
+     21
+    ]
+   }
+  },
+  {
+   "name": "properties-accepted",
+   "file": "17-properties-accepted.png",
+   "rects": {
+    "notice": [
+     288,
+     336,
+     950,
+     47
+    ],
+    "primary": [
+     1093,
+     662,
+     145,
+     37
+    ]
+   }
+  },
+  {
+   "name": "m2-condition",
+   "file": "18-m2-condition.png",
+   "rects": {
+    "hero": [
+     288,
+     -62,
+     676,
+     403
+    ],
+    "why": [
+     316,
+     393,
+     146,
+     18
+    ]
+   }
+  },
+  {
+   "name": "m2-why",
+   "file": "19-m2-why.png",
+   "rects": {
+    "why": [
+     316,
+     0,
+     146,
+     18
+    ],
+    "candidates": [
+     316,
+     518,
+     147,
+     18
+    ]
+   }
+  },
+  {
+   "name": "run1-method",
+   "file": "20-run1-method.png",
+   "rects": {
+    "method": [
+     316,
+     -17,
+     620,
+     212
+    ],
+    "step": [
+     316,
+     -49,
+     620,
+     16
+    ]
+   }
+  },
+  {
+   "name": "run1-confirm-before",
+   "file": "21-run1-confirm-before.png",
+   "rects": {
+    "prepared": [
+     316,
+     352,
+     16,
+     16
+    ],
+    "loaded": [
+     316,
+     393,
+     16,
+     16
+    ],
+    "scenario": [
+     316,
+     452,
+     620,
+     43
+    ],
+    "submit": [
+     316,
+     567,
+     278,
+     37
+    ]
+   }
+  },
+  {
+   "name": "run1-confirm-after",
+   "file": "22-run1-confirm-after.png",
+   "rects": {
+    "prepared": [
+     316,
+     352,
+     16,
+     16
+    ],
+    "loaded": [
+     316,
+     393,
+     16,
+     16
+    ],
+    "scenario": [
+     316,
+     452,
+     620,
+     43
+    ],
+    "submit": [
+     316,
+     567,
+     278,
+     37
+    ]
+   }
+  },
+  {
+   "name": "run1-result-table",
+   "file": "23-run1-result-table.png",
+   "rects": {
+    "table": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "heading": [
+     316,
+     0,
+     620,
+     16
+    ]
+   }
+  },
+  {
+   "name": "run1-decision",
+   "file": "24-run1-decision.png",
+   "rects": {
+    "next": [
+     316,
+     299,
+     620,
+     122
+    ],
+    "focused": [
+     316,
+     439,
+     620,
+     16
+    ]
+   }
+  },
+  {
+   "name": "run2-focused",
+   "file": "25-run2-focused.png",
+   "rects": {
+    "focused": [
+     316,
+     0,
+     620,
+     16
+    ]
+   }
+  },
+  {
+   "name": "run2-method",
+   "file": "26-run2-method.png",
+   "rects": {
+    "method": [
+     316,
+     -17,
+     620,
+     212
+    ],
+    "step": [
+     316,
+     -49,
+     620,
+     16
+    ]
+   }
+  },
+  {
+   "name": "run2-confirm-before",
+   "file": "27-run2-confirm-before.png",
+   "rects": {
+    "prepared": [
+     316,
+     352,
+     16,
+     16
+    ],
+    "loaded": [
+     316,
+     393,
+     16,
+     16
+    ],
+    "scenario": [
+     316,
+     452,
+     620,
+     43
+    ],
+    "submit": [
+     316,
+     567,
+     278,
+     37
+    ]
+   }
+  },
+  {
+   "name": "run2-confirm-after",
+   "file": "28-run2-confirm-after.png",
+   "rects": {
+    "prepared": [
+     316,
+     352,
+     16,
+     16
+    ],
+    "loaded": [
+     316,
+     393,
+     16,
+     16
+    ],
+    "scenario": [
+     316,
+     452,
+     620,
+     43
+    ],
+    "submit": [
+     316,
+     567,
+     278,
+     37
+    ]
+   }
+  },
+  {
+   "name": "run2-result-table",
+   "file": "29-run2-result-table.png",
+   "rects": {
+    "table": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "heading": [
+     316,
+     0,
+     620,
+     16
+    ]
+   }
+  },
+  {
+   "name": "run2-pass",
+   "file": "30-run2-pass.png",
+   "rects": {
+    "verdict": [
+     316,
+     332,
+     620,
+     56
+    ],
+    "primary": [
+     1075,
+     662,
+     163,
+     37
+    ]
+   }
+  },
+  {
+   "name": "m3-history",
+   "file": "31-m3-history.png",
+   "rects": {
+    "history": [
+     316,
+     41,
+     620,
+     465
+    ]
+   }
+  },
+  {
+   "name": "m4-empty",
+   "file": "32-m4-empty.png",
+   "rects": {
+    "dwell": [
+     316,
+     339,
+     620,
+     42
+    ],
+    "recovery": [
+     316,
+     457,
+     620,
+     42
+    ]
+   }
+  },
+  {
+   "name": "m4-dwell",
+   "file": "33-m4-dwell.png",
+   "rects": {
+    "dwell": [
+     316,
+     339,
+     620,
+     42
+    ],
+    "recovery": [
+     316,
+     457,
+     620,
+     42
+    ]
+   }
+  },
+  {
+   "name": "m4-plan",
+   "file": "34-m4-plan.png",
+   "rects": {
+    "recipe": [
+     333,
+     0,
+     586,
+     16
+    ],
+    "method": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "m4-accept-before",
+   "file": "35-m4-accept-before.png",
+   "rects": {
+    "accept": [
+     316,
+     398,
+     16,
+     16
+    ],
+    "save": [
+     316,
+     430,
+     151,
+     37
+    ]
+   }
+  },
+  {
+   "name": "m4-accept-after",
+   "file": "36-m4-accept-after.png",
+   "rects": {
+    "accept": [
+     316,
+     398,
+     16,
+     16
+    ],
+    "save": [
+     316,
+     430,
+     151,
+     37
+    ]
+   }
+  },
+  {
+   "name": "m5-start",
+   "file": "37-m5-start.png",
+   "rects": {
+    "low": [
+     316,
+     352,
+     16,
+     16
+    ],
+    "panel": [
+     288,
+     145,
+     676,
+     655
+    ]
+   }
+  },
+  {
+   "name": "m5-initialized",
+   "file": "38-m5-initialized.png",
+   "rects": {
+    "panel": [
+     288,
+     0,
+     676,
+     1266
+    ],
+    "prepared": [
+     316,
+     684,
+     16,
+     16
+    ],
+    "loaded": [
+     316,
+     718,
+     16,
+     16
+    ]
+   }
+  }
+ ],
+ "ocr": [
+  {
+   "attempt": 1,
+   "provider": "gemini",
+   "seconds": 4,
+   "consistent": false,
+   "parent": "C#C[C@]1(O)CC[C@H]2[C@@H]3CC[C@@H]4CC(=O)CC[C@]4(C)[C@H]3CC[C@@]21CC",
+   "image_check": "pass",
+   "image_msg": "IMAGE resolved and chemically validated.",
+   "weight_check": "fail",
+   "weight_calc": 328.4960000000001,
+   "correct_structure": false
+  },
+  {
+   "attempt": 2,
+   "provider": "gemini",
+   "seconds": 4,
+   "consistent": false,
+   "parent": "C#C[C@]1(O)CC[C@H]2C3=CCC4=CC(=O)CCC4C3CC[C@]21CC",
+   "image_check": "pass",
+   "image_msg": "IMAGE resolved and chemically validated.",
+   "weight_check": "fail",
+   "weight_calc": 310.43700000000007,
+   "correct_structure": false
+  },
+  {
+   "attempt": 3,
+   "provider": "deepseek",
+   "seconds": 21,
+   "consistent": true,
+   "parent": "C#C[C@@]1(O)CC[C@H]2[C@H]3CCC4=CC(=O)CC[C@@H]4[C@H]3CC[C@@]21CC",
+   "image_check": "pass",
+   "image_msg": "IMAGE resolved and chemically validated.",
+   "weight_check": "pass",
+   "weight_calc": 312.4530000000001,
+   "correct_structure": false
+  }
+ ],
+ "image_accepted": false,
+ "fallback": {
+  "consistent": true,
+  "parent": "C#C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@@H]4[C@H]3CC[C@@]21CC",
+  "correct_structure": true,
+  "checks": [
+   [
+    "name",
+    "pass"
+   ],
+   [
+    "cas",
+    "pass"
+   ],
+   [
+    "consistency",
+    "pass"
+   ],
+   [
+    "molecular_weight",
+    "pass"
+   ]
+  ]
+ },
+ "m5_text": "M05 / PREP & PURITY | Preparation, collection and fraction testing | Simulation only. B/C runs and reports are synthetic; no real instrument is contacted and no customer purity chart is produced. | Preparative method to submit | C01 · Kinetex EVO C18 | 21.20 × 100.00 mm · 5.00 µm particles | M01 · Acidic · pH 2.00 | A: Water + 0.1% TFA | B: Acetonitrile + 0.1% TFA | Flow 31.86 mL/min · 40.00 °C · saved sample configuration CFG-b87f90bc3493 | Low-load first injection · 0.21 mg · 0.004 mL. Reserved crude in this session: 0.00 mg. | B vial position | Collection rack | Available prepared solution (mL) | Prepared at registered concentration and solvent | Loaded the vial and collection rack on mock B | Synthetic B scenario | pass | no collection | no target | instrument failure | cancelled | Submit to mock Instrument B | Export M5 evidence ↓ | M5 trial history | Recommendations and their instrument results, oldest first. Earlier sessions are retained. Unrun recommendations have no measured result. | Trial\tRecommended method\tInstrument result\tOutcome | 1 | M5-8d65a4ed252a | Not submitted | \tC01 · Kinetex EVO C18 | M01 · Acidic | prep_first · 4.25 µL | Method details | \tNot run\tRecommended · not run"
+}

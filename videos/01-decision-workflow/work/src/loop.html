@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #loop-stage { position: absolute; inset: 0; }
+    #loop-ring { position: absolute; left: 650px; top: 150px; width: 620px; height: 620px; }
+    #loop-center { position: absolute; left: 650px; top: 412px; width: 620px; text-align: center; font-size: 60px; letter-spacing: -0.02em; line-height: 1.1; opacity: 0; }
+    .loop-lab { position: absolute; opacity: 0; }
+    .loop-lab b { display: block; font-size: 50px; font-weight: 700; letter-spacing: -0.02em; }
+    .loop-lab span { display: block; font-size: 32px; color: #5F5F6B; margin-top: 8px; }
+    #loop-a { left: 1300px; top: 250px; white-space: nowrap; } #loop-a b { color: #7523FF; }
+    #loop-b { left: 560px; top: 790px; width: 800px; text-align: center; } #loop-b b { color: #4000A5; }
+    #loop-c { left: 60px; top: 250px; width: 560px; text-align: right; } #loop-c b { color: #0071B3; }
+  </style>
+  <div id="root" data-composition-id="loop" data-width="1920" data-height="1080">
+    <div id="loop-stage">
+      <svg id="loop-ring" viewBox="0 0 620 620" fill="none" stroke-width="34" stroke-linecap="round">
+        <path id="loop-arc-a" d="M330,80.9 A230,230 0 0 1 518.5,407.2" stroke="#7523FF" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+        <path id="loop-arc-b" d="M498.4,441.9 A230,230 0 0 1 121.6,441.9" stroke="#4000A5" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+        <path id="loop-arc-c" d="M101.5,407.2 A230,230 0 0 1 290,80.9" stroke="#0071B3" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/>
+      </svg>
+      <div id="loop-center">Decision<br>loop</div>
+      <div class="loop-lab" id="loop-a"><b>Predicted properties</b><span>from the structure</span></div>
+      <div class="loop-lab" id="loop-b"><b>Expert rules</b><span>a decision tree from separation know-how</span></div>
+      <div class="loop-lab" id="loop-c"><b>Run results</b><span>read from every experiment</span></div>
+    </div>
+  </div>
+  <script>
+/*HEAD*/
+    stage("#loop-stage");
+    show("#loop-center", at("l03", 6) - 0.1);
+    draw("#loop-arc-a", at("l03", 12) - 0.3, 0.7); show("#loop-a", at("l03", 12) - 0.05);
+    draw("#loop-arc-b", at("l03", 20) - 0.3, 0.7); show("#loop-b", at("l03", 20) - 0.05);
+    draw("#loop-arc-c", at("l03", 29) - 0.3, 0.7); show("#loop-c", at("l03", 29) - 0.05);
+    window.__timelines["loop"] = tl;
+  </script>
+</template>

@@ -2,35 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purification Field Guide</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Purification · Workflow guide</title>
+<meta name="description" content="AI_purification M1–M7 guide: registration, screening, purity, recovery evaluation, optimization, production, pooling and simulated delivery.">
 <style>
 *{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
 /* Layout: one reading column of reference sections; wide tables scroll inside their own frame; a to-scale logD strip is the one drawn element. */
 :root{
-  --bg:#f6f8f9; --surface:#ffffff; --fg:#16242b; --muted:#56676f; --line:#d5dde1;
-  --accent:#0b6e75; --accent-soft:#e0f0f1;
-  --acid:#b4472e; --acid-soft:#f8e6e0; --base:#2f5fa8; --base-soft:#e3ebf7;
-  --warn:#8a5a00; --warn-soft:#fbf0d6;
-  --display:"Space Grotesk","Inter",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --bg:#faf9fc; --surface:#ffffff; --fg:#30283f; --muted:#766784; --line:#e7e0ef;
+  --accent:#8054bd; --accent-soft:#f2ecfb;
+  --acid:#a14b35; --acid-soft:#fbede7; --base:#4566a0; --base-soft:#edf1fa;
+  --warn:#8a6426; --warn-soft:#fcf8ef;
+  --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:var(--body); --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0f181c; --surface:#17232a; --fg:#e4ecef; --muted:#9aabb3; --line:#2c3b43;
-  --accent:#5cc4cb; --accent-soft:#16363a;
-  --acid:#f08c72; --acid-soft:#3a211b; --base:#8fb4ee; --base-soft:#1b2a44;
-  --warn:#e9bd5c; --warn-soft:#352a12; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0f181c; --surface:#17232a; --fg:#e4ecef; --muted:#9aabb3; --line:#2c3b43;
-  --accent:#5cc4cb; --accent-soft:#16363a;
-  --acid:#f08c72; --acid-soft:#3a211b; --base:#8fb4ee; --base-soft:#1b2a44;
-  --warn:#e9bd5c; --warn-soft:#352a12; color-scheme:dark }
 
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
 .wrap{max-width:60rem;margin:0 auto;padding-block:2.5rem 4rem;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  display:flex;flex-direction:column;gap:2.75rem}
+  display:flex;flex-direction:column;gap:1.5rem}
 header{display:flex;flex-direction:column;gap:.75rem}
 .eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
 h1{font-family:var(--display);font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
@@ -39,11 +28,17 @@ h3{font-family:var(--display);font-size:1.05rem;margin:0;font-weight:600}
 p{margin:0;max-width:68ch}
 .lede{font-size:1.1rem;max-width:62ch}
 nav{display:flex;flex-wrap:wrap;gap:.5rem}
-nav a{font-size:.875rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;background:var(--surface)}
+nav a{font-size:.875rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:.45rem .75rem;background:var(--surface)}
 nav a:hover{border-color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-section{display:flex;flex-direction:column;gap:1rem;min-width:0}
-ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem;max-width:70ch}
+section{display:flex;flex-direction:column;gap:1rem;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.75rem;scroll-margin-top:1rem}
+section h2{padding-bottom:.85rem;border-bottom:1px solid var(--line)}
+.guide-topline{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.back-link{color:var(--accent);font-size:.85rem;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.guide-status{font-size:.85rem;color:var(--muted)}
+@media(max-width:600px){section{padding:1rem}.wrap{padding-top:1.25rem}body{font-size:15px}nav a{font-size:.8rem}}
+ul,ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem;max-width:70ch}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:40rem}
 th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
@@ -79,16 +74,32 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">Chromatography Purification Decision System · v0.5.0</div>
-  <h1>Which inputs decide the method, and which only check your work</h1>
-  <p class="lede">Three things change the recommended first condition: the structure, the reviewed pKa / logD / TPSA values, and the acid and base stability flags. Everything else is an identity cross-check or feeds the mass and purity calculations later.</p>
-  <nav aria-label="Sections">
-    <a href="#identity">Identity</a><a href="#sample">Sample &amp; delivery</a><a href="#properties">Property profile</a><a href="#later">Screening to purity</a><a href="#examples">Test examples</a><a href="#limits">Known limits</a>
+  <div class="guide-topline"><div class="eyebrow">Purification · Decision system</div><a class="back-link" href="/">← Open workspace</a></div>
+  <h1>Purification workflow guide</h1>
+  <p class="lede">Follow a sample from registration through screening, fraction review, optimization and simulated delivery. Find the required inputs, next actions and reasons a step may stop.</p>
+  <p class="guide-status">M1–M7 available · Instruments, production and delivery are simulated</p>
+  <nav aria-label="Guide sections">
+    <a href="#start">Start here</a><a href="#identity">M1 · Identity</a><a href="#sample">M1 · Sample &amp; delivery</a><a href="#properties">M1–M2 · Properties</a><a href="#later">M3 · Screening</a><a href="#transfer">M4 · Transfer</a><a href="#purity">M5 · Prep &amp; purity</a><a href="#evaluation">M6 · Optimization</a><a href="#production">M7 · Delivery</a><a href="#records">Records &amp; settings</a><a href="#troubleshooting">Troubleshooting</a><a href="#examples">Test examples</a><a href="#limits">Known limits</a>
   </nav>
 </header>
 
+<section id="start">
+  <h2>Start here · One complete workflow</h2>
+  <ol>
+    <li><strong>M1 — Register and review.</strong> Enter sample details and at least one structure identifier. Resolve identity conflicts, inspect the structure, then calculate, review and save properties.</li>
+    <li><strong>M2 — Save first conditions.</strong> Check the proposed mobile-phase line, column and rationale. Save the decision before continuing to analytical screening.</li>
+    <li><strong>M3 — Screen on mock A.</strong> Review timing and the recommended method, confirm preparation/loading, and run the simulation. Follow any requested reinjection, wash or focused verification.</li>
+    <li><strong>M4 — Save the preparative plan.</strong> Enter B dwell volume, review recovery assumptions, gradient, load and material budget, then accept and save the plan.</li>
+    <li><strong>M5 — Run mock B and C.</strong> Confirm preparation and collection positions, collect fractions, map aliquots to C, and complete all requested signal retests.</li>
+    <li><strong>M6 — Review recovery.</strong> Record recovered target mass for each passing tube and a supported diagnosis. Follow the next qualification or optimization action.</li>
+    <li><strong>M7 — Lock and finish.</strong> Qualify the load, lock the method, repeat B/C cycles as needed, confirm pooling, then record drying, dry weight and salt form.</li>
+  </ol>
+  <p class="note"><strong>All instrument results are synthetic.</strong> Scenario selectors choose test outcomes. Preparation, transfer, mass, diagnosis and delivery confirmations are records entered by the operator; they do not operate laboratory equipment.</p>
+  <p>Use <strong>Saved samples</strong> to reopen work. Returning to a previous module does not itself rerun an instrument. A disabled action usually means a required upstream decision or confirmation is missing; inspect the current message before starting another cycle.</p>
+</section>
+
 <section id="identity">
-  <h2>Step 1 · Compound identity</h2>
+  <h2>M1 · Compound identity</h2>
   <div class="tbl"><table>
     <tr><th>Field</th><th>Required</th><th>What it does</th><th>Changes the method?</th></tr>
     <tr><td>Task name</td><td><span class="tag yes">Yes</span></td><td>Label only; auto-filled</td><td>No</td></tr>
@@ -106,25 +117,26 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 </section>
 
 <section id="sample">
-  <h2>Step 1 · Sample and delivery</h2>
+  <h2>M1 · Sample and delivery</h2>
   <div class="tbl"><table>
     <tr><th>Field</th><th>Required</th><th>Used in</th><th>Effect</th></tr>
-    <tr><td>Salt form</td><td><span class="tag yes">Yes</span></td><td>Record</td><td>None. Salts are stripped from the structure; this text is not parsed for stoichiometry.</td></tr>
-    <tr><td>Crude amount (mg)</td><td><span class="tag yes">Yes</span></td><td>M4, M5</td><td>Material budget. M4 raises E09 when the required crude exceeds it. M5 makes a 1% low-load first injection when crude is at least twice the nominal load.</td></tr>
+    <tr><td>Salt form</td><td><span class="tag yes">Yes</span></td><td>M1, M7</td><td>Salts are stripped for parent-structure calculations. At delivery, the entered salt form must match this registration text. Acidic TFA-line material requires a conversion confirmation if the requested form is not TFA. No stoichiometric mass conversion is calculated.</td></tr>
+    <tr><td>Crude amount (mg)</td><td><span class="tag yes">Yes</span></td><td>M4–M7</td><td>Material budget. M4 checks estimated feasibility; every B submission reserves its load across sessions. The default first injection is 1% when crude is at least twice nominal load and the low-load option is enabled.</td></tr>
     <tr><td>Solvent</td><td><span class="tag yes">Yes</span></td><td>Task text</td><td>None on the method</td></tr>
     <tr><td>Concentration (mg/mL)</td><td><span class="tag yes">Yes</span></td><td>M4, M5</td><td>Converts load in mg into injection volume</td></tr>
     <tr><td>Target purity (%)</td><td><span class="tag yes">Yes</span></td><td>M5</td><td>Pass threshold for every tube, in both UV channels, on both check columns</td></tr>
-    <tr><td>Delivery amount (mg)</td><td><span class="tag yes">Yes</span></td><td>M4</td><td>Required crude = delivery ÷ (target UV area fraction × recovery). Must not exceed the crude amount.</td></tr>
+    <tr><td>Delivery amount (mg)</td><td><span class="tag yes">Yes</span></td><td>M4, M7</td><td>M4 estimates required crude = delivery ÷ (target UV area fraction × recovery). M7 stops new production cycles when recorded qualified mass reaches this target; selected pooled mass and final dry mass must also meet it.</td></tr>
     <tr><td>Acid stability, base stability</td><td><span class="tag no">Default unknown</span></td><td>M2, M3</td><td><strong>Changes the method.</strong> Acid-sensitive removes the acidic line; base-sensitive removes the basic line. Both sensitive leaves no line and the sample is escalated.</td></tr>
-    <tr><td>Heat stability, light stability</td><td><span class="tag no">Default unknown</span></td><td>M2</td><td>Handling warning only</td></tr>
+    <tr><td>Heat stability</td><td><span class="tag no">Default unknown</span></td><td>M2, M7</td><td>Handling warning and drying route: stable selects rotary evaporation; sensitive or unknown selects freeze drying in this simulation.</td></tr>
+    <tr><td>Light stability</td><td><span class="tag no">Default unknown</span></td><td>M2</td><td>Handling warning; no automated light-control procedure.</td></tr>
     <tr><td>Notes</td><td><span class="tag no">Optional</span></td><td>Record</td><td>None</td></tr>
   </table></div>
   <p class="note"><strong>Unknown is not stable.</strong> An unknown stability flag lets the line through with a warning. If a compound is known to be labile, it has to be marked sensitive for the rules to act on it.</p>
 </section>
 
 <section id="properties">
-  <h2>Step 3 · Property profile</h2>
-  <p>This is where the method is decided. The app predicts pKa sites, estimates logP, and derives logD at pH 2.0 and pH 10.5 for single-site compounds. A reviewer must approve the values before the first-condition module unlocks.</p>
+  <h2>M1–M2 · Property review and first conditions</h2>
+  <p>Review calculated properties in M1; M2 uses the approved values to select the first condition. The app predicts pKa sites, estimates logP, and derives logD at pH 2.0 and pH 10.5 for single-site compounds. A reviewer must approve the values before the first-condition module unlocks.</p>
 
   <h3>Mobile-phase line</h3>
   <div class="tbl"><table>
@@ -156,7 +168,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   </table></div>
 
   <ul>
-    <li><strong>The first column never changes.</strong> Properties move the line and the backup order only.</li>
+    <li><strong>The bundled first-column rule is C01.</strong> Properties choose the line and backup order under that rule. A published configuration can change the first-column rule for new samples.</li>
     <li><strong>Most compounds will not get an automatic logD.</strong> Of 335 reference compounds tested, 75 produced an estimate that can be accepted with the checkbox. 166 have several ionisable sites, 88 have none detected, 5 failed the amine sanity check, and one was rejected as multi-component.</li>
     <li><strong>Three ways to approve.</strong> Tick the acceptance box (single-site compounds with no flag), edit inline and save, or import reviewed values as JSON with their source.</li>
     <li><strong>Inline approval is refused</strong> while a flagged pKa is unchanged, when no pKa prediction exists and no sites are entered, or when either logD value is missing.</li>
@@ -166,19 +178,126 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
 </section>
 
 <section id="later">
-  <h2>Screening, transfer and purity</h2>
+  <h2>M3 · Analytical screening on mock A</h2>
+  <p>Open <strong>Analytical screening</strong> after saving M2. Initialize timing, review the method and target ions, confirm prepared solution and vial placement, then submit. The displayed preparation uses 1 mg/mL normalization; declared volume must cover the requested injection.</p>
   <div class="tbl"><table>
-    <tr><th>Module</th><th>Inputs to understand</th><th>What they control</th></tr>
-    <tr><td>M3 · Analytical screening</td><td>Dead time 0.28 min, dwell volume 0.15 mL, UV–MS delay 0.02 min; two "prepared / loaded" confirmations</td><td>The focused gradient (elution %B −20 / +10, clipped to 5–95). The confirmations are mandatory gates. At most three conditions are tried.</td></tr>
-    <tr><td>M3 · Pass window</td><td>Set in Rule configuration (SOP 4.2)</td><td>Retention 0.8–1.8 min, USP tailing 0.5–2.0, height above 500 and up to 2000 mAU, resolution ≥ 1.5</td></tr>
-    <tr><td>M4 · Preparative transfer</td><td>Instrument B dwell volume (required, no default); recovery (default 80%)</td><td>Dwell sets the initial hold. Recovery sets required crude and the number of injections. Nominal load is 21.24 mg on a 21.2 × 100 mm column.</td></tr>
-    <tr><td>M5 · Collection and purity</td><td>Collector delay; Instrument C position for each tube</td><td>Delay shifts the collection windows. Each tube needs a unique position. Purity must meet the target in both UV channels on both columns.</td></tr>
+    <tr><th>Input or check</th><th>Meaning and current default</th></tr>
+    <tr><td>Dead time</td><td>Used in elution correction and gradient duration. The form's 0.28 min is an illustrative mock value.</td></tr>
+    <tr><td>Dwell volume</td><td>Mixing-point-to-column delay volume; divided by flow to obtain time. The form's 0.15 mL is illustrative.</td></tr>
+    <tr><td>UV–MS delay</td><td>Aligns detector signals for target-peak pairing. The form's 0.02 min is illustrative.</td></tr>
+    <tr><td>Screening acceptance</td><td>Default RT 0.8–1.8 min and USP tailing 0.5–2.0, both inclusive; peak height &gt;500 and ≤2000 mAU. Rs is assessed for focused verification, not as an additional screening pass limit.</td></tr>
+    <tr><td>Focused gradient</td><td>Estimated elution %B −20 to +10, clipped to 5–95% B; default slope 1% B per column dead volume. A 95% B wash follows.</td></tr>
+    <tr><td>Focused verification</td><td>Requested when nearest-impurity Rs is below 1.5, or Rs is absent and a neighbouring peak lies within ±0.2 min. The verification run must report Rs; the default passing value is ≥1.5.</td></tr>
   </table></div>
-  <p class="note"><strong>The scenario dropdown is the simulated result, not a setting.</strong> All instruments in this version are mock. Choosing a scenario picks which outcome the mock instrument reports, which is how the failure-switching rules are exercised.</p>
+  <p>Review the returned result before preparing the next recommendation. A column/phase switch creates another trial; it does not relabel the previous result. The default budget is three distinct screening conditions. Reinjection and wash checks have separate bounded retries.</p>
+  <p>On success, continue to M4. If M6 later returns the sample to A, complete the newly requested A run and save a fresh M4 plan before starting B again.</p>
+  <p class="note"><strong>Defaults are not calibrations.</strong> Displayed numbers describe the bundled simulation rules. A sample uses its saved configuration; its on-screen method and limits take precedence over this reference guide.</p>
+</section>
+
+<section id="transfer">
+  <h2>M4 · Transfer to a preparative method</h2>
+  <ol>
+    <li>Open <strong>Method transfer</strong> from a qualified M3 result. Enter the preparative instrument's dwell volume; the app does not supply a default.</li>
+    <li>Review the recovery assumption (bundled default 80%). The content estimate comes from the accepted screening UV area fraction, which is a proxy, not a measured target mass fraction.</li>
+    <li>Calculate and inspect the paired column, scaled flow, gradient/initial hold, nominal load, injection volume, estimated injection count and crude requirement.</li>
+    <li>Accept the displayed assumptions and save the plan. A blocked material estimate requires review; a ready saved plan enables M5.</li>
+  </ol>
+  <p>Flow scales with column cross-sectional area. Gradient time scales with column length, with dwell compensation added as an initial hold where applicable. Nominal capacity scales from the configured analytical capacity. With the bundled 0.5 mg analytical assumption and 4.6 × 50 mm → 21.2 × 100 mm pairing, the nominal load is approximately 21.24 mg; it is not a universal load for every column or configuration.</p>
+  <p><strong>Injection volume (mL) = planned load (mg) ÷ registered concentration (mg/mL).</strong> Estimated injection count is a planning value. M7 uses recorded qualified mass to decide when production stops.</p>
+</section>
+
+<section id="purity">
+  <h2>M5 · Preparation, collection and fraction purity</h2>
+  <ol>
+    <li>Initialize preparation with collector delay. By default, the optional low-load first injection uses 1% of nominal load when crude is at least twice nominal capacity; otherwise it uses nominal load.</li>
+    <li>Enter the B vial position, collection rack and actual solution volume available. Confirm preparation at the registered concentration/solvent and loading of the vial/rack, then submit mock B.</li>
+    <li>Review collected tube IDs, rack positions, volumes and collection times. Keep each source tube identifiable.</li>
+    <li>Prepare the requested aliquots and assign every pending tube to a unique C position. Confirm transfer and submit the mock purity batch.</li>
+    <li>Inspect each verdict and its expandable measurements. Confirm any requested signal retest. Once all tubes have terminal verdicts, continue to M6.</li>
+  </ol>
+  <p class="note"><strong>Available solution volume is not injection volume.</strong> Enter the actual remaining solution in the vial. Entering a larger volume does not increase the requested injection, and no vial dead-volume allowance is included.</p>
+  <div class="tbl"><table>
+    <tr><th>Verdict</th><th>Meaning</th><th>Next action</th></tr>
+    <tr><td>Pass</td><td>Both UV220 and UV254 meet the registered purity target on both mock columns; default USP tailing is 0.8–1.8 and height is &gt;300 to ≤2000 mAU.</td><td>Keep the tube separate until recovery is recorded and pooling is confirmed.</td></tr>
+    <tr><td>Fail</td><td>Purity or USP tailing fails on at least one column/channel with usable signal.</td><td>Hold separately; review the cause in M6. Do not include it in the qualified pool.</td></tr>
+    <tr><td>Retest</td><td>Signal is too low or saturated. Exactly 300 mAU is too low under the default acceptance rule.</td><td>Confirm the requested adjustment: double injection for low signal, or twofold dilution for saturation. The default is one signal retest per tube.</td></tr>
+    <tr><td>Indeterminate</td><td>Missing/invalid evidence, conflicting signals, incomplete tube analysis or persistent out-of-range signal.</td><td>Keep isolated. M6 requires manual review and does not qualify this material.</td></tr>
+    <tr><td>Pending</td><td>No accepted purity result yet.</td><td>Finish the C task or wait for the current run.</td></tr>
+  </table></div>
+  <p>If B reports a UV peak but no MS-triggered collection, one reviewed retry is allowed by default. Inspect target ions/adducts, possible suppression, threshold, delay and solubility. The retry form permits collection-setting edits; theoretical target ions remain those saved in M1. Persistent no-collection stops at E10.</p>
+  <p>Use <strong>Open printable results report</strong> for the saved method, criteria, tube verdicts and every purity attempt. Browser Print can save a PDF. Per-attempt JSON downloads retain the underlying synthetic measurements.</p>
+</section>
+
+<section id="evaluation">
+  <h2>M6 · Recovery review and optimization</h2>
+  <p>Open <strong>Optimization</strong> after completing M5. Enter recovered target mass in mg for <em>every passing tube</em>, select a supported diagnosis, write the measurement source and diagnosis evidence, confirm review, then choose <strong>Save evaluation</strong>. Do not enter masses for failed or indeterminate tubes. Total entered mass cannot exceed the injected crude load.</p>
+  <p><strong>Expected recovery = actual injected load × saved M4 target UV area fraction × saved recovery assumption.</strong> This is a planning comparison. Neither purity percentage nor collection volume establishes recovered mass. On a practice sample, explicitly label any made-up mass as a simulation in the evidence note.</p>
+  <div class="tbl"><table>
+    <tr><th>Reviewed result</th><th>App action</th><th>What to do</th></tr>
+    <tr><td>Passing tubes, adequate recovery, no unresolved failures</td><td>Qualify full load after a low-load first injection, or offer method locking for a qualified non-low load.</td><td>Review the next action and confirm the next cycle or lock in M7.</td></tr>
+    <tr><td>Only boundary tubes fail; inner material passes</td><td>“Edge impurities” can keep boundary tubes separate while the method progresses if recovery is adequate.</td><td>Support the diagnosis with source evidence. Failed edge tubes never enter the qualified pool.</td></tr>
+    <tr><td>All tubes fail; reviewed overload</td><td>Halve the current load and repeat B/C.</td><td>Choose “overload” only with supporting evidence; the app does not infer it from purity alone.</td></tr>
+    <tr><td>All tubes fail; reviewed coelution</td><td>First halve focused gradient slope and verify on A; repeated coelution requests the next untried permitted selectivity.</td><td>Prepare the new A run, recalculate M4 after qualification, then repeat M5. Exhausted candidates stop at E08.</td></tr>
+    <tr><td>Passing material, low recovery</td><td>Review collection and repeat B/C.</td><td>Check delay, m/z window, intensity threshold, target-ion suitability and solubility. The form exposes delay, window and threshold.</td></tr>
+    <tr><td>Any failed tube during full-load qualification</td><td>Test 50% nominal load before locking.</td><td>Complete that B/C cycle and review its results; a half-load recommendation is not itself a qualified method.</td></tr>
+    <tr><td>Indeterminate evidence, unsupported diagnosis or degradation</td><td>Stop for manual review; reported degradation is E11.</td><td>Keep material identified and separate. There is no automatic override or inferred degradation identity.</td></tr>
+  </table></div>
+  <p>The default optimization budget is two rounds across the workflow. Load reduction, gradient/selectivity changes and collection-review retries consume that budget; first/full/half load qualification is tracked separately. A further optimization request stops at E08. Each completed M5 session can be reviewed once, so a repeated click cannot count its mass again.</p>
+  <p>Choose <strong>Prepare next cycle</strong> after reviewing its parameters, then use <strong>Open prep &amp; purity</strong> or <strong>Open analytical screening</strong> as directed. Creating the next cycle does not submit the instrument automatically.</p>
+</section>
+
+<section id="production">
+  <h2>M7 · Method locking, production and delivery</h2>
+  <ol>
+    <li><strong>Qualify the load.</strong> A passing low-load first injection leads to full nominal load. A full-load failure leads to a 50% nominal qualification test. Follow M6 until the current load is qualified.</li>
+    <li><strong>Lock the method.</strong> Choose <strong>Lock qualified method</strong>. The saved record includes column, phase, flow, temperature, gradient/hold, load, collection target ions/settings and purity method. Parameters cannot be automatically changed for production.</li>
+    <li><strong>Repeat preparation and testing.</strong> Choose <strong>Prepare next cycle</strong>, complete M5's B and C confirmations, then return to M6 to record recovered mass. Every collected tube requires purity testing.</li>
+    <li><strong>Stop at the target.</strong> Once recorded qualified mass reaches the registered delivery amount, no additional production cycle is offered. The ledger shows qualified/target mass, unreserved crude and optimization rounds.</li>
+    <li><strong>Confirm pooling.</strong> Select unique qualified tubes, verify their source positions and enter a receiving vessel. Selected mass must reach the target. Failed, secondary and indeterminate tubes stay separate. Choose <strong>Record pooling</strong> only after the transfer confirmation.</li>
+    <li><strong>Record drying and weighing.</strong> Heat-stable registration uses rotary evaporation; sensitive or unknown heat stability uses freeze drying under the simulation policy. Enter dry mass and an evidence note. Dry mass must meet the target and cannot exceed the selected pool's recorded mass.</li>
+    <li><strong>Confirm salt form and delivery.</strong> Enter the same salt-form text as registration. For an acidic TFA-line method delivering a non-TFA form, confirm the additional salt conversion. Choose <strong>Record simulated delivery</strong> after the required confirmations.</li>
+  </ol>
+  <p>A reported RT drift or two consecutive locked-production injections without passing tubes stops at E12. Insufficient unreserved crude stops at E09. Submitted failed or cancelled B runs conservatively retain their reserved crude; there is no automatic refund.</p>
+  <p>If drying leaves less than the delivery target, the app refuses completion. Shortfall recovery, secondary-fraction repurification and release of an escalated locked method need manual handling; there is no automatic repair or completion button.</p>
+  <p>The <strong>Printable production report</strong> includes recovery reviews, qualified tube identities, locked method, pooling and delivery records, with links to source M5 purity reports. It is explicitly a simulation report, not a customer certificate or real chromatogram.</p>
+</section>
+
+<section id="records">
+  <h2>Saved records, reports and configuration</h2>
+  <ul>
+    <li><strong>Resume work:</strong> reopen the sample from Saved samples. M3/M5 retrieve pending results when their pages are open. Leaving a page stops its browser polling; reopening resumes retrieval without requiring another submission.</li>
+    <li><strong>Trial history:</strong> M3 and M5 list earlier trials, current recommendations and archived sessions. A recommendation with no run ID has not run; do not read it as a measured result.</li>
+    <li><strong>Sample export:</strong> download JSON for the saved registration, configurations, decisions and instrument evidence, including M5 history and the production ledger. Exporting or opening a report does not rerun the experiment.</li>
+    <li><strong>Printing:</strong> open the M5 results or M7 production report, then use browser Print / Save as PDF. Source report links require access to this local app.</li>
+    <li><strong>Rule configuration:</strong> review or edit supported thresholds and routing rules, enter a change reason and publish a new version. Existing samples retain their original configuration. M2 comparison/replay does not replace a saved condition or rerun instruments.</li>
+    <li><strong>Method dictionary:</strong> inspect columns, dimensions, mobile phases and reference methods. Publishing changes creates a version for new samples; existing samples retain their saved dictionary.</li>
+    <li><strong>Locked records:</strong> saved evaluations cannot be edited through this workflow. Review inputs before saving. A mock screening restart is not an undo: it archives the earlier session, and it is blocked while relevant runs are active or after production is locked.</li>
+  </ul>
+</section>
+
+<section id="troubleshooting">
+  <h2>When the workflow stops</h2>
+  <p>Use the message and saved evidence to identify the cause. Validation failures leave the requested action unapplied. An <strong>ESCALATED</strong> sample needs manual review; exporting its evidence is still available.</p>
+  <div class="tbl"><table>
+    <tr><th>Message or code</th><th>Meaning</th><th>Next check</th></tr>
+    <tr><td>E01 / identity conflict</td><td>Supplied identifiers fail to resolve or disagree.</td><td>Correct the structure/identifier, stereochemistry or mass basis before confirmation.</td></tr>
+    <tr><td>E02 / property review blocked</td><td>Properties are missing, unsupported or fail review checks.</td><td>Review pKa sites and both logD values; supply supported corrections or reviewed external values with a source.</td></tr>
+    <tr><td>E03</td><td>Screening-condition budget exhausted.</td><td>Review previous conditions and results before a new experiment.</td></tr>
+    <tr><td>E04 / E05 / E06 / E07</td><td>Persistent weak UV / early elution / late-elution alternatives exhausted / no target after wash.</td><td>Inspect peak assignment, preparation and the recorded analytical trials. These codes do not establish a chemical identity or degradation mechanism.</td></tr>
+    <tr><td>E08</td><td>Optimization budget exhausted or no permitted unused selectivity remains.</td><td>Review the optimization history and candidate list manually.</td></tr>
+    <tr><td>E09</td><td>Estimated or remaining crude is insufficient.</td><td>Compare registration, saved load and reserved injections. Changing declared vial volume does not add crude.</td></tr>
+    <tr><td>E10 / M5_NO_TARGET</td><td>Persistent UV without MS collection / no collected target without UV evidence.</td><td>Inspect collection settings, target ions and source run evidence.</td></tr>
+    <tr><td>E11 / E12</td><td>Reported degradation / reported RT drift or two consecutive production injections without passing tubes.</td><td>Pause the workflow and review the evidence; do not pool uncertain material.</td></tr>
+    <tr><td>DATA_REVIEW / METHOD_MISMATCH / instrument failure</td><td>Evidence is unusable, the returned method/source differs, or the instrument run failed.</td><td>Inspect the stored request and result. Rejected evidence is not a passing result.</td></tr>
+    <tr><td>“Reload” / sample changed / HTTP 409</td><td>The page is stale, the action is already recorded, or its state gate is not met.</td><td>Reopen the saved sample and inspect the current task. Do not repeatedly submit an old form.</td></tr>
+    <tr><td>Missing C positions or invalid mass / HTTP 422</td><td>A required input is missing or inconsistent.</td><td>Map each pending tube once to a distinct position; enter one finite, nonnegative mass for every passing tube, with a total no greater than the injected load.</td></tr>
+    <tr><td>Old Help content</td><td>An already-open or cached copy may predate the update.</td><td>Reload the main app with ⌘⇧R on Mac (Ctrl+Shift+R elsewhere), then reopen Help.</td></tr>
+  </table></div>
+  <p class="note"><strong>Practice scenarios:</strong> C's <code>pass</code>, <code>fail</code> and <code>mixed</code> supply synthetic purity outcomes; <code>low_signal</code> and <code>saturated</code> exercise retests; persistent variants exercise indeterminate results; <code>partial</code> leaves one tube incomplete. B's <code>no_collection</code> and <code>no_target</code> exercise collection stops. These choices test workflow behavior, not separation performance.</p>
 </section>
 
 <section id="examples">
-  <h2>Test examples</h2>
+  <h2>Workflow examples</h2>
   <p>Each row exercises one branch. Values in the last column are what the rules produce for that input.</p>
   <div class="tbl"><table>
     <tr><th>Branch</th><th>Compound and input</th><th>Expected</th></tr>
@@ -205,11 +324,12 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
     <li><strong>Zwitterions drawn with charges are not recognised.</strong> L-carnitine entered in its charged form is classed as neutral with one site at pKa 11.4; the carboxylate is missed. Review such compounds by hand.</li>
     <li><strong>logD uses a single-site model.</strong> That is why compounds with several ionisable sites get no automatic estimate.</li>
     <li><strong>The basic line is still marked "to confirm"</strong> in the rule set.</li>
+    <li><strong>Simulation boundaries.</strong> There is no real instrument integration, automated failure diagnosis, balance import, physical pooling/drying, salt conversion, validated customer chromatogram or authenticated electronic signature. Operator-entered mass and diagnosis remain observations, not independently verified measurements.</li>
     <li><strong>Practise on a throwaway database.</strong> Start a second copy of the app with a separate data directory so test registrations do not mix with real samples.</li>
   </ul>
 </section>
 
-<footer>Verified against the running app: the levonorgestrel, hydrocodone and conflict rows, and one Gemini image reading. The toremifene, patulin, difenacoum, ergocalciferol and tetracycline rows were classified offline from their SMILES, so their CAS lookups were not exercised. Qwen and DeepSeek image recognition were not tested.</footer>
+<footer>Guide updated 12 November 2026 for M1–M7. Numeric defaults may differ from a sample’s saved configuration. Historical identity-example verification: the levonorgestrel, hydrocodone and conflict rows, and one Gemini image reading. The toremifene, patulin, difenacoum, ergocalciferol and tetracycline rows were classified offline from their SMILES, so their CAS lookups were not exercised. Qwen and DeepSeek image recognition were not tested.</footer>
 </div>
 
 <script>

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "call": {
+      "status": "succeeded",
+      "fingerprint": "949e33be9991d2b4d8bd6b1c3832f636b11af17291ca88735d52fd95ef0e2272",
+      "started_at": 1794426701.123403,
+      "tool": "tts",
+      "response_cache": "/Users/xiewenjun/Documents/coding/AI_purification/videos/01-decision-workflow/work/tts_l12/.responses/call-2e8783c315b014d4d5b7d45c3a67147ee36c7bace894902717b2e9bff5df1590-response.json",
+      "result": {
+        "output": "/Users/xiewenjun/Documents/coding/AI_purification/videos/01-decision-workflow/work/tts_l12/l12.wav",
+        "provider": "minimax",
+        "model": "speech-2.8-hd",
+        "voice": "English_Trustworth_Man",
+        "duration": 8.7075,
+        "sample_rate": 48000,
+        "channels": 1,
+        "format": "wav",
+        "usage": {
+          "audio_length": 8707,
+          "audio_sample_rate": 44100,
+          "audio_size": 769164,
+          "bitrate": 128000,
+          "word_count": 150,
+          "invisible_character_ratio": 0,
+          "usage_characters": 150,
+          "audio_format": "wav",
+          "audio_channel": 1
+        }
+      },
+      "artifacts": {
+        "/Users/xiewenjun/Documents/coding/AI_purification/videos/01-decision-workflow/work/tts_l12/.raw/call/source.wav": "1e7229cfb1b543bba8775613f3d4021920ca10b8e281252eb93ee9a8c3a512d8",
+        "/Users/xiewenjun/Documents/coding/AI_purification/videos/01-decision-workflow/work/tts_l12/l12.wav": "14615027d37668ce5191009597186543d3a02818fd969eaa4bdf0089ffa20ab9"
+      },
+      "finished_at": 1794426703.134967
+    }
+  },
+  "updated_at": 1794426703.135301,
+  "status": "succeeded",
+  "reused_steps": []
+}

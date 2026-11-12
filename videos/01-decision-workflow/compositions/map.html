@@ -1,0 +1,167 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #map-stage { position: absolute; inset: 0; }
+    .eyebrow { position: absolute; left: 60px; top: 50px; font-size: 32px; font-weight: 700; color: #4000A5; }
+    .title { position: absolute; left: 60px; top: 92px; font-size: 56px; letter-spacing: -0.025em; }
+    #map-count { position: absolute; right: 120px; top: 54px; font-size: 30px; color: #5F5F6B; opacity: 0; }
+    .map-lane { position: absolute; left: 330px; width: 1470px; border-radius: 18px; opacity: 0; }
+    #map-lane-hi { top: 240px; height: 204px; background: #F1E9FF; }
+    #map-lane-lo { top: 460px; height: 360px; background: #E8F2F8; }
+    .map-lanelab { position: absolute; left: 60px; width: 250px; opacity: 0; }
+    .map-lanelab b { display: block; font-size: 42px; font-weight: 700; letter-spacing: -0.02em; }
+    .map-lanelab span { display: block; font-size: 28px; color: #5F5F6B; line-height: 1.3; margin-top: 6px; }
+    #map-lab-hi { top: 262px; } #map-lab-hi b { color: #7523FF; }
+    #map-lab-lo { top: 560px; } #map-lab-lo b { color: #0071B3; }
+    #map-axis { position: absolute; left: 330px; top: 186px; width: 1470px; height: 700px; opacity: 0; }
+    .map-zone { position: absolute; top: 190px; width: 400px; text-align: center; font-size: 30px; font-weight: 700; color: #5F5F6B; opacity: 0; }
+    #map-z1 { left: 328px; } #map-z2 { left: 808px; } #map-z3 { left: 1345px; }
+    .map-tick { position: absolute; top: 828px; width: 80px; text-align: center; font-size: 28px; color: #5F5F6B; }
+    #map-axname { position: absolute; left: 330px; top: 870px; width: 1470px; text-align: center; font-size: 28px; color: #5F5F6B; }
+    #map-ticks { position: absolute; inset: 0; opacity: 0; }
+    .map-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #4000A5; opacity: 0; }
+    .map-lead { position: absolute; width: 4px; margin-left: -2px; background: #1B1B1F; opacity: 0; }
+    .map-card { position: absolute; background: #FFFFFF; border: 3px solid #1B1B1F; border-radius: 16px; box-shadow: 0 10px 28px rgba(27,27,31,0.14); opacity: 0; }
+    .map-card img { position: absolute; left: 14px; top: 12px; }
+    .map-card .n { position: absolute; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
+    .map-card .a { position: absolute; font-size: 28px; color: #5F5F6B; white-space: nowrap; }
+    .map-card .d { position: absolute; font-size: 30px; font-weight: 700; color: #7523FF; white-space: nowrap; opacity: 0; }
+    #map-card-hyd { left: 360px; top: 312px; width: 690px; height: 124px; }
+    #map-card-hyd img { width: 136px; height: 100px; } #map-card-hyd .n { left: 170px; top: 12px; } #map-card-hyd .a { left: 420px; top: 20px; } #map-card-hyd .d { left: 170px; top: 68px; }
+    #map-card-pat { left: 360px; top: 624px; width: 690px; height: 186px; }
+    #map-card-dif { left: 1090px; top: 624px; width: 710px; height: 186px; }
+    #map-card-pat img, #map-card-dif img { width: 216px; height: 158px; }
+    #map-card-pat .n, #map-card-dif .n { left: 250px; top: 10px; }
+    #map-card-pat .a, #map-card-dif .a { left: 250px; top: 58px; }
+    #map-card-pat .d1, #map-card-dif .d1 { left: 250px; top: 98px; }
+    #map-card-pat .d2, #map-card-dif .d2 { left: 250px; top: 138px; }
+  </style>
+  <div id="root" data-composition-id="map" data-width="1920" data-height="1080">
+    <div id="map-stage">
+      <div class="eyebrow">Expert rules</div>
+      <div class="title">Properties choose the separation system</div>
+      <div id="map-count">75 reference compounds, placed by the same rules</div>
+      <div class="map-lane" id="map-lane-hi"></div>
+      <div class="map-lane" id="map-lane-lo"></div>
+      <div class="map-lanelab" id="map-lab-hi"><b>High pH</b><span>pH 10.5, ammonia<br>for bases</span></div>
+      <div class="map-lanelab" id="map-lab-lo"><b>Low pH</b><span>pH 2, 0.1% TFA<br>for acids and neutral compounds</span></div>
+      <svg id="map-axis" viewBox="0 0 1470 700"><path d="M395.5 0 V634 M960.5 0 V634" stroke="#1B1B1F" stroke-width="3" stroke-dasharray="10 10" fill="none"/><path d="M0 636 H1470" stroke="#1B1B1F" stroke-width="3"/></svg>
+      <div class="map-zone" id="map-z1">Elutes early</div>
+      <div class="map-zone" id="map-z2">Comfortable retention</div>
+      <div class="map-zone" id="map-z3">Elutes late</div>
+      <div id="map-ticks">
+        <div class="map-tick" style="left:459.5px">−2</div><div class="map-tick" style="left:685.5px">0</div><div class="map-tick" style="left:911.5px">2</div><div class="map-tick" style="left:1137.5px">4</div><div class="map-tick" style="left:1250.5px">5</div><div class="map-tick" style="left:1476.5px">7</div><div class="map-tick" style="left:1702.5px">9</div>
+        <div id="map-axname">logD at the run pH · polar on the left, greasy on the right</div>
+      </div>
+      <div class="map-dot" id="map-dot0" style="left:368.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot1" style="left:437.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot2" style="left:438.5px;top:515px"></div>
+      <div class="map-dot" id="map-dot3" style="left:508.5px;top:492px"></div>
+      <div class="map-dot" id="map-dot4" style="left:521.0px;top:492px"></div>
+      <div class="map-dot" id="map-dot5" style="left:579.7px;top:492px"></div>
+      <div class="map-dot" id="map-dot6" style="left:608.0px;top:492px"></div>
+      <div class="map-dot" id="map-dot7" style="left:636.2px;top:492px"></div>
+      <div class="map-dot" id="map-dot8" style="left:652.0px;top:515px"></div>
+      <div class="map-dot" id="map-dot9" style="left:691.6px;top:492px"></div>
+      <div class="map-dot" id="map-dot10" style="left:702.9px;top:515px"></div>
+      <div class="map-dot" id="map-dot11" style="left:704.0px;top:538px"></div>
+      <div class="map-dot" id="map-dot12" style="left:707.4px;top:561px"></div>
+      <div class="map-dot" id="map-dot13" style="left:724.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot14" style="left:724.4px;top:515px"></div>
+      <div class="map-dot" id="map-dot15" style="left:757.1px;top:492px"></div>
+      <div class="map-dot" id="map-dot16" style="left:769.6px;top:492px"></div>
+      <div class="map-dot" id="map-dot17" style="left:785.4px;top:515px"></div>
+      <div class="map-dot" id="map-dot18" style="left:796.7px;top:492px"></div>
+      <div class="map-dot" id="map-dot19" style="left:800.1px;top:515px"></div>
+      <div class="map-dot" id="map-dot20" style="left:809.1px;top:538px"></div>
+      <div class="map-dot" id="map-dot21" style="left:834.0px;top:492px"></div>
+      <div class="map-dot" id="map-dot22" style="left:836.2px;top:515px"></div>
+      <div class="map-dot" id="map-dot23" style="left:844.1px;top:538px"></div>
+      <div class="map-dot" id="map-dot24" style="left:850.9px;top:561px"></div>
+      <div class="map-dot" id="map-dot25" style="left:852.1px;top:584px"></div>
+      <div class="map-dot" id="map-dot26" style="left:869.0px;top:492px"></div>
+      <div class="map-dot" id="map-dot27" style="left:871.3px;top:515px"></div>
+      <div class="map-dot" id="map-dot28" style="left:900.6px;top:492px"></div>
+      <div class="map-dot" id="map-dot29" style="left:902.9px;top:515px"></div>
+      <div class="map-dot" id="map-dot30" style="left:909.7px;top:492px"></div>
+      <div class="map-dot" id="map-dot31" style="left:916.5px;top:515px"></div>
+      <div class="map-dot" id="map-dot32" style="left:926.6px;top:538px"></div>
+      <div class="map-dot" id="map-dot33" style="left:943.6px;top:268px"></div>
+      <div class="map-dot" id="map-dot34" style="left:943.6px;top:492px"></div>
+      <div class="map-dot" id="map-dot35" style="left:951.5px;top:515px"></div>
+      <div class="map-dot" id="map-dot36" style="left:965.1px;top:538px"></div>
+      <div class="map-dot" id="map-dot37" style="left:973.0px;top:492px"></div>
+      <div class="map-dot" id="map-dot38" style="left:1011.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot39" style="left:1012.5px;top:515px"></div>
+      <div class="map-dot" id="map-dot40" style="left:1015.9px;top:538px"></div>
+      <div class="map-dot" id="map-dot41" style="left:1053.2px;top:492px"></div>
+      <div class="map-dot" id="map-dot42" style="left:1060.0px;top:515px"></div>
+      <div class="map-dot" id="map-dot43" style="left:1065.6px;top:538px"></div>
+      <div class="map-dot" id="map-dot44" style="left:1088.2px;top:492px"></div>
+      <div class="map-dot" id="map-dot45" style="left:1095.0px;top:515px"></div>
+      <div class="map-dot" id="map-dot46" style="left:1096.1px;top:538px"></div>
+      <div class="map-dot" id="map-dot47" style="left:1108.6px;top:492px"></div>
+      <div class="map-dot" id="map-dot48" style="left:1118.7px;top:515px"></div>
+      <div class="map-dot" id="map-dot49" style="left:1123.3px;top:538px"></div>
+      <div class="map-dot" id="map-dot50" style="left:1140.2px;top:268px"></div>
+      <div class="map-dot" id="map-dot51" style="left:1159.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot52" style="left:1167.3px;top:492px"></div>
+      <div class="map-dot" id="map-dot53" style="left:1185.4px;top:515px"></div>
+      <div class="map-dot" id="map-dot54" style="left:1193.3px;top:492px"></div>
+      <div class="map-dot" id="map-dot55" style="left:1208.0px;top:515px"></div>
+      <div class="map-dot" id="map-dot56" style="left:1210.3px;top:538px"></div>
+      <div class="map-dot" id="map-dot57" style="left:1222.7px;top:492px"></div>
+      <div class="map-dot" id="map-dot58" style="left:1231.7px;top:515px"></div>
+      <div class="map-dot" id="map-dot59" style="left:1239.7px;top:538px"></div>
+      <div class="map-dot" id="map-dot60" style="left:1252.1px;top:492px"></div>
+      <div class="map-dot" id="map-dot61" style="left:1304.1px;top:492px"></div>
+      <div class="map-dot" id="map-dot62" style="left:1335.7px;top:492px"></div>
+      <div class="map-dot" id="map-dot63" style="left:1344.7px;top:268px"></div>
+      <div class="map-dot" id="map-dot64" style="left:1356.0px;top:515px"></div>
+      <div class="map-dot" id="map-dot65" style="left:1375.2px;top:492px"></div>
+      <div class="map-dot" id="map-dot66" style="left:1383.2px;top:515px"></div>
+      <div class="map-dot" id="map-dot67" style="left:1427.2px;top:268px"></div>
+      <div class="map-dot" id="map-dot68" style="left:1446.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot69" style="left:1519.9px;top:492px"></div>
+      <div class="map-dot" id="map-dot70" style="left:1588.8px;top:492px"></div>
+      <div class="map-dot" id="map-dot71" style="left:1590.0px;top:515px"></div>
+      <div class="map-dot" id="map-dot72" style="left:1605.8px;top:538px"></div>
+      <div class="map-dot" id="map-dot73" style="left:1689.4px;top:492px"></div>
+      <div class="map-dot" id="map-dot74" style="left:1734.6px;top:492px"></div>
+      <div class="map-lead" id="map-lead-hyd"></div><div class="map-lead" id="map-lead-pat"></div><div class="map-lead" id="map-lead-dif"></div>
+      <div class="map-card" id="map-card-hyd"><img src="assets/mol/hydrocodone.svg" alt=""><div class="n">Hydrocodone</div><div class="a">a base · pKa 8.4</div><div class="d d1">→ High pH · C18 column</div></div>
+      <div class="map-card" id="map-card-pat"><img src="assets/mol/patulin.svg" alt=""><div class="n">Patulin</div><div class="a">small, very polar · logD −0.3</div><div class="d d1">→ Low pH · C18 first</div><div class="d d2">polar C18 held in reserve</div></div>
+      <div class="map-card" id="map-card-dif"><img src="assets/mol/difenacoum.svg" alt=""><div class="n">Difenacoum</div><div class="a">acid · greasy · 5 aromatic rings</div><div class="d d1">→ Low pH · C18 first</div><div class="d d2">phenyl column as backup</div></div>
+    </div>
+  </div>
+  <script>
+    const C = {"l05": {"at": 0.45, "w": [0.72, 0.99, 1.26, 1.8, 2.25, 2.57, 3.36, 3.67, 3.92, 4.59, 4.92, 5.16, 5.74, 6.49, 6.8, 7.23, 7.5, 7.66, 7.87, 8.08], "end": 8.89}, "l06": {"at": 9.24, "w": [9.52, 10.45, 10.69, 10.78, 11.46, 11.68, 11.9, 12.34, 12.56, 12.98], "end": 13.281}, "l07": {"at": 13.631, "w": [13.701, 14.231, 14.401, 14.841, 15.091, 15.531, 16.181, 16.561, 16.961, 17.261, 17.281, 17.631, 18.031, 18.281, 18.401], "end": 19.145}, "l08": {"at": 19.495, "w": [19.846, 20.546, 20.695, 20.796, 21.625, 22.096, 22.245, 23.395, 23.745, 24.425, 24.596, 24.695, 24.995, 25.495, 25.596], "end": 26.496}}, DUR = 27.696, D = {"dots": [{"x": 368.4, "y": 492, "k": 0, "hero": ""}, {"x": 437.4, "y": 492, "k": 1, "hero": ""}, {"x": 438.5, "y": 515, "k": 2, "hero": ""}, {"x": 508.5, "y": 492, "k": 3, "hero": ""}, {"x": 521.0, "y": 492, "k": 4, "hero": ""}, {"x": 579.7, "y": 492, "k": 5, "hero": ""}, {"x": 608.0, "y": 492, "k": 6, "hero": ""}, {"x": 636.2, "y": 492, "k": 7, "hero": ""}, {"x": 652.0, "y": 515, "k": 8, "hero": ""}, {"x": 691.6, "y": 492, "k": 9, "hero": "pat"}, {"x": 702.9, "y": 515, "k": 10, "hero": ""}, {"x": 704.0, "y": 538, "k": 11, "hero": ""}, {"x": 707.4, "y": 561, "k": 12, "hero": ""}, {"x": 724.4, "y": 492, "k": 13, "hero": ""}, {"x": 724.4, "y": 515, "k": 14, "hero": ""}, {"x": 757.1, "y": 492, "k": 15, "hero": ""}, {"x": 769.6, "y": 492, "k": 16, "hero": ""}, {"x": 785.4, "y": 515, "k": 17, "hero": ""}, {"x": 796.7, "y": 492, "k": 18, "hero": ""}, {"x": 800.1, "y": 515, "k": 19, "hero": ""}, {"x": 809.1, "y": 538, "k": 20, "hero": ""}, {"x": 834.0, "y": 492, "k": 21, "hero": ""}, {"x": 836.2, "y": 515, "k": 22, "hero": ""}, {"x": 844.1, "y": 538, "k": 23, "hero": ""}, {"x": 850.9, "y": 561, "k": 24, "hero": ""}, {"x": 852.1, "y": 584, "k": 25, "hero": ""}, {"x": 869.0, "y": 492, "k": 26, "hero": ""}, {"x": 871.3, "y": 515, "k": 27, "hero": ""}, {"x": 900.6, "y": 492, "k": 28, "hero": ""}, {"x": 902.9, "y": 515, "k": 29, "hero": ""}, {"x": 909.7, "y": 492, "k": 30, "hero": ""}, {"x": 916.5, "y": 515, "k": 31, "hero": ""}, {"x": 926.6, "y": 538, "k": 32, "hero": ""}, {"x": 943.6, "y": 268, "k": 33, "hero": "hyd"}, {"x": 943.6, "y": 492, "k": 34, "hero": ""}, {"x": 951.5, "y": 515, "k": 35, "hero": ""}, {"x": 965.1, "y": 538, "k": 36, "hero": ""}, {"x": 973.0, "y": 492, "k": 37, "hero": ""}, {"x": 1011.4, "y": 492, "k": 38, "hero": ""}, {"x": 1012.5, "y": 515, "k": 39, "hero": ""}, {"x": 1015.9, "y": 538, "k": 40, "hero": ""}, {"x": 1053.2, "y": 492, "k": 41, "hero": ""}, {"x": 1060.0, "y": 515, "k": 42, "hero": ""}, {"x": 1065.6, "y": 538, "k": 43, "hero": ""}, {"x": 1088.2, "y": 492, "k": 44, "hero": ""}, {"x": 1095.0, "y": 515, "k": 45, "hero": ""}, {"x": 1096.1, "y": 538, "k": 46, "hero": ""}, {"x": 1108.6, "y": 492, "k": 47, "hero": ""}, {"x": 1118.7, "y": 515, "k": 48, "hero": ""}, {"x": 1123.3, "y": 538, "k": 49, "hero": ""}, {"x": 1140.2, "y": 268, "k": 50, "hero": ""}, {"x": 1159.4, "y": 492, "k": 51, "hero": ""}, {"x": 1167.3, "y": 492, "k": 52, "hero": ""}, {"x": 1185.4, "y": 515, "k": 53, "hero": ""}, {"x": 1193.3, "y": 492, "k": 54, "hero": ""}, {"x": 1208.0, "y": 515, "k": 55, "hero": ""}, {"x": 1210.3, "y": 538, "k": 56, "hero": ""}, {"x": 1222.7, "y": 492, "k": 57, "hero": ""}, {"x": 1231.7, "y": 515, "k": 58, "hero": ""}, {"x": 1239.7, "y": 538, "k": 59, "hero": ""}, {"x": 1252.1, "y": 492, "k": 60, "hero": ""}, {"x": 1304.1, "y": 492, "k": 61, "hero": ""}, {"x": 1335.7, "y": 492, "k": 62, "hero": ""}, {"x": 1344.7, "y": 268, "k": 63, "hero": ""}, {"x": 1356.0, "y": 515, "k": 64, "hero": ""}, {"x": 1375.2, "y": 492, "k": 65, "hero": ""}, {"x": 1383.2, "y": 515, "k": 66, "hero": ""}, {"x": 1427.2, "y": 268, "k": 67, "hero": ""}, {"x": 1446.4, "y": 492, "k": 68, "hero": ""}, {"x": 1519.9, "y": 492, "k": 69, "hero": "dif"}, {"x": 1588.8, "y": 492, "k": 70, "hero": ""}, {"x": 1590.0, "y": 515, "k": 71, "hero": ""}, {"x": 1605.8, "y": 538, "k": 72, "hero": ""}, {"x": 1689.4, "y": 492, "k": 73, "hero": ""}, {"x": 1734.6, "y": 492, "k": 74, "hero": ""}]};
+    const tl = gsap.timeline({ paused: true });
+    const at = (line, i) => C[line].w[i];
+    const show = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)", ...(o.from || {}) }, { opacity: o.to ?? 1, filter: "blur(0px)", x: 0, y: 0, duration: o.d || 0.4, ease: "power4.out", stagger: o.stagger || 0 }, t);
+    const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    const draw = (sel, t, d = 1) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+    const stage = (sel, first) => { if (!first) tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0); tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, DUR - 0.24); };
+    stage("#map-stage");
+    show("#map-lane-hi", at("l05", 6) - 0.1, { from: { x: -40 } }); show("#map-lab-hi", at("l05", 6));
+    show("#map-lane-lo", at("l05", 8) - 0.1, { from: { x: -40 } }); show("#map-lab-lo", at("l05", 8));
+    show("#map-axis", at("l05", 13) - 0.1); show("#map-ticks", at("l05", 13));
+    show(".map-zone", at("l05", 15), { stagger: 0.3 });
+    const dotsAt = at("l05", 18);
+    D.dots.forEach((p) => tl.fromTo("#map-dot" + p.k, { opacity: 0, scale: 0.2 }, { opacity: 0.4, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, dotsAt + p.k * 0.016));
+    show("#map-count", dotsAt + 0.6);
+    const hero = (key, line, decide1, decide2) => {
+      const p = D.dots.find((d) => d.hero === key), card = "#map-card-" + key, top = key === "hyd" ? 312 : 624, t0 = C[line].at + 0.1;
+      gsap.set("#map-lead-" + key, { left: p.x, top: p.y + 8, height: top - p.y - 8 });
+      tl.to("#map-dot" + p.k, { opacity: 1, scale: 1.9, backgroundColor: "#7523FF", duration: 0.4, ease: "back.out(1.6)" }, t0);
+      tl.fromTo("#map-lead-" + key, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t0 + 0.2);
+      show(card, t0 + 0.25, { from: { y: 18 } });
+      show(card + " .d1", decide1, { from: { x: -16 }, d: 0.3 });
+      if (decide2) show(card + " .d2", decide2, { from: { x: -16 }, d: 0.3 });
+    };
+    hero("hyd", "l06", at("l06", 8));
+    hero("pat", "l07", at("l07", 6), at("l07", 10));
+    hero("dif", "l08", at("l08", 7), at("l08", 11));
+    window.__timelines["map"] = tl;
+  </script>
+</template>

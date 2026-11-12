@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #props-stage { position: absolute; inset: 0; }
+    .eyebrow { position: absolute; left: 120px; top: 84px; font-size: 32px; font-weight: 700; color: #7523FF; }
+    .title { position: absolute; left: 120px; top: 128px; font-size: 64px; letter-spacing: -0.025em; }
+    #props-mol { position: absolute; left: 110px; top: 262px; width: 720px; height: 528px; }
+    #props-name { position: absolute; left: 110px; top: 806px; width: 720px; text-align: center; font-size: 34px; color: #5F5F6B; }
+    #props-scan { position: absolute; left: 110px; top: 262px; width: 8px; height: 528px; background: #7523FF; opacity: 0; }
+    #props-arrow { position: absolute; left: 850px; top: 486px; width: 110px; height: 60px; opacity: 0; }
+    .props-row { position: absolute; left: 1000px; width: 820px; height: 120px; opacity: 0; }
+    .props-row .v { position: absolute; left: 0; top: 14px; width: 330px; font-size: 62px; font-weight: 700; letter-spacing: -0.02em; color: #4000A5; }
+    .props-row .l { position: absolute; left: 350px; top: 14px; font-size: 36px; }
+    .props-row .s { position: absolute; left: 350px; top: 64px; font-size: 30px; color: #5F5F6B; }
+    #props-r1 { top: 280px; } #props-r2 { top: 420px; } #props-r3 { top: 560px; } #props-r4 { top: 700px; }
+  </style>
+  <div id="root" data-composition-id="props" data-width="1920" data-height="1080">
+    <div id="props-stage">
+      <div class="eyebrow">Predicted properties<span id="props-term"> · cheminformatics</span></div>
+      <div class="title">The structure goes in. Properties come out.</div>
+      <img id="props-mol" src="assets/mol/patulin.svg" alt="Patulin structure">
+      <div id="props-scan"></div>
+      <div id="props-name">Patulin · C7H6O4</div>
+      <svg id="props-arrow" viewBox="0 0 110 60"><path d="M4 30 H96 M72 8 L98 30 L72 52" fill="none" stroke="#7523FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="props-row" id="props-r1"><div class="v">pKa 10.4</div><div class="l">Acid or base strength</div><div class="s">a very weak acid, so it stays neutral</div></div>
+      <div class="props-row" id="props-r2"><div class="v">logD −0.3</div><div class="l">Polarity at the run pH</div><div class="s">below zero: very polar</div></div>
+      <div class="props-row" id="props-r3"><div class="v">56 Å²</div><div class="l">Polar surface area (TPSA)</div></div>
+      <div class="props-row" id="props-r4"><div class="v">m/z 155.03</div><div class="l">Target ion, [M+H]+</div><div class="s">to find the peak by its mass</div></div>
+    </div>
+  </div>
+  <script>
+/*HEAD*/
+    stage("#props-stage");
+    tl.fromTo("#props-mol", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out" }, at("l04", 4) - 0.5);
+    tl.fromTo("#props-name", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at("l04", 4));
+    const scan = at("l04", 8);
+    tl.fromTo("#props-scan", { opacity: 0, x: 0 }, { opacity: 0.85, duration: 0.15 }, scan);
+    tl.to("#props-scan", { x: 712, duration: 1.5, ease: "power2.inOut" }, scan);
+    tl.to("#props-scan", { opacity: 0, duration: 0.2 }, scan + 1.4);
+    show("#props-arrow", scan + 1.1, { from: { x: -20 } });
+    show("#props-r4", at("l04", 12) - 0.4, { from: { x: 30 } });
+    show("#props-r1", at("l04", 13), { from: { x: 30 } });
+    show("#props-r2", at("l04", 21) - 0.35, { from: { x: 30 } });
+    show("#props-r3", at("l04", 22) + 0.25, { from: { x: 30 } });
+    tl.fromTo("#props-term", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, at("l04", 29) - 0.1);
+    window.__timelines["props"] = tl;
+  </script>
+</template>

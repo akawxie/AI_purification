@@ -1,0 +1,128 @@
+[
+  {
+    "text": "Next,",
+    "start": 0.31,
+    "end": 0.46,
+    "id": "w0"
+  },
+  {
+    "text": "tell",
+    "start": 0.46,
+    "end": 0.77,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.77,
+    "end": 1,
+    "id": "w2"
+  },
+  {
+    "text": "app",
+    "start": 1,
+    "end": 1.2,
+    "id": "w3"
+  },
+  {
+    "text": "what",
+    "start": 1.28,
+    "end": 1.54,
+    "id": "w4"
+  },
+  {
+    "text": "the",
+    "start": 1.54,
+    "end": 1.76,
+    "id": "w5"
+  },
+  {
+    "text": "compound",
+    "start": 1.76,
+    "end": 2.24,
+    "id": "w6"
+  },
+  {
+    "text": "is.",
+    "start": 2.25,
+    "end": 2.82,
+    "id": "w7"
+  },
+  {
+    "text": "We",
+    "start": 2.89,
+    "end": 2.93,
+    "id": "w8"
+  },
+  {
+    "text": "start",
+    "start": 3.18,
+    "end": 3.22,
+    "id": "w9"
+  },
+  {
+    "text": "with",
+    "start": 3.22,
+    "end": 3.43,
+    "id": "w10"
+  },
+  {
+    "text": "a",
+    "start": 3.44,
+    "end": 3.46,
+    "id": "w11"
+  },
+  {
+    "text": "drawing",
+    "start": 3.54,
+    "end": 3.91,
+    "id": "w12"
+  },
+  {
+    "text": "of",
+    "start": 3.91,
+    "end": 4.01,
+    "id": "w13"
+  },
+  {
+    "text": "the",
+    "start": 4.01,
+    "end": 4.18,
+    "id": "w14"
+  },
+  {
+    "text": "structure",
+    "start": 4.23,
+    "end": 4.78,
+    "id": "w15"
+  },
+  {
+    "text": "and",
+    "start": 4.78,
+    "end": 4.94,
+    "id": "w16"
+  },
+  {
+    "text": "its",
+    "start": 4.94,
+    "end": 5.06,
+    "id": "w17"
+  },
+  {
+    "text": "expected",
+    "start": 5.09,
+    "end": 5.29,
+    "id": "w18"
+  },
+  {
+    "text": "molecular",
+    "start": 5.62,
+    "end": 6.01,
+    "id": "w19"
+  },
+  {
+    "text": "weight.",
+    "start": 6.01,
+    "end": 6.52,
+    "id": "w20"
+  }
+]

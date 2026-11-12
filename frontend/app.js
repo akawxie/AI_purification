@@ -266,12 +266,14 @@ function refreshActions() {
   $('#save-button').hidden=step!==0 || confirmed;
   $('#save-button').disabled=busy;
   $('#back-button').hidden=step===0;
-  $('#back-button').textContent=step===6?'← Method transfer':step===5?'← Analytical screening':step===4?'← First conditions':step===3?'← Property profile':step===2?'← Structure review':'← Back to details';
+  $('#back-button').textContent=step===8?'← Evaluation':step===7?'← Prep & purity':step===6?'← Method transfer':step===5?'← Analytical screening':step===4?'← First conditions':step===3?'← Property profile':step===2?'← Structure review':'← Back to details';
   $('#back-button').disabled=busy;
   $('#export-record').hidden=step<2;
   $('#export-record').disabled=busy || !sample;
   $('#nav-m2').disabled=busy || !canEnterM2();
   $('#nav-m3').disabled=busy || !sample?.condition;
+  $('#nav-m6').disabled=busy || !sample?.decisions?.some(d=>d.module==='M5');
+  $('#nav-m7').disabled=$('#nav-m6').disabled;
   $('#nav-m5').disabled=busy || !sample?.decisions?.some(d=>d.module==='M4' && d.output.status==='ready');
   $('#nav-m4').disabled=busy || (sample?.state!=='PREP_PLANNED' && !sample?.decisions?.some(d=>d.module==='M4'));
   if($('#open-m2')) $('#open-m2').disabled=busy || !canEnterM2();
@@ -286,9 +288,9 @@ function refreshActions() {
 }
 
 function refresh() {
-  $('.page-heading h1').textContent=step===6?'Prep and fraction purity':step===4?'Analytical screening':step===5?'Preparative method transfer':'Sample registration';
-  $('.page-heading .eyebrow').textContent=step===6?'M05 / INSTRUMENTS B + C':step===4?'M03 / INSTRUMENT A':step===5?'M04 / METHOD TRANSFER':'M01 / EXPERIMENT SETUP';
-  $('.page-heading .subtitle').textContent=step===6?'Collect fractions, track tubes and review purity evidence.':step===4?'Review measured results and the next recommended action.':step===5?'Scale the qualified analytical method and estimate material requirements.':'A clear starting point for your next purification.';
+  $('.page-heading h1').textContent=step>=7?'Evaluation and production':step===6?'Prep and fraction purity':step===4?'Analytical screening':step===5?'Preparative method transfer':'Sample registration';
+  $('.page-heading .eyebrow').textContent=step>=7?'M06 / M07':step===6?'M05 / INSTRUMENTS B + C':step===4?'M03 / INSTRUMENT A':step===5?'M04 / METHOD TRANSFER':'M01 / EXPERIMENT SETUP';
+  $('.page-heading .subtitle').textContent=step>=7?'Review recovery, qualify the load and track simulated delivery.':step===6?'Collect fractions, track tubes and review purity evidence.':step===4?'Review measured results and the next recommended action.':step===5?'Scale the qualified analytical method and estimate material requirements.':'A clear starting point for your next purification.';
   $('.stepper').hidden=step>=4;
   $('.workflow-tabs').hidden=step>=4;
   $('#example-button').hidden=step>=4;
@@ -296,6 +298,7 @@ function refresh() {
 
   $('#registration-panel').hidden=step!==0; $('#review-panel').hidden=step!==1; $('#properties-panel').hidden=step!==2;
   $('#m2-panel').hidden=step!==3;
+  $('#m6-panel').hidden=step<7; $('#nav-m6').classList.toggle('active',step===7); $('#nav-m7').classList.toggle('active',step===8);
   $('#m3-panel').hidden=step!==4; $('#m4-panel').hidden=step!==5; $('#m5-panel').hidden=step!==6; $('#nav-m5').classList.toggle('active',step===6);
   $('#nav-m3').classList.toggle('active',step===4); $('#nav-m4').classList.toggle('active',step===5);
   $('#nav-m1').classList.toggle('active',step<3); $('#nav-m2').classList.toggle('active',step===3);
@@ -309,6 +312,7 @@ function refresh() {
   if(step>=4){
     $('#status-title').textContent=sample?.state==='PREP_PLANNED'?'M3 passed · handoff ready':'M3 screening';
     $('#status-copy').textContent=sample?.state==='PREP_PLANNED'?'Continue to M4 to calculate and save a preparative plan.':'Review Instrument A results. Previous steps remain accessible; returning does not reset or resubmit runs.';
+    if(step>=7){$('#status-title').textContent='Evaluation and production';$('#status-copy').textContent=m6Data?.workflow?.reason||'Complete M5 then review recovered mass.';}
     if(step===6){$('#status-title').textContent=m5Data?.m5?.status==='complete'?'M5 complete · M6 pending':'M5 prep and purity';$('#status-copy').textContent=m5Data?.m5?.last_decision?.reason||'Confirm preparation and transfer tasks before instrument submission.';}
     if(step===5 && m4Data?.plan){
       $('#status-title').textContent=m4Data.plan.status==='ready'?'M4 plan saved':'M4 · manual review';
@@ -318,9 +322,9 @@ function refresh() {
 }
 
 function canEnterM2(){ return !propertyDirty && Boolean(sample?.properties?.ready_for_m2 && ['reviewed','estimated_reviewed'].includes(sample.properties.status)); }
-function go(n) { if(n!==6) stopM5Polling(); if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
+function go(n) { if(n<7)m6Epoch++; if(n!==6) stopM5Polling(); if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>Number(b.dataset.step)===3?openM2():go(Number(b.dataset.step))));
-$('#back-button').addEventListener('click',()=>step===6?openM4():step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
+$('#back-button').addEventListener('click',()=>step===8?openM6():step===7?openM5():step===6?openM4():step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
 $('#save-button').addEventListener('click',()=>{
   if(!form.reportValidity())return;
   perform('Saving…',async()=>{if(await save()) notice('Registration saved. Resolve and review the compound to continue.');});
@@ -360,7 +364,7 @@ $('#example-button').addEventListener('click',()=>{
 $('#history-button').addEventListener('click',async()=>{
   $('#history-dialog').showModal(); $('#history-list').innerHTML='<p class="empty-state">Loading…</p>';
   try {const records=await api('/samples');$('#history-list').innerHTML=records.map(s=>`<button class="history-entry" data-id="${esc(s.id)}">${esc(s.task_name)}<small>${esc(s.id)} · ${esc(s.state)} · ${esc(humanTime(s.updated_at))}</small></button>`).join('') || '<p class="empty-state">No samples saved yet.</p>';
-    document.querySelectorAll('.history-entry').forEach(b=>b.addEventListener('click',async()=>{if(dirty&&!confirm('Open this sample and discard unsaved changes?'))return;$('#history-dialog').close();await perform('Loading sample…',async()=>{loadIntoForm(await api(`/samples/${b.dataset.id}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);});}));
+    document.querySelectorAll('.history-entry').forEach(b=>b.addEventListener('click',async()=>{if(dirty&&!confirm('Open this sample and discard unsaved changes?'))return;$('#history-dialog').close();await perform('Loading sample…',async()=>{loadIntoForm(await api(`/samples/${b.dataset.id}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>['M6','M7'].includes(d.module))) await openM6(true); else if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);});}));
   }catch(e){$('#history-list').textContent=e.message;}
 });
 $('#close-history').addEventListener('click',()=>$('#history-dialog').close());
@@ -374,7 +378,7 @@ async function init(){
       const item = field('ocr_provider').querySelector(`[value="${option.id}"]`);
       if(item) item.textContent = `${option.id} · ${option.model} · ${option.configured ? 'Key configured (connection untested)' : 'API key missing'}`;
     }
-    if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
+    if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>['M6','M7'].includes(d.module))) await openM6(true); else if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
   }catch(e){$('#connection').textContent='Engine unavailable';$('#connection').className='pill red';notice(e.message,true);}
 }
 init();
@@ -660,3 +664,6 @@ $('#dictionary-publish').addEventListener('click',async()=>{
   }catch(e){$('#dictionary-message').textContent=e.message;}
   finally{button.disabled=false;}
 });
+
+$('#nav-m6').addEventListener('click',()=>openM6());
+$('#nav-m7').addEventListener('click',()=>openM6(true));

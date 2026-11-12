@@ -6,9 +6,9 @@ Implemented 2026-11-08 in v0.5.0 from supplied SOP §6 and system specification 
 
 1. Save a ready M4 plan, then choose **Continue to M5** or **Prep & purity**.
 2. Initialize the session with mock collector delay. Low-load first injection is enabled by default: if registered crude ≥ 2 × nominal M4 load, inject 1%; otherwise use nominal load. This does not implement M7 load escalation.
-3. Confirm solution preparation at the registered concentration/solvent, B vial and rack position, and sufficient available volume. Select a synthetic B scenario and submit. The UI polls automatically while M5 is visible.
+3. Confirm solution preparation at the registered concentration/solvent, B vial and rack position, and sufficient available volume. “Sample solution available in vial (mL)” is the remaining prepared solution volume, not the requested injection volume; the form displays the registered concentration and required injection volume. No vial dead-volume allowance is included. Select a synthetic B scenario and submit. The UI polls automatically while M5 is visible.
 4. B returns run-scoped tube IDs, rack positions, collection intervals, volumes and MS trigger evidence. Every collected tube requires a confirmed aliquot and a unique C position before submission.
-5. C tests two illustrative selectivities and returns both UV220 and UV254 purity values, USP tailing and height. Inspect each tube's verdict and expandable evidence. Download a synthetic report JSON per tube/attempt.
+5. C tests two illustrative selectivities and returns both UV220 and UV254 purity values, USP tailing and height. The review summary counts current passing, failed, indeterminate, retest and pending tubes. Displayed acceptance limits come from the saved session rules. Inspect each tube's verdict and expandable evidence. Download a synthetic report JSON per tube/attempt. **Open printable results report** shows the saved session, method, criteria, fraction verdicts and every purity attempt in a browser page; use browser Print to save a PDF. Reports are explicitly synthetic and do not certify yield or authorize pooling.
 6. Confirm required signal retests. When every tube has a terminal verdict, the sample enters EVALUATING for M6. Passing tubes are listed, but no pooling, production or delivery occurs.
 
 Reopening a saved sample resumes M5. Leaving the page stops browser polling; returning recovers pending dispatch/runs. It is not a background worker. Bottom-of-page trial history retains B/C submissions, outcomes, pending recommendations and earlier sessions using the shared renderer.
@@ -35,7 +35,7 @@ M5 sessions retain the M4 plan, `m5-1.1` rules, collection configuration, purity
 
 Dispatch intent and task confirmation persist before gateway submission. Stable UUID request keys permit recovery after a process interruption; identical requests return the original run and changed bodies conflict. Optimistic sample revisions prevent duplicate result application. Failed/cancelled B submissions conservatively reserve their nominal crude load; the total is retained across restarted sessions and an over-budget submission is rejected with E09 in its error message. There is no automatic material refund or measured mass balance.
 
-M3 mock restart remains unavailable while sample state is PREP_RUNNING or PURITY_TESTING. If restarted from an allowed idle/escalated state, earlier M5 sessions remain historical and cannot be used with a new M4 plan. EVALUATING is the stopping point until M6 is implemented.
+M3 mock restart remains unavailable while sample state is PREP_RUNNING or PURITY_TESTING. If restarted from an allowed idle/escalated state, earlier M5 sessions remain historical and cannot be used with a new M4 plan. EVALUATING opens M6 recovery review; see [M6/M7](M6-M7-evaluation-production.md).
 
 ## API
 
@@ -44,6 +44,7 @@ M3 mock restart remains unavailable while sample state is PREP_RUNNING or PURITY
 - `POST .../m5/submit-b`: revision, preparation/loading confirmations, vial/rack, available volume and mock scenario. A no-collection retry also requires collection review; collection settings may be changed explicitly.
 - `POST .../m5/submit-c`: revision, aliquot-transfer confirmation, exact tube-to-position mapping and mock scenario.
 - `POST .../m5/poll`: recover dispatch or retrieve/apply results; terminal polling is idempotent.
+- `GET .../m5/sessions/{session_id}/report`: read-only printable HTML report for a sample-owned current or historical session; no-store response.
 - `GET .../m5/reports/{run_id}/{tube_id}`: recorded synthetic per-attempt report JSON.
 - Sample export includes `m5` and `m5_history`, alongside M1–M4 evidence.
 - `GET /mock/instrument-{b|c}/api/v1/runs/{run_id}`: inspect persistent mock run evidence. B/C submission is intentionally exposed only through M5's task gates; these are not complete hardware gateway implementations.
@@ -62,4 +63,4 @@ node --test frontend/tests/*.test.cjs
 node --check frontend/m5.js
 ```
 
-Final counts and screenshot are in `evaluation/m5-v0.1/`. Four existing Python dependency warnings remain. M6 decisions, customer charts, real B/C integration and production/pooling remain unimplemented.
+Final counts and screenshot are in `evaluation/m5-v0.1/`. Four existing Python dependency warnings remain. M6 decisions and simulated production/pooling are now implemented; customer charts and real B/C integration remain unimplemented. See the M6/M7 documentation.

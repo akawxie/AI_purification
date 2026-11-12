@@ -1,0 +1,98 @@
+[
+  {
+    "text": "So",
+    "start": 0.16,
+    "end": 0.2,
+    "id": "w0"
+  },
+  {
+    "text": "we",
+    "start": 0.2,
+    "end": 0.36,
+    "id": "w1"
+  },
+  {
+    "text": "switch",
+    "start": 0.36,
+    "end": 0.87,
+    "id": "w2"
+  },
+  {
+    "text": "to",
+    "start": 0.91,
+    "end": 1.07,
+    "id": "w3"
+  },
+  {
+    "text": "another",
+    "start": 1.07,
+    "end": 1.69,
+    "id": "w4"
+  },
+  {
+    "text": "model,",
+    "start": 1.69,
+    "end": 2.28,
+    "id": "w5"
+  },
+  {
+    "text": "this",
+    "start": 2.28,
+    "end": 2.53,
+    "id": "w6"
+  },
+  {
+    "text": "time",
+    "start": 2.53,
+    "end": 2.78,
+    "id": "w7"
+  },
+  {
+    "text": "the",
+    "start": 2.78,
+    "end": 2.95,
+    "id": "w8"
+  },
+  {
+    "text": "weight",
+    "start": 2.96,
+    "end": 3.33,
+    "id": "w9"
+  },
+  {
+    "text": "matches",
+    "start": 3.33,
+    "end": 3.71,
+    "id": "w10"
+  },
+  {
+    "text": "and",
+    "start": 3.92,
+    "end": 4.03,
+    "id": "w11"
+  },
+  {
+    "text": "every",
+    "start": 4.13,
+    "end": 4.42,
+    "id": "w12"
+  },
+  {
+    "text": "automatic",
+    "start": 4.42,
+    "end": 5.12,
+    "id": "w13"
+  },
+  {
+    "text": "check",
+    "start": 5.12,
+    "end": 5.51,
+    "id": "w14"
+  },
+  {
+    "text": "passes.",
+    "start": 5.51,
+    "end": 6,
+    "id": "w15"
+  }
+]

@@ -1,0 +1,77 @@
+[
+ [
+  "l01",
+  "In drug discovery, a compound headed for testing, or for delivery to a customer, has to meet a purity target.",
+  "In drug discovery, a compound headed for testing, or for delivery to a customer, has to meet a purity target."
+ ],
+ [
+  "l02",
+  "When that calls for preparative LC, a chemist still develops the method by hand: which column, which mobile phase, which gradient?",
+  "When that calls for preparative LC, a chemist still develops the method by hand: which column, which mobile phase, which gradient?"
+ ],
+ [
+  "l02b",
+  "Automating that step removes a bottleneck, and speeds up the whole design, make, test cycle.",
+  "Automating that step removes a bottleneck, and speeds up the whole design, make, test cycle."
+ ],
+ [
+  "l03",
+  "This system turns it into a decision loop with three parts. It predicts the molecule's properties from its structure. It applies rules written down from separation experts. And it reads the result of every run, then adjusts.",
+  "This system turns it into a decision loop with three parts. It predicts the molecule's properties from its structure. It applies rules written down from separation experts. And it reads the result of every run, then adjusts."
+ ],
+ [
+  "l04",
+  "It starts with the structure. From it, the system predicts what drives retention: how acidic or basic the molecule is, and how polar. This kind of calculation is called cheminformatics.",
+  "It starts with the structure. From it, the system predicts what drives retention: how acidic or basic the molecule is, and how polar. This kind of calculation is called cheminformatics."
+ ],
+ [
+  "l05",
+  "Then the expert rules take over. Acidity and basicity pick the mobile phase. Polarity predicts where the peak will land.",
+  "Then the expert rules take over. Acidity and basicity pick the mobile phase. Polarity predicts where the peak will land."
+ ],
+ [
+  "l06",
+  "Hydrocodone is a base, so it runs at high pH.",
+  "Hydrocodone is a base, so it runs at high P H."
+ ],
+ [
+  "l07",
+  "Patulin is small and very polar: low pH, with a polar column held in reserve.",
+  "Patulin is small and very polar: low P H, with a polar column held in reserve."
+ ],
+ [
+  "l08",
+  "Difenacoum is an acid, greasy and aromatic: low pH, with a phenyl column as backup.",
+  "Difenacoum is an acid, greasy and aromatic: low P H, with a phenyl column as backup."
+ ],
+ [
+  "l09",
+  "Every sample starts on the same C18 column, with a three-minute test run. The system finds the target by its mass, then checks retention time, peak shape, and height.",
+  "Every sample starts on the same C eighteen column, with a three-minute test run. The system finds the target by its mass, then checks retention time, peak shape, and height."
+ ],
+ [
+  "l10",
+  "Here, the peak came too early, just as predicted. So the rule switches to the polar column.",
+  "Here, the peak came too early, just as predicted. So the rule switches to the polar column."
+ ],
+ [
+  "l11",
+  "Second run: it passes. Three tries at most, then a chemist takes over.",
+  "Second run: it passes. Three tries at most, then a chemist takes over."
+ ],
+ [
+  "l12",
+  "Now the result shapes the method. The retention time sets a focused gradient around the target, and the method is scaled up to the preparative column.",
+  "Now the result shapes the method. The retention time sets a focused gradient around the target, and the method is scaled up to the preparative column."
+ ],
+ [
+  "l13",
+  "Cheminformatics prediction proposes. Rules decide. Results correct.",
+  "Cheminformatics prediction proposes. Rules decide. Results correct."
+ ],
+ [
+  "l14",
+  "One loop, where every decision can be explained.",
+  "One loop, where every decision can be explained."
+ ]
+]

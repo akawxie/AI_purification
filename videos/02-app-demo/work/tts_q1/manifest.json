@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "It then calculates the preparative method: a larger column, about thirty-two millilitres a minute, and twenty-one milligrams per injection. A chemist reviews the assumptions and saves the plan.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "q1.wav"
+      }
+    }
+  ]
+}

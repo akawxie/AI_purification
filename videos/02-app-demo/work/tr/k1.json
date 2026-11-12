@@ -1,0 +1,86 @@
+[
+  {
+    "text": "Now",
+    "start": 0.12,
+    "end": 0.19,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.19,
+    "end": 0.38,
+    "id": "w1"
+  },
+  {
+    "text": "rules",
+    "start": 0.38,
+    "end": 0.7,
+    "id": "w2"
+  },
+  {
+    "text": "choose",
+    "start": 0.7,
+    "end": 1.07,
+    "id": "w3"
+  },
+  {
+    "text": "the",
+    "start": 1.07,
+    "end": 1.27,
+    "id": "w4"
+  },
+  {
+    "text": "starting",
+    "start": 1.27,
+    "end": 1.77,
+    "id": "w5"
+  },
+  {
+    "text": "point,",
+    "start": 1.77,
+    "end": 2.32,
+    "id": "w6"
+  },
+  {
+    "text": "low",
+    "start": 2.32,
+    "end": 2.62,
+    "id": "w7"
+  },
+  {
+    "text": "pH,",
+    "start": 2.62,
+    "end": 2.96,
+    "id": "w8"
+  },
+  {
+    "text": "on",
+    "start": 2.96,
+    "end": 3.2,
+    "id": "w9"
+  },
+  {
+    "text": "the",
+    "start": 3.2,
+    "end": 3.42,
+    "id": "w10"
+  },
+  {
+    "text": "standard",
+    "start": 3.53,
+    "end": 4.03,
+    "id": "w11"
+  },
+  {
+    "text": "C18",
+    "start": 4.03,
+    "end": 4.56,
+    "id": "w12"
+  },
+  {
+    "text": "column.",
+    "start": 4.56,
+    "end": 5.04,
+    "id": "w13"
+  }
+]

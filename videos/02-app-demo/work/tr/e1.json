@@ -1,0 +1,62 @@
+[
+  {
+    "text": "We",
+    "start": 0.13,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "try",
+    "start": 0.14,
+    "end": 0.33,
+    "id": "w1"
+  },
+  {
+    "text": "again,",
+    "start": 0.36,
+    "end": 0.84,
+    "id": "w2"
+  },
+  {
+    "text": "wrong",
+    "start": 0.84,
+    "end": 0.93,
+    "id": "w3"
+  },
+  {
+    "text": "again,",
+    "start": 1.2,
+    "end": 1.68,
+    "id": "w4"
+  },
+  {
+    "text": "by",
+    "start": 1.68,
+    "end": 1.8,
+    "id": "w5"
+  },
+  {
+    "text": "two",
+    "start": 1.81,
+    "end": 1.84,
+    "id": "w6"
+  },
+  {
+    "text": "units",
+    "start": 2.09,
+    "end": 2.38,
+    "id": "w7"
+  },
+  {
+    "text": "this",
+    "start": 2.38,
+    "end": 2.65,
+    "id": "w8"
+  },
+  {
+    "text": "time.",
+    "start": 2.72,
+    "end": 3.19,
+    "id": "w9"
+  }
+]

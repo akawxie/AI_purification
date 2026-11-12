@@ -1,0 +1,452 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 64.031,
+        "selector": "#screen-plot > g:nth-of-type(1) > text:nth-of-type(4)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1767.48,
+          "top": 774.96,
+          "right": 1840.52,
+          "bottom": 796.27,
+          "width": 73.04,
+          "height": 21.31
+        },
+        "containerSelector": "#screen-plot",
+        "text": "3 min",
+        "fixHint": "Text is 73px x 21px inside 1040px x 560px and overflows by up to 21px; widen the container to at least ~1061px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 780,
+          "top": 250,
+          "right": 1820,
+          "bottom": 810,
+          "width": 1040,
+          "height": 560
+        },
+        "overflow": {
+          "right": 20.52
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/screen.html",
+        "bbox": {
+          "x": 1767.48,
+          "y": 774.96,
+          "width": 73.04,
+          "height": 21.31
+        },
+        "firstSeen": 64.031,
+        "lastSeen": 75.673,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          64.031,
+          75.673
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 64.031,
+        "selector": "#screen-plot > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 779.16,
+          "top": 769,
+          "right": 1840.52,
+          "bottom": 803,
+          "width": 1061.35,
+          "height": 34
+        },
+        "containerSelector": "#screen-plot",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 780,
+          "top": 250,
+          "right": 1820,
+          "bottom": 810,
+          "width": 1040,
+          "height": 560
+        },
+        "overflow": {
+          "right": 20.52
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/screen.html",
+        "bbox": {
+          "x": 779.16,
+          "y": 769,
+          "width": 1061.35,
+          "height": 34
+        },
+        "firstSeen": 64.031,
+        "lastSeen": 75.673,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          64.031,
+          75.673
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 87.315,
+        "selector": "#refine-plot > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 177.16,
+          "top": 769.36,
+          "right": 194.84,
+          "bottom": 790.27,
+          "width": 17.68,
+          "height": 20.91
+        },
+        "containerSelector": "#refine-plot",
+        "text": "0",
+        "fixHint": "Text is 18px x 21px inside 800px x 520px and overflows by up to 3px; widen the container to at least ~803px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 180,
+          "top": 290,
+          "right": 980,
+          "bottom": 810,
+          "width": 800,
+          "height": 520
+        },
+        "overflow": {
+          "left": 2.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/refine.html",
+        "bbox": {
+          "x": 177.16,
+          "y": 769.36,
+          "width": 17.68,
+          "height": 20.91
+        },
+        "firstSeen": 87.315,
+        "lastSeen": 87.315,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          87.315
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 87.315,
+        "selector": "#refine-plot > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 177.16,
+          "top": 763,
+          "right": 916.53,
+          "bottom": 797,
+          "width": 739.37,
+          "height": 34
+        },
+        "containerSelector": "#refine-plot",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 180,
+          "top": 290,
+          "right": 980,
+          "bottom": 810,
+          "width": 800,
+          "height": 520
+        },
+        "overflow": {
+          "left": 2.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/refine.html",
+        "bbox": {
+          "x": 177.16,
+          "y": 763,
+          "width": 739.37,
+          "height": 34
+        },
+        "firstSeen": 87.315,
+        "lastSeen": 87.315,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          87.315
+        ]
+      }
+    ],
+    "duration": 104.778,
+    "samples": [
+      5.821,
+      17.463,
+      29.105,
+      40.747,
+      52.389,
+      64.031,
+      75.673,
+      87.315,
+      98.957
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.821,
+      29.105,
+      52.389,
+      75.673,
+      98.957
+    ],
+    "checked": 77,
+    "passed": 77
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"a second measure of polarity\" (5 words) is on screen 1.27 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "a second measure of polarity",
+        "selector": "#props-r3 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/props.html",
+        "bbox": {
+          "x": 1350.78,
+          "y": 624,
+          "width": 413.5899999999999,
+          "height": 36
+        },
+        "time": 29.409,
+        "words": 5,
+        "seconds": 1.268,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 29.037,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.212,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.387,
+            "opacity": 0.42,
+            "heightPx": 36
+          },
+          {
+            "time": 29.562,
+            "opacity": 0.97,
+            "heightPx": 36
+          },
+          {
+            "time": 29.737,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 29.912,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 30.087,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 30.261,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 30.436,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 30.611,
+            "opacity": 0.85,
+            "heightPx": 36
+          },
+          {
+            "time": 30.786,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.961,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.136,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Load 0.5 → 32 mg per run\" (7 words) is on screen 1.46 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Load 0.5 → 32 mg per run",
+        "selector": "#refine-n2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/refine.html",
+        "bbox": {
+          "x": 1660.93,
+          "y": 500,
+          "width": 155.47000000000003,
+          "height": 131
+        },
+        "time": 91.036,
+        "words": 7,
+        "seconds": 1.465,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 90.609,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 90.784,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 90.959,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 91.134,
+            "opacity": 0.95,
+            "heightPx": 131
+          },
+          {
+            "time": 91.309,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 91.484,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 91.659,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 91.834,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 92.009,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 92.184,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 92.359,
+            "opacity": 1,
+            "heightPx": 131
+          },
+          {
+            "time": 92.533,
+            "opacity": 0.43,
+            "heightPx": 131
+          },
+          {
+            "time": 92.708,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 92.883,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.17499999999999716,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

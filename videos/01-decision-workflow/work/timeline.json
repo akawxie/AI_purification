@@ -1,0 +1,1651 @@
+{
+ "total": 126.311,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 23.63,
+   "cues": {
+    "l01": {
+     "at": 0.45,
+     "w": [
+      0.53,
+      0.84,
+      0.99,
+      1.93,
+      2.16,
+      2.77,
+      3.19,
+      3.27,
+      4.21,
+      4.48,
+      4.57,
+      5.12,
+      5.19,
+      5.25,
+      6.24,
+      6.37,
+      6.47,
+      6.69,
+      6.76,
+      7.2
+     ],
+     "end": 7.95
+    },
+    "l02": {
+     "at": 8.3,
+     "w": [
+      8.56,
+      8.6,
+      8.94,
+      9.29,
+      9.49,
+      10.31,
+      10.54,
+      10.66,
+      11.23,
+      11.37,
+      11.95,
+      12.02,
+      12.3,
+      12.5,
+      13.56,
+      13.65,
+      14.3,
+      14.56,
+      14.87,
+      15.3,
+      15.66
+     ],
+     "end": 16.473
+    },
+    "l02b": {
+     "at": 16.823,
+     "w": [
+      17.133,
+      17.523,
+      17.803,
+      18.143,
+      18.573,
+      18.633,
+      19.473,
+      19.583,
+      19.983,
+      20.123,
+      20.223,
+      20.343,
+      20.923,
+      21.263,
+      22.243
+     ],
+     "end": 22.93
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "start": 23.63,
+   "dur": 14.037,
+   "cues": {
+    "l03": {
+     "at": 0.45,
+     "w": [
+      0.69,
+      0.71,
+      1.12,
+      1.36,
+      1.48,
+      1.72,
+      1.81,
+      2.27,
+      2.55,
+      2.87,
+      3.26,
+      3.81,
+      3.99,
+      4.24,
+      4.4,
+      4.9,
+      5.45,
+      5.7,
+      5.87,
+      6.53,
+      6.71,
+      7.12,
+      7.37,
+      7.83,
+      8.16,
+      8.35,
+      9.01,
+      9.49,
+      9.75,
+      9.96,
+      10.23,
+      10.45,
+      10.89,
+      11.04,
+      11.41,
+      11.81,
+      12.17
+     ],
+     "end": 13.337
+    }
+   }
+  },
+  {
+   "id": "props",
+   "start": 37.667,
+   "dur": 13.95,
+   "cues": {
+    "l04": {
+     "at": 0.45,
+     "w": [
+      0.61,
+      0.71,
+      1.1,
+      1.43,
+      1.68,
+      2.71,
+      2.95,
+      3.45,
+      3.63,
+      3.94,
+      4.34,
+      4.76,
+      4.93,
+      5.45,
+      5.71,
+      6.06,
+      6.23,
+      6.64,
+      6.73,
+      7.27,
+      7.76,
+      8.05,
+      8.43,
+      9.71,
+      9.72,
+      9.99,
+      10.12,
+      10.81,
+      10.99,
+      11.38
+     ],
+     "end": 12.35
+    }
+   }
+  },
+  {
+   "id": "map",
+   "start": 51.617,
+   "dur": 27.696,
+   "cues": {
+    "l05": {
+     "at": 0.45,
+     "w": [
+      0.72,
+      0.99,
+      1.26,
+      1.8,
+      2.25,
+      2.57,
+      3.36,
+      3.67,
+      3.92,
+      4.59,
+      4.92,
+      5.16,
+      5.74,
+      6.49,
+      6.8,
+      7.23,
+      7.5,
+      7.66,
+      7.87,
+      8.08
+     ],
+     "end": 8.89
+    },
+    "l06": {
+     "at": 9.24,
+     "w": [
+      9.52,
+      10.45,
+      10.69,
+      10.78,
+      11.46,
+      11.68,
+      11.9,
+      12.34,
+      12.56,
+      12.98
+     ],
+     "end": 13.281
+    },
+    "l07": {
+     "at": 13.631,
+     "w": [
+      13.701,
+      14.231,
+      14.401,
+      14.841,
+      15.091,
+      15.531,
+      16.181,
+      16.561,
+      16.961,
+      17.261,
+      17.281,
+      17.631,
+      18.031,
+      18.281,
+      18.401
+     ],
+     "end": 19.145
+    },
+    "l08": {
+     "at": 19.495,
+     "w": [
+      19.846,
+      20.546,
+      20.695,
+      20.796,
+      21.625,
+      22.096,
+      22.245,
+      23.395,
+      23.745,
+      24.425,
+      24.596,
+      24.695,
+      24.995,
+      25.495,
+      25.596
+     ],
+     "end": 26.496
+    }
+   }
+  },
+  {
+   "id": "screen",
+   "start": 79.314,
+   "dur": 24.246,
+   "cues": {
+    "l09": {
+     "at": 0.45,
+     "w": [
+      0.63,
+      0.83,
+      1.39,
+      1.75,
+      1.96,
+      2.13,
+      2.44,
+      2.97,
+      3.66,
+      3.86,
+      3.98,
+      4.58,
+      4.84,
+      5.43,
+      5.46,
+      5.88,
+      6.23,
+      6.44,
+      6.86,
+      7.0,
+      7.21,
+      7.65,
+      7.91,
+      8.47,
+      8.91,
+      9.33,
+      9.62,
+      10.2,
+      10.34
+     ],
+     "end": 10.864
+    },
+    "l10": {
+     "at": 11.214,
+     "w": [
+      11.534,
+      11.744,
+      12.174,
+      12.374,
+      12.734,
+      13.004,
+      13.444,
+      13.864,
+      13.984,
+      14.954,
+      15.184,
+      15.314,
+      15.604,
+      16.194,
+      16.334,
+      16.554,
+      16.924
+     ],
+     "end": 17.762
+    },
+    "l11": {
+     "at": 18.112,
+     "w": [
+      18.452,
+      18.742,
+      19.262,
+      19.472,
+      20.482,
+      20.672,
+      21.232,
+      21.422,
+      21.902,
+      22.142,
+      22.432,
+      22.612,
+      22.912
+     ],
+     "end": 23.546
+    }
+   }
+  },
+  {
+   "id": "refine",
+   "start": 103.559,
+   "dur": 11.158,
+   "cues": {
+    "l12": {
+     "at": 0.45,
+     "w": [
+      0.55,
+      0.68,
+      0.91,
+      1.37,
+      1.92,
+      2.06,
+      2.85,
+      2.95,
+      3.48,
+      3.73,
+      4.04,
+      4.21,
+      4.61,
+      5.17,
+      5.41,
+      5.57,
+      6.31,
+      6.4,
+      6.59,
+      6.97,
+      7.09,
+      7.47,
+      7.68,
+      7.71,
+      7.9,
+      8.61
+     ],
+     "end": 9.158
+    }
+   }
+  },
+  {
+   "id": "close",
+   "start": 114.717,
+   "dur": 11.594,
+   "cues": {
+    "l13": {
+     "at": 0.45,
+     "w": [
+      0.54,
+      1.66,
+      2.27,
+      3.33,
+      3.69,
+      4.59,
+      4.97
+     ],
+     "end": 5.837
+    },
+    "l14": {
+     "at": 6.187,
+     "w": [
+      6.297,
+      6.517,
+      7.207,
+      7.467,
+      7.807,
+      8.187,
+      8.347,
+      8.487
+     ],
+     "end": 9.194
+    }
+   }
+  }
+ ],
+ "lines": {
+  "l01": {
+   "start": 0.45,
+   "dur": 7.5,
+   "words": [
+    {
+     "text": "In",
+     "start": 0.08
+    },
+    {
+     "text": "drug",
+     "start": 0.39
+    },
+    {
+     "text": "discovery,",
+     "start": 0.54
+    },
+    {
+     "text": "a",
+     "start": 1.48
+    },
+    {
+     "text": "compound",
+     "start": 1.71
+    },
+    {
+     "text": "headed",
+     "start": 2.32
+    },
+    {
+     "text": "for",
+     "start": 2.74
+    },
+    {
+     "text": "testing,",
+     "start": 2.82
+    },
+    {
+     "text": "or",
+     "start": 3.76
+    },
+    {
+     "text": "for",
+     "start": 4.03
+    },
+    {
+     "text": "delivery",
+     "start": 4.12
+    },
+    {
+     "text": "to",
+     "start": 4.67
+    },
+    {
+     "text": "a",
+     "start": 4.74
+    },
+    {
+     "text": "customer,",
+     "start": 4.8
+    },
+    {
+     "text": "has",
+     "start": 5.79
+    },
+    {
+     "text": "to",
+     "start": 5.92
+    },
+    {
+     "text": "meet",
+     "start": 6.02
+    },
+    {
+     "text": "a",
+     "start": 6.24
+    },
+    {
+     "text": "purity",
+     "start": 6.31
+    },
+    {
+     "text": "target.",
+     "start": 6.75
+    }
+   ]
+  },
+  "l02": {
+   "start": 8.3,
+   "dur": 8.173,
+   "words": [
+    {
+     "text": "When",
+     "start": 0.26
+    },
+    {
+     "text": "that",
+     "start": 0.3
+    },
+    {
+     "text": "calls",
+     "start": 0.64
+    },
+    {
+     "text": "for",
+     "start": 0.99
+    },
+    {
+     "text": "preparative",
+     "start": 1.19
+    },
+    {
+     "text": "LC,",
+     "start": 2.01
+    },
+    {
+     "text": "a",
+     "start": 2.24
+    },
+    {
+     "text": "chemist",
+     "start": 2.36
+    },
+    {
+     "text": "still",
+     "start": 2.93
+    },
+    {
+     "text": "develops",
+     "start": 3.07
+    },
+    {
+     "text": "the",
+     "start": 3.65
+    },
+    {
+     "text": "method",
+     "start": 3.72
+    },
+    {
+     "text": "by",
+     "start": 4
+    },
+    {
+     "text": "hand:",
+     "start": 4.2
+    },
+    {
+     "text": "which",
+     "start": 5.26
+    },
+    {
+     "text": "column,",
+     "start": 5.35
+    },
+    {
+     "text": "which",
+     "start": 6
+    },
+    {
+     "text": "mobile",
+     "start": 6.26
+    },
+    {
+     "text": "phase,",
+     "start": 6.57
+    },
+    {
+     "text": "which",
+     "start": 7
+    },
+    {
+     "text": "gradient?",
+     "start": 7.36
+    }
+   ]
+  },
+  "l02b": {
+   "start": 16.823,
+   "dur": 6.107,
+   "words": [
+    {
+     "text": "Automating",
+     "start": 0.31
+    },
+    {
+     "text": "that",
+     "start": 0.7
+    },
+    {
+     "text": "step",
+     "start": 0.98
+    },
+    {
+     "text": "removes",
+     "start": 1.32
+    },
+    {
+     "text": "a",
+     "start": 1.75
+    },
+    {
+     "text": "bottleneck,",
+     "start": 1.81
+    },
+    {
+     "text": "and",
+     "start": 2.65
+    },
+    {
+     "text": "speeds",
+     "start": 2.76
+    },
+    {
+     "text": "up",
+     "start": 3.16
+    },
+    {
+     "text": "the",
+     "start": 3.3
+    },
+    {
+     "text": "whole",
+     "start": 3.4
+    },
+    {
+     "text": "design,",
+     "start": 3.52
+    },
+    {
+     "text": "make,",
+     "start": 4.1
+    },
+    {
+     "text": "test",
+     "start": 4.44
+    },
+    {
+     "text": "cycle.",
+     "start": 5.42
+    }
+   ]
+  },
+  "l03": {
+   "start": 24.08,
+   "dur": 12.887,
+   "words": [
+    {
+     "text": "This",
+     "start": 0.24
+    },
+    {
+     "text": "system",
+     "start": 0.26
+    },
+    {
+     "text": "turns",
+     "start": 0.67
+    },
+    {
+     "text": "it",
+     "start": 0.91
+    },
+    {
+     "text": "into",
+     "start": 1.03
+    },
+    {
+     "text": "a",
+     "start": 1.27
+    },
+    {
+     "text": "decision",
+     "start": 1.36
+    },
+    {
+     "text": "loop",
+     "start": 1.82
+    },
+    {
+     "text": "with",
+     "start": 2.1
+    },
+    {
+     "text": "three",
+     "start": 2.42
+    },
+    {
+     "text": "parts.",
+     "start": 2.81
+    },
+    {
+     "text": "It",
+     "start": 3.36
+    },
+    {
+     "text": "predicts",
+     "start": 3.54
+    },
+    {
+     "text": "the",
+     "start": 3.79
+    },
+    {
+     "text": "molecule's",
+     "start": 3.95
+    },
+    {
+     "text": "properties",
+     "start": 4.45
+    },
+    {
+     "text": "from",
+     "start": 5
+    },
+    {
+     "text": "its",
+     "start": 5.25
+    },
+    {
+     "text": "structure.",
+     "start": 5.42
+    },
+    {
+     "text": "It",
+     "start": 6.08
+    },
+    {
+     "text": "applies",
+     "start": 6.26
+    },
+    {
+     "text": "rules",
+     "start": 6.67
+    },
+    {
+     "text": "written",
+     "start": 6.92
+    },
+    {
+     "text": "down",
+     "start": 7.38
+    },
+    {
+     "text": "from",
+     "start": 7.71
+    },
+    {
+     "text": "separation",
+     "start": 7.9
+    },
+    {
+     "text": "experts.",
+     "start": 8.56
+    },
+    {
+     "text": "And",
+     "start": 9.04
+    },
+    {
+     "text": "it",
+     "start": 9.3
+    },
+    {
+     "text": "reads",
+     "start": 9.51
+    },
+    {
+     "text": "the",
+     "start": 9.78
+    },
+    {
+     "text": "result",
+     "start": 10
+    },
+    {
+     "text": "of",
+     "start": 10.44
+    },
+    {
+     "text": "every",
+     "start": 10.59
+    },
+    {
+     "text": "run,",
+     "start": 10.96
+    },
+    {
+     "text": "then",
+     "start": 11.36
+    },
+    {
+     "text": "adjusts.",
+     "start": 11.72
+    }
+   ]
+  },
+  "l04": {
+   "start": 38.117,
+   "dur": 11.9,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.16
+    },
+    {
+     "text": "starts",
+     "start": 0.26
+    },
+    {
+     "text": "with",
+     "start": 0.65
+    },
+    {
+     "text": "the",
+     "start": 0.98
+    },
+    {
+     "text": "structure.",
+     "start": 1.23
+    },
+    {
+     "text": "From",
+     "start": 2.26
+    },
+    {
+     "text": "it,",
+     "start": 2.5
+    },
+    {
+     "text": "the",
+     "start": 3
+    },
+    {
+     "text": "system",
+     "start": 3.18
+    },
+    {
+     "text": "predicts",
+     "start": 3.49
+    },
+    {
+     "text": "what",
+     "start": 3.89
+    },
+    {
+     "text": "drives",
+     "start": 4.31
+    },
+    {
+     "text": "retention:",
+     "start": 4.48
+    },
+    {
+     "text": "how",
+     "start": 5
+    },
+    {
+     "text": "acidic",
+     "start": 5.26
+    },
+    {
+     "text": "or",
+     "start": 5.61
+    },
+    {
+     "text": "basic",
+     "start": 5.78
+    },
+    {
+     "text": "the",
+     "start": 6.19
+    },
+    {
+     "text": "molecule",
+     "start": 6.28
+    },
+    {
+     "text": "is,",
+     "start": 6.82
+    },
+    {
+     "text": "and",
+     "start": 7.31
+    },
+    {
+     "text": "how",
+     "start": 7.6
+    },
+    {
+     "text": "polar.",
+     "start": 7.98
+    },
+    {
+     "text": "This",
+     "start": 9.26
+    },
+    {
+     "text": "kind",
+     "start": 9.27
+    },
+    {
+     "text": "of",
+     "start": 9.54
+    },
+    {
+     "text": "calculation",
+     "start": 9.67
+    },
+    {
+     "text": "is",
+     "start": 10.36
+    },
+    {
+     "text": "called",
+     "start": 10.54
+    },
+    {
+     "text": "cheminformatics.",
+     "start": 10.93
+    }
+   ]
+  },
+  "l05": {
+   "start": 52.067,
+   "dur": 8.44,
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.27
+    },
+    {
+     "text": "the",
+     "start": 0.54
+    },
+    {
+     "text": "expert",
+     "start": 0.81
+    },
+    {
+     "text": "rules",
+     "start": 1.35
+    },
+    {
+     "text": "take",
+     "start": 1.8
+    },
+    {
+     "text": "over.",
+     "start": 2.12
+    },
+    {
+     "text": "Acidity",
+     "start": 2.91
+    },
+    {
+     "text": "and",
+     "start": 3.22
+    },
+    {
+     "text": "basicity",
+     "start": 3.47
+    },
+    {
+     "text": "pick",
+     "start": 4.14
+    },
+    {
+     "text": "the",
+     "start": 4.47
+    },
+    {
+     "text": "mobile",
+     "start": 4.71
+    },
+    {
+     "text": "phase.",
+     "start": 5.29
+    },
+    {
+     "text": "Polarity",
+     "start": 6.04
+    },
+    {
+     "text": "predicts",
+     "start": 6.35
+    },
+    {
+     "text": "where",
+     "start": 6.78
+    },
+    {
+     "text": "the",
+     "start": 7.05
+    },
+    {
+     "text": "peak",
+     "start": 7.21
+    },
+    {
+     "text": "will",
+     "start": 7.42
+    },
+    {
+     "text": "land.",
+     "start": 7.63
+    }
+   ]
+  },
+  "l06": {
+   "start": 60.858,
+   "dur": 4.04,
+   "words": [
+    {
+     "text": "Hydrocodone",
+     "start": 0.28
+    },
+    {
+     "text": "is",
+     "start": 1.21
+    },
+    {
+     "text": "a",
+     "start": 1.45
+    },
+    {
+     "text": "base,",
+     "start": 1.54
+    },
+    {
+     "text": "so",
+     "start": 2.22
+    },
+    {
+     "text": "it",
+     "start": 2.44
+    },
+    {
+     "text": "runs",
+     "start": 2.66
+    },
+    {
+     "text": "at",
+     "start": 3.1
+    },
+    {
+     "text": "high",
+     "start": 3.32
+    },
+    {
+     "text": "pH.",
+     "start": 3.74
+    }
+   ]
+  },
+  "l07": {
+   "start": 65.248,
+   "dur": 5.515,
+   "words": [
+    {
+     "text": "Patulin",
+     "start": 0.07
+    },
+    {
+     "text": "is",
+     "start": 0.6
+    },
+    {
+     "text": "small",
+     "start": 0.77
+    },
+    {
+     "text": "and",
+     "start": 1.21
+    },
+    {
+     "text": "very",
+     "start": 1.46
+    },
+    {
+     "text": "polar:",
+     "start": 1.9
+    },
+    {
+     "text": "low",
+     "start": 2.55
+    },
+    {
+     "text": "pH,",
+     "start": 2.93
+    },
+    {
+     "text": "with",
+     "start": 3.33
+    },
+    {
+     "text": "a",
+     "start": 3.63
+    },
+    {
+     "text": "polar",
+     "start": 3.65
+    },
+    {
+     "text": "column",
+     "start": 4
+    },
+    {
+     "text": "held",
+     "start": 4.4
+    },
+    {
+     "text": "in",
+     "start": 4.65
+    },
+    {
+     "text": "reserve.",
+     "start": 4.77
+    }
+   ]
+  },
+  "l08": {
+   "start": 71.113,
+   "dur": 7.001,
+   "words": [
+    {
+     "text": "Difenacoum",
+     "start": 0.35
+    },
+    {
+     "text": "is",
+     "start": 1.05
+    },
+    {
+     "text": "an",
+     "start": 1.2
+    },
+    {
+     "text": "acid,",
+     "start": 1.3
+    },
+    {
+     "text": "greasy",
+     "start": 2.13
+    },
+    {
+     "text": "and",
+     "start": 2.6
+    },
+    {
+     "text": "aromatic:",
+     "start": 2.75
+    },
+    {
+     "text": "low",
+     "start": 3.9
+    },
+    {
+     "text": "pH,",
+     "start": 4.25
+    },
+    {
+     "text": "with",
+     "start": 4.93
+    },
+    {
+     "text": "a",
+     "start": 5.1
+    },
+    {
+     "text": "phenyl",
+     "start": 5.2
+    },
+    {
+     "text": "column",
+     "start": 5.5
+    },
+    {
+     "text": "as",
+     "start": 6.0
+    },
+    {
+     "text": "backup.",
+     "start": 6.1
+    }
+   ]
+  },
+  "l09": {
+   "start": 79.764,
+   "dur": 10.414,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.18
+    },
+    {
+     "text": "sample",
+     "start": 0.38
+    },
+    {
+     "text": "starts",
+     "start": 0.94
+    },
+    {
+     "text": "on",
+     "start": 1.3
+    },
+    {
+     "text": "the",
+     "start": 1.51
+    },
+    {
+     "text": "same",
+     "start": 1.68
+    },
+    {
+     "text": "C18",
+     "start": 1.99
+    },
+    {
+     "text": "column,",
+     "start": 2.52
+    },
+    {
+     "text": "with",
+     "start": 3.21
+    },
+    {
+     "text": "a",
+     "start": 3.41
+    },
+    {
+     "text": "three-minute",
+     "start": 3.53
+    },
+    {
+     "text": "test",
+     "start": 4.13
+    },
+    {
+     "text": "run.",
+     "start": 4.39
+    },
+    {
+     "text": "The",
+     "start": 4.98
+    },
+    {
+     "text": "system",
+     "start": 5.01
+    },
+    {
+     "text": "finds",
+     "start": 5.43
+    },
+    {
+     "text": "the",
+     "start": 5.78
+    },
+    {
+     "text": "target",
+     "start": 5.99
+    },
+    {
+     "text": "by",
+     "start": 6.41
+    },
+    {
+     "text": "its",
+     "start": 6.55
+    },
+    {
+     "text": "mass,",
+     "start": 6.76
+    },
+    {
+     "text": "then",
+     "start": 7.2
+    },
+    {
+     "text": "checks",
+     "start": 7.46
+    },
+    {
+     "text": "retention",
+     "start": 8.02
+    },
+    {
+     "text": "time,",
+     "start": 8.46
+    },
+    {
+     "text": "peak",
+     "start": 8.88
+    },
+    {
+     "text": "shape,",
+     "start": 9.17
+    },
+    {
+     "text": "and",
+     "start": 9.75
+    },
+    {
+     "text": "height.",
+     "start": 9.89
+    }
+   ]
+  },
+  "l10": {
+   "start": 90.528,
+   "dur": 6.548,
+   "words": [
+    {
+     "text": "Here,",
+     "start": 0.32
+    },
+    {
+     "text": "the",
+     "start": 0.53
+    },
+    {
+     "text": "peak",
+     "start": 0.96
+    },
+    {
+     "text": "came",
+     "start": 1.16
+    },
+    {
+     "text": "too",
+     "start": 1.52
+    },
+    {
+     "text": "early,",
+     "start": 1.79
+    },
+    {
+     "text": "just",
+     "start": 2.23
+    },
+    {
+     "text": "as",
+     "start": 2.65
+    },
+    {
+     "text": "predicted.",
+     "start": 2.77
+    },
+    {
+     "text": "So",
+     "start": 3.74
+    },
+    {
+     "text": "the",
+     "start": 3.97
+    },
+    {
+     "text": "rule",
+     "start": 4.1
+    },
+    {
+     "text": "switches",
+     "start": 4.39
+    },
+    {
+     "text": "to",
+     "start": 4.98
+    },
+    {
+     "text": "the",
+     "start": 5.12
+    },
+    {
+     "text": "polar",
+     "start": 5.34
+    },
+    {
+     "text": "column.",
+     "start": 5.71
+    }
+   ]
+  },
+  "l11": {
+   "start": 97.426,
+   "dur": 5.433,
+   "words": [
+    {
+     "text": "Second",
+     "start": 0.34
+    },
+    {
+     "text": "run:",
+     "start": 0.63
+    },
+    {
+     "text": "it",
+     "start": 1.15
+    },
+    {
+     "text": "passes.",
+     "start": 1.36
+    },
+    {
+     "text": "Three",
+     "start": 2.37
+    },
+    {
+     "text": "tries",
+     "start": 2.56
+    },
+    {
+     "text": "at",
+     "start": 3.12
+    },
+    {
+     "text": "most,",
+     "start": 3.31
+    },
+    {
+     "text": "then",
+     "start": 3.79
+    },
+    {
+     "text": "a",
+     "start": 4.03
+    },
+    {
+     "text": "chemist",
+     "start": 4.32
+    },
+    {
+     "text": "takes",
+     "start": 4.5
+    },
+    {
+     "text": "over.",
+     "start": 4.8
+    }
+   ]
+  },
+  "l12": {
+   "start": 104.009,
+   "dur": 8.707,
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.1
+    },
+    {
+     "text": "the",
+     "start": 0.23
+    },
+    {
+     "text": "result",
+     "start": 0.46
+    },
+    {
+     "text": "shapes",
+     "start": 0.92
+    },
+    {
+     "text": "the",
+     "start": 1.47
+    },
+    {
+     "text": "method.",
+     "start": 1.61
+    },
+    {
+     "text": "The",
+     "start": 2.4
+    },
+    {
+     "text": "retention",
+     "start": 2.5
+    },
+    {
+     "text": "time",
+     "start": 3.03
+    },
+    {
+     "text": "sets",
+     "start": 3.28
+    },
+    {
+     "text": "a",
+     "start": 3.59
+    },
+    {
+     "text": "focused",
+     "start": 3.76
+    },
+    {
+     "text": "gradient",
+     "start": 4.16
+    },
+    {
+     "text": "around",
+     "start": 4.72
+    },
+    {
+     "text": "the",
+     "start": 4.96
+    },
+    {
+     "text": "target,",
+     "start": 5.12
+    },
+    {
+     "text": "and",
+     "start": 5.86
+    },
+    {
+     "text": "the",
+     "start": 5.95
+    },
+    {
+     "text": "method",
+     "start": 6.14
+    },
+    {
+     "text": "is",
+     "start": 6.52
+    },
+    {
+     "text": "scaled",
+     "start": 6.64
+    },
+    {
+     "text": "up",
+     "start": 7.02
+    },
+    {
+     "text": "to",
+     "start": 7.23
+    },
+    {
+     "text": "the",
+     "start": 7.26
+    },
+    {
+     "text": "preparative",
+     "start": 7.45
+    },
+    {
+     "text": "column.",
+     "start": 8.16
+    }
+   ]
+  },
+  "l13": {
+   "start": 115.167,
+   "dur": 5.387,
+   "words": [
+    {
+     "text": "Cheminformatics",
+     "start": 0.09
+    },
+    {
+     "text": "prediction",
+     "start": 1.21
+    },
+    {
+     "text": "proposes.",
+     "start": 1.82
+    },
+    {
+     "text": "Rules",
+     "start": 2.88
+    },
+    {
+     "text": "decide.",
+     "start": 3.24
+    },
+    {
+     "text": "Results",
+     "start": 4.14
+    },
+    {
+     "text": "correct.",
+     "start": 4.52
+    }
+   ]
+  },
+  "l14": {
+   "start": 120.904,
+   "dur": 3.007,
+   "words": [
+    {
+     "text": "One",
+     "start": 0.11
+    },
+    {
+     "text": "loop,",
+     "start": 0.33
+    },
+    {
+     "text": "where",
+     "start": 1.02
+    },
+    {
+     "text": "every",
+     "start": 1.28
+    },
+    {
+     "text": "decision",
+     "start": 1.62
+    },
+    {
+     "text": "can",
+     "start": 2
+    },
+    {
+     "text": "be",
+     "start": 2.16
+    },
+    {
+     "text": "explained.",
+     "start": 2.3
+    }
+   ]
+  }
+ }
+}

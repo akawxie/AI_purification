@@ -1,0 +1,206 @@
+[
+  {
+    "text": "That",
+    "start": 0.19,
+    "end": 0.36,
+    "id": "w0"
+  },
+  {
+    "text": "is",
+    "start": 0.36,
+    "end": 0.54,
+    "id": "w1"
+  },
+  {
+    "text": "where",
+    "start": 0.54,
+    "end": 1,
+    "id": "w2"
+  },
+  {
+    "text": "today's",
+    "start": 1,
+    "end": 1.64,
+    "id": "w3"
+  },
+  {
+    "text": "demo",
+    "start": 1.64,
+    "end": 1.95,
+    "id": "w4"
+  },
+  {
+    "text": "ends,",
+    "start": 1.95,
+    "end": 2.53,
+    "id": "w5"
+  },
+  {
+    "text": "still",
+    "start": 2.64,
+    "end": 2.85,
+    "id": "w6"
+  },
+  {
+    "text": "under",
+    "start": 2.9,
+    "end": 3.2,
+    "id": "w7"
+  },
+  {
+    "text": "development,",
+    "start": 3.2,
+    "end": 4.09,
+    "id": "w8"
+  },
+  {
+    "text": "connecting",
+    "start": 4.18,
+    "end": 4.6,
+    "id": "w9"
+  },
+  {
+    "text": "real",
+    "start": 4.6,
+    "end": 4.8,
+    "id": "w10"
+  },
+  {
+    "text": "instruments,",
+    "start": 4.99,
+    "end": 5.76,
+    "id": "w11"
+  },
+  {
+    "text": "mass-triggered",
+    "start": 5.76,
+    "end": 6.55,
+    "id": "w12"
+  },
+  {
+    "text": "fraction",
+    "start": 6.55,
+    "end": 6.86,
+    "id": "w13"
+  },
+  {
+    "text": "collection,",
+    "start": 7.44,
+    "end": 7.74,
+    "id": "w14"
+  },
+  {
+    "text": "purity",
+    "start": 7.74,
+    "end": 8.13,
+    "id": "w15"
+  },
+  {
+    "text": "testing",
+    "start": 8.13,
+    "end": 8.42,
+    "id": "w16"
+  },
+  {
+    "text": "of",
+    "start": 8.54,
+    "end": 8.72,
+    "id": "w17"
+  },
+  {
+    "text": "each",
+    "start": 8.95,
+    "end": 9,
+    "id": "w18"
+  },
+  {
+    "text": "fraction,",
+    "start": 9.19,
+    "end": 9.72,
+    "id": "w19"
+  },
+  {
+    "text": "and",
+    "start": 9.77,
+    "end": 9.98,
+    "id": "w20"
+  },
+  {
+    "text": "the",
+    "start": 9.98,
+    "end": 10.15,
+    "id": "w21"
+  },
+  {
+    "text": "final",
+    "start": 10.24,
+    "end": 10.55,
+    "id": "w22"
+  },
+  {
+    "text": "optimization",
+    "start": 10.6,
+    "end": 11.01,
+    "id": "w23"
+  },
+  {
+    "text": "and",
+    "start": 11.64,
+    "end": 11.71,
+    "id": "w24"
+  },
+  {
+    "text": "production",
+    "start": 11.71,
+    "end": 12.52,
+    "id": "w25"
+  },
+  {
+    "text": "steps.",
+    "start": 12.52,
+    "end": 13.2,
+    "id": "w26"
+  },
+  {
+    "text": "Every",
+    "start": 13.2,
+    "end": 13.56,
+    "id": "w27"
+  },
+  {
+    "text": "instrument",
+    "start": 13.56,
+    "end": 14.29,
+    "id": "w28"
+  },
+  {
+    "text": "result",
+    "start": 14.49,
+    "end": 15.24,
+    "id": "w29"
+  },
+  {
+    "text": "shown",
+    "start": 15.24,
+    "end": 16.02,
+    "id": "w30"
+  },
+  {
+    "text": "here",
+    "start": 16.02,
+    "end": 16.36,
+    "id": "w31"
+  },
+  {
+    "text": "is",
+    "start": 16.94,
+    "end": 16.96,
+    "id": "w32"
+  },
+  {
+    "text": "simulated.",
+    "start": 16.96,
+    "end": 18.4,
+    "id": "w33"
+  }
+]

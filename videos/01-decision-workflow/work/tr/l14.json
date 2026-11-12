@@ -1,0 +1,50 @@
+[
+  {
+    "text": "One",
+    "start": 0.11,
+    "end": 0.33,
+    "id": "w0"
+  },
+  {
+    "text": "loop,",
+    "start": 0.33,
+    "end": 1,
+    "id": "w1"
+  },
+  {
+    "text": "where",
+    "start": 1.02,
+    "end": 1.28,
+    "id": "w2"
+  },
+  {
+    "text": "every",
+    "start": 1.28,
+    "end": 1.52,
+    "id": "w3"
+  },
+  {
+    "text": "decision",
+    "start": 1.62,
+    "end": 2,
+    "id": "w4"
+  },
+  {
+    "text": "can",
+    "start": 2,
+    "end": 2.16,
+    "id": "w5"
+  },
+  {
+    "text": "be",
+    "start": 2.16,
+    "end": 2.25,
+    "id": "w6"
+  },
+  {
+    "text": "explained.",
+    "start": 2.3,
+    "end": 2.8,
+    "id": "w7"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Then,",
+    "start": 0.27,
+    "end": 0.54,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.54,
+    "end": 0.81,
+    "id": "w1"
+  },
+  {
+    "text": "expert",
+    "start": 0.81,
+    "end": 1.35,
+    "id": "w2"
+  },
+  {
+    "text": "rules",
+    "start": 1.35,
+    "end": 1.8,
+    "id": "w3"
+  },
+  {
+    "text": "take",
+    "start": 1.8,
+    "end": 2.12,
+    "id": "w4"
+  },
+  {
+    "text": "over.",
+    "start": 2.12,
+    "end": 2.64,
+    "id": "w5"
+  },
+  {
+    "text": "Acidity",
+    "start": 2.91,
+    "end": 3.22,
+    "id": "w6"
+  },
+  {
+    "text": "and",
+    "start": 3.22,
+    "end": 3.47,
+    "id": "w7"
+  },
+  {
+    "text": "basicity",
+    "start": 3.47,
+    "end": 4.14,
+    "id": "w8"
+  },
+  {
+    "text": "pick",
+    "start": 4.14,
+    "end": 4.47,
+    "id": "w9"
+  },
+  {
+    "text": "the",
+    "start": 4.47,
+    "end": 4.71,
+    "id": "w10"
+  },
+  {
+    "text": "mobile",
+    "start": 4.71,
+    "end": 4.81,
+    "id": "w11"
+  },
+  {
+    "text": "phase.",
+    "start": 5.29,
+    "end": 5.89,
+    "id": "w12"
+  },
+  {
+    "text": "Polarity",
+    "start": 6.04,
+    "end": 6.35,
+    "id": "w13"
+  },
+  {
+    "text": "predicts",
+    "start": 6.35,
+    "end": 6.78,
+    "id": "w14"
+  },
+  {
+    "text": "where",
+    "start": 6.78,
+    "end": 7.05,
+    "id": "w15"
+  },
+  {
+    "text": "the",
+    "start": 7.05,
+    "end": 7.21,
+    "id": "w16"
+  },
+  {
+    "text": "peak",
+    "start": 7.21,
+    "end": 7.42,
+    "id": "w17"
+  },
+  {
+    "text": "will",
+    "start": 7.42,
+    "end": 7.63,
+    "id": "w18"
+  },
+  {
+    "text": "land.",
+    "start": 7.63,
+    "end": 8.04,
+    "id": "w19"
+  }
+]

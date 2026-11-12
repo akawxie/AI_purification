@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "This system turns it into a decision loop with three parts. It predicts the molecule's properties from its structure. It applies rules written down from separation experts. And it reads the result of every run, then adjusts.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "l03.wav"
+      }
+    }
+  ]
+}

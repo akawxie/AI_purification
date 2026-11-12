@@ -1,0 +1,104 @@
+[
+  {
+    "text": "The",
+    "start": 0.21,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "app",
+    "start": 0.24,
+    "end": 0.48,
+    "id": "w1"
+  },
+  {
+    "text": "handles",
+    "start": 0.48,
+    "end": 1.03,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 1.03,
+    "end": 1.27,
+    "id": "w3"
+  },
+  {
+    "text": "routine",
+    "start": 1.27,
+    "end": 1.82,
+    "id": "w4"
+  },
+  {
+    "text": "decisions.",
+    "start": 1.82,
+    "end": 2.68,
+    "id": "w5"
+  },
+  {
+    "text": "People",
+    "start": 2.89,
+    "end": 3.08,
+    "id": "w6"
+  },
+  {
+    "text": "confirm",
+    "start": 3.08,
+    "end": 3.55,
+    "id": "w7"
+  },
+  {
+    "text": "the",
+    "start": 3.55,
+    "end": 3.75,
+    "id": "w8"
+  },
+  {
+    "text": "structure,",
+    "start": 3.75,
+    "end": 4.44,
+    "id": "w9"
+  },
+  {
+    "text": "the",
+    "start": 4.44,
+    "end": 4.55,
+    "id": "w10"
+  },
+  {
+    "text": "properties,",
+    "start": 4.59,
+    "end": 5.44,
+    "id": "w11"
+  },
+  {
+    "text": "the",
+    "start": 5.52,
+    "end": 5.76,
+    "id": "w12"
+  },
+  {
+    "text": "sample,",
+    "start": 5.81,
+    "end": 6.53,
+    "id": "w13"
+  },
+  {
+    "text": "and",
+    "start": 6.64,
+    "end": 6.74,
+    "id": "w14"
+  },
+  {
+    "text": "the",
+    "start": 6.74,
+    "end": 6.87,
+    "id": "w15"
+  },
+  {
+    "text": "scale-up.",
+    "start": 6.87,
+    "end": 7.39,
+    "id": "w16"
+  }
+]

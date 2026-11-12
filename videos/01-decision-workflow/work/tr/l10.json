@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Here,",
+    "start": 0.32,
+    "end": 0.53,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.53,
+    "end": 0.61,
+    "id": "w1"
+  },
+  {
+    "text": "peak",
+    "start": 0.96,
+    "end": 1.16,
+    "id": "w2"
+  },
+  {
+    "text": "came",
+    "start": 1.16,
+    "end": 1.52,
+    "id": "w3"
+  },
+  {
+    "text": "too",
+    "start": 1.52,
+    "end": 1.79,
+    "id": "w4"
+  },
+  {
+    "text": "early",
+    "start": 1.79,
+    "end": 2.22,
+    "id": "w5"
+  },
+  {
+    "text": "just",
+    "start": 2.23,
+    "end": 2.57,
+    "id": "w6"
+  },
+  {
+    "text": "as",
+    "start": 2.65,
+    "end": 2.77,
+    "id": "w7"
+  },
+  {
+    "text": "predicted,",
+    "start": 2.77,
+    "end": 3.74,
+    "id": "w8"
+  },
+  {
+    "text": "so",
+    "start": 3.74,
+    "end": 3.97,
+    "id": "w9"
+  },
+  {
+    "text": "the",
+    "start": 3.97,
+    "end": 4.1,
+    "id": "w10"
+  },
+  {
+    "text": "rule",
+    "start": 4.1,
+    "end": 4.39,
+    "id": "w11"
+  },
+  {
+    "text": "switches",
+    "start": 4.39,
+    "end": 4.98,
+    "id": "w12"
+  },
+  {
+    "text": "to",
+    "start": 4.98,
+    "end": 5.12,
+    "id": "w13"
+  },
+  {
+    "text": "the",
+    "start": 5.12,
+    "end": 5.34,
+    "id": "w14"
+  },
+  {
+    "text": "polar",
+    "start": 5.34,
+    "end": 5.71,
+    "id": "w15"
+  },
+  {
+    "text": "column.",
+    "start": 5.71,
+    "end": 6.27,
+    "id": "w16"
+  }
+]

@@ -1,0 +1,260 @@
+1
+00:00:00,470 --> 00:00:01,850
+In drug discovery,
+
+2
+00:00:01,870 --> 00:00:04,130
+a compound headed for testing,
+
+3
+00:00:04,150 --> 00:00:06,160
+or for delivery to a customer,
+
+4
+00:00:06,180 --> 00:00:07,800
+has to meet a purity target.
+
+5
+00:00:08,500 --> 00:00:10,460
+When that calls for preparative LC,
+
+6
+00:00:10,480 --> 00:00:12,220
+a chemist still develops the method
+
+7
+00:00:12,240 --> 00:00:13,480
+by hand:
+
+8
+00:00:13,500 --> 00:00:15,220
+which column, which mobile phase,
+
+9
+00:00:15,240 --> 00:00:16,323
+which gradient?
+
+10
+00:00:17,073 --> 00:00:19,393
+Automating that step removes a bottleneck,
+
+11
+00:00:19,413 --> 00:00:20,843
+and speeds up the whole design,
+
+12
+00:00:20,863 --> 00:00:22,780
+make, test cycle.
+
+13
+00:00:24,260 --> 00:00:25,360
+This system turns it into a
+
+14
+00:00:25,380 --> 00:00:27,360
+decision loop with three parts.
+
+15
+00:00:27,380 --> 00:00:29,250
+It predicts the molecule's properties from
+
+16
+00:00:29,270 --> 00:00:30,080
+its structure.
+
+17
+00:00:30,100 --> 00:00:31,900
+It applies rules written down from
+
+18
+00:00:31,920 --> 00:00:33,040
+separation experts.
+
+19
+00:00:33,060 --> 00:00:34,590
+And it reads the result of
+
+20
+00:00:34,610 --> 00:00:36,817
+every run, then adjusts.
+
+21
+00:00:38,217 --> 00:00:40,297
+It starts with the structure.
+
+22
+00:00:40,317 --> 00:00:42,347
+From it, the system predicts what
+
+23
+00:00:42,367 --> 00:00:43,037
+drives retention:
+
+24
+00:00:43,057 --> 00:00:44,857
+how acidic or basic the molecule
+
+25
+00:00:44,877 --> 00:00:47,297
+is, and how polar.
+
+26
+00:00:47,317 --> 00:00:48,967
+This kind of calculation is called
+
+27
+00:00:48,987 --> 00:00:49,867
+cheminformatics.
+
+28
+00:00:52,277 --> 00:00:54,897
+Then the expert rules take over.
+
+29
+00:00:54,917 --> 00:00:57,277
+Acidity and basicity pick the mobile
+
+30
+00:00:57,297 --> 00:00:58,027
+phase.
+
+31
+00:00:58,047 --> 00:00:59,617
+Polarity predicts where the peak will
+
+32
+00:00:59,637 --> 00:01:00,357
+land.
+
+33
+00:01:01,078 --> 00:01:02,998
+Hydrocodone is a base,
+
+34
+00:01:03,018 --> 00:01:04,748
+so it runs at high pH.
+
+35
+00:01:05,258 --> 00:01:07,718
+Patulin is small and very polar:
+
+36
+00:01:07,738 --> 00:01:09,568
+low pH, with a polar column
+
+37
+00:01:09,588 --> 00:01:10,613
+held in reserve.
+
+38
+00:01:11,403 --> 00:01:13,163
+Difenacoum is an acid,
+
+39
+00:01:13,183 --> 00:01:14,933
+greasy and aromatic:
+
+40
+00:01:14,953 --> 00:01:17,033
+low pH, with a phenyl column
+
+41
+00:01:17,053 --> 00:01:17,964
+as backup.
+
+42
+00:01:19,884 --> 00:01:21,674
+Every sample starts on the same
+
+43
+00:01:21,694 --> 00:01:24,074
+C18 column, with a three-minute test
+
+44
+00:01:24,094 --> 00:01:24,664
+run.
+
+45
+00:01:24,684 --> 00:01:26,234
+The system finds the target by
+
+46
+00:01:26,254 --> 00:01:28,564
+its mass, then checks retention time,
+
+47
+00:01:28,584 --> 00:01:30,028
+peak shape, and height.
+
+48
+00:01:30,788 --> 00:01:32,678
+Here, the peak came too early,
+
+49
+00:01:32,698 --> 00:01:34,188
+just as predicted.
+
+50
+00:01:34,208 --> 00:01:35,788
+So the rule switches to the
+
+51
+00:01:35,808 --> 00:01:36,926
+polar column.
+
+52
+00:01:37,706 --> 00:01:38,496
+Second run:
+
+53
+00:01:38,516 --> 00:01:39,716
+it passes.
+
+54
+00:01:39,736 --> 00:01:41,136
+Three tries at most,
+
+55
+00:01:41,156 --> 00:01:42,709
+then a chemist takes over.
+
+56
+00:01:44,049 --> 00:01:46,329
+Now the result shapes the method.
+
+57
+00:01:46,349 --> 00:01:48,089
+The retention time sets a focused
+
+58
+00:01:48,109 --> 00:01:49,789
+gradient around the target,
+
+59
+00:01:49,809 --> 00:01:51,159
+and the method is scaled up
+
+60
+00:01:51,179 --> 00:01:52,566
+to the preparative column.
+
+61
+00:01:55,197 --> 00:01:57,967
+Cheminformatics prediction proposes.
+
+62
+00:01:57,987 --> 00:01:59,227
+Rules decide.
+
+63
+00:01:59,247 --> 00:02:00,404
+Results correct.
+
+64
+00:02:00,954 --> 00:02:02,984
+One loop, where every decision can
+
+65
+00:02:03,004 --> 00:02:03,761
+be explained.
+

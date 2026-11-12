@@ -15,7 +15,7 @@ class BCRequest(Model):
     sample_id: str = Field(min_length=1)
     instrument: Literal['B','C']
     method: dict
-    scenario: Literal['pass','mixed','no_collection','no_target','low_signal','persistent_low','saturated','persistent_saturation','partial','instrument_failure','cancelled']='pass'
+    scenario: Literal['pass','fail','mixed','no_collection','no_target','low_signal','persistent_low','saturated','persistent_saturation','partial','instrument_failure','cancelled']='pass'
     payload: dict
     callback_url: None = None
 
@@ -41,7 +41,7 @@ def synthetic_result(req, rid):
         if sc=='persistent_saturation' or (sc=='saturated' and attempt==0):height=2500
         by_column=[]
         for col in method['columns']:
-            purity=90 if sc=='mixed' and index==0 and col['id']=='PC2' else 99.5
+            purity=90 if sc=='fail' or (sc=='mixed' and index==0 and col['id']=='PC2') else 99.5
             by_column.append({'column':col['id'],'main_peak':{'rt_min':5.4,'area_pct_220':purity,'area_pct_254':99.6,
                 'tailing':1.1,'tailing_type':'USP','height_mAU':height}})
         items.append({'tube_id':item['tube_id'],'status':'failed' if sc=='partial' and index==0 else 'completed',

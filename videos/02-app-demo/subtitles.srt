@@ -1,0 +1,372 @@
+1
+00:00:00,460 --> 00:00:02,280
+This is the purification assistant,
+
+2
+00:00:02,300 --> 00:00:03,960
+running on a test setup.
+
+3
+00:00:03,980 --> 00:00:05,620
+Let's take one real compound from
+
+4
+00:00:05,640 --> 00:00:07,785
+registration to the first preparative run.
+
+5
+00:00:09,235 --> 00:00:10,665
+First, the sample:
+
+6
+00:00:10,685 --> 00:00:12,175
+how much crude we have,
+
+7
+00:00:12,195 --> 00:00:13,805
+the solvent and concentration,
+
+8
+00:00:13,825 --> 00:00:15,265
+the purity we need,
+
+9
+00:00:15,285 --> 00:00:17,035
+and how much to deliver.
+
+10
+00:00:18,385 --> 00:00:19,815
+Next, tell the app what the
+
+11
+00:00:19,835 --> 00:00:20,945
+compound is.
+
+12
+00:00:20,965 --> 00:00:22,065
+We start with a drawing of
+
+13
+00:00:22,085 --> 00:00:24,065
+the structure, and its expected molecular
+
+14
+00:00:24,085 --> 00:00:24,785
+weight.
+
+15
+00:00:25,885 --> 00:00:28,055
+An AI model reads the drawing.
+
+16
+00:00:28,075 --> 00:00:29,405
+The first reading is wrong:
+
+17
+00:00:29,425 --> 00:00:31,205
+the weight is sixteen units off,
+
+18
+00:00:31,225 --> 00:00:32,449
+so the app stops.
+
+19
+00:00:33,619 --> 00:00:34,309
+We try again.
+
+20
+00:00:34,329 --> 00:00:36,189
+Wrong again, by two units this
+
+21
+00:00:36,209 --> 00:00:36,909
+time.
+
+22
+00:00:38,094 --> 00:00:40,194
+So we switch to another model.
+
+23
+00:00:40,214 --> 00:00:41,834
+This time the weight matches,
+
+24
+00:00:41,854 --> 00:00:43,951
+and every automatic check passes.
+
+25
+00:00:45,300 --> 00:00:46,700
+Human check number one.
+
+26
+00:00:46,720 --> 00:00:48,910
+Compare the structure with the original.
+
+27
+00:00:48,930 --> 00:00:50,890
+Here, the 3D arrangement at two
+
+28
+00:00:50,910 --> 00:00:51,770
+positions is wrong:
+
+29
+00:00:51,790 --> 00:00:54,010
+same weight, different compound.
+
+30
+00:00:54,030 --> 00:00:55,895
+No automatic check caught it.
+
+31
+00:00:57,085 --> 00:00:58,625
+After three failed attempts,
+
+32
+00:00:58,645 --> 00:00:59,805
+we go back and enter the
+
+33
+00:00:59,825 --> 00:01:01,865
+CAS number and the name instead.
+
+34
+00:01:01,885 --> 00:01:03,425
+Both agree, and now the structure
+
+35
+00:01:03,445 --> 00:01:04,145
+is right.
+
+36
+00:01:05,413 --> 00:01:06,453
+From the structure,
+
+37
+00:01:06,473 --> 00:01:07,903
+the app predicts the properties that
+
+38
+00:01:07,923 --> 00:01:09,033
+drive retention:
+
+39
+00:01:09,053 --> 00:01:10,353
+a neutral molecule,
+
+40
+00:01:10,373 --> 00:01:12,253
+fairly greasy, with a logD near
+
+41
+00:01:12,273 --> 00:01:12,973
+four.
+
+42
+00:01:14,280 --> 00:01:15,810
+Human check number two.
+
+43
+00:01:15,830 --> 00:01:17,950
+A chemist reviews these predictions and
+
+44
+00:01:17,970 --> 00:01:18,650
+accepts them.
+
+45
+00:01:18,670 --> 00:01:20,880
+Nothing is decided before that.
+
+46
+00:01:22,040 --> 00:01:23,670
+Now the rules choose the starting
+
+47
+00:01:23,690 --> 00:01:24,220
+point:
+
+48
+00:01:24,240 --> 00:01:26,460
+low pH, on the standard C18
+
+49
+00:01:26,480 --> 00:01:27,180
+column.
+
+50
+00:01:28,411 --> 00:01:29,841
+Human check number three.
+
+51
+00:01:29,861 --> 00:01:30,921
+Before each run,
+
+52
+00:01:30,941 --> 00:01:32,931
+someone confirms the solution is prepared
+
+53
+00:01:32,951 --> 00:01:34,355
+and the vial is loaded.
+
+54
+00:01:35,705 --> 00:01:36,555
+Run one.
+
+55
+00:01:36,575 --> 00:01:38,815
+Retention time, peak shape and height
+
+56
+00:01:38,835 --> 00:01:39,535
+all pass.
+
+57
+00:01:39,555 --> 00:01:41,465
+But a second peak sits right
+
+58
+00:01:41,485 --> 00:01:42,619
+beside the target.
+
+59
+00:01:43,799 --> 00:01:45,039
+So the app does not move
+
+60
+00:01:45,059 --> 00:01:45,469
+on.
+
+61
+00:01:45,489 --> 00:01:46,819
+It designs a gentler,
+
+62
+00:01:46,839 --> 00:01:49,109
+focused gradient around the target,
+
+63
+00:01:49,129 --> 00:01:50,616
+and asks for one more run.
+
+64
+00:01:51,827 --> 00:01:52,637
+Run two:
+
+65
+00:01:52,657 --> 00:01:54,117
+the peaks are now well apart.
+
+66
+00:01:54,137 --> 00:01:55,828
+The analytical method is ready.
+
+67
+00:01:57,368 --> 00:01:59,068
+Human check number four.
+
+68
+00:01:59,088 --> 00:01:59,608
+To scale up,
+
+69
+00:01:59,628 --> 00:02:01,118
+the app needs one measured value
+
+70
+00:02:01,138 --> 00:02:03,728
+from the preparative system:
+
+71
+00:02:03,748 --> 00:02:04,448
+the dwell volume.
+
+72
+00:02:05,038 --> 00:02:07,478
+It then calculates the preparative method:
+
+73
+00:02:07,498 --> 00:02:08,828
+a larger column,
+
+74
+00:02:08,848 --> 00:02:10,778
+about thirty-two millilitres a minute,
+
+75
+00:02:10,798 --> 00:02:13,088
+and twenty-one milligrams per injection.
+
+76
+00:02:13,108 --> 00:02:15,268
+A chemist reviews the assumptions and
+
+77
+00:02:15,288 --> 00:02:16,176
+saves the plan.
+
+78
+00:02:17,336 --> 00:02:18,986
+The preparative step starts with a
+
+79
+00:02:19,006 --> 00:02:20,256
+small test injection,
+
+80
+00:02:20,276 --> 00:02:21,561
+to protect the sample.
+
+81
+00:02:22,791 --> 00:02:25,221
+That is where today's demo ends.
+
+82
+00:02:25,241 --> 00:02:26,761
+Still under development:
+
+83
+00:02:26,781 --> 00:02:28,341
+connecting real instruments,
+
+84
+00:02:28,361 --> 00:02:30,321
+mass-triggered fraction collection,
+
+85
+00:02:30,341 --> 00:02:32,351
+purity testing of each fraction,
+
+86
+00:02:32,371 --> 00:02:35,101
+and the final optimization and production
+
+87
+00:02:35,121 --> 00:02:35,781
+steps.
+
+88
+00:02:35,801 --> 00:02:39,541
+Every instrument result shown here is
+
+89
+00:02:39,561 --> 00:02:40,261
+simulated.
+
+90
+00:02:40,468 --> 00:02:43,128
+The app handles the routine decisions.
+
+91
+00:02:43,148 --> 00:02:44,678
+People confirm the structure,
+
+92
+00:02:44,698 --> 00:02:46,878
+the properties, the sample,
+
+93
+00:02:46,898 --> 00:02:47,622
+and the scale-up.
+

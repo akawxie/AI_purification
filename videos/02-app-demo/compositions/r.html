@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; background: #FFFFFF; overflow: hidden; }
+    .stage { position: absolute; inset: 0; }
+    .layer { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: #FFFFFF; }
+    .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .cam img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .hl { position: absolute; border: 5px solid #7523FF; border-radius: 10px; background: rgba(117, 35, 255, 0.08); opacity: 0; }
+    .label { position: absolute; left: 48px; top: 40px; padding: 12px 26px; border-radius: 12px; background: #FFFFFF; border: 3px solid #1B1B1F; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; }
+    .badge { position: absolute; left: 48px; top: 40px; padding: 14px 28px; border-radius: 12px; background: #7523FF; color: #FFFFFF; font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+    .frame { position: absolute; inset: 0; border: 12px solid #7523FF; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="r" data-width="1920" data-height="1080">
+    <div class="stage" id="r-stage">
+      <div class="layer" id="r-l0"><div class="cam" id="r-c0"><img src="assets/shots/38-m5-initialized.png" alt=""></div></div>
+      <div class="label" id="r-tag">Step 6 · First preparative injection · simulated</div>
+    </div>
+  </div>
+  <script>
+    const DUR = 5.385;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#r-stage", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0);
+    tl.set("#r-l0", { opacity: 1 }, 0);
+    tl.fromTo("#r-c0", { scale: 1.1579, x: -139.4, y: 0, transformOrigin: "0 0" }, { scale: 1.3784, x: -348.8, y: 0, duration: 1.3, ease: "power3.out" }, 0);
+    tl.to("#r-c0", { scale: 1.4129, x: -381.9, y: -18.6, duration: 4.085, ease: "none" }, 1.3);
+    tl.fromTo("#r-tag", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, 0.25);
+    tl.to("#r-stage", { opacity: 0, duration: 0.18, ease: "power2.in" }, DUR - 0.2);
+    window.__timelines["r"] = tl;
+  </script>
+</template>

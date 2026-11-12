@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "steps": {
+    "call": {
+      "status": "succeeded",
+      "fingerprint": "f9702497384273055513579f1b5d441bfb6a3e99ee88f6ef2e4a337ded11527f",
+      "started_at": 1794452435.12819,
+      "tool": "tts",
+      "response_cache": "/Users/xiewenjun/Documents/coding/AI_purification/videos/02-app-demo/work/tts_n1/.responses/call-29de94dc81a79cb69e4a5b5e6f51c52a8b6166934b42472a54e06bf4bb723ae2-response.json",
+      "result": {
+        "output": "/Users/xiewenjun/Documents/coding/AI_purification/videos/02-app-demo/work/tts_n1/n1.wav",
+        "provider": "minimax",
+        "model": "speech-2.8-hd",
+        "voice": "English_Trustworth_Man",
+        "duration": 7.047271,
+        "sample_rate": 48000,
+        "channels": 1,
+        "format": "wav",
+        "usage": {
+          "audio_length": 7047,
+          "audio_sample_rate": 44100,
+          "audio_size": 622732,
+          "bitrate": 128000,
+          "word_count": 113,
+          "invisible_character_ratio": 0,
+          "usage_characters": 113,
+          "audio_format": "wav",
+          "audio_channel": 1
+        }
+      },
+      "artifacts": {
+        "/Users/xiewenjun/Documents/coding/AI_purification/videos/02-app-demo/work/tts_n1/.raw/call/source.wav": "d775fc3d1d4eb66dfefa6014b6ca73bbe642f9f9c730b033a4136a9a4660c9b6",
+        "/Users/xiewenjun/Documents/coding/AI_purification/videos/02-app-demo/work/tts_n1/n1.wav": "11af6362506ba0be54d48f049114c6138c7c9978882cea79b8ad7836e52f6c0d"
+      },
+      "finished_at": 1794452437.5149682
+    }
+  },
+  "updated_at": 1794452437.5153532,
+  "status": "succeeded",
+  "reused_steps": []
+}

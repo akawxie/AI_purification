@@ -1,0 +1,102 @@
+[
+ [
+  "a1",
+  "This is the purification assistant, running on a test setup. Let's take one real compound from registration to the first preparative run.",
+  "This is the purification assistant, running on a test setup. Let's take one real compound from registration to the first preparative run."
+ ],
+ [
+  "b1",
+  "First, the sample: how much crude we have, the solvent and concentration, the purity we need, and how much to deliver.",
+  "First, the sample: how much crude we have, the solvent and concentration, the purity we need, and how much to deliver."
+ ],
+ [
+  "c1",
+  "Next, tell the app what the compound is. We start with a drawing of the structure, and its expected molecular weight.",
+  "Next, tell the app what the compound is. We start with a drawing of the structure, and its expected molecular weight."
+ ],
+ [
+  "d1",
+  "An AI model reads the drawing. The first reading is wrong: the weight is sixteen units off, so the app stops.",
+  "An AI model reads the drawing. The first reading is wrong: the weight is sixteen units off, so the app stops."
+ ],
+ [
+  "e1",
+  "We try again. Wrong again, by two units this time.",
+  "We try again. Wrong again, by two units this time."
+ ],
+ [
+  "f1",
+  "So we switch to another model. This time the weight matches, and every automatic check passes.",
+  "So we switch to another model. This time the weight matches, and every automatic check passes."
+ ],
+ [
+  "g1",
+  "Human check number one. Compare the structure with the original. Here, the 3D arrangement at two positions is wrong: same weight, different compound. No automatic check caught it.",
+  "Human check number one. Compare the structure with the original. Here, the three-D arrangement at two positions is wrong: same weight, different compound. No automatic check caught it."
+ ],
+ [
+  "h1",
+  "After three failed attempts, we go back and enter the CAS number and the name instead. Both agree, and now the structure is right.",
+  "After three failed attempts, we go back and enter the CAS number and the name instead. Both agree, and now the structure is right."
+ ],
+ [
+  "i1",
+  "From the structure, the app predicts the properties that drive retention: a neutral molecule, fairly greasy, with a logD near four.",
+  "From the structure, the app predicts the properties that drive retention: a neutral molecule, fairly greasy, with a log D near four."
+ ],
+ [
+  "j1",
+  "Human check number two. A chemist reviews these predictions and accepts them. Nothing is decided before that.",
+  "Human check number two. A chemist reviews these predictions and accepts them. Nothing is decided before that."
+ ],
+ [
+  "k1",
+  "Now the rules choose the starting point: low pH, on the standard C18 column.",
+  "Now the rules choose the starting point: low pH, on the standard C eighteen column."
+ ],
+ [
+  "l1",
+  "Human check number three. Before each run, someone confirms the solution is prepared and the vial is loaded.",
+  "Human check number three. Before each run, someone confirms the solution is prepared and the vial is loaded."
+ ],
+ [
+  "m1",
+  "Run one. Retention time, peak shape and height all pass. But a second peak sits right beside the target.",
+  "Run one. Retention time, peak shape and height all pass. But a second peak sits right beside the target."
+ ],
+ [
+  "n1",
+  "So the app does not move on. It designs a gentler, focused gradient around the target, and asks for one more run.",
+  "So the app does not move on. It designs a gentler, focused gradient around the target, and asks for one more run."
+ ],
+ [
+  "o1",
+  "Run two: the peaks are now well apart. The analytical method is ready.",
+  "Run two: the peaks are now well apart. The analytical method is ready."
+ ],
+ [
+  "p1",
+  "Human check number four. To scale up, the app needs one measured value from the preparative system: the dwell volume.",
+  "Human check number four. To scale up, the app needs one measured value from the preparative system: the dwell volume."
+ ],
+ [
+  "q1",
+  "It then calculates the preparative method: a larger column, about thirty-two millilitres a minute, and twenty-one milligrams per injection. A chemist reviews the assumptions and saves the plan.",
+  "It then calculates the preparative method: a larger column, about thirty-two millilitres a minute, and twenty-one milligrams per injection. A chemist reviews the assumptions and saves the plan."
+ ],
+ [
+  "r1",
+  "The preparative step starts with a small test injection, to protect the sample.",
+  "The preparative step starts with a small test injection, to protect the sample."
+ ],
+ [
+  "s1",
+  "That is where today's demo ends. Still under development: connecting real instruments, mass-triggered fraction collection, purity testing of each fraction, and the final optimization and production steps. Every instrument result shown here is simulated.",
+  "That is where today's demo ends. Still under development: connecting real instruments, mass-triggered fraction collection, purity testing of each fraction, and the final optimization and production steps. Every instrument result shown here is simulated."
+ ],
+ [
+  "t1",
+  "The app handles the routine decisions. People confirm the structure, the properties, the sample, and the scale-up.",
+  "The app handles the routine decisions. People confirm the structure, the properties, the sample, and the scale-up."
+ ]
+]

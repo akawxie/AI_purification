@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Hydrocodone",
+    "start": 0.28,
+    "end": 1.21,
+    "id": "w0"
+  },
+  {
+    "text": "is",
+    "start": 1.21,
+    "end": 1.38,
+    "id": "w1"
+  },
+  {
+    "text": "a",
+    "start": 1.45,
+    "end": 1.54,
+    "id": "w2"
+  },
+  {
+    "text": "base,",
+    "start": 1.54,
+    "end": 2.22,
+    "id": "w3"
+  },
+  {
+    "text": "so",
+    "start": 2.22,
+    "end": 2.44,
+    "id": "w4"
+  },
+  {
+    "text": "it",
+    "start": 2.44,
+    "end": 2.66,
+    "id": "w5"
+  },
+  {
+    "text": "runs",
+    "start": 2.66,
+    "end": 3.1,
+    "id": "w6"
+  },
+  {
+    "text": "at",
+    "start": 3.1,
+    "end": 3.32,
+    "id": "w7"
+  },
+  {
+    "text": "high",
+    "start": 3.32,
+    "end": 3.74,
+    "id": "w8"
+  },
+  {
+    "text": "pH.",
+    "start": 3.74,
+    "end": 4,
+    "id": "w9"
+  }
+]

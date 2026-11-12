@@ -1,0 +1,128 @@
+[
+  {
+    "text": "From",
+    "start": 0.26,
+    "end": 0.33,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.33,
+    "end": 0.46,
+    "id": "w1"
+  },
+  {
+    "text": "structure,",
+    "start": 0.46,
+    "end": 1.14,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 1.32,
+    "end": 1.37,
+    "id": "w3"
+  },
+  {
+    "text": "app",
+    "start": 1.37,
+    "end": 1.54,
+    "id": "w4"
+  },
+  {
+    "text": "predicts",
+    "start": 1.54,
+    "end": 1.91,
+    "id": "w5"
+  },
+  {
+    "text": "the",
+    "start": 2.04,
+    "end": 2.09,
+    "id": "w6"
+  },
+  {
+    "text": "properties",
+    "start": 2.17,
+    "end": 2.59,
+    "id": "w7"
+  },
+  {
+    "text": "that",
+    "start": 2.6,
+    "end": 2.71,
+    "id": "w8"
+  },
+  {
+    "text": "drive",
+    "start": 2.77,
+    "end": 3.07,
+    "id": "w9"
+  },
+  {
+    "text": "retention.",
+    "start": 3.12,
+    "end": 3.9,
+    "id": "w10"
+  },
+  {
+    "text": "A",
+    "start": 3.9,
+    "end": 4.23,
+    "id": "w11"
+  },
+  {
+    "text": "neutral",
+    "start": 4.23,
+    "end": 4.46,
+    "id": "w12"
+  },
+  {
+    "text": "molecule,",
+    "start": 4.46,
+    "end": 5.04,
+    "id": "w13"
+  },
+  {
+    "text": "fairly",
+    "start": 5.22,
+    "end": 5.58,
+    "id": "w14"
+  },
+  {
+    "text": "greasy,",
+    "start": 5.58,
+    "end": 6.18,
+    "id": "w15"
+  },
+  {
+    "text": "with",
+    "start": 6.18,
+    "end": 6.46,
+    "id": "w16"
+  },
+  {
+    "text": "a",
+    "start": 6.47,
+    "end": 6.54,
+    "id": "w17"
+  },
+  {
+    "text": "log",
+    "start": 6.54,
+    "end": 6.76,
+    "id": "w18"
+  },
+  {
+    "text": "Dnear",
+    "start": 6.76,
+    "end": 7.12,
+    "id": "w19"
+  },
+  {
+    "text": "4.",
+    "start": 7.12,
+    "end": 7.42,
+    "id": "w20"
+  }
+]

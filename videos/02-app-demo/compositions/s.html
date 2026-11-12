@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; background: #FFFFFF; }
+    #dev-stage { position: absolute; inset: 0; }
+    .eyebrow { position: absolute; left: 140px; top: 96px; font-size: 32px; font-weight: 700; color: #7523FF; }
+    .title { position: absolute; left: 140px; top: 140px; font-size: 68px; letter-spacing: -0.025em; }
+    .dev-row { position: absolute; left: 140px; width: 1500px; height: 96px; border-bottom: 3px solid #E4E2EC; opacity: 0; }
+    .dev-row b { position: absolute; left: 0; top: 22px; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; }
+    .dev-row span { position: absolute; right: 0; top: 30px; font-size: 30px; color: #5F5F6B; }
+    #dev-r1 { top: 290px; } #dev-r2 { top: 396px; } #dev-r3 { top: 502px; } #dev-r4 { top: 608px; }
+    #dev-note { position: absolute; left: 140px; top: 760px; font-size: 36px; font-weight: 700; color: #4000A5; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s" data-width="1920" data-height="1080">
+    <div id="dev-stage">
+      <div class="eyebrow">Where the demo ends</div>
+      <div class="title">Still under development</div>
+      <div class="dev-row" id="dev-r1"><b>Real instrument connections</b><span>today: simulated instruments</span></div>
+      <div class="dev-row" id="dev-r2"><b>Mass-triggered fraction collection</b><span>on the preparative system</span></div>
+      <div class="dev-row" id="dev-r3"><b>Purity testing of each fraction</b><span>on the analytical system</span></div>
+      <div class="dev-row" id="dev-r4"><b>Optimization and production steps</b><span>the last two stages of the workflow</span></div>
+      <div id="dev-note">Every instrument result in this demo is simulated.</div>
+    </div>
+  </div>
+  <script>
+    const C = {"s1": {"at": 0.4, "w": [0.59, 0.76, 0.94, 1.4, 2.04, 2.35, 3.04, 3.3, 3.6, 4.58, 5.0, 5.39, 6.16, 6.95, 7.84, 8.14, 8.53, 8.94, 9.35, 9.59, 10.17, 10.38, 10.64, 11.0, 12.04, 12.11, 12.92, 13.6, 13.96, 14.89, 15.64, 16.42, 17.34, 17.36], "end": 17.107}}, DUR = 17.657, D = {};
+    const tl = gsap.timeline({ paused: true });
+    const at = (line, i) => C[line].w[i];
+    const show = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)", ...(o.from || {}) }, { opacity: o.to ?? 1, filter: "blur(0px)", x: 0, y: 0, duration: o.d || 0.4, ease: "power4.out", stagger: o.stagger || 0 }, t);
+    const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    const draw = (sel, t, d = 1) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+    const stage = (sel, first) => { if (!first) tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0); tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, DUR - 0.24); };
+    stage("#dev-stage");
+    show("#dev-r1", at("s1", 8) - 0.1, { from: { x: -30 } });
+    show("#dev-r2", at("s1", 11) - 0.1, { from: { x: -30 } });
+    show("#dev-r3", at("s1", 14) - 0.1, { from: { x: -30 } });
+    show("#dev-r4", at("s1", 22) - 0.3, { from: { x: -30 } });
+    show("#dev-note", at("s1", 27) - 0.1);
+    window.__timelines["s"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; background: #FFFFFF; }
+    #checks-stage { position: absolute; inset: 0; }
+    .title { position: absolute; left: 140px; top: 120px; width: 1640px; font-size: 64px; letter-spacing: -0.025em; line-height: 1.15; }
+    .title b { font-weight: 700; color: #7523FF; }
+    .chk { position: absolute; top: 400px; width: 380px; height: 300px; border-top: 8px solid #7523FF; opacity: 0; }
+    .chk i { position: absolute; left: 0; top: 26px; font-style: normal; font-size: 30px; font-weight: 700; color: #7523FF; }
+    .chk b { position: absolute; left: 0; top: 76px; font-size: 50px; font-weight: 700; letter-spacing: -0.02em; }
+    .chk span { position: absolute; left: 0; top: 150px; width: 360px; font-size: 30px; line-height: 1.3; color: #5F5F6B; }
+    #checks-1 { left: 140px; } #checks-2 { left: 560px; } #checks-3 { left: 980px; } #checks-4 { left: 1400px; }
+  </style>
+  <div id="root" data-composition-id="t" data-width="1920" data-height="1080">
+    <div id="checks-stage">
+      <div class="title">The app handles the routine decisions.<br><b>People confirm four things.</b></div>
+      <div class="chk" id="checks-1"><i>Human check 1</i><b>Structure</b><span>Is this really the right molecule?</span></div>
+      <div class="chk" id="checks-2"><i>Human check 2</i><b>Properties</b><span>Do the predicted values look right?</span></div>
+      <div class="chk" id="checks-3"><i>Human check 3</i><b>Sample</b><span>Prepared and loaded before each run?</span></div>
+      <div class="chk" id="checks-4"><i>Human check 4</i><b>Scale-up</b><span>Measured values and assumptions accepted?</span></div>
+    </div>
+  </div>
+  <script>
+    const C = {"t1": {"at": 0.4, "w": [0.61, 0.64, 0.88, 1.43, 1.67, 2.22, 3.29, 3.48, 3.95, 4.15, 4.84, 4.99, 5.92, 6.21, 7.04, 7.14, 7.27], "end": 7.853}}, DUR = 10.053, D = {};
+    const tl = gsap.timeline({ paused: true });
+    const at = (line, i) => C[line].w[i];
+    const show = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)", ...(o.from || {}) }, { opacity: o.to ?? 1, filter: "blur(0px)", x: 0, y: 0, duration: o.d || 0.4, ease: "power4.out", stagger: o.stagger || 0 }, t);
+    const hide = (sel, t, d = 0.2) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    const draw = (sel, t, d = 1) => tl.fromTo(sel, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+    const stage = (sel, first) => { if (!first) tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0); tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, DUR - 0.24); };
+    tl.fromTo("#checks-stage", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 0);
+    show("#checks-1", at("t1", 9) - 0.15, { from: { y: 24 } });
+    show("#checks-2", at("t1", 11) - 0.15, { from: { y: 24 } });
+    show("#checks-3", at("t1", 13) - 0.15, { from: { y: 24 } });
+    show("#checks-4", at("t1", 16) - 0.15, { from: { y: 24 } });
+    window.__timelines["t"] = tl;
+  </script>
+</template>

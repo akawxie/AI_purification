@@ -1,0 +1,110 @@
+[
+  {
+    "text": "Human",
+    "start": 0.34,
+    "end": 0.38,
+    "id": "w0"
+  },
+  {
+    "text": "check",
+    "start": 0.38,
+    "end": 0.75,
+    "id": "w1"
+  },
+  {
+    "text": "number",
+    "start": 0.75,
+    "end": 1.21,
+    "id": "w2"
+  },
+  {
+    "text": "three.",
+    "start": 1.21,
+    "end": 1.79,
+    "id": "w3"
+  },
+  {
+    "text": "Before",
+    "start": 1.79,
+    "end": 2.17,
+    "id": "w4"
+  },
+  {
+    "text": "each",
+    "start": 2.17,
+    "end": 2.43,
+    "id": "w5"
+  },
+  {
+    "text": "run,",
+    "start": 2.43,
+    "end": 2.67,
+    "id": "w6"
+  },
+  {
+    "text": "someone",
+    "start": 2.87,
+    "end": 3.11,
+    "id": "w7"
+  },
+  {
+    "text": "confirms",
+    "start": 3.17,
+    "end": 3.48,
+    "id": "w8"
+  },
+  {
+    "text": "the",
+    "start": 3.48,
+    "end": 3.71,
+    "id": "w9"
+  },
+  {
+    "text": "solution",
+    "start": 3.72,
+    "end": 4,
+    "id": "w10"
+  },
+  {
+    "text": "is",
+    "start": 4,
+    "end": 4.27,
+    "id": "w11"
+  },
+  {
+    "text": "prepared",
+    "start": 4.4,
+    "end": 4.88,
+    "id": "w12"
+  },
+  {
+    "text": "and",
+    "start": 4.88,
+    "end": 5.04,
+    "id": "w13"
+  },
+  {
+    "text": "the",
+    "start": 5.04,
+    "end": 5.19,
+    "id": "w14"
+  },
+  {
+    "text": "vial",
+    "start": 5.23,
+    "end": 5.41,
+    "id": "w15"
+  },
+  {
+    "text": "is",
+    "start": 5.41,
+    "end": 5.51,
+    "id": "w16"
+  },
+  {
+    "text": "loaded.",
+    "start": 5.51,
+    "end": 6.03,
+    "id": "w17"
+  }
+]

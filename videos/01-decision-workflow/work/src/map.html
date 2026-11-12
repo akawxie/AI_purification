@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #1B1B1F; }
+    #map-stage { position: absolute; inset: 0; }
+    .eyebrow { position: absolute; left: 60px; top: 50px; font-size: 32px; font-weight: 700; color: #4000A5; }
+    .title { position: absolute; left: 60px; top: 92px; font-size: 56px; letter-spacing: -0.025em; }
+    #map-count { position: absolute; right: 120px; top: 54px; font-size: 30px; color: #5F5F6B; opacity: 0; }
+    .map-lane { position: absolute; left: 330px; width: 1470px; border-radius: 18px; opacity: 0; }
+    #map-lane-hi { top: 240px; height: 204px; background: #F1E9FF; }
+    #map-lane-lo { top: 460px; height: 360px; background: #E8F2F8; }
+    .map-lanelab { position: absolute; left: 60px; width: 250px; opacity: 0; }
+    .map-lanelab b { display: block; font-size: 42px; font-weight: 700; letter-spacing: -0.02em; }
+    .map-lanelab span { display: block; font-size: 28px; color: #5F5F6B; line-height: 1.3; margin-top: 6px; }
+    #map-lab-hi { top: 262px; } #map-lab-hi b { color: #7523FF; }
+    #map-lab-lo { top: 560px; } #map-lab-lo b { color: #0071B3; }
+    #map-axis { position: absolute; left: 330px; top: 186px; width: 1470px; height: 700px; opacity: 0; }
+    .map-zone { position: absolute; top: 190px; width: 400px; text-align: center; font-size: 30px; font-weight: 700; color: #5F5F6B; opacity: 0; }
+    #map-z1 { left: 328px; } #map-z2 { left: 808px; } #map-z3 { left: 1345px; }
+    .map-tick { position: absolute; top: 828px; width: 80px; text-align: center; font-size: 28px; color: #5F5F6B; }
+    #map-axname { position: absolute; left: 330px; top: 870px; width: 1470px; text-align: center; font-size: 28px; color: #5F5F6B; }
+    #map-ticks { position: absolute; inset: 0; opacity: 0; }
+    .map-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #4000A5; opacity: 0; }
+    .map-lead { position: absolute; width: 4px; margin-left: -2px; background: #1B1B1F; opacity: 0; }
+    .map-card { position: absolute; background: #FFFFFF; border: 3px solid #1B1B1F; border-radius: 16px; box-shadow: 0 10px 28px rgba(27,27,31,0.14); opacity: 0; }
+    .map-card img { position: absolute; left: 14px; top: 12px; }
+    .map-card .n { position: absolute; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
+    .map-card .a { position: absolute; font-size: 28px; color: #5F5F6B; white-space: nowrap; }
+    .map-card .d { position: absolute; font-size: 30px; font-weight: 700; color: #7523FF; white-space: nowrap; opacity: 0; }
+    #map-card-hyd { left: 360px; top: 312px; width: 690px; height: 124px; }
+    #map-card-hyd img { width: 136px; height: 100px; } #map-card-hyd .n { left: 170px; top: 12px; } #map-card-hyd .a { left: 420px; top: 20px; } #map-card-hyd .d { left: 170px; top: 68px; }
+    #map-card-pat { left: 360px; top: 624px; width: 690px; height: 186px; }
+    #map-card-dif { left: 1090px; top: 624px; width: 710px; height: 186px; }
+    #map-card-pat img, #map-card-dif img { width: 216px; height: 158px; }
+    #map-card-pat .n, #map-card-dif .n { left: 250px; top: 10px; }
+    #map-card-pat .a, #map-card-dif .a { left: 250px; top: 58px; }
+    #map-card-pat .d1, #map-card-dif .d1 { left: 250px; top: 98px; }
+    #map-card-pat .d2, #map-card-dif .d2 { left: 250px; top: 138px; }
+  </style>
+  <div id="root" data-composition-id="map" data-width="1920" data-height="1080">
+    <div id="map-stage">
+      <div class="eyebrow">Expert rules</div>
+      <div class="title">Properties choose the separation system</div>
+      <div id="map-count">75 reference compounds, placed by the same rules</div>
+      <div class="map-lane" id="map-lane-hi"></div>
+      <div class="map-lane" id="map-lane-lo"></div>
+      <div class="map-lanelab" id="map-lab-hi"><b>High pH</b><span>pH 10.5, ammonia<br>for bases</span></div>
+      <div class="map-lanelab" id="map-lab-lo"><b>Low pH</b><span>pH 2, 0.1% TFA<br>for acids and neutral compounds</span></div>
+      <svg id="map-axis" viewBox="0 0 1470 700"><path d="M395.5 0 V634 M960.5 0 V634" stroke="#1B1B1F" stroke-width="3" stroke-dasharray="10 10" fill="none"/><path d="M0 636 H1470" stroke="#1B1B1F" stroke-width="3"/></svg>
+      <div class="map-zone" id="map-z1">Elutes early</div>
+      <div class="map-zone" id="map-z2">Comfortable retention</div>
+      <div class="map-zone" id="map-z3">Elutes late</div>
+      <div id="map-ticks">
+        <div class="map-tick" style="left:459.5px">−2</div><div class="map-tick" style="left:685.5px">0</div><div class="map-tick" style="left:911.5px">2</div><div class="map-tick" style="left:1137.5px">4</div><div class="map-tick" style="left:1250.5px">5</div><div class="map-tick" style="left:1476.5px">7</div><div class="map-tick" style="left:1702.5px">9</div>
+        <div id="map-axname">logD at the run pH · polar on the left, greasy on the right</div>
+      </div>
+__DOTS__
+      <div class="map-lead" id="map-lead-hyd"></div><div class="map-lead" id="map-lead-pat"></div><div class="map-lead" id="map-lead-dif"></div>
+      <div class="map-card" id="map-card-hyd"><img src="assets/mol/hydrocodone.svg" alt=""><div class="n">Hydrocodone</div><div class="a">a base · pKa 8.4</div><div class="d d1">→ High pH · C18 column</div></div>
+      <div class="map-card" id="map-card-pat"><img src="assets/mol/patulin.svg" alt=""><div class="n">Patulin</div><div class="a">small, very polar · logD −0.3</div><div class="d d1">→ Low pH · C18 first</div><div class="d d2">polar C18 held in reserve</div></div>
+      <div class="map-card" id="map-card-dif"><img src="assets/mol/difenacoum.svg" alt=""><div class="n">Difenacoum</div><div class="a">acid · greasy · 5 aromatic rings</div><div class="d d1">→ Low pH · C18 first</div><div class="d d2">phenyl column as backup</div></div>
+    </div>
+  </div>
+  <script>
+/*HEAD*/
+    stage("#map-stage");
+    show("#map-lane-hi", at("l05", 6) - 0.1, { from: { x: -40 } }); show("#map-lab-hi", at("l05", 6));
+    show("#map-lane-lo", at("l05", 8) - 0.1, { from: { x: -40 } }); show("#map-lab-lo", at("l05", 8));
+    show("#map-axis", at("l05", 13) - 0.1); show("#map-ticks", at("l05", 13));
+    show(".map-zone", at("l05", 15), { stagger: 0.3 });
+    const dotsAt = at("l05", 18);
+    D.dots.forEach((p) => tl.fromTo("#map-dot" + p.k, { opacity: 0, scale: 0.2 }, { opacity: 0.4, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, dotsAt + p.k * 0.016));
+    show("#map-count", dotsAt + 0.6);
+    const hero = (key, line, decide1, decide2) => {
+      const p = D.dots.find((d) => d.hero === key), card = "#map-card-" + key, top = key === "hyd" ? 312 : 624, t0 = C[line].at + 0.1;
+      gsap.set("#map-lead-" + key, { left: p.x, top: p.y + 8, height: top - p.y - 8 });
+      tl.to("#map-dot" + p.k, { opacity: 1, scale: 1.9, backgroundColor: "#7523FF", duration: 0.4, ease: "back.out(1.6)" }, t0);
+      tl.fromTo("#map-lead-" + key, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t0 + 0.2);
+      show(card, t0 + 0.25, { from: { y: 18 } });
+      show(card + " .d1", decide1, { from: { x: -16 }, d: 0.3 });
+      if (decide2) show(card + " .d2", decide2, { from: { x: -16 }, d: 0.3 });
+    };
+    hero("hyd", "l06", at("l06", 8));
+    hero("pat", "l07", at("l07", 6), at("l07", 10));
+    hero("dif", "l08", at("l08", 7), at("l08", 11));
+    window.__timelines["map"] = tl;
+  </script>
+</template>

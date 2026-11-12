@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; opacity: 0; visibility: hidden;
+      font-family: Inter, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; letter-spacing: -0.01em; color: #1B1B1F; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div class="cap" id="cap0">In drug discovery,</div>
+    <div class="cap" id="cap1">a compound headed for testing,</div>
+    <div class="cap" id="cap2">or for delivery to a customer,</div>
+    <div class="cap" id="cap3">has to meet a purity target.</div>
+    <div class="cap" id="cap4">When that calls for preparative LC,</div>
+    <div class="cap" id="cap5">a chemist still develops the method</div>
+    <div class="cap" id="cap6">by hand:</div>
+    <div class="cap" id="cap7">which column, which mobile phase,</div>
+    <div class="cap" id="cap8">which gradient?</div>
+    <div class="cap" id="cap9">Automating that step removes a bottleneck,</div>
+    <div class="cap" id="cap10">and speeds up the whole design,</div>
+    <div class="cap" id="cap11">make, test cycle.</div>
+    <div class="cap" id="cap12">This system turns it into a</div>
+    <div class="cap" id="cap13">decision loop with three parts.</div>
+    <div class="cap" id="cap14">It predicts the molecule's properties from</div>
+    <div class="cap" id="cap15">its structure.</div>
+    <div class="cap" id="cap16">It applies rules written down from</div>
+    <div class="cap" id="cap17">separation experts.</div>
+    <div class="cap" id="cap18">And it reads the result of</div>
+    <div class="cap" id="cap19">every run, then adjusts.</div>
+    <div class="cap" id="cap20">It starts with the structure.</div>
+    <div class="cap" id="cap21">From it, the system predicts what</div>
+    <div class="cap" id="cap22">drives retention:</div>
+    <div class="cap" id="cap23">how acidic or basic the molecule</div>
+    <div class="cap" id="cap24">is, and how polar.</div>
+    <div class="cap" id="cap25">This kind of calculation is called</div>
+    <div class="cap" id="cap26">cheminformatics.</div>
+    <div class="cap" id="cap27">Then the expert rules take over.</div>
+    <div class="cap" id="cap28">Acidity and basicity pick the mobile</div>
+    <div class="cap" id="cap29">phase.</div>
+    <div class="cap" id="cap30">Polarity predicts where the peak will</div>
+    <div class="cap" id="cap31">land.</div>
+    <div class="cap" id="cap32">Hydrocodone is a base,</div>
+    <div class="cap" id="cap33">so it runs at high pH.</div>
+    <div class="cap" id="cap34">Patulin is small and very polar:</div>
+    <div class="cap" id="cap35">low pH, with a polar column</div>
+    <div class="cap" id="cap36">held in reserve.</div>
+    <div class="cap" id="cap37">Difenacoum is an acid,</div>
+    <div class="cap" id="cap38">greasy and aromatic:</div>
+    <div class="cap" id="cap39">low pH, with a phenyl column</div>
+    <div class="cap" id="cap40">as backup.</div>
+    <div class="cap" id="cap41">Every sample starts on the same</div>
+    <div class="cap" id="cap42">C18 column, with a three-minute test</div>
+    <div class="cap" id="cap43">run.</div>
+    <div class="cap" id="cap44">The system finds the target by</div>
+    <div class="cap" id="cap45">its mass, then checks retention time,</div>
+    <div class="cap" id="cap46">peak shape, and height.</div>
+    <div class="cap" id="cap47">Here, the peak came too early,</div>
+    <div class="cap" id="cap48">just as predicted.</div>
+    <div class="cap" id="cap49">So the rule switches to the</div>
+    <div class="cap" id="cap50">polar column.</div>
+    <div class="cap" id="cap51">Second run:</div>
+    <div class="cap" id="cap52">it passes.</div>
+    <div class="cap" id="cap53">Three tries at most,</div>
+    <div class="cap" id="cap54">then a chemist takes over.</div>
+    <div class="cap" id="cap55">Now the result shapes the method.</div>
+    <div class="cap" id="cap56">The retention time sets a focused</div>
+    <div class="cap" id="cap57">gradient around the target,</div>
+    <div class="cap" id="cap58">and the method is scaled up</div>
+    <div class="cap" id="cap59">to the preparative column.</div>
+    <div class="cap" id="cap60">Cheminformatics prediction proposes.</div>
+    <div class="cap" id="cap61">Rules decide.</div>
+    <div class="cap" id="cap62">Results correct.</div>
+    <div class="cap" id="cap63">One loop, where every decision can</div>
+    <div class="cap" id="cap64">be explained.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const G = [[0.47, 1.85], [1.87, 4.13], [4.15, 6.16], [6.18, 7.8], [8.5, 10.46], [10.48, 12.22], [12.24, 13.48], [13.5, 15.22], [15.24, 16.323], [17.073, 19.393], [19.413, 20.843], [20.863, 22.78], [24.26, 25.36], [25.38, 27.36], [27.38, 29.25], [29.27, 30.08], [30.1, 31.9], [31.92, 33.04], [33.06, 34.59], [34.61, 36.817], [38.217, 40.297], [40.317, 42.347], [42.367, 43.037], [43.057, 44.857], [44.877, 47.297], [47.317, 48.967], [48.987, 49.867], [52.277, 54.897], [54.917, 57.277], [57.297, 58.027], [58.047, 59.617], [59.637, 60.357], [61.078, 62.998], [63.018, 64.748], [65.258, 67.718], [67.738, 69.568], [69.588, 70.613], [71.403, 73.163], [73.183, 74.933], [74.953, 77.033], [77.053, 77.964], [79.884, 81.674], [81.694, 84.074], [84.094, 84.664], [84.684, 86.234], [86.254, 88.564], [88.584, 90.028], [90.788, 92.678], [92.698, 94.188], [94.208, 95.788], [95.808, 96.926], [97.706, 98.496], [98.516, 99.716], [99.736, 101.136], [101.156, 102.709], [104.049, 106.329], [106.349, 108.089], [108.109, 109.789], [109.809, 111.159], [111.179, 112.566], [115.197, 117.967], [117.987, 119.227], [119.247, 120.404], [120.954, 122.984], [123.004, 123.761]];
+    G.forEach(([start, end], k) => {
+      const el = "#cap" + k;
+      tl.set(el, { visibility: "visible" }, start);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, start);
+      tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, end - 0.1);
+      tl.set(el, { opacity: 0, visibility: "hidden" }, end);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FFFFFF; }
+      #root { position: relative; width: 1920px; height: 1080px; font-family: Inter, sans-serif; color: #1B1B1F; }
+      #ground { position: absolute; inset: 0; background: #FFFFFF; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="169.971" data-width="1920" data-height="1080">
+      <div id="ground"></div>
+      <div id="a" data-composition-id="a" data-composition-src="compositions/a.html" data-start="0.0" data-duration="8.485" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="b" data-composition-id="b" data-composition-src="compositions/b.html" data-start="8.485" data-duration="9.25" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="c" data-composition-id="c" data-composition-src="compositions/c.html" data-start="17.735" data-duration="7.73" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="d" data-composition-id="d" data-composition-src="compositions/d.html" data-start="25.465" data-duration="7.684" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="e" data-composition-id="e" data-composition-src="compositions/e.html" data-start="33.149" data-duration="4.445" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="f" data-composition-id="f" data-composition-src="compositions/f.html" data-start="37.594" data-duration="7.056" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="g" data-composition-id="g" data-composition-src="compositions/g.html" data-start="44.65" data-duration="11.945" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h" data-composition-id="h" data-composition-src="compositions/h.html" data-start="56.595" data-duration="8.218" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="i" data-composition-id="i" data-composition-src="compositions/i.html" data-start="64.813" data-duration="8.717" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="j" data-composition-id="j" data-composition-src="compositions/j.html" data-start="73.53" data-duration="8.05" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="k" data-composition-id="k" data-composition-src="compositions/k.html" data-start="81.58" data-duration="6.151" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="l" data-composition-id="l" data-composition-src="compositions/l.html" data-start="87.731" data-duration="7.324" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="m" data-composition-id="m" data-composition-src="compositions/m.html" data-start="95.055" data-duration="8.264" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="n" data-composition-id="n" data-composition-src="compositions/n.html" data-start="103.319" data-duration="7.998" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="o" data-composition-id="o" data-composition-src="compositions/o.html" data-start="111.317" data-duration="5.211" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="p" data-composition-id="p" data-composition-src="compositions/p.html" data-start="116.528" data-duration="8.09" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="q" data-composition-id="q" data-composition-src="compositions/q.html" data-start="124.618" data-duration="12.258" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="r" data-composition-id="r" data-composition-src="compositions/r.html" data-start="136.876" data-duration="5.385" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s" data-composition-id="s" data-composition-src="compositions/s.html" data-start="142.261" data-duration="17.657" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="t" data-composition-id="t" data-composition-src="compositions/t.html" data-start="159.918" data-duration="10.053" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="169.971" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080"></div>
+      <audio id="vo-a1" class="clip" src="assets/vo/a1.wav" data-start="0.4" data-duration="7.535" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-b1" class="clip" src="assets/vo/b1.wav" data-start="8.885" data-duration="8.3" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-c1" class="clip" src="assets/vo/c1.wav" data-start="18.135" data-duration="6.78" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-d1" class="clip" src="assets/vo/d1.wav" data-start="25.865" data-duration="6.734" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-e1" class="clip" src="assets/vo/e1.wav" data-start="33.549" data-duration="3.495" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-f1" class="clip" src="assets/vo/f1.wav" data-start="37.994" data-duration="6.107" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-g1" class="clip" src="assets/vo/g1.wav" data-start="45.05" data-duration="10.995" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-h1" class="clip" src="assets/vo/h1.wav" data-start="56.995" data-duration="7.268" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-i1" class="clip" src="assets/vo/i1.wav" data-start="65.213" data-duration="7.767" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-j1" class="clip" src="assets/vo/j1.wav" data-start="73.93" data-duration="7.1" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-k1" class="clip" src="assets/vo/k1.wav" data-start="81.98" data-duration="5.201" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-l1" class="clip" src="assets/vo/l1.wav" data-start="88.131" data-duration="6.374" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-m1" class="clip" src="assets/vo/m1.wav" data-start="95.455" data-duration="7.314" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-n1" class="clip" src="assets/vo/n1.wav" data-start="103.719" data-duration="7.047" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-o1" class="clip" src="assets/vo/o1.wav" data-start="111.717" data-duration="4.261" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-p1" class="clip" src="assets/vo/p1.wav" data-start="116.928" data-duration="7.14" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-q1" class="clip" src="assets/vo/q1.wav" data-start="125.018" data-duration="11.308" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-r1" class="clip" src="assets/vo/r1.wav" data-start="137.276" data-duration="4.435" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="142.661" data-duration="16.707" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-t1" class="clip" src="assets/vo/t1.wav" data-start="160.318" data-duration="7.454" data-track-index="3" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/bgm.mp3" data-start="0" data-duration="169.971" data-track-index="4" data-volume="0.12" data-fade-in="0.4" data-fade-out="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

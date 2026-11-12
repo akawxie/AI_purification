@@ -1,0 +1,128 @@
+[
+  {
+    "text": "An",
+    "start": 0.08,
+    "end": 0.16,
+    "id": "w0"
+  },
+  {
+    "text": "AI",
+    "start": 0.16,
+    "end": 0.32,
+    "id": "w1"
+  },
+  {
+    "text": "model",
+    "start": 0.32,
+    "end": 0.73,
+    "id": "w2"
+  },
+  {
+    "text": "reads",
+    "start": 0.73,
+    "end": 1.14,
+    "id": "w3"
+  },
+  {
+    "text": "the",
+    "start": 1.14,
+    "end": 1.38,
+    "id": "w4"
+  },
+  {
+    "text": "drawing.",
+    "start": 1.38,
+    "end": 2.06,
+    "id": "w5"
+  },
+  {
+    "text": "The",
+    "start": 2.27,
+    "end": 2.32,
+    "id": "w6"
+  },
+  {
+    "text": "first",
+    "start": 2.32,
+    "end": 2.58,
+    "id": "w7"
+  },
+  {
+    "text": "reading",
+    "start": 2.58,
+    "end": 2.95,
+    "id": "w8"
+  },
+  {
+    "text": "is",
+    "start": 2.95,
+    "end": 3.05,
+    "id": "w9"
+  },
+  {
+    "text": "wrong.",
+    "start": 3.05,
+    "end": 3.4,
+    "id": "w10"
+  },
+  {
+    "text": "The",
+    "start": 3.62,
+    "end": 3.7,
+    "id": "w11"
+  },
+  {
+    "text": "weight",
+    "start": 3.7,
+    "end": 4.1,
+    "id": "w12"
+  },
+  {
+    "text": "is",
+    "start": 4.1,
+    "end": 4.23,
+    "id": "w13"
+  },
+  {
+    "text": "16",
+    "start": 4.25,
+    "end": 4.68,
+    "id": "w14"
+  },
+  {
+    "text": "units",
+    "start": 4.68,
+    "end": 5.02,
+    "id": "w15"
+  },
+  {
+    "text": "off,",
+    "start": 5.08,
+    "end": 5.33,
+    "id": "w16"
+  },
+  {
+    "text": "so",
+    "start": 5.42,
+    "end": 5.46,
+    "id": "w17"
+  },
+  {
+    "text": "the",
+    "start": 5.48,
+    "end": 5.66,
+    "id": "w18"
+  },
+  {
+    "text": "app",
+    "start": 5.66,
+    "end": 6.01,
+    "id": "w19"
+  },
+  {
+    "text": "stops.",
+    "start": 6.06,
+    "end": 6.73,
+    "id": "w20"
+  }
+]

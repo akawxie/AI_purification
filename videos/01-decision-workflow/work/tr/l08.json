@@ -1,0 +1,92 @@
+[
+  {
+    "text": "Defenecume",
+    "start": 0.35,
+    "end": 3.14,
+    "id": "w0"
+  },
+  {
+    "text": "is",
+    "start": 3.14,
+    "end": 3.17,
+    "id": "w1"
+  },
+  {
+    "text": "an",
+    "start": 3.17,
+    "end": 3.2,
+    "id": "w2"
+  },
+  {
+    "text": "acid,",
+    "start": 3.2,
+    "end": 3.28,
+    "id": "w3"
+  },
+  {
+    "text": "greasy",
+    "start": 3.28,
+    "end": 3.35,
+    "id": "w4"
+  },
+  {
+    "text": "and",
+    "start": 3.42,
+    "end": 3.43,
+    "id": "w5"
+  },
+  {
+    "text": "aromatic,",
+    "start": 3.43,
+    "end": 3.63,
+    "id": "w6"
+  },
+  {
+    "text": "low",
+    "start": 3.89,
+    "end": 4.38,
+    "id": "w7"
+  },
+  {
+    "text": "pH,",
+    "start": 4.38,
+    "end": 4.97,
+    "id": "w8"
+  },
+  {
+    "text": "with",
+    "start": 4.97,
+    "end": 5.11,
+    "id": "w9"
+  },
+  {
+    "text": "a",
+    "start": 5.11,
+    "end": 5.23,
+    "id": "w10"
+  },
+  {
+    "text": "phenyl",
+    "start": 5.23,
+    "end": 5.48,
+    "id": "w11"
+  },
+  {
+    "text": "column",
+    "start": 5.48,
+    "end": 6,
+    "id": "w12"
+  },
+  {
+    "text": "as",
+    "start": 6,
+    "end": 6.08,
+    "id": "w13"
+  },
+  {
+    "text": "backup.",
+    "start": 6.08,
+    "end": 6.95,
+    "id": "w14"
+  }
+]

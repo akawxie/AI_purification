@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "steps": [
+    {
+      "id": "call",
+      "tool": "tts",
+      "params": {
+        "provider": "minimax",
+        "text": "That is where today's demo ends. Still under development: connecting real instruments, mass-triggered fraction collection, purity testing of each fraction, and the final optimization and production steps. Every instrument result shown here is simulated.",
+        "voice": "English_Trustworth_Man",
+        "speed": 0.95,
+        "emotion": "calm",
+        "output": "s1.wav"
+      }
+    }
+  ]
+}

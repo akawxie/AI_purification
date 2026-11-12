@@ -1,0 +1,92 @@
+[
+  {
+    "text": "Automating",
+    "start": 0.31,
+    "end": 0.69,
+    "id": "w0"
+  },
+  {
+    "text": "that",
+    "start": 0.7,
+    "end": 0.96,
+    "id": "w1"
+  },
+  {
+    "text": "step",
+    "start": 0.98,
+    "end": 1.25,
+    "id": "w2"
+  },
+  {
+    "text": "removes",
+    "start": 1.32,
+    "end": 1.75,
+    "id": "w3"
+  },
+  {
+    "text": "a",
+    "start": 1.75,
+    "end": 1.81,
+    "id": "w4"
+  },
+  {
+    "text": "bottleneck",
+    "start": 1.81,
+    "end": 2.27,
+    "id": "w5"
+  },
+  {
+    "text": "and",
+    "start": 2.65,
+    "end": 2.76,
+    "id": "w6"
+  },
+  {
+    "text": "speeds",
+    "start": 2.76,
+    "end": 3.16,
+    "id": "w7"
+  },
+  {
+    "text": "up",
+    "start": 3.16,
+    "end": 3.3,
+    "id": "w8"
+  },
+  {
+    "text": "the",
+    "start": 3.3,
+    "end": 3.37,
+    "id": "w9"
+  },
+  {
+    "text": "whole",
+    "start": 3.4,
+    "end": 3.52,
+    "id": "w10"
+  },
+  {
+    "text": "design,",
+    "start": 3.52,
+    "end": 4.1,
+    "id": "w11"
+  },
+  {
+    "text": "make,",
+    "start": 4.1,
+    "end": 4.44,
+    "id": "w12"
+  },
+  {
+    "text": "test,",
+    "start": 4.44,
+    "end": 5.42,
+    "id": "w13"
+  },
+  {
+    "text": "cycle.",
+    "start": 5.42,
+    "end": 6,
+    "id": "w14"
+  }
+]
