@@ -49,7 +49,7 @@ class RunRequest(BaseModel):
     vial:Vial
     injection_uL:float=Field(gt=0,le=100,allow_inf_nan=False)
     method:Method
-    targets:list[TargetIon]=Field(min_length=1)
+    targets:list[TargetIon]=Field(default_factory=list)  # archived MS requests only
     scenario:Literal['pass','early','late','tailing','fronting','weak_uv','saturated','no_peak','void_peak','ms_only','poor_resolution','no_rs','ambiguous','instrument_failure','cancelled']='pass'
     callback_url:None=None  # Poll-only mock; never send an arbitrary callback.
 
@@ -60,9 +60,18 @@ def synthetic_result(req,run_id):
     if req['run_kind']=='wash_diagnosis':rt=2.5
     peak={'peak_no':1,'rt_min':rt,'area':1234.,'area_pct':85.,'height_mAU':{'weak_uv':300.,'saturated':2500.}.get(sc,800.),
           'width_min':.04,'tailing':{'tailing':2.5,'fronting':.3}.get(sc,1.1),'tailing_type':'USP',
-          'rs_prev':None if sc=='no_rs' else .9 if sc=='poor_resolution' else 2.,'rs_next':None,'ms_mz':[req['targets'][0]['mz']]}
+          'rs_prev':None if sc=='no_rs' else .9 if sc=='poor_resolution' else 2.,'rs_next':None,'ms_mz':[t['mz'] for t in req.get('targets',[])]}
     absent=sc in ['no_peak','void_peak','ms_only'];peaks=[] if absent else [peak]
     if sc in ['poor_resolution','ambiguous']:peaks.append({**peak,'peak_no':2,'rt_min':rt+.02,'area_pct':15.})
+    if req['method']['detection'].get('target_basis')=='largest_uv_area':
+        channel=f"UV{req['method']['detection']['uv_nm'][0]}"
+        if sc=='void_peak':peaks=[peak]
+        if sc=='poor_resolution':peaks[1]['area']=200.
+        for p in peaks:p.pop('ms_mz',None)
+        return {'synthetic':True,'executed_method':deepcopy(req['method']),
+            'peak_tables':[{'channel':channel,'peaks':peaks}],
+            'target_peak':({'channel':channel,'peak_no':max(peaks,key=lambda p:p['area'])['peak_no'],'matched_by':'largest_uv_area'} if peaks and sc!='ambiguous' else None),'raw_files':[f'mock://instrument-a/{run_id}/result.json'],
+            'software':{'name':'Synthetic UV-only Instrument A','version':'2.0'}}
     return {'synthetic':True,'executed_method':deepcopy(req['method']),'peak_tables':[{'channel':c,'peaks':peaks} for c in ['UV254','UV220']],
             'eic':[dict(t,found=sc!='no_peak',rt_min=rt+.02 if sc!='void_peak' else .28,intensity=3.1e6 if sc!='no_peak' else 0) for t in req['targets']],
             'target_peak':None if absent or sc=='ambiguous' else {'channel':'UV254','peak_no':1,'matched_by':'software'},

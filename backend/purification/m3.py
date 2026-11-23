@@ -1,5 +1,6 @@
 """Pure SOP 4 decisions. Instrument-reported quantities only; never integrate raw signals."""
 from copy import deepcopy
+from math import isfinite
 from .m2 import compatible
 
 DEFAULTS = {'version':'m3-1.1','rt':[0.8,1.8],'tailing':[0.5,2.0],'height':[500,2000],
@@ -9,6 +10,17 @@ DEFAULTS = {'version':'m3-1.1','rt':[0.8,1.8],'tailing':[0.5,2.0],'height':[500,
 
 
 def target(result, delay, rules):
+    detection=result.get('executed_method',{}).get('detection',{})
+    if detection.get('target_basis')=='largest_uv_area':
+        channel=f"UV{detection['uv_nm'][0]}"
+        tables=[t for t in result.get('peak_tables',[]) if t.get('channel')==channel]
+        if len(tables)!=1:return None,None
+        peaks=tables[0].get('peaks',[])
+        if not peaks or any(isinstance(p.get('area'),bool) or not isinstance(p.get('area'),(int,float)) or not isfinite(p['area']) or p['area']<0 for p in peaks):return None,None
+        maximum=max(p['area'] for p in peaks)
+        largest=[p for p in peaks if p['area']==maximum]
+        if maximum<=0 or len(largest)!=1:return None,None
+        return largest[0],channel
     tables = result['peak_tables']; ref=result.get('target_peak')
     if ref:
         matches=[p for t in tables if t['channel']==ref['channel'] for p in t['peaks'] if p['peak_no']==ref['peak_no']]
@@ -76,6 +88,15 @@ def decide(result, session, config, properties, stability, candidates):
             if any(c['column_id']==col and c['line']==line for c in ctx['tried']):continue
             return out('switch',failure,'Use the next untried, pH-compatible condition.',condition={'column_id':col,'line':line,'column_name':columns[col]['name']})
         return stop('M3_NO_CANDIDATE','No untried compatible candidate is specified; manual review required.')
+    uv_only=session['method'].get('detection',{}).get('target_basis')=='largest_uv_area' if 'method' in session else result.get('executed_method',{}).get('detection',{}).get('target_basis')=='largest_uv_area'
+    if uv_only and p is None:
+        channel=f"UV{session['method']['detection']['uv_nm'][0]}"
+        tables=[t for t in result.get('peak_tables',[]) if t.get('channel')==channel]
+        if len(tables)!=1 or tables[0].get('peaks'):
+            return stop('M3_DATA_REVIEW','Missing channel, invalid areas or tied largest UV peaks; manual review required.')
+        if kind=='wash_diagnosis' or ctx['wash']>=rules['max_wash']:return stop('E07','No usable UV peak after wash; identity and absence cannot be established by UV alone.')
+        return out('wash','F5b','No UV peak at the selected wavelength; one wash diagnosis.')
+    if uv_only and kind=='wash_diagnosis':return switch('F2')
     if kind=='wash_diagnosis':
         if any(e['found'] for e in result['eic']):return switch('F2')
         return stop('E07','No target after wash. Review all adducts/polarities, possible degradation and solution turbidity; no degradation identity is inferred.')
@@ -115,6 +136,7 @@ def decide(result, session, config, properties, stability, candidates):
         if ctx['reinject']>=rules['max_reinject']:return switch('F3')
         return out('reinject','F3_FRONT','Halve injection volume; if persistent review solvent strength and apply F3.',factor=.5)
     if ctx['reinject']<rules['max_reinject']:return out('reinject','F4','Double injection volume once, within SOP 2–5× range.',factor=2)
+    if uv_only:return stop('E04','Weak UV persists at the selected wavelength after one adjustment; review manually.')
     # Re-evaluate the already acquired UV220 channel without an additional injection.
     alternate=next((q for t in result['peak_tables'] if t['channel']=='UV220' for q in t['peaks'] if p and abs(q['rt_min']-p['rt_min'])<=rules['pair_tolerance_min'] and q.get('height_mAU',0)>rules['height'][0]),None)
     if alternate and ch!='UV220':

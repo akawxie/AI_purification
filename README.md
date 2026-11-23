@@ -2,6 +2,7 @@
 
 M5 now runs the simulated preparation/collection/purity loop from a saved M4 plan. Confirm B preparation and loading, collect tracked tubes, confirm aliquots and C positions, then inspect per-tube purity verdicts and bounded signal retests. M5 includes a current-verdict summary and a printable saved-results report with all purity attempts and retests. M6 adds recovery review and bounded optimization. M7 adds load qualification, method locking, repeated B/C cycles, qualified-fraction pooling and simulated delivery. All A/B/C runs and report files are synthetic; no hardware is contacted.
 
+- [Final prototype verification and release scope](docs/prototype-release-check.md)
 - [M6/M7 workflow, API, policies and remaining production work](docs/M6-M7-evaluation-production.md)
 - [M5 workflow, API, policies and verification](docs/M5-prep-purity.md)
 

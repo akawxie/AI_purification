@@ -14,9 +14,11 @@ class Start(BaseModel):
     expected_revision:int
     dead_time_min:float=Field(gt=0,le=2,allow_inf_nan=False)
     dwell_volume_mL:float=Field(ge=0,le=5,allow_inf_nan=False)
-    uv_ms_delay_min:float=Field(ge=0,le=1,allow_inf_nan=False)
+    uv_ms_delay_min:float=Field(default=0,ge=0,le=1,allow_inf_nan=False)  # legacy input, unused for UV-only A
+    uv_wavelength_nm:int=Field(default=254,ge=190,le=400)
 class Submit(BaseModel):
     expected_revision:int
+    uv_wavelength_nm:int | None=Field(default=None,ge=190,le=400)
     solution_prepared:bool
     vial_loaded:bool
     actual_volume_mL:float=Field(gt=0,le=100,allow_inf_nan=False)
@@ -40,6 +42,7 @@ class M3Service:
         config=self.store.config(s['config_id']);cond=s['condition'];reference=config['dictionaries']['methods']['screening'];col=next(c for c in config['dictionaries']['columns'] if c['column_id']==cond['column_id'])
         method={k:deepcopy(reference[k]) for k in ['flow_mL_min','column_temp_C','gradient','detection']}
         method.update(method_kind='screening',column_id=cond['column_id'],column={'name':col['name'],**col['analytical_dimensions']},mobile_phase_id=cond['line'])
+        method['detection']={'uv_nm':[req.uv_wavelength_nm],'target_basis':'largest_uv_area'}
         session={'id':identifier('M3'),'mock':True,'config_id':s['config_id'],'property_set_id':s['properties']['id'],'rules':module_rules(config,'M3',DEFAULTS),
          'timing':req.model_dump(exclude={'expected_revision'}),'screen_method':method,'method':deepcopy(method),'status':'awaiting_load',
          'context':{'condition':cond,'tried':[cond],'run_kind':'screening','reinject':0,'wash':0,'halving':0,'saturation':0,'injection_uL':5},'runs':[],'last_decision':None}
@@ -77,9 +80,19 @@ class M3Service:
         if not req.solution_prepared or not req.vial_loaded:raise HTTPException(409,'Confirm solution preparation and vial loading before submission.')
         if req.vial.conc_mg_mL!=1:raise HTTPException(422,'Mock screening uses the SOP 1 mg/mL normalization; prepare that concentration.')
         if req.actual_volume_mL*1000<session['context']['injection_uL']:raise HTTPException(422,'Insufficient declared solution volume.')
+        if req.uv_wavelength_nm is not None:
+            current=session['method'].get('detection',{})
+            if current.get('target_basis')!='largest_uv_area':
+                raise HTTPException(409,'Start a new UV-only round before changing a legacy method.')
+            if session['runs'] and current['uv_nm']!=[req.uv_wavelength_nm]:
+                raise HTTPException(409,'Wavelength is fixed after the first run. Start a new round to change it without reusing peak assignments.')
+            detection={**current,'uv_nm':[req.uv_wavelength_nm]}
+            session['method']['detection']=deepcopy(detection)
+            session['screen_method']['detection']=deepcopy(detection)
+            session['timing']['uv_wavelength_nm']=req.uv_wavelength_nm
         ctx=session['context'];rid=str(uuid5(NAMESPACE_URL,f'{sid}/{session["id"]}/{req.expected_revision}'))
         request=RunRequest(request_id=rid,sample_id=sid,run_kind=ctx['run_kind'],attempt_no=len(ctx['tried']),vial=req.vial,
-             injection_uL=ctx['injection_uL'],method=session['method'],targets=s['properties']['target_ions'],scenario=req.scenario)
+             injection_uL=ctx['injection_uL'],method=session['method'],scenario=req.scenario)
         # Stable key permits recovery if interrupted between gateway submission and persistence.
         with self.store.connect() as db:
             self.store.guard(db,sid,req.expected_revision,s['state'])

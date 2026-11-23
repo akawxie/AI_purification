@@ -73,3 +73,20 @@ test('dispatch recovery shows a pending submission with no measurements',()=>{
   assert.equal(rows.length,1);assert.equal(rows[0].result_summary,'Submission pending');
   assert.equal(rows[0].run_id,undefined);
 });
+
+test('history displays each saved wavelength including legacy multiple channels and missing metadata',()=>{
+  const {record,session,request}=fixture();
+  request.method.detection={uv_nm:[254,220]};
+  const next=structuredClone(request);next.method.detection={uv_nm:[230]};
+  const current={id:'S2',status:'awaiting_load',runs:[],method:next.method,context:{run_kind:'screening',injection_uL:5},previous_sessions:[session]};
+  const before=JSON.stringify({record,current});
+  const rows=ctx.m3TrialRows(record,current,null);
+  const html=ctx.renderTrialHistory(rows);
+  assert.match(html,/UV wavelength: 254 nm, 220 nm/);
+  assert.match(html,/UV wavelength: 230 nm/);
+  assert.equal(JSON.stringify({record,current}),before);
+  delete rows[0].method.detection;
+  const missing=ctx.renderTrialHistory([rows[0]]);
+  assert.match(missing,/UV wavelength: Not recorded/);
+  assert.doesNotMatch(missing,/UV wavelength: 254/);
+});

@@ -173,7 +173,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
     <li><strong>Three ways to approve.</strong> Tick the acceptance box (single-site compounds with no flag), edit inline and save, or import reviewed values as JSON with their source.</li>
     <li><strong>Inline approval is refused</strong> while a flagged pKa is unchanged, when no pKa prediction exists and no sites are entered, or when either logD value is missing.</li>
     <li><strong>Editing a pKa does not recalculate logD.</strong> Review both together.</li>
-    <li><strong>Target ions are theoretical.</strong> M3 and M5 use them to find the peak and to trigger collection.</li>
+    <li><strong>Target ions are theoretical.</strong> M5 uses them for Instrument B collection. New Instrument A rounds use UV peak area only.</li>
   </ul>
 </section>
 
@@ -184,7 +184,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
     <tr><th>Input or check</th><th>Meaning and current default</th></tr>
     <tr><td>Dead time</td><td>Used in elution correction and gradient duration. The form's 0.28 min is an illustrative mock value.</td></tr>
     <tr><td>Dwell volume</td><td>Mixing-point-to-column delay volume; divided by flow to obtain time. The form's 0.15 mL is illustrative.</td></tr>
-    <tr><td>UV–MS delay</td><td>Aligns detector signals for target-peak pairing. The form's 0.02 min is illustrative.</td></tr>
+    <tr><td>UV wavelength for this round</td><td>Defaults to 254 nm. Editable at initialization and on “Review the method to send” before the first submission; fixed after that for the round. The presumed target is the unique largest integrated peak area returned by Instrument A at this wavelength, not the tallest peak. Ties, invalid areas or a missing channel require review. The software input range is 190–400 nm; actual detector support must be checked.</td></tr>
     <tr><td>Screening acceptance</td><td>Default RT 0.8–1.8 min and USP tailing 0.5–2.0, both inclusive; peak height &gt;500 and ≤2000 mAU. Rs is assessed for focused verification, not as an additional screening pass limit.</td></tr>
     <tr><td>Focused gradient</td><td>Estimated elution %B −20 to +10, clipped to 5–95% B; default slope 1% B per column dead volume. A 95% B wash follows.</td></tr>
     <tr><td>Focused verification</td><td>Requested when nearest-impurity Rs is below 1.5, or Rs is absent and a neighbouring peak lies within ±0.2 min. The verification run must report Rs; the default passing value is ≥1.5.</td></tr>
@@ -329,7 +329,7 @@ footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padd
   </ul>
 </section>
 
-<footer>Guide updated 12 November 2026 for M1–M7. Numeric defaults may differ from a sample’s saved configuration. Historical identity-example verification: the levonorgestrel, hydrocodone and conflict rows, and one Gemini image reading. The toremifene, patulin, difenacoum, ergocalciferol and tetracycline rows were classified offline from their SMILES, so their CAS lookups were not exercised. Qwen and DeepSeek image recognition were not tested.</footer>
+<footer>Guide verified 15 November 2026 for M1–M7. Numeric defaults may differ from a sample’s saved configuration. Historical identity-example verification: the levonorgestrel, hydrocodone and conflict rows, and one Gemini image reading. The toremifene, patulin, difenacoum, ergocalciferol and tetracycline rows were classified offline from their SMILES, so their CAS lookups were not exercised. Qwen and DeepSeek image recognition were not tested.</footer>
 </div>
 
 <script>
