@@ -5,7 +5,7 @@
 | syn_chemist | Locally bundled excerpts, MIT licence in `LICENSE.syn_chemist` | Canonical SMILES, OPSIN, Gemini OCR/parser, image validation, retry helper and functional-group SMARTS in `backend/purification/providers/` |
 | MolGpKa | https://github.com/Xundrug/MolGpKa, commit `4dc835219baad18c2e705274ac54d49597703966` | Published model weights, atom features, SMARTS site patterns; native PyTorch compatibility forward in this project |
 
-The full MolGpKa licence is retained at `vendor/MolGpKa/LICENSE.md`. That checkout is reproducible with `scripts/setup.sh` and ignored by the parent project's Git configuration. Its source files are not modified.
+The full MolGpKa licence is retained at `vendor/MolGpKa/LICENSE.md`. That checkout is reproducible with `scripts/setup.sh` or `scripts/setup-model.ps1` and ignored by the parent project's Git configuration. Its source files are not modified.
 
 Pinned model SHA-256:
 

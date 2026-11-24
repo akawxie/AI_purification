@@ -47,22 +47,31 @@ The application lives here, in `Documents/coding/AI_purification`. The two origi
 
 ## Start
 
-The environment and MolGpKa models have already been installed on this machine.
+After setup, start the application from the project root:
+
+```powershell
+.\scripts\run.ps1
+```
 
 ```bash
-cd /Users/xiewenjun/Documents/coding/AI_purification
 bash scripts/run.sh
 ```
 
 Open **http://127.0.0.1:8765**. API documentation: **http://127.0.0.1:8765/docs**.
 
-For a fresh checkout, install `uv` and Git, then run (no sibling repositories are required):
+For a fresh checkout, install `uv` and Git, then run the setup entrypoint for your platform (no sibling repositories are required):
 
 ```bash
 bash scripts/setup.sh
 ```
 
+```powershell
+.\scripts\setup.ps1
+```
+
 `requirements.lock` records the exact tested Python package versions. Setup downloads the pinned upstream MolGpKa revision, including pretrained weights, and installs the local package. All predictions run on CPU. No ACD, ChemAxon, or OpenAI API key is required for SMILES + property calculations. Initial imports of RDKit/PyTorch can take longer than subsequent requests.
+
+GitHub does not run project setup scripts during `git clone` or `git pull`. The model is deliberately excluded from this repository's Git history; setup downloads the pinned upstream commit, verifies both weight checksums and the required site-pattern file. Both platform launch scripts repeat that check and repair a missing or clean, out-of-date checkout before starting, so a `git pull` followed by the documented launcher uses the model version pinned by the updated project. Internet access and Git are required for an initial download or model update. Locally modified model checkouts are not overwritten; setup stops with an explicit error instead.
 
 Optional environment settings:
 
@@ -75,7 +84,7 @@ Optional environment settings:
 
 Provider code is bundled under `backend/purification/providers`. Optional credentials are read from this checkout's root `.env` or process environment only; copy `.env.example` to `.env` and supply your own key to enable OCR. No sibling `.env`, Python path or cache is used. `SYN_CHEMIST_ROOT` is no longer needed. Historical audit records keep their original provenance; new results identify the bundled providers. OPSIN retains bounded redirects and retries.
 
-For GitHub deployment, clone this repository, run `bash scripts/setup.sh`, then `bash scripts/run.sh`. Setup installs dependencies and downloads the pinned public MolGpKa models; it requires internet access. The supported deployment is a source checkout with an editable install, not a standalone wheel. Keep the entire checkout (including `config/`, `frontend/` and downloaded `vendor/MolGpKa/`) on the host. Back up `data/` separately. Do not commit `.env` or database files.
+For GitHub deployment, clone this repository, run `bash scripts/setup.sh` or `.\scripts\setup.ps1`, then start with the corresponding `run` script. Setup installs dependencies and downloads the pinned public MolGpKa models; it requires internet access. The supported deployment is a source checkout with an editable install, not a standalone wheel. Keep the entire checkout (including `config/`, `frontend/` and downloaded `vendor/MolGpKa/`) on the host. Back up `data/` separately. Do not commit `.env` or database files.
 
 ## M1 workflow
 
