@@ -50,7 +50,8 @@ All writes require the current sample revision.
 - `POST .../m7/lock`: lock method, collection and purity profile; retain the actual qualification load as evidence and any reviewed overload ceiling.
 - `POST .../m7/pool`: unique qualified tube IDs, receiving vessel and transfer confirmation.
 - `POST .../m7/deliver`: final dry mass, drying method, registered salt form, conversion confirmation when needed, evidence note and weighing confirmation.
-- `GET .../m7/report`: escaped printable HTML with low-confidence estimate labels and final measured dry mass.
+- `GET .../m7/report.docx`: a read-only download of a genuine editable Word document generated from the same report content, with native headings/tables, linked contents, repeated table headers and page-number fields. No office installation is needed on the server. The completion page offers this as its primary report action.
+- `GET .../m7/report`: a read-only A4 document with Download Word (.docx) and Print / Save PDF buttons, contents, page numbers, repeated table headers, and readable locked-method, pooling and delivery paragraphs. It includes saved A screening/verification methods, B preparations, C purity attempts/retests, archived and failed trials, exact method settings and gradients, acceptance criteria, mass accounting and evidence notes. Historical settings are read from their saved configurations; missing results are not invented.
 
 ## M6 to M7 handoff
 
@@ -58,7 +59,7 @@ Initial and formal qualification reviews belong to M6. A passing formal-load rev
 
 ## Completed-sample navigation
 
-The delivered page explicitly states that M1–M7 is complete and no further instrument cycle is required. It offers a primary final-report link, complete JSON evidence download, a new-sample button using the existing registration reset, and a saved-samples button using the existing history dialog. Starting a new sample does not delete the completed record.
+The delivered page explicitly states that M1–M7 is complete and no further instrument cycle is required. It offers a primary Word-report download, an online final-report link, complete JSON evidence download, a new-sample button using the existing registration reset, and a saved-samples button using the existing history dialog. Starting a new sample does not delete the completed record.
 
 ## Boundaries
 

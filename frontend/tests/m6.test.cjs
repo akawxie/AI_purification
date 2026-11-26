@@ -103,8 +103,9 @@ test('completed delivery offers report, evidence, new sample and saved samples w
  const html=nodes['#m6-panel'].innerHTML;
  assert.match(html,/Workflow complete · next steps/);
  assert.match(html,/No further instrument runs are required/);
- assert.ok(html.indexOf('id="m7-final-report"')<html.indexOf('class="metrics"'));
- assert.match(html,/id="m7-final-report" class="primary" href="\/api\/samples\/S-completed\/m7\/report"/);
+ assert.ok(html.indexOf('id="m7-final-word"')<html.indexOf('class="metrics"'));
+ assert.match(html,/id="m7-final-word" class="primary" href="\/api\/samples\/S-completed\/m7\/report.docx" download/);
+ assert.match(html,/id="m7-final-report" class="secondary" href="\/api\/samples\/S-completed\/m7\/report"/);
  assert.match(html,/href="\/api\/samples\/S-completed\/export" download="S-completed-evidence.json"/);
  assert.doesNotMatch(html,/id="m6-advance"|id="m6-next"|Submit.*Instrument B/);
  assert.equal(created,0);assert.equal(historyOpened,0);

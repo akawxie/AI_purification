@@ -358,7 +358,7 @@ $('#clear-button').addEventListener('click',()=>{
 $('#new-button').addEventListener('click',()=>{if(dirty && !confirm('Start a new sample and discard unsaved changes?'))return;reset();});
 $('#example-button').addEventListener('click',()=>{
   if(dirty && !confirm('Replace unsaved inputs with the aspirin example?'))return;
-  reset(); field('task_name').value='Aspirin · example registration';field('smiles').value='CC(=O)Oc1ccccc1C(=O)O';field('crude_mg').value='100';field('conc_mg_mL').value='10';field('deliver_mg').value='20';field('molecular_weight').value='180.16';
+  reset(); field('task_name').value='Aspirin · example registration';field('smiles').value='CC(=O)Oc1ccccc1C(=O)O';field('molecular_weight').value='180.16';
   field('notes').value='Example inputs for testing M1. Stability remains unknown.';markDirty();notice('Example loaded. Resolve the structure to run real chemistry checks.');
 });
 $('#history-button').addEventListener('click',async()=>{

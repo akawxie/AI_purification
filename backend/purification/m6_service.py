@@ -8,15 +8,16 @@ to the M7 delivery ledger immediately.
 """
 from copy import deepcopy
 from typing import Literal
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse, Response
 from pydantic import Field
 from .models import RevisionRequest
 from .storage import identifier, now
 from .rule_catalog import module_rules
-from .m5_report import table, text
 from .m5 import RULES as M5_RULES, select_load
 from .load_policy import hard_load_limits, reviewed_load_ceiling
+from .production_report import render_report
+from .production_report_docx import render_docx
 
 RULES = {'version': 'm6-1.5', 'max_rounds': 2}
 LOAD_POLICY_VERSION = 'dictionary-each-production-2'
@@ -434,20 +435,11 @@ class M6Service:
         return self.response(sid)
 
     def report(self,sid):
-        v=self.response(sid);w=v['workflow'];s=v['sample']
-        body=table(['Sample','Status','Estimated qualified mass (mg)','Optimization rounds'],[[sid,w['status'],w['qualified_mass_mg'],w['rounds']]])
-        a=v['mass_accounting']
-        body+='<h2>Per-run mass accounting from actual Instrument B requests</h2><p>B injection volume differs from collection-tube volume and Instrument C aliquot injection. Cumulative accepted estimates are summed without capping to the delivery goal.</p>'
-        body+=table(['B run','Actual injection (µL)','Injected crude (mg)','Expected target (mg)','Accepted target (mg)','Cumulative target (mg)'],[[
-            r['source_run_id'],r['injection_uL'],r['injected_total_mass_mg'],r['expected_target_mg'],r['accepted_target_mg'],r['cumulative_target_mg']] for r in a['rows']])
-        if not a['consistent']:body+='<p>Mass-accounting mismatch: review saved evidence before using these totals.</p>'
-        body+=table(['Tube','Session','Rack / position','Estimated target mg','Confidence','Minimum purity %'],[[f['tube_id'],f['session_id'],f'{f["rack"]} / {f["position"]}',self.mass_value(f),f.get('mass_confidence','legacy operator entry'),f['purity_pct']] for f in w['qualified'].values()])
-        body+=table(['Session','Phase','Diagnosis','Evidence note','Expected mg (proxy)','Estimated passing mg','Counts toward delivery'],[[r['session_id'],r.get('run_phase','legacy'),r['diagnosis'],r['evidence_note'],r['expected_recovery_mg'],r.get('estimated_passing_mass_mg',r.get('recovered_mg')),r.get('counts_toward_delivery',True)] for r in w['reviews']])
-        body+=f'<h2>Locked method, pooling and delivery</h2><pre>{text({k:w.get(k) for k in ["locked_method","pool","delivery"]})}</pre>'
-        body+='<h2>Source purity reports</h2>'
-        for session in self.m5.history(sid):
-            body+=f'<p><a href="/api/samples/{text(sid)}/m5/sessions/{text(session["id"])}/report">{text(session["id"])}</a></p>'
-        return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulated production report</title><style>body{font:15px system-ui;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-wrap{overflow:auto}</style><h1>SIMULATED production and delivery</h1><p>Software verification only. Fraction masses are low-confidence planning estimates, not balance measurements. Only the final pooled dry mass is an operator-entered weighing record. Purity data are synthetic; no customer chromatograms or certification.</p>'+body+'</html>'
+        value=self.response(sid);sessions=self.m5.history(sid);sample=value['sample']
+        config_ids={sample['config_id'],*(s['config_id'] for s in sessions)}
+        dictionaries={cid:self.store.config(cid)['dictionaries'] for cid in config_ids}
+        return render_report(sample,value['workflow'],value['mass_accounting'],sessions,
+                             self.m5.m4.m3.get(sid),dictionaries,now())
 
     def router(self):
         r=APIRouter()
@@ -473,4 +465,9 @@ class M6Service:
         def deliver(sid:str,req:Deliver):return self.deliver(sid,req)
         @r.get('/api/samples/{sid}/m7/report',response_class=HTMLResponse)
         def report(sid:str):return HTMLResponse(self.report(sid),headers={'Cache-Control':'no-store'})
+        @r.get('/api/samples/{sid}/m7/report.docx',response_class=Response)
+        def word_report(sid:str,request:Request):
+            content=render_docx(self.report(sid),sid,str(request.base_url))
+            return Response(content,media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                headers={'Cache-Control':'no-store','Content-Disposition':f'attachment; filename="purification-report-{sid}.docx"'})
         return r

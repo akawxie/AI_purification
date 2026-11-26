@@ -35,7 +35,7 @@
     <p>按顺序输入下面的数据，所有 Mock Instrument 场景都选择 <code>pass</code>。这条路径覆盖字典参考载量的 1% 首针、正式载量规划与资格确认、生产载量锁定、目标感知末针、合并、干燥称重和 simulated delivery。</p>
     <p class="warning"><strong>仅限软件流程练习。</strong>样品参数、逐管质量估算、最终干质量、证据文字和确认均为模拟数据；Mock 仪器结果是合成数据。本演练不证明分离效果，不代表真实称量、实验、纯化、干燥或盐转换。请勿把这些值作为实验记录或用于真实样品。建议使用独立练习数据库。</p>
     <p class="small">结构依据：PubChem CID 13109，分子式 C₂₁H₂₈O₂；本演练只输入 SMILES，因此结构解析可离线完成。<a href="https://pubchem.ncbi.nlm.nih.gov/compound/13109" target="_blank" rel="noopener">PubChem 结构记录</a></p>
-    <nav aria-label="本示例章节"><a href="#isolation">启动</a><a href="#m1">M1</a><a href="#m2">M2</a><a href="#m3">M3</a><a href="#m4">M4</a><a href="#cycles">五针运行表</a><a href="#m5">M5</a><a href="#m6">M6</a><a href="#m7">M7</a><a href="#verification">验收</a></nav>
+    <nav aria-label="本示例章节"><a href="#isolation">启动</a><a href="#m1">M1</a><a href="#m2">M2</a><a href="#m3">M3</a><a href="#m4">M4</a><a href="#cycles">两针运行表</a><a href="#m5">M5</a><a href="#m6">M6</a><a href="#m7">M7</a><a href="#verification">验收</a></nav>
   </header>
 
   <section id="isolation">
@@ -60,9 +60,9 @@ $env:PURIFICATION_PORT = '18765'
         <tr><td>Task name</td><td><code>左炔诺孕酮 · M1–M7 演练（模拟）</code></td><td>本次演练的名称</td></tr>
         <tr><td>Structure SMILES</td><td><code>CC[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@H]34</code></td><td>只填 SMILES；Compound name、CAS、分子量和图片留空，避免不必要的外部查询或交叉身份冲突。</td></tr>
         <tr><td>Salt form</td><td><code>Free form</code></td><td>按界面要求填写</td></tr>
-        <tr><td>Crude loading amount</td><td><code>100 mg</code></td><td>覆盖本例五针演练所需约 29.4118 mg 粗品。</td></tr>
+        <tr><td>Crude loading amount</td><td><code>50 mg</code></td><td>总可用粗品量，覆盖本例两针所需约 29.4118 mg；不是单针载量。</td></tr>
         <tr><td>Dissolution solvent</td><td><code>DMSO</code></td><td>示例模拟溶剂</td></tr>
-        <tr><td>Concentration</td><td><code>10 mg/mL</code></td><td>100 mg / 10 mg/mL = 10 mL 模拟储备液</td></tr>
+        <tr><td>Concentration</td><td><code>50 mg/mL</code></td><td>50 mg / 50 mg/mL = 1 mL 模拟储备液；真实样品按实际配制浓度填写。</td></tr>
         <tr><td>Target purity</td><td><code>95%</code></td><td>Mock C 的 pass 结果满足示例阈值</td></tr>
         <tr><td>Delivery amount</td><td><code>20 mg</code></td><td>参考载量 100 mg、体积上限 800 µL；首针后规划正式载量，不再锁死 1 mg。</td></tr>
         <tr><td>Acid stability / Base stability</td><td><code>stable</code> / <code>stable</code></td><td>与已验证的完整演练一致；不会因稳定性排除 M01/M02。</td></tr>
@@ -108,29 +108,26 @@ $env:PURIFICATION_PORT = '18765'
       <li>计算后检查 plan 显示 <code>ready</code>，再勾选审核计划并保存。</li>
     </ul>
     <p>开始新样品前打开 <strong>Method dictionary</strong>，确认对应 Preparative columns 的 reference load 为 <code>100 mg</code>、max injection 为 <code>800 µL</code>。字段由用户维护；如需修改，填写变更原因并发布，再创建新样品。本例不使用风险评分。</p>
-    <p>M4 保存该字典参考载量，M5 首针取其 1%，即 <code>1 mg / 100 µL</code>（浓度 10 mg/mL）。目标 UV area 为 85%、回收率为 80%，每 mg 粗品预计产生 0.68 mg 目标物。</p>
+    <p>M4 保存该字典参考载量，M5 首针取其 1%，即 <code>1 mg / 20 µL</code>（登记浓度 50 mg/mL）。目标 UV area 为 85%、回收率为 80%，每 mg 粗品预计产生 0.68 mg 目标物。Instrument A 的检测样品仍按 M3 要求另行稀释至 1 mg/mL。</p>
   </section>
 
   <section id="cycles">
-    <h2>20 mg 目标的五针演练</h2>
-    <p>默认参考载量 100 mg、进样体积上限 800 µL、登记浓度 10 mg/mL。首针 1 mg；通过后正式候选针取剩余目标所需粗品、参考载量、体积上限与剩余粗品的最小值，因此是 8 mg，不是继续跑 1 mg。每 mg 粗品的低置信度目标量估算为 0.68 mg。</p>
+    <h2>20 mg 目标的两针演练</h2>
+    <p>总粗品 50 mg、登记浓度 50 mg/mL、字典参考载量 100 mg、进样体积上限 800 µL。首针 1 mg；通过后，剩余交付目标 19.32 mg，按 0.68 的低置信度估算收率，需要 28.411765 mg 粗品，即 568.235294 µL；这同时低于字典载量、体积及剩余粗品限制。</p>
     <div class="tbl"><table><thead><tr><th>针次</th><th>阶段</th><th>粗品载量</th><th>B 体积</th><th>本针目标估算</th><th>累计估算</th></tr></thead><tbody>
-      <tr><td>1</td><td>初次资格生产</td><td>1 mg</td><td>100 µL</td><td>0.68 mg</td><td>0.68 mg；规划正式针</td></tr>
-      <tr><td>2</td><td>正式生产载量资格确认</td><td>8 mg</td><td>800 µL</td><td>5.44 mg</td><td>6.12 mg；通过后锁定 8 mg</td></tr>
-      <tr><td>3</td><td>按字典规划生产</td><td>8 mg</td><td>800 µL</td><td>5.44 mg</td><td>11.56 mg</td></tr>
-      <tr><td>4</td><td>按字典规划生产</td><td>8 mg</td><td>800 µL</td><td>5.44 mg</td><td>17 mg</td></tr>
-      <tr><td>5</td><td>目标感知末针</td><td>4.411765 mg</td><td>441.176 µL</td><td>3 mg</td><td>20 mg；合并</td></tr>
+      <tr><td>1</td><td>初次资格生产</td><td>1 mg</td><td>20 µL</td><td>0.68 mg</td><td>0.68 mg；规划正式针</td></tr>
+      <tr><td>2</td><td>正式生产载量资格确认</td><td>28.411765 mg</td><td>568.235294 µL</td><td>19.32 mg</td><td>20 mg；通过后锁定方法并合并</td></tr>
     </tbody></table></div>
-    <p>这五针由 10 mg/mL 的低浓度和强溶剂体积限制共同决定。<a href="/help.html#prep-defaults">默认值依据</a>见帮助。若真实溶解度允许将粗品配成 50 mg/mL，同样 800 µL 上限可规划 1 mg / 20 µL 首针和 28.411765 mg / 568.235 µL 正式针，两针即可；须按真实浓度重新登记，不能只改数字。</p>
-    <p>可选的第二条纯模拟演练：把字典的 Max injection µL 发布为 <code>5000</code> 后创建新样品，或在当前未提交的 M5 计划中显式采用新字典。首针仍 1 mg；正式针按剩余目标取 <code>28.411765 mg / 2841.176 µL</code>，预计两针累计 20 mg。5000 是用于验证配置生效的测试输入，不是对真实 DMSO 进样体积的建议。</p>
+    <p>两针预计消耗 29.411765 mg 粗品、588.235294 µL 储备液，剩余粗品约 20.588235 mg。此结果依赖本例的 85% 含量代理、80% 回收率及全部纯度通过；真实样品的针数由实际证据决定。<a href="/help.html#sample-defaults">浓度默认值依据</a>见帮助。</p>
+    <p>可选的体积限制演练：创建独立的 50 mg、10 mg/mL、20 mg 交付样品，保持 800 µL 上限，预计仍需五针。它用于验证较稀溶液的体积限制；不要修改已完成样品的登记值来套用新默认值。</p>
   </section>
 
   <section id="m5">
     <h2>M5 · Mock Instrument B 和 C</h2>
     <ol>
-      <li>点击 <strong>Initialize first 1% injection</strong>，collector delay 保持 0 min；首针显示 <code>1 mg / 100 µL</code>。</li>
-      <li>每针提交 B 前检查载量、进样体积和上限。默认五针可用小瓶体积依次为 <code>10.000</code>、<code>9.900</code>、<code>9.100</code>、<code>8.300</code>、<code>7.500 mL</code>。位置 B-01、rack R1，确认 prepared/loaded，scenario 选 pass，再提交。</li>
-      <li>每一针尚未提交时都可直接编辑 Instrument B injection volume，并填写 Load adjustment reason；例如 800 µL 改为 700 µL，对应 8 mg 改为 7 mg。修改仅对本针有效；下一生产针重新按字典与剩余目标规划，明确的过载减载上限仍保留。修改后累计量和针数会变化。收集重试保留已提交载量。</li>
+      <li>点击 <strong>Initialize first 1% injection</strong>，collector delay 保持 0 min；首针显示 <code>1 mg / 20 µL</code>。</li>
+      <li>每针提交 B 前检查载量、进样体积和上限。默认两针可用小瓶体积依次为 <code>1.000</code>、<code>0.980 mL</code>。位置 B-01、rack R1，确认 prepared/loaded，scenario 选 pass，再提交。</li>
+      <li>本次标准演练保留自动推荐体积，不填写 Load adjustment reason。另做改量演练时可在允许上限内修改体积并填写原因；修改仅对本针有效，累计量和针数会变化，明确的过载减载上限仍保留。收集重试保留已提交载量。</li>
       <li>需要修改上限时，打开 <strong>Change injection-volume limit / replan this unsubmitted load</strong>：填写 Maximum injection volume，或勾选使用最新已发布字典；填写原因、勾选确认、点击 <strong>Recalculate unsubmitted load</strong>。重新检查新推荐值；这一步不提交仪器。</li>
       <li>B 完成后，把每个 pending tube 映射到不同 C 位置，例如 C-1、C-2、C-3；确认 transfer，scenario 选 pass，再提交 C。</li>
       <li>C 完成且三管均 pass 后，初次与正式资格确认进入 M6；方法锁定后的常规生产进入 M7 审核。每针 tube ID 不同，下一针可复用 C 位置。无需干燥单管或填写 recovered mass。</li>
@@ -143,12 +140,10 @@ $env:PURIFICATION_PORT = '18765'
     <ol>
       <li>每针 diagnosis 选 none，检查质量估算和纯度证据；勾选 Reviewed the planning estimate and source purity results，点击 Save evaluation。</li>
       <li>首针审核后显示 <code>ready_for_production</code>。勾选参数审核，点击 <strong>Plan formal production load →</strong>，再点击主导航按钮 <strong>Continue to M5</strong>。</li>
-      <li>第 2 针显示 <code>8 mg / 800 µL</code>，且为尚待资格确认的正式生产候选。完成 B、C、M6 审核，通过后才显示 <code>ready_to_lock</code>。</li>
-      <li>在 M6 点击 <strong>Continue to M7 · production &amp; delivery →</strong>，确认左侧和标题切换为 M07，再点击 <strong>Lock qualified production method</strong>，锁定方法并保留实际资格确认载量 <code>8 mg</code> 的证据；单针手动改值不会成为永久上限。点击 <strong>Start target-aware production run</strong>，再用主导航回 M5 完成第 3 针。</li>
-      <li>第 3、4 针继续各上样 8 mg / 800 µL，审核后累计 11.56、17 mg。第 5 针缩小到约 4.411765 mg / 441.176 µL；审核后累计约 20 mg。</li>
+      <li>第 2 针显示约 <code>28.411765 mg / 568.235294 µL</code>，且为尚待资格确认的正式生产候选。保留输入框内的完整精度，完成 B、C、M6 审核，通过后显示 <code>ready_to_lock</code>，累计估算约 20 mg。</li>
+      <li>在 M6 点击 <strong>Continue to M7 · production &amp; delivery →</strong>，确认左侧和标题切换为 M07，再点击 <strong>Lock qualified production method</strong>。保留实际资格确认载量约 <code>28.411765 mg</code> 的证据；本例已达估算交付目标，直接合并，不再创建第 3 针。</li>
     </ol>
-    <p>M7 的 Per-run mass accounting 显示实际提交给 B 的体积和逐针累计量。5 mL 是每管收集体积，C 的 5 µL 是纯度检测进样，均不是 B 上样体积。可另行演练：上限 1000 µL 时将正式针手动改为 900 µL，下一针会重新推荐 1000 µL；末针推荐量再按剩余目标缩小，但这不是允许输入的硬上限。例如浓度 20 mg/mL、累计 11.56 mg 后，剩余 8.44 mg，自动推荐 620.588 µL；字典上限仍为 800 µL，填写原因后可改为 700 µL。该针目标物估算 9.52 mg，累计 21.08 mg，完整记账并停止追加生产。小瓶体积、剩余粗品或过载审核上限可能进一步降低允许值。</p>
-    <p>如果采用 5000 µL 上限的两针模拟路径，第 2 针通过后就达到目标；锁定方法并保留实际通过载量的证据，然后合并，不必再创建一针。</p>
+    <p>M7 的 Per-run mass accounting 应显示 B 上样 20 µL 和约 568.235294 µL，目标估算分别为 0.68 mg、19.32 mg。5 mL 是每管收集体积，C 的 5 µL 是纯度检测进样，均不是 B 上样体积。剩余目标只缩小自动推荐值；填写原因后可在字典、样品、小瓶和过载限制确定的上限内改量，超出目标的合格估算量完整记账。</p>
   </section>
 
   <section id="m7">
@@ -160,16 +155,17 @@ $env:PURIFICATION_PORT = '18765'
       <li>Evidence 输入下面的模拟说明，确认 drying / weighing，然后点击 <strong>Record simulated delivery</strong>。</li>
     </ol>
     <pre>SIMULATION ONLY. Dry mass is a test input, not a balance measurement. No physical pooling, drying, or salt conversion was performed.</pre>
-    <p>完成页左侧高亮 M07，标题显示 Production and delivery，并明确提示流程结束。点击 <strong>View final production report</strong> 查看报告，<strong>Download complete evidence</strong> 下载全部证据；<strong>Start a new sample</strong> 开始新任务，<strong>Open saved samples</strong> 返回历史记录。无须再启动制备针。</p>
-    <p>预期 sample 为 <code>COMPLETED</code>，workflow 为 <code>delivered</code>。Printable production report 应包含五针 review、qualified tubes、8 mg 资格确认载量证据、pool vessel、20 mg 最终干质量及估算偏差。</p>
+    <p>完成页左侧高亮 M07，标题显示 Production and delivery，并明确提示流程结束。优先点击 <strong>Download Word report (.docx)</strong> 下载可编辑的完整 Word 报告；点击 <strong>View final production report</strong> 在线查看报告，<strong>Download complete evidence</strong> 下载全部证据；<strong>Start a new sample</strong> 开始新任务，<strong>Open saved samples</strong> 返回历史记录。无须再启动制备针。</p>
+    <p>预期 sample 为 <code>COMPLETED</code>，workflow 为 <code>delivered</code>。Printable production report 采用 A4 文档排版，锁定方法、合并及交付记录以可读段落呈现，包含所有已保存的 A 筛选／验证、B 制备、C 纯度检测及复测，包括历史试验与失败运行；还应包含两针 review、共六支 qualified tubes、约 28.411765 mg 资格确认载量证据、pool vessel、20 mg 最终干质量及估算偏差。点击报告顶部的 <strong>Download Word (.docx)</strong> 可下载相同内容的 Word 文档，包含原生标题、表格、目录链接及页码；<strong>Print / Save PDF</strong> 可保存为 PDF。</p>
   </section>
 
   <section id="verification">
     <h2>验证记录</h2>
-    <p>独立数据库的 API 测试覆盖登记至模拟交付；属性输入使用显式审核的测试值，模型预测另有测试。默认 800 µL、旧示例 1000 µL 与可配置 5000 µL 三条路径均验证：</p>
-    <pre>800 µL: 1 → 8 → 8 → 8 → 4.411765 mg crude; cumulative target 0.68 → 6.12 → 11.56 → 17 → 20 mg
-1000 µL: 1 → 10 → 10 → 8.411765 mg crude; cumulative target 0.68 → 7.48 → 14.28 → 20 mg
-5000 µL: 1 → 28.411765 mg crude; cumulative target 0.68 → 20 mg
+    <p>独立数据库的 API 测试覆盖登记至模拟交付；属性输入使用显式审核的测试值，模型预测另有测试。默认路径为 50 mg 粗品、50 mg/mL、20 mg 交付，另保留 10 mg/mL 较稀溶液的多针回归验证：</p>
+    <pre>Default 50 mg/mL, 800 µL: 1 → 28.411765 mg crude; B 20 → 568.235294 µL; cumulative target 0.68 → 20 mg
+Dilute 10 mg/mL, 800 µL: 1 → 8 → 8 → 8 → 4.411765 mg crude; cumulative target 0.68 → 6.12 → 11.56 → 17 → 20 mg
+Dilute 10 mg/mL, 1000 µL: 1 → 10 → 10 → 8.411765 mg crude; cumulative target 0.68 → 7.48 → 14.28 → 20 mg
+Dilute 10 mg/mL, 5000 µL: 1 → 28.411765 mg crude; cumulative target 0.68 → 20 mg
 Initial pass → ready_for_production
 Formal candidate pass → ready_to_lock → lock recipe; retain actual qualification load
 Routine production review stays in M7; next injection resets to dictionary limits and remaining need

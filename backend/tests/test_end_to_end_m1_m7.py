@@ -44,7 +44,7 @@ def advance(client, base, value, path):
 
 
 @pytest.mark.parametrize('guide,limit,concentration,formal_volume', [(False,1000,10,None),(True,800,10,None),(True,800,50,None),(True,1000,10,None),(True,5000,10,None),(True,1000,10,900),(True,800,20,700)],
-    ids=['standard-delivery','20mg-default-five-injections','20mg-concentrated-two-injections','20mg-four-injections','20mg-two-injections','one-off-900-restores-1000','620-recommendation-allows-700-and-counts-overage'])
+    ids=['standard-delivery','20mg-dilute-five-injections','20mg-default-two-injections','20mg-four-injections','20mg-two-injections','one-off-900-restores-1000','620-recommendation-allows-700-and-counts-overage'])
 def test_registration_to_target_aware_delivery(tmp_path, guide, limit, concentration, formal_volume):
     app=create_app(Store(tmp_path/'e2e.sqlite3'))
     app.state.instrument_a.seconds=app.state.instrument_b.seconds=app.state.instrument_c.seconds=0
@@ -56,7 +56,7 @@ def test_registration_to_target_aware_delivery(tmp_path, guide, limit, concentra
 
     if guide:
         sample=post_ok(client,'/api/samples',{'task_name':'Workflow Example isolated verification',
-            'salt_form':'Free form','crude_mg':100,'solvent':'DMSO','conc_mg_mL':concentration,
+            'salt_form':'Free form','crude_mg':50 if concentration==50 else 100,'solvent':'DMSO','conc_mg_mL':concentration,
             'stability':{'acid':'stable','base':'stable','heat':'unknown','light':'unknown'},
             'target_purity_pct':95,'deliver_mg':20,
             'inputs':{'smiles':'CC[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@H]34'}})
@@ -128,6 +128,10 @@ def test_registration_to_target_aware_delivery(tmp_path, guide, limit, concentra
         expected_loads,expected_totals=([1,16,14],[.68,11.56,21.08]) if concentration==20 else ([1,9,10,20/.68-20],[.68,6.8,13.6,20]) if formal_volume else expected[5000 if concentration==50 else limit]
         assert loads==pytest.approx(expected_loads)
         assert totals==pytest.approx(expected_totals)
+        if concentration==50:
+            assert value['sample']['registration']['crude_mg']==50
+            assert sum(loads)==pytest.approx(20/.68)
+            assert 50-sum(loads)==pytest.approx(20.5882352941176)
         assert len(value['workflow']['qualified'])==3*len(loads)
         accounting=value['mass_accounting']
         assert accounting['consistent']
