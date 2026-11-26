@@ -14,7 +14,7 @@ for (const kind of ['acid', 'base', 'heat', 'light']) {
 }
 
 async function api(path, method = 'GET', body) {
-  const options = {method};
+  const options = {method, cache:'no-store'};
   if (body instanceof FormData) options.body = body;
   else if (body !== undefined) { options.headers = {'Content-Type': 'application/json'}; options.body = JSON.stringify(body); }
   const response = await fetch(`/api${path}`, options);
@@ -288,8 +288,8 @@ function refreshActions() {
 }
 
 function refresh() {
-  $('.page-heading h1').textContent=step>=7?'Evaluation and production':step===6?'Prep and fraction purity':step===4?'Analytical screening':step===5?'Preparative method transfer':'Sample registration';
-  $('.page-heading .eyebrow').textContent=step>=7?'M06 / M07':step===6?'M05 / INSTRUMENTS B + C':step===4?'M03 / INSTRUMENT A':step===5?'M04 / METHOD TRANSFER':'M01 / EXPERIMENT SETUP';
+  $('.page-heading h1').textContent=step===8?'Production and delivery':step===7?'Evaluation and optimization':step===6?'Prep and fraction purity':step===4?'Analytical screening':step===5?'Preparative method transfer':'Sample registration';
+  $('.page-heading .eyebrow').textContent=step===8?'M07 / PRODUCTION & DELIVERY':step===7?'M06 / EVALUATION & OPTIMIZATION':step===6?'M05 / INSTRUMENTS B + C':step===4?'M03 / INSTRUMENT A':step===5?'M04 / METHOD TRANSFER':'M01 / EXPERIMENT SETUP';
   $('.page-heading .subtitle').textContent=step>=7?'Review recovery, qualify the load and track simulated delivery.':step===6?'Collect fractions, track tubes and review purity evidence.':step===4?'Review measured results and the next recommended action.':step===5?'Scale the qualified analytical method and estimate material requirements.':'A clear starting point for your next purification.';
   $('.stepper').hidden=step>=4;
   $('.workflow-tabs').hidden=step>=4;
@@ -312,8 +312,8 @@ function refresh() {
   if(step>=4){
     $('#status-title').textContent=sample?.state==='PREP_PLANNED'?'M3 passed · handoff ready':'M3 screening';
     $('#status-copy').textContent=sample?.state==='PREP_PLANNED'?'Continue to M4 to calculate and save a preparative plan.':'Review Instrument A results. Previous steps remain accessible; returning does not reset or resubmit runs.';
-    if(step>=7){$('#status-title').textContent='Evaluation and production';$('#status-copy').textContent=m6Data?.workflow?.reason||'Complete M5 then review recovered mass.';}
-    if(step===6){$('#status-title').textContent=m5Data?.m5?.status==='complete'?'M5 complete · M6 pending':'M5 prep and purity';$('#status-copy').textContent=m5Data?.m5?.last_decision?.reason||'Confirm preparation and transfer tasks before instrument submission.';}
+    if(step>=7){$('#status-title').textContent=step===8?'Production and delivery':'Evaluation and optimization';$('#status-copy').textContent=m6Data?.workflow?.reason||'Complete M5 then review the automated planning estimate.';}
+    if(step===6){$('#status-title').textContent=m5Data?.m5?.status==='complete'?`M5 complete · ${m5ReviewModule(m5Data)} review pending`:'M5 prep and purity';$('#status-copy').textContent=m5Data?.m5?.last_decision?.reason||'Confirm preparation and transfer tasks before instrument submission.';}
     if(step===5 && m4Data?.plan){
       $('#status-title').textContent=m4Data.plan.status==='ready'?'M4 plan saved':'M4 · manual review';
       $('#status-copy').textContent=m4Data.plan.status==='ready'?'Preparative calculation saved. Instrument B has not been started.':m4Data.plan.reason;
@@ -324,7 +324,7 @@ function refresh() {
 function canEnterM2(){ return !propertyDirty && Boolean(sample?.properties?.ready_for_m2 && ['reviewed','estimated_reviewed'].includes(sample.properties.status)); }
 function go(n) { if(n<7)m6Epoch++; if(n!==6) stopM5Polling(); if(n!==4) stopM3Polling(); if(n===3 && !canEnterM2()) n=2; step=n; refresh(); window.scrollTo({top:0,behavior:'instant'}); }
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>Number(b.dataset.step)===3?openM2():go(Number(b.dataset.step))));
-$('#back-button').addEventListener('click',()=>step===8?openM6():step===7?openM5():step===6?openM4():step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
+$('#back-button').addEventListener('click',()=>step===8?openM6(false):step===7?openM5():step===6?openM4():step===5?openM3():step===4?openM2():go(Math.max(0,step-1)));
 $('#save-button').addEventListener('click',()=>{
   if(!form.reportValidity())return;
   perform('Saving…',async()=>{if(await save()) notice('Registration saved. Resolve and review the compound to continue.');});
@@ -364,7 +364,7 @@ $('#example-button').addEventListener('click',()=>{
 $('#history-button').addEventListener('click',async()=>{
   $('#history-dialog').showModal(); $('#history-list').innerHTML='<p class="empty-state">Loading…</p>';
   try {const records=await api('/samples');$('#history-list').innerHTML=records.map(s=>`<button class="history-entry" data-id="${esc(s.id)}">${esc(s.task_name)}<small>${esc(s.id)} · ${esc(s.state)} · ${esc(humanTime(s.updated_at))}</small></button>`).join('') || '<p class="empty-state">No samples saved yet.</p>';
-    document.querySelectorAll('.history-entry').forEach(b=>b.addEventListener('click',async()=>{if(dirty&&!confirm('Open this sample and discard unsaved changes?'))return;$('#history-dialog').close();await perform('Loading sample…',async()=>{loadIntoForm(await api(`/samples/${b.dataset.id}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>['M6','M7'].includes(d.module))) await openM6(true); else if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);});}));
+    document.querySelectorAll('.history-entry').forEach(b=>b.addEventListener('click',async()=>{if(dirty&&!confirm('Open this sample and discard unsaved changes?'))return;$('#history-dialog').close();await perform('Loading sample…',async()=>{loadIntoForm(await api(`/samples/${b.dataset.id}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>['M6','M7'].includes(d.module))) await openM6(); else if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);});}));
   }catch(e){$('#history-list').textContent=e.message;}
 });
 $('#close-history').addEventListener('click',()=>$('#history-dialog').close());
@@ -378,7 +378,7 @@ async function init(){
       const item = field('ocr_provider').querySelector(`[value="${option.id}"]`);
       if(item) item.textContent = `${option.id} · ${option.model} · ${option.configured ? 'Key configured (connection untested)' : 'API key missing'}`;
     }
-    if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>['M6','M7'].includes(d.module))) await openM6(true); else if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
+    if(last){loadIntoForm(await api(`/samples/${last}`));renderReview();renderProperties();renderM2();if(sample.decisions.some(d=>['M6','M7'].includes(d.module))) await openM6(); else if(sample.decisions.some(d=>d.module==='M5')) await openM5(); else if(sample.decisions.some(d=>d.module==='M3')) await openM3(); else go(m2Locked()?3:sample.properties?2:sample.resolution?1:0);}
   }catch(e){$('#connection').textContent='Engine unavailable';$('#connection').className='pill red';notice(e.message,true);}
 }
 init();
@@ -569,7 +569,7 @@ function renderM3(){
     ${m3StageSummary(s)}
     ${s.status==='ready_m4'?'<p>Analytical method ready for M4. Continue through M4 to M5 for mock preparation and purity testing.</p>':''}
     ${m3Stage(s)!=='waiting' && ['ready_m4','awaiting_load'].includes(s.status) && ['ready_m4','verify','halve'].includes(s.last_decision?.action) && (s.focused||s.context.focused)?(()=>{const f=s.focused||s.context.focused;return `<section><h3>Focused gradient</h3><p>${num(f.start_B_pct)}–${num(f.end_B_pct)}% B over ${num(f.duration_min)} min · estimated elution ${num(f.elution_B_pct)}% B</p><table class="property-table"><thead><tr><th>Time (min)</th><th>B (%)</th></tr></thead><tbody>${f.gradient.map(g=>`<tr><td>${num(g.t_min)}</td><td>${num(g.B_pct)}</td></tr>`).join('')}</tbody></table><p class="field-help">Includes a 95% B wash for three dead volumes. Derived from the supplied mock timing values.</p></section>`;})():''}
-    ${m3Stage(s)==='setup'?`<h3>2 · Prepare, choose mock response & submit</h3><label>Vial position<input id="a-position" value="P1-A1"></label><label>Actual concentration (mg/mL)<input id="a-conc" type="number" value="1" step="0.1"></label><label>Actual solution volume (mL)<input id="a-volume" type="number" value="1" step="0.1"></label>
+    ${m3Stage(s)==='setup'?`<h3>2 · Prepare, choose mock response & submit</h3><label>Instrument A injection volume (µL)<input id="a-injection" type="number" min="0" max="100" step="any" value="${s.context.injection_uL}" required></label><p class="field-help">Editable before each submission. Starts at 5 µL; subsequent recommendations reflect the previous result. The selected volume is saved with this run.</p><label>Vial position<input id="a-position" value="P1-A1"></label><label>Actual concentration (mg/mL)<input id="a-conc" type="number" value="1" step="0.1"></label><label>Actual solution volume (mL)<input id="a-volume" type="number" value="1" step="0.1"></label>
     <label class="confirmation"><input id="a-prepared" type="checkbox">Solution prepared for this mock run</label><label class="confirmation"><input id="a-loaded" type="checkbox">Vial loaded for this mock run</label>
     <label>Synthetic result scenario<select id="a-scenario"><option value="">Choose a scenario…</option>${Object.entries(m3Scenarios).filter(([key])=>s.context.run_kind==='focused_verify'?['pass','poor_resolution','no_rs','ambiguous','no_peak','instrument_failure','cancelled'].includes(key):s.context.run_kind==='wash_diagnosis'?['pass','no_peak','instrument_failure','cancelled'].includes(key):true).map(([key,label])=>`<option value="${key}">${esc(label)}</option>`).join('')}</select></label>
     <p class="field-help">Each scenario returns its own simulated UV/MS data. The next action depends on the run type, current condition and retry history; scenario names do not override the rules.</p>
@@ -582,7 +582,12 @@ function renderM3(){
   $('#m3-start')?.addEventListener('click',()=>m3Action('start',{expected_revision:sample.revision,dead_time_min:Number($('#a-t0').value),dwell_volume_mL:Number($('#a-dwell').value),uv_wavelength_nm:Number($('#a-wavelength').value)}));
   $('#a-send-wavelength')?.addEventListener('input',e=>{const view=structuredClone(m3State.method);view.detection.uv_nm=[e.target.value];const card=$('#m3-content .method-summary');if(card)card.outerHTML=methodSummary(view,'Method to send · wavelength edit not yet submitted');});
   $('#a-scenario')?.addEventListener('change',()=>{$('#m3-submit').disabled=!$('#a-scenario').value;});
-  $('#m3-submit')?.addEventListener('click',()=>m3Action('submit',{expected_revision:sample.revision,...($('#a-send-wavelength')?{uv_wavelength_nm:Number($('#a-send-wavelength').value)}:{}),solution_prepared:$('#a-prepared').checked,vial_loaded:$('#a-loaded').checked,actual_volume_mL:Number($('#a-volume').value),vial:{position:$('#a-position').value,conc_mg_mL:Number($('#a-conc').value),solvent:sample.registration.solvent},scenario:$('#a-scenario').value}));
+  $('#m3-submit')?.addEventListener('click',()=>{
+    const injection=$('#a-injection');
+    injection.setCustomValidity(Number(injection.value)>0?'':'Enter an injection volume greater than zero.');
+    if(!injection.reportValidity())return;
+    m3Action('submit',{expected_revision:sample.revision,injection_uL:Number(injection.value),...($('#a-send-wavelength')?{uv_wavelength_nm:Number($('#a-send-wavelength').value)}:{}),solution_prepared:$('#a-prepared').checked,vial_loaded:$('#a-loaded').checked,actual_volume_mL:Number($('#a-volume').value),vial:{position:$('#a-position').value,conc_mg_mL:Number($('#a-conc').value),solvent:sample.registration.solvent},scenario:$('#a-scenario').value});
+  });
   $('#m3-restart')?.addEventListener('click',()=>m3Action('restart',{expected_revision:sample.revision}));
   $('#m3-next')?.addEventListener('click',()=>{m3View='setup';renderM3();window.scrollTo({top:0,behavior:'instant'});});
   $('#m3-previous-result')?.addEventListener('click',()=>{m3View='result';renderM3();window.scrollTo({top:0,behavior:'instant'});});
@@ -645,6 +650,7 @@ $('#dictionary-button').addEventListener('click',async()=>{
     const d=dictionaryDraft.dictionaries;
     const input=(key,value,type='text')=>`<input data-key="${key}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(value)}">`;
     $('#dictionary-content').innerHTML=`<p>Active version: ${esc(dictionaryDraft.config_version_id)}</p><h3>Columns</h3><div class="peak-table-scroll"><table class="property-table"><thead><tr><th>ID</th><th>Name</th><th>ID mm</th><th>Length mm</th><th>Particles µm</th><th>pH min</th><th>pH max</th><th>Allowed lines</th></tr></thead><tbody>${d.columns.map((c,i)=>`<tr data-column="${i}"><td>${esc(c.column_id)}</td><td>${input('name',c.name)}</td>${['id_mm','length_mm','particle_um'].map(k=>`<td>${input(k,c.analytical_dimensions[k],'number')}</td>`).join('')}<td>${input('ph_min',c.ph_range[0],'number')}</td><td>${input('ph_max',c.ph_range[1],'number')}</td><td>${input('allowed_lines',c.allowed_lines.join(','))}</td></tr>`).join('')}</tbody></table></div><h3>Mobile phases</h3><p class="field-help">M01 pH 2.0 and M02 pH 10.5 are fixed in this version because those are the available logD prediction points. The mock gateway supports 50 mm analytical columns.</p><div class="peak-table-scroll"><table class="property-table"><thead><tr><th>ID</th><th>Name</th><th>A composition</th><th>B composition</th><th>pH</th></tr></thead><tbody>${d.mobile_phases.map((p,i)=>`<tr data-phase="${i}"><td>${esc(p.id)}</td><td>${input('name',p.name)}</td><td>${input('a',p.a)}</td><td>${input('b',p.b)}</td><td>${num(p.ph)}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#dictionary-content').insertAdjacentHTML('beforeend',`<h3>Preparative columns</h3><p>Maintain reference single-injection load in mg of total crude and maximum injection volume. The first B injection uses 1% of reference load. Formal production is planned from the remaining target and these limits, then qualified by its own purity result. Seed values: 100 mg / 800 µL for 100 mm columns; 150 mg / 1200 µL for the 150 mm column. These are editable planning values for small-molecule RP purification, not measured capacities. <a href="/help.html#prep-defaults" target="_blank" rel="noopener">Default-value basis</a>.</p><div class="peak-table-scroll"><table class="property-table"><thead><tr><th>Column</th><th>ID mm</th><th>Length mm</th><th>Particles µm</th><th>Reference load mg</th><th>Max injection µL</th></tr></thead><tbody>${d.columns.map((c,i)=>`<tr data-prep-column="${i}"><td>${esc(c.column_id)} · ${esc(c.name)}</td>${['id_mm','length_mm','particle_um','reference_load_mg','max_injection_uL'].map(k=>`<td>${input(k,c.preparative?.[k]??'','number')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
     $('#dictionary-reason').value='';$('#dictionary-message').textContent='';$('#dictionary-dialog').showModal();
   }catch(e){notice(e.message,true);}
 });
@@ -659,12 +665,21 @@ $('#dictionary-publish').addEventListener('click',async()=>{
       c.name=value('name');for(const k of ['id_mm','length_mm','particle_um']){if(!value(k).trim())throw new Error('Column dimensions are required.');c.analytical_dimensions[k]=Number(value(k));}
       c.ph_range=[Number(value('ph_min')),Number(value('ph_max'))];c.allowed_lines=value('allowed_lines').split(',').map(x=>x.trim()).filter(Boolean);
     });
+    $('#dictionary-content').querySelectorAll('[data-prep-column]').forEach(row=>{
+      const c=config.dictionaries.columns[Number(row.dataset.prepColumn)];
+      c.preparative={};
+      for(const k of ['id_mm','length_mm','particle_um','reference_load_mg','max_injection_uL']){
+        const value=row.querySelector(`[data-key="${k}"]`).value;
+        if(!value.trim()||!Number.isFinite(Number(value))||Number(value)<=0)throw new Error('Enter positive preparative dimensions, reference load and injection limit.');
+        c.preparative[k]=Number(value);
+      }
+    });
     $('#dictionary-content').querySelectorAll('[data-phase]').forEach(row=>{const p=config.dictionaries.mobile_phases[Number(row.dataset.phase)];for(const k of ['name','a','b'])p[k]=row.querySelector(`[data-key="${k}"]`).value;});
     const result=await api('/configs','POST',{expected_active_config_id:dictionaryDraft.config_version_id,published_by:'local dictionary editor',change_reason:$('#dictionary-reason').value.trim(),config});
-    dictionaryDraft=result;$('#dictionary-message').textContent=`Published ${result.config_version_id}. Existing samples still use their saved dictionary.`;
+    dictionaryDraft=result;$('#dictionary-message').textContent=`Published ${result.config_version_id}. Existing samples keep their saved dictionary; an unsubmitted B load can explicitly adopt the latest load limits in Prep & purity.`;
   }catch(e){$('#dictionary-message').textContent=e.message;}
   finally{button.disabled=false;}
 });
 
-$('#nav-m6').addEventListener('click',()=>openM6());
+$('#nav-m6').addEventListener('click',()=>openM6(false));
 $('#nav-m7').addEventListener('click',()=>openM6(true));

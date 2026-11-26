@@ -1,0 +1,272 @@
+- generic [active] [ref=f1e1]:
+  - complementary [ref=f1e2]:
+    - link "Purification home" [ref=f1e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f1e4]:
+        - text: P
+        - generic [ref=f1e5]: •
+      - generic [ref=f1e6]:
+        - text: purification
+        - generic [ref=f1e7]: DECISION SYSTEM
+    - generic [ref=f1e8]:
+      - generic [ref=f1e9]: ⌘
+      - generic [ref=f1e10]:
+        - text: Lab workspace
+        - generic [ref=f1e11]: Chromatography · v0.5
+    - paragraph [ref=f1e13]: PURIFICATION WORKFLOW
+    - navigation "Modules" [ref=f1e14]:
+      - button "01 Sample registration Structure & properties" [ref=f1e15] [cursor=pointer]:
+        - generic [ref=f1e16]: "01"
+        - generic [ref=f1e17]:
+          - text: Sample registration
+          - generic [ref=f1e18]: Structure & properties
+      - button "02 First conditions Line & column selection" [disabled] [ref=f1e20] [cursor=pointer]:
+        - generic [ref=f1e21]: "02"
+        - generic [ref=f1e22]:
+          - text: First conditions
+          - generic [ref=f1e23]: Line & column selection
+      - button "03 Analytical screening Mock Instrument A" [disabled] [ref=f1e24] [cursor=pointer]:
+        - generic [ref=f1e25]: "03"
+        - generic [ref=f1e26]:
+          - text: Analytical screening
+          - generic [ref=f1e27]: Mock Instrument A
+      - button "04 Method transfer Preparative planning" [disabled] [ref=f1e28] [cursor=pointer]:
+        - generic [ref=f1e29]: "04"
+        - generic [ref=f1e30]:
+          - text: Method transfer
+          - generic [ref=f1e31]: Preparative planning
+      - button "05 Prep & purity Mock B / C" [disabled] [ref=f1e32] [cursor=pointer]:
+        - generic [ref=f1e33]: "05"
+        - generic [ref=f1e34]:
+          - text: Prep & purity
+          - generic [ref=f1e35]: Mock B / C
+      - button "06 Optimization Evaluate & refine" [disabled] [ref=f1e36] [cursor=pointer]:
+        - generic [ref=f1e37]: "06"
+        - generic [ref=f1e38]:
+          - text: Optimization
+          - generic [ref=f1e39]: Evaluate & refine
+      - button "07 Production & delivery Lock, pool & deliver" [disabled] [ref=f1e40] [cursor=pointer]:
+        - generic [ref=f1e41]: "07"
+        - generic [ref=f1e42]:
+          - text: Production & delivery
+          - generic [ref=f1e43]: Lock, pool & deliver
+    - generic [ref=f1e44]:
+      - generic [ref=f1e45]: Local development workspace
+      - generic [ref=f1e47]: M1–M7 available · simulated instruments and delivery.
+      - button "◷ Saved samples" [ref=f1e48] [cursor=pointer]
+  - generic [ref=f1e49]:
+    - banner [ref=f1e50]:
+      - generic [ref=f1e51]:
+        - text: Workspace /
+        - strong [ref=f1e52]: Purification setup
+      - generic [ref=f1e53]:
+        - generic [ref=f1e54]: Connecting…
+        - button "Saved samples" [ref=f1e55] [cursor=pointer]: ◷
+        - link "Help" [ref=f1e56] [cursor=pointer]:
+          - /url: /help.html?v=m6-m7-handoff-20261126-1
+        - button "Method dictionary" [ref=f1e57] [cursor=pointer]
+        - button "Rule configuration" [ref=f1e58] [cursor=pointer]
+        - button "＋ New sample" [ref=f1e59] [cursor=pointer]
+        - generic "Local operator" [ref=f1e60]: LC
+    - main [ref=f1e61]:
+      - generic [ref=f1e62]:
+        - generic [ref=f1e63]:
+          - paragraph [ref=f1e64]: M01 / EXPERIMENT SETUP
+          - heading "Sample registration" [level=1] [ref=f1e65]
+          - paragraph [ref=f1e66]: A clear starting point for your next purification.
+        - generic [ref=f1e67]:
+          - button "Clear" [ref=f1e68] [cursor=pointer]
+          - button "Load example ↗" [ref=f1e69] [cursor=pointer]
+      - generic [ref=f1e70]:
+        - generic [ref=f1e71]: ▤ Task configuration
+        - generic [ref=f1e72]: ♧ Execution & verification Not started
+      - navigation "Registration steps" [ref=f1e73]:
+        - button "1 Sample details Define the starting material" [ref=f1e74] [cursor=pointer]:
+          - generic [ref=f1e75]: "1"
+          - generic [ref=f1e76]:
+            - text: Sample details
+            - generic [ref=f1e77]: Define the starting material
+        - button "2 Structure review Resolve & check consistency" [disabled] [ref=f1e79]:
+          - generic [ref=f1e80]: "2"
+          - generic [ref=f1e81]:
+            - text: Structure review
+            - generic [ref=f1e82]: Resolve & check consistency
+        - button "3 Property profile Review the M1 output" [disabled] [ref=f1e84]:
+          - generic [ref=f1e85]: "3"
+          - generic [ref=f1e86]:
+            - text: Property profile
+            - generic [ref=f1e87]: Review the M1 output
+        - button "4 First conditions M2 · line & candidates" [disabled] [ref=f1e89]:
+          - generic [ref=f1e90]: "4"
+          - generic [ref=f1e91]:
+            - text: First conditions
+            - generic [ref=f1e92]: M2 · line & candidates
+      - generic [ref=f1e93]:
+        - generic [ref=f1e96]:
+          - generic [ref=f1e97]:
+            - generic [ref=f1e98]:
+              - generic [ref=f1e99]:
+                - generic [ref=f1e100]: "01"
+                - heading "Experiment objective" [level=2] [ref=f1e101]
+              - generic [ref=f1e102]: "* Required"
+            - generic [ref=f1e103]:
+              - text: Task name Auto-filled
+              - textbox "Task name Auto-filled" [ref=f1e104]: Purification-2026-11-26-1218
+            - generic [ref=f1e106]:
+              - generic [ref=f1e107]:
+                - heading "Identify your target compound" [level=3] [ref=f1e108]
+                - paragraph [ref=f1e109]: Start with any one identifier. Add others if you want to cross-check.
+              - generic [ref=f1e110]: At least one
+            - generic [ref=f1e111]:
+              - text: Structure SMILES or another identifier below
+              - textbox "Structure SMILES or another identifier below" [ref=f1e112]:
+                - /placeholder: Paste a SMILES string, e.g. CC(=O)Oc1ccccc1C(=O)O
+            - generic [ref=f1e113]:
+              - generic [ref=f1e114]:
+                - text: Compound name Optional
+                - textbox "Compound name Optional Resolved using OPSIN / PubChem" [ref=f1e115]:
+                  - /placeholder: Common or IUPAC name
+                - generic [ref=f1e116]: Resolved using OPSIN / PubChem
+              - generic [ref=f1e117]:
+                - text: CAS number Optional
+                - textbox "CAS number Optional Format and check digit are validated" [ref=f1e118]:
+                  - /placeholder: e.g. 50-78-2
+                - generic [ref=f1e119]: Format and check digit are validated
+            - generic [ref=f1e120]:
+              - generic [ref=f1e121]:
+                - text: Molecular weight Optional
+                - generic [ref=f1e122]:
+                  - spinbutton "Molecular weight Optional Da" [ref=f1e123]
+                  - generic: Da
+              - generic [ref=f1e124]:
+                - text: Check weight against
+                - combobox "Check weight against" [ref=f1e125]:
+                  - option "Free parent · average MW" [selected]
+                  - option "Free parent · monoisotopic mass"
+                  - option "Submitted structure · average MW"
+            - generic [ref=f1e126]:
+              - text: Image recognition model
+              - combobox "Image recognition model Choose a model, then use Resolve & review. Manual correction takes priority over automatic recognition. Verify bonds and stereochemistry against the original image." [ref=f1e127]:
+                - option "Gemini" [selected]
+                - option "Qwen"
+                - option "DeepSeek"
+              - generic [ref=f1e128]: Choose a model, then use Resolve & review. Manual correction takes priority over automatic recognition. Verify bonds and stereochemistry against the original image.
+            - generic [ref=f1e129]:
+              - generic [ref=f1e130]: ⇧
+              - generic [ref=f1e131]:
+                - strong [ref=f1e132]: Add a structure image
+                - paragraph [ref=f1e133]: Drop an image, paste from clipboard, or browse files
+                - text: PNG, JPG or WebP · up to 5 MB · clear atom labels and bonds recommended
+              - button "browse files" [ref=f1e134]
+            - group [ref=f1e135]:
+              - generic "Manually transcribe or correct an image" [ref=f1e136] [cursor=pointer]
+            - generic [ref=f1e137]:
+              - generic [ref=f1e138]: ⌁
+              - text: Every supplied identifier must resolve to the same parent structure. A mismatch blocks confirmation.
+          - generic [ref=f1e139]:
+            - generic [ref=f1e140]:
+              - generic [ref=f1e141]:
+                - generic [ref=f1e142]: "02"
+                - heading "Sample & delivery" [level=2] [ref=f1e143]
+              - generic [ref=f1e144]: Registration
+            - generic [ref=f1e145]:
+              - generic [ref=f1e146]:
+                - text: Salt form *
+                - textbox "Salt form *" [ref=f1e147]:
+                  - /placeholder: Free form, HCl, TFA…
+                  - text: Free form
+              - generic [ref=f1e148]:
+                - text: Crude loading amount *
+                - generic [ref=f1e149]:
+                  - spinbutton "Crude loading amount * mg" [ref=f1e150]: "100"
+                  - generic: mg
+            - generic [ref=f1e151]:
+              - generic [ref=f1e152]:
+                - text: Dissolution solvent *
+                - combobox "Dissolution solvent *" [ref=f1e153]: DMSO
+              - generic [ref=f1e154]:
+                - text: Concentration *
+                - generic [ref=f1e155]:
+                  - spinbutton "Concentration * mg/mL" [ref=f1e156]: "10"
+                  - generic: mg/mL
+            - generic [ref=f1e157]:
+              - generic [ref=f1e158]:
+                - text: Target purity *
+                - generic [ref=f1e159]:
+                  - spinbutton "Target purity * %" [ref=f1e160]: "95"
+                  - generic: "%"
+              - generic [ref=f1e161]:
+                - text: Delivery amount *
+                - generic [ref=f1e162]:
+                  - spinbutton "Delivery amount * mg" [ref=f1e163]: "20"
+                  - generic: mg
+            - heading "Stability assessment" [level=3] [ref=f1e165]
+            - paragraph [ref=f1e166]: Record known sensitivities. Unknown stays unknown for downstream review.
+            - generic [ref=f1e167]:
+              - generic [ref=f1e168]:
+                - text: Acid
+                - combobox "Acid" [ref=f1e169]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=f1e170]:
+                - text: Base
+                - combobox "Base" [ref=f1e171]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=f1e172]:
+                - text: Heat
+                - combobox "Heat" [ref=f1e173]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=f1e174]:
+                - text: Light
+                - combobox "Light" [ref=f1e175]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+            - generic [ref=f1e176]:
+              - text: Sample notes Optional
+              - textbox "Sample notes Optional" [ref=f1e177]:
+                - /placeholder: Solubility observations, handling notes, or additional context
+        - complementary [ref=f1e178]:
+          - generic [ref=f1e179]:
+            - text: REGISTRATION STATUS
+            - generic [ref=f1e180]: ⌁
+            - heading "Start with your sample" [level=3] [ref=f1e181]
+            - paragraph [ref=f1e182]: Provide a structure, name, CAS number, or image to begin.
+            - generic [ref=f1e183]:
+              - generic [ref=f1e184]:
+                - generic [ref=f1e185]: ○
+                - text: Sample information
+              - generic [ref=f1e186]:
+                - generic [ref=f1e187]: ○
+                - text: Input consistency
+              - generic [ref=f1e188]:
+                - generic [ref=f1e189]: ○
+                - text: Structure confirmation
+              - generic [ref=f1e190]:
+                - generic [ref=f1e191]: ○
+                - text: Property review
+          - generic [ref=f1e192]:
+            - generic [ref=f1e193]:
+              - generic [ref=f1e194]: ◇
+              - heading "One compound, one identity" [level=3] [ref=f1e195]
+            - paragraph [ref=f1e196]: Only one structure input is needed. When you add more, we compare all of them before you can continue.
+            - paragraph [ref=f1e198]:
+              - text: Properties and target ions use the
+              - strong [ref=f1e199]: free parent
+              - text: ", with recognized counterions removed."
+          - generic [ref=f1e200]:
+            - generic [ref=f1e201]: ◷
+            - generic [ref=f1e202]:
+              - strong [ref=f1e203]: Traceable by design
+              - paragraph [ref=f1e204]: Inputs, checks, confirmations, and calculator versions are saved with this sample.
+              - code [ref=f1e205]: Not saved yet
+    - contentinfo [ref=f1e206]:
+      - generic [ref=f1e207]: Unsaved registration
+      - generic [ref=f1e209]:
+        - button "Save registration" [ref=f1e210] [cursor=pointer]
+        - button "Resolve & review →" [ref=f1e211] [cursor=pointer]

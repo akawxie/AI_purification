@@ -82,6 +82,35 @@ def submit_payload(v,scenario='pass'):
     return {'expected_revision':v['sample']['revision'],'solution_prepared':True,'vial_loaded':True,'actual_volume_mL':1,'vial':{'position':'A1','conc_mg_mL':1,'solvent':'DMSO'},'scenario':scenario}
 
 
+def test_editable_injection_is_sent_retained_and_used_for_retry(tmp_path):
+    client,url,v,app=app_case(tmp_path)
+    sent=client.post(url+'/submit',json={**submit_payload(v,'saturated'),'injection_uL':12})
+    assert sent.status_code==202,sent.text
+    assert sent.json()['m3']['pending_request']['injection_uL']==12
+    v=client.post(url+'/poll').json()
+    first=copy.deepcopy(v['m3']['last_run'])
+    assert first['request']['injection_uL']==12
+    assert v['m3']['context']['injection_uL']==6
+    tasks=[t for t in v['sample']['tasks'] if t.get('request_id')==first['request']['request_id']]
+    assert tasks and all(t['injection_uL']==12 for t in tasks)
+    sent=client.post(url+'/submit',json={**submit_payload(v),'injection_uL':8})
+    assert sent.status_code==202,sent.text
+    v=client.post(url+'/poll').json()
+    assert v['m3']['last_run']['request']['injection_uL']==8
+    assert app.state.instrument_a.get(first['run_id'])==first
+    fresh=TestClient(create_app(Store(app.state.store.path)))
+    assert fresh.get(url).json()['m3']['last_run']['request']['injection_uL']==8
+
+
+@pytest.mark.parametrize('value,available',[(0,1),(-1,1),(101,1),('NaN',1),(10,.007)])
+def test_invalid_or_unavailable_edited_injection_is_rejected_without_dispatch(tmp_path,value,available):
+    client,url,v,app=app_case(tmp_path)
+    body={**submit_payload(v),'injection_uL':value,'actual_volume_mL':available}
+    response=client.post(url+'/submit',json=body)
+    assert response.status_code==422,response.text
+    assert client.get(url).json()==v
+
+
 def test_gateway_idempotency_restart_and_contract(tmp_path):
     c,s,r=setup_case();store=Store(tmp_path/'g.sqlite');g=MockA(store,seconds=0);request=RunRequest(**r)
     first=g.submit(request);assert g.submit(request)['run_id']==first['run_id']

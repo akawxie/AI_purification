@@ -49,6 +49,26 @@ class Store:
             db.execute("INSERT OR IGNORE INTO configs VALUES (?, ?)", (seed_id, json.dumps(config)))
             db.execute("INSERT OR IGNORE INTO settings VALUES ('active_config', ?)", (seed_id,))
             db.execute("UPDATE settings SET value=? WHERE key='active_config' AND value=?", (seed_id, previous_seed_id))
+            # Recognize the exact previous bundled 100 mg / 1000 µL seed.
+            # Never replace a user-published configuration or a saved sample.
+            previous_load_seed=json.loads(json.dumps(config))
+            previous_load_seed.pop('config_version_id',None)
+            for column in previous_load_seed['dictionaries']['columns']:
+                column['preparative'].update(reference_load_mg=100,max_injection_uL=1000)
+            previous_load_id='CFG-'+digest(previous_load_seed)[:12]
+            db.execute("UPDATE settings SET value=? WHERE key='active_config' AND value=?",(seed_id,previous_load_id))
+            # Publish an additive profile upgrade without changing any saved
+            # sample's immutable config or replacing existing user settings.
+            active_id=db.execute("SELECT value FROM settings WHERE key='active_config'").fetchone()[0]
+            active=json.loads(db.execute('SELECT data FROM configs WHERE id=?',(active_id,)).fetchone()[0])
+            from .prep_dictionary import with_prep_defaults
+            upgraded=with_prep_defaults(active)
+            if upgraded!=active:
+                upgraded.pop('config_version_id',None)
+                upgraded_id='CFG-'+digest(upgraded)[:12]
+                upgraded['config_version_id']=upgraded_id
+                db.execute('INSERT OR IGNORE INTO configs VALUES (?,?)',(upgraded_id,json.dumps(upgraded)))
+                db.execute("UPDATE settings SET value=? WHERE key='active_config' AND value=?",(upgraded_id,active_id))
             for table in ('resolutions','properties','decisions','conditions','tasks'):
                 db.execute(f"CREATE INDEX IF NOT EXISTS {table}_sample_idx ON {table}(sample_id)")
 

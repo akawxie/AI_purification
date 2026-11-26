@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 from purification.main import create_app
 from purification.storage import Store
-from purification.m5 import initial_load, tube_verdict, RULES
+from purification.m5 import initial_load, select_load, tube_verdict, RULES
 from test_m4 import ready, payload
 
 
@@ -12,7 +12,7 @@ def setup(tmp_path,low=True):
     saved=client.post(url+'/save',json=payload(v,accepted_assumptions=True)).json()
     url=url.replace('/m4','/m5')
     app.state.instrument_b.seconds=app.state.instrument_c.seconds=0
-    r=client.post(url+'/start',json={'expected_revision':saved['sample']['revision'],'collector_delay_min':0,'low_load_enabled':low})
+    r=client.post(url+'/start',json={'expected_revision':saved['sample']['revision'],'collector_delay_min':0})
     assert r.status_code==200,r.text
     return client,url,r.json(),app
 
@@ -37,11 +37,22 @@ def purity(client,url,v,scenario='pass'):
     return client.post(url+'/poll').json()
 
 
-def test_low_load_boundary():
-    plan={'load_mg':20}
-    assert initial_load(plan,40)['load_mg']==pytest.approx(.2)
-    assert initial_load(plan,39.99)['load_mg']==20
-    assert initial_load(plan,100,False)['run_kind']=='prep_full'
+def test_dictionary_first_load_and_target_aware_limits():
+    plan={'load_mg':100,'load_policy':{'reference_load_mg':100,'max_injection_uL':1000},
+          'calc_trace':{'registration':{'crude_mg':100,'deliver_mg':20,'conc_mg_mL':10},
+                        'area_pct':80,'recovery_fraction':.8}}
+    before=copy.deepcopy(plan)
+    first=initial_load(plan,100)
+    assert first['load_mg']==pytest.approx(1)
+    assert first['selection']['basis']=='dictionary_first_1_percent'
+    assert initial_load(plan,.1)['load_mg']==pytest.approx(.1)
+    plan['load_policy']['max_injection_uL']=50
+    assert initial_load(plan,100)['load_mg']==pytest.approx(.5)
+    final=select_load(plan,100,.05,1,'production')
+    assert final['load_mg']==pytest.approx(.05/.64)
+    assert final['load_mg']<1  # Never raise the last injection to a nominal floor.
+    plan['load_policy']['max_injection_uL']=1000
+    assert plan==before
 
 
 def item():
@@ -72,6 +83,7 @@ def test_full_workflow_gates_persistence_reports_and_m6_handoff(tmp_path):
     assert v['sample']['state']=='PREP_PLANNED'
     assert v['m5']['pending_task']['status']=='pending'
     assert v['m5']['load']['load_mg']==pytest.approx(v['plan']['load_mg']*.01)
+    assert v['m5']['load']['selection']['basis']=='dictionary_first_1_percent'
     bad=bbody(v);bad['solution_prepared']=False
     assert client.post(url+'/submit-b',json=bad).status_code==422
     assert client.post(url+'/submit-b',json=bbody(v,actual_volume_mL=.0001)).status_code==422
@@ -93,6 +105,31 @@ def test_full_workflow_gates_persistence_reports_and_m6_handoff(tmp_path):
     assert report.json()['result']==a['result']
     assert client.get(url+f'/reports/{a["run_id"]}/UNKNOWN').status_code==404
     assert len([t for t in v['sample']['tasks'] if t.get('module')=='M5' and t['status']=='confirmed'])==2
+
+
+def test_first_b_load_can_be_lowered_with_reason_and_is_audited(tmp_path):
+    client,url,v,app=setup(tmp_path)
+    recommended=v['m5']['load']['load_mg'];concentration=v['sample']['registration']['conc_mg_mL']
+    adjusted=recommended/2;volume_uL=adjusted/concentration*1000
+    r=client.post(url+'/submit-b',json=bbody(v,injection_volume_uL=volume_uL,
+        load_adjustment_reason='Conservative first hardware transfer'))
+    assert r.status_code==202,r.text
+    data=r.json();payload=data['m5']['pending_request']['payload'];change=data['m5']['load']['operator_adjustment']
+    assert payload['load_mg']==pytest.approx(adjusted)
+    assert payload['injection_mL']==pytest.approx(volume_uL/1000)
+    assert change['direction']=='decrease' and change['reason']=='Conservative first hardware transfer'
+    assert any(d['next_action']=='ADJUST_B_LOAD' for d in data['sample']['decisions'])
+
+
+def test_first_b_load_adjustment_requires_reason_and_respects_rechecked_limit(tmp_path):
+    client,url,v,app=setup(tmp_path)
+    concentration=v['sample']['registration']['conc_mg_mL'];recommended=v['m5']['load']['load_mg']
+    no_reason=bbody(v,injection_volume_uL=recommended/concentration*500)
+    assert client.post(url+'/submit-b',json=no_reason).status_code==422
+    excessive=bbody(v,injection_volume_uL=(v['plan']['load_mg']+1)/concentration*1000,
+        load_adjustment_reason='Attempt above automatic cap')
+    r=client.post(url+'/submit-b',json=excessive)
+    assert r.status_code==422 and 'dictionary reference, injection-volume, sample or reviewed overload limit' in r.text
 
 
 @pytest.mark.parametrize('scenario,final', [('low_signal','pass'),('saturated','pass'),('persistent_low','indeterminate'),('persistent_saturation','indeterminate')])
@@ -119,6 +156,11 @@ def test_per_tube_failures_do_not_fail_entire_batch(tmp_path,scenario,first):
 def test_no_collection_one_reviewed_retry_then_e10(tmp_path):
     client,url,v,app=setup(tmp_path);v=collect(client,url,v,'no_collection')
     assert v['m5']['status']=='awaiting_b' and v['m5']['no_collection_retries']==1
+    assert v['b_load_edit']['editable'] is False
+    before=client.get(url).json()
+    assert client.post(url+'/submit-b',json=bbody(v,'no_collection',reviewed_collection=True,
+        injection_volume_uL=50,load_adjustment_reason='Retry cannot change the submitted load')).status_code==409
+    assert client.get(url).json()==before
     assert client.post(url+'/submit-b',json=bbody(v,'no_collection')).status_code==409
     assert client.post(url+'/submit-b',json=bbody(v,'no_collection',reviewed_collection=True)).status_code==202
     v=client.post(url+'/poll').json();assert v['sample']['state']=='ESCALATED'
@@ -205,20 +247,27 @@ def test_only_low_signal_tube_is_retested(tmp_path,monkeypatch):
 
 
 def test_material_budget_survives_repeated_failed_sessions(tmp_path):
+    import json
     from test_m3 import submit_payload
-    client,url,v,app=setup(tmp_path,low=False)
-    for _ in range(4):
+    client,url,v,app=setup(tmp_path)
+    load=v['m5']['load']['load_mg']
+    session=copy.deepcopy(v['m5'])
+    session['reserved_crude_mg']=v['sample']['registration']['crude_mg']-2*load
+    with app.state.store.connect() as db:
+        db.execute('UPDATE m5_sessions SET data=? WHERE id=?',(json.dumps(session),session['id']))
+    for n in range(2):
         v=collect(client,url,v,'instrument_failure')
         m3=url.replace('/m5','/m3');m4=url.replace('/m5','/m4')
         v=client.post(m3+'/restart',json={'expected_revision':v['sample']['revision']}).json()
         client.post(m3+'/submit',json=submit_payload(v));v=client.post(m3+'/poll').json()
         v=client.post(m4+'/save',json=payload(v,accepted_assumptions=True)).json()
-        r=client.post(url+'/start',json={'expected_revision':v['sample']['revision'],'collector_delay_min':0,'low_load_enabled':False})
+        r=client.post(url+'/start',json={'expected_revision':v['sample']['revision'],'collector_delay_min':0})
+        if n==1:
+            assert r.status_code==409 and 'E09' in r.text
+            break
         assert r.status_code==200,r.text
         v=r.json()
-    r=client.post(url+'/submit-b',json=bbody(v))
-    assert r.status_code==409 and 'E09' in r.text
-    assert sum(s['reserved_crude_mg'] for s in client.get(url).json()['history'])==pytest.approx(4*v['plan']['load_mg'])
+    assert sum(s['reserved_crude_mg'] for s in client.get(url).json()['history'])==pytest.approx(v['sample']['registration']['crude_mg'])
 
 
 def test_reviewed_collection_retry_freezes_changed_settings(tmp_path):

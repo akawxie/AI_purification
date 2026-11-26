@@ -1,0 +1,747 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]: Purification · Decision system
+      - link "← Open workspace" [ref=f1e6] [cursor=pointer]:
+        - /url: /
+    - heading "Purification workflow guide" [level=1] [ref=f1e7]
+    - paragraph [ref=f1e8]: Follow a sample from registration through screening, fraction review, optimization and simulated delivery. Find the required inputs, next actions and reasons a step may stop.
+    - paragraph [ref=f1e9]: M1–M7 available · Guide updated 26 November 2026 · Instruments, production and delivery are simulated
+    - navigation "Guide sections" [ref=f1e10]:
+      - link "完整通关示例 · 左炔诺孕酮" [ref=f1e11] [cursor=pointer]:
+        - /url: /help-levonorgestrel.html
+      - link "Start here" [ref=f1e12] [cursor=pointer]:
+        - /url: "#start"
+      - link "M1 · Identity" [ref=f1e13] [cursor=pointer]:
+        - /url: "#identity"
+      - link "M1 · Sample & delivery" [ref=f1e14] [cursor=pointer]:
+        - /url: "#sample"
+      - link "M1–M2 · Properties" [ref=f1e15] [cursor=pointer]:
+        - /url: "#properties"
+      - link "M3 · Screening" [ref=f1e16] [cursor=pointer]:
+        - /url: "#later"
+      - link "M4 · Transfer" [ref=f1e17] [cursor=pointer]:
+        - /url: "#transfer"
+      - link "M5 · Prep & purity" [ref=f1e18] [cursor=pointer]:
+        - /url: "#purity"
+      - link "M6 · Optimization" [ref=f1e19] [cursor=pointer]:
+        - /url: "#evaluation"
+      - link "M7 · Delivery" [ref=f1e20] [cursor=pointer]:
+        - /url: "#production"
+      - link "Records & settings" [ref=f1e21] [cursor=pointer]:
+        - /url: "#records"
+      - link "Troubleshooting" [ref=f1e22] [cursor=pointer]:
+        - /url: "#troubleshooting"
+      - link "Test examples" [ref=f1e23] [cursor=pointer]:
+        - /url: "#examples"
+      - link "Known limits" [ref=f1e24] [cursor=pointer]:
+        - /url: "#limits"
+  - generic [ref=f1e25]:
+    - heading "Start here · One complete workflow" [level=2] [ref=f1e26]
+    - paragraph [ref=f1e27]:
+      - text: Need a field-by-field set of practice inputs? Open the
+      - link [ref=f1e28] [cursor=pointer]:
+        - /url: /help-levonorgestrel.html
+        - strong [ref=f1e29]: "second Help document: Levonorgestrel M1–M7 pass walkthrough"
+      - text: . Its measurements and instrument outcomes are explicitly simulated.
+    - list [ref=f1e30]:
+      - listitem [ref=f1e31]:
+        - strong [ref=f1e32]: M1 — Register and review.
+        - text: Enter sample details and at least one structure identifier. Resolve identity conflicts, inspect the structure, then calculate, review and save properties.
+      - listitem [ref=f1e33]:
+        - strong [ref=f1e34]: M2 — Save first conditions.
+        - text: Check the proposed mobile-phase line, column and rationale. Save the decision before continuing to analytical screening.
+      - listitem [ref=f1e35]:
+        - strong [ref=f1e36]: M3 — Screen on mock A.
+        - text: Review timing and the recommended method, confirm preparation/loading, and run the simulation. Follow any requested reinjection, wash or focused verification.
+      - listitem [ref=f1e37]:
+        - strong [ref=f1e38]: M4 — Save the preparative plan.
+        - text: Enter B dwell volume, review recovery assumptions, gradient, load and material budget, then accept and save the plan.
+      - listitem [ref=f1e39]:
+        - strong [ref=f1e40]: M5 — Run mock B and C.
+        - text: Confirm preparation and collection positions, collect fractions, map aliquots to C, and complete all requested signal retests.
+      - listitem [ref=f1e41]:
+        - strong [ref=f1e42]: M6 — Review estimate and diagnosis.
+        - text: Review the automatic low-confidence estimate and source purity evidence. Follow the next qualification or optimization action.
+      - listitem [ref=f1e43]:
+        - strong [ref=f1e44]: M7 — Lock and finish.
+        - text: Qualify the load, lock the method, repeat B/C cycles as needed, confirm pooling, then record drying, dry weight and salt form.
+    - paragraph [ref=f1e45]:
+      - strong [ref=f1e46]: All instrument results are synthetic.
+      - text: Scenario selectors choose test outcomes. Preparation, transfer, diagnosis, pooling and delivery confirmations are operator records; they do not operate laboratory equipment. Fraction masses are automatic low-confidence planning estimates. Only the final pooled dry mass is entered as a weighing record.
+    - paragraph [ref=f1e47]:
+      - text: Use
+      - strong [ref=f1e48]: Saved samples
+      - text: to reopen work. Returning to a previous module does not itself rerun an instrument. A disabled action usually means a required upstream decision or confirmation is missing; inspect the current message before starting another cycle.
+  - generic [ref=f1e49]:
+    - heading "M1 · Compound identity" [level=2] [ref=f1e50]
+    - table [ref=f1e52]:
+      - rowgroup [ref=f1e53]:
+        - row [ref=f1e54]:
+          - columnheader "Field" [ref=f1e55]
+          - columnheader "Required" [ref=f1e56]
+          - columnheader "What it does" [ref=f1e57]
+          - columnheader "Changes the method?" [ref=f1e58]
+        - row [ref=f1e59]:
+          - cell "Task name" [ref=f1e60]
+          - cell "Yes" [ref=f1e61]
+          - cell "Label only; auto-filled" [ref=f1e63]
+          - cell "No" [ref=f1e64]
+        - row [ref=f1e65]:
+          - cell "SMILES, name, CAS, structure image" [ref=f1e66]
+          - cell "At least one" [ref=f1e67]
+          - cell "Defines the structure. All properties are derived from it." [ref=f1e69]
+          - cell "Yes, through the properties" [ref=f1e70]
+        - row [ref=f1e71]:
+          - cell "Molecular weight and \"check weight against\"" [ref=f1e72]
+          - cell "Optional" [ref=f1e73]
+          - cell "Cross-check against the parent average, parent monoisotopic, or submitted-form average mass. Cannot identify a structure by itself." [ref=f1e75]
+          - cell "No. A difference over ±0.5 Da blocks registration." [ref=f1e76]
+        - row [ref=f1e77]:
+          - cell "Image recognition model" [ref=f1e78]
+          - cell "With an image" [ref=f1e79]
+          - cell "Chooses Gemini, Qwen or DeepSeek. There is no fallback between them." [ref=f1e81]
+          - cell "No" [ref=f1e82]
+        - row [ref=f1e83]:
+          - cell "Manual image transcription and reason" [ref=f1e84]
+          - cell "Optional" [ref=f1e85]
+          - cell "Replaces the recognised structure. Needs an attached image and a written reason." [ref=f1e87]
+          - cell "Same as SMILES" [ref=f1e88]
+    - list [ref=f1e89]:
+      - listitem [ref=f1e90]:
+        - strong [ref=f1e91]: Every identifier supplied must resolve, and all must agree.
+        - text: They are compared as the desalted, neutralised parent structure. A failed lookup is a failure, not agreement.
+      - listitem [ref=f1e92]:
+        - strong [ref=f1e93]: Stereochemistry and isotopes are compared strictly.
+        - text: A flat SMILES against the CAS number of a single stereoisomer is rejected as a conflict. Tautomers are not merged.
+      - listitem [ref=f1e94]:
+        - strong [ref=f1e95]: Never rely on an image alone.
+        - text: In testing, Gemini misplaced the ethynyl and hydroxyl groups on a levonorgestrel drawing. The CAS number caught it. Pair every image with a CAS number or name.
+      - listitem [ref=f1e96]:
+        - strong [ref=f1e97]: Lookups leave the machine.
+        - text: Names go to OPSIN and PubChem, CAS numbers to PubChem, images to the chosen model. A SMILES-only registration stays local.
+  - generic [ref=f1e98]:
+    - heading "M1 · Sample and delivery" [level=2] [ref=f1e99]
+    - table [ref=f1e101]:
+      - rowgroup [ref=f1e102]:
+        - row [ref=f1e103]:
+          - columnheader "Field" [ref=f1e104]
+          - columnheader "Required" [ref=f1e105]
+          - columnheader "Used in" [ref=f1e106]
+          - columnheader "Effect" [ref=f1e107]
+        - row [ref=f1e108]:
+          - cell "Salt form" [ref=f1e109]
+          - cell "Yes" [ref=f1e110]
+          - cell "M1, M7" [ref=f1e112]
+          - cell "Salts are stripped for parent-structure calculations. At delivery, the entered salt form must match this registration text. Acidic TFA-line material requires a conversion confirmation if the requested form is not TFA. No stoichiometric mass conversion is calculated." [ref=f1e113]
+        - row [ref=f1e114]:
+          - cell "Crude amount (mg)" [ref=f1e115]
+          - cell "Yes" [ref=f1e116]
+          - cell "M4–M7" [ref=f1e118]
+          - cell "Material budget. M4 checks estimated feasibility; every B submission reserves its load across sessions. M5 automatically caps the first qualification-production load by 1% of dictionary reference load, injection-volume limits, target need and unreserved crude." [ref=f1e119]
+        - row [ref=f1e120]:
+          - cell "Solvent" [ref=f1e121]
+          - cell "Yes" [ref=f1e122]
+          - cell "Task text" [ref=f1e124]
+          - cell "None on the method" [ref=f1e125]
+        - row [ref=f1e126]:
+          - cell "Concentration (mg/mL)" [ref=f1e127]
+          - cell "Yes" [ref=f1e128]
+          - cell "M4, M5" [ref=f1e130]
+          - cell "Converts load in mg into injection volume" [ref=f1e131]
+        - row [ref=f1e132]:
+          - cell "Target purity (%)" [ref=f1e133]
+          - cell "Yes" [ref=f1e134]
+          - cell "M5" [ref=f1e136]
+          - cell "Pass threshold for every tube, in both UV channels, on both check columns" [ref=f1e137]
+        - row [ref=f1e138]:
+          - cell "Delivery amount (mg)" [ref=f1e139]
+          - cell "Yes" [ref=f1e140]
+          - cell "M4, M7" [ref=f1e142]
+          - cell "M4 estimates required crude = delivery ÷ (target UV area fraction × recovery). M7 stops new production cycles when the cumulative low-confidence qualified estimate reaches this target; selected pooled estimate and final dry mass must also meet it." [ref=f1e143]
+        - row [ref=f1e144]:
+          - cell "Acid stability, base stability" [ref=f1e145]
+          - cell "Default unknown" [ref=f1e146]
+          - cell "M2, M3" [ref=f1e148]
+          - cell [ref=f1e149]:
+            - strong [ref=f1e150]: Changes the method.
+            - text: Acid-sensitive removes the acidic line; base-sensitive removes the basic line. Both sensitive leaves no line and the sample is escalated.
+        - row [ref=f1e151]:
+          - cell "Heat stability" [ref=f1e152]
+          - cell "Default unknown" [ref=f1e153]
+          - cell "M2, M7" [ref=f1e155]
+          - 'cell "Handling warning and drying route: stable selects rotary evaporation; sensitive or unknown selects freeze drying in this simulation." [ref=f1e156]'
+        - row [ref=f1e157]:
+          - cell "Light stability" [ref=f1e158]
+          - cell "Default unknown" [ref=f1e159]
+          - cell "M2" [ref=f1e161]
+          - cell "Handling warning; no automated light-control procedure." [ref=f1e162]
+        - row [ref=f1e163]:
+          - cell "Notes" [ref=f1e164]
+          - cell "Optional" [ref=f1e165]
+          - cell "Record" [ref=f1e167]
+          - cell "None" [ref=f1e168]
+    - paragraph [ref=f1e169]:
+      - strong [ref=f1e170]: Unknown is not stable.
+      - text: An unknown stability flag lets the line through with a warning. If a compound is known to be labile, it has to be marked sensitive for the rules to act on it.
+  - generic [ref=f1e171]:
+    - heading "M1–M2 · Property review and first conditions" [level=2] [ref=f1e172]
+    - paragraph [ref=f1e173]: Review calculated properties in M1; M2 uses the approved values to select the first condition. The app predicts pKa sites, estimates logP, and derives logD at pH 2.0 and pH 10.5 for single-site compounds. A reviewer must approve the values before the first-condition module unlocks.
+    - heading "Mobile-phase line" [level=3] [ref=f1e174]
+    - table [ref=f1e176]:
+      - rowgroup [ref=f1e177]:
+        - row [ref=f1e178]:
+          - columnheader "Reviewed values" [ref=f1e179]
+          - columnheader "Class" [ref=f1e180]
+          - columnheader "Line chosen" [ref=f1e181]
+        - row [ref=f1e182]:
+          - cell "Strongest base pKa ≥ 6, no acid pKa ≤ 5" [ref=f1e183]
+          - cell "Basic" [ref=f1e184]
+          - cell "M02 · pH 10.5 water + 0.1% ammonia / acetonitrile" [ref=f1e185]:
+            - generic [ref=f1e186]: M02 · pH 10.5
+            - text: water + 0.1% ammonia / acetonitrile
+        - row [ref=f1e187]:
+          - cell "Strongest acid pKa ≤ 5, no base pKa ≥ 6" [ref=f1e188]
+          - cell "Acidic" [ref=f1e189]
+          - cell "M01 · pH 2.0 water / acetonitrile + 0.1% TFA" [ref=f1e190]:
+            - generic [ref=f1e191]: M01 · pH 2.0
+            - text: water / acetonitrile + 0.1% TFA
+        - row [ref=f1e192]:
+          - cell "Both" [ref=f1e193]
+          - cell "Amphoteric" [ref=f1e194]
+          - cell "M01 · pH 2.0" [ref=f1e195]
+        - row [ref=f1e197]:
+          - cell "Neither" [ref=f1e198]
+          - cell "Neutral" [ref=f1e199]
+          - cell "M01 · pH 2.0" [ref=f1e200]
+    - heading "Retention risk" [level=3] [ref=f1e202]
+    - paragraph [ref=f1e203]: Risk is read from logD at the pH of the chosen line. TPSA above 140 Å² also counts as early, and early wins if both apply.
+    - 'img "logD scale: below 0 is early elution risk, 0 to 5 is moderate, above 5 is late elution risk" [ref=f1e204]':
+      - generic [ref=f1e205]:
+        - generic [ref=f1e206]: Early · C-a
+        - generic [ref=f1e207]: Moderate · C-b
+        - generic [ref=f1e208]: Late · C-c
+      - generic [ref=f1e209]:
+        - generic [ref=f1e210]: −3
+        - generic [ref=f1e211]: "0"
+        - generic [ref=f1e212]: "5"
+        - generic [ref=f1e213]: "8"
+      - generic [ref=f1e214]: logD at the selected line's pH
+    - heading "Columns" [level=3] [ref=f1e215]
+    - table [ref=f1e217]:
+      - rowgroup [ref=f1e218]:
+        - row [ref=f1e219]:
+          - columnheader "Line and risk" [ref=f1e220]
+          - columnheader "First column" [ref=f1e221]
+          - columnheader "Backup order after an M3 failure" [ref=f1e222]
+        - row [ref=f1e223]:
+          - cell "Any" [ref=f1e224]
+          - cell "C01 Kinetex EVO C18" [ref=f1e225]
+          - cell "—" [ref=f1e226]
+        - row [ref=f1e227]:
+          - cell "Acidic line, early" [ref=f1e228]
+          - cell "C01" [ref=f1e229]
+          - cell "C02 Luna Omega Polar C18" [ref=f1e230]
+        - row [ref=f1e231]:
+          - cell "Basic line, early" [ref=f1e232]
+          - cell "C01" [ref=f1e233]
+          - cell "C05 Gemini NX-C18" [ref=f1e234]
+        - row [ref=f1e235]:
+          - cell "Acidic line, late, ≥ 3 aromatic rings" [ref=f1e236]
+          - cell "C01" [ref=f1e237]
+          - cell "C03 Phenyl-Hexyl, then C04 C8" [ref=f1e238]
+        - row [ref=f1e239]:
+          - cell "Acidic line, late, < 3 aromatic rings" [ref=f1e240]
+          - cell "C01" [ref=f1e241]
+          - cell "C04 C8, then C03 Phenyl-Hexyl" [ref=f1e242]
+        - row [ref=f1e243]:
+          - cell "Basic line, late" [ref=f1e244]
+          - cell "C01" [ref=f1e245]
+          - cell "C06 Gemini C6-Phenyl" [ref=f1e246]
+        - row [ref=f1e247]:
+          - cell "Moderate" [ref=f1e248]
+          - cell "C01" [ref=f1e249]
+          - cell "Decided by the type of failure seen in M3" [ref=f1e250]
+    - list [ref=f1e251]:
+      - listitem [ref=f1e252]:
+        - strong [ref=f1e253]: The bundled first-column rule is C01.
+        - text: Properties choose the line and backup order under that rule. A published configuration can change the first-column rule for new samples.
+      - listitem [ref=f1e254]:
+        - strong [ref=f1e255]: Most compounds will not get an automatic logD.
+        - text: Of 335 reference compounds tested, 75 produced an estimate that can be accepted with the checkbox. 166 have several ionisable sites, 88 have none detected, 5 failed the amine sanity check, and one was rejected as multi-component.
+      - listitem [ref=f1e256]:
+        - strong [ref=f1e257]: Three ways to approve.
+        - text: Tick the acceptance box (single-site compounds with no flag), edit inline and save, or import reviewed values as JSON with their source.
+      - listitem [ref=f1e258]:
+        - strong [ref=f1e259]: Inline approval is refused
+        - text: while a flagged pKa is unchanged, when no pKa prediction exists and no sites are entered, or when either logD value is missing.
+      - listitem [ref=f1e260]:
+        - strong [ref=f1e261]: Editing a pKa does not recalculate logD.
+        - text: Review both together.
+      - listitem [ref=f1e262]:
+        - strong [ref=f1e263]: Target ions are theoretical.
+        - text: M5 uses them for Instrument B collection. New Instrument A rounds use UV peak area only.
+  - generic [ref=f1e264]:
+    - heading "M3 · Analytical screening on mock A" [level=2] [ref=f1e265]
+    - paragraph [ref=f1e266]:
+      - text: Open
+      - strong [ref=f1e267]: Analytical screening
+      - text: after saving M2. Initialize timing, review the method and target ions, confirm prepared solution and vial placement, then submit. The displayed preparation uses 1 mg/mL normalization; declared volume must cover the requested injection.
+    - table [ref=f1e269]:
+      - rowgroup [ref=f1e270]:
+        - row [ref=f1e271]:
+          - columnheader "Input or check" [ref=f1e272]
+          - columnheader "Meaning and current default" [ref=f1e273]
+        - row [ref=f1e274]:
+          - cell "Dead time" [ref=f1e275]
+          - cell "Used in elution correction and gradient duration. The form's 0.28 min is an illustrative mock value." [ref=f1e276]
+        - row [ref=f1e277]:
+          - cell "Dwell volume" [ref=f1e278]
+          - cell "Mixing-point-to-column delay volume; divided by flow to obtain time. The form's 0.15 mL is illustrative." [ref=f1e279]
+        - row [ref=f1e280]:
+          - cell "Instrument A injection volume (µL)" [ref=f1e281]
+          - cell "Starts at 5 µL and is editable before each submission. Enter a positive volume within the mock gateway's 100 µL limit; the available vial volume must cover it. Subsequent automatic adjustments use the submitted volume. Completed runs and trial history retain their actual submitted volumes." [ref=f1e282]
+        - row [ref=f1e283]:
+          - cell "UV wavelength for this round" [ref=f1e284]
+          - cell "Defaults to 254 nm. Editable at initialization and on “Review the method to send” before the first submission; fixed after that for the round. The presumed target is the unique largest integrated peak area returned by Instrument A at this wavelength, not the tallest peak. Ties, invalid areas or a missing channel require review. The software input range is 190–400 nm; actual detector support must be checked." [ref=f1e285]
+        - row [ref=f1e286]:
+          - cell "Screening acceptance" [ref=f1e287]
+          - cell "Default RT 0.8–1.8 min and USP tailing 0.5–2.0, both inclusive; peak height >500 and ≤2000 mAU. Rs is assessed for focused verification, not as an additional screening pass limit." [ref=f1e288]
+        - row [ref=f1e289]:
+          - cell "Focused gradient" [ref=f1e290]
+          - cell "Estimated elution %B −20 to +10, clipped to 5–95% B; default slope 1% B per column dead volume. A 95% B wash follows." [ref=f1e291]
+        - row [ref=f1e292]:
+          - cell "Focused verification" [ref=f1e293]
+          - cell "Requested when nearest-impurity Rs is below 1.5, or Rs is absent and a neighbouring peak lies within ±0.2 min. The verification run must report Rs; the default passing value is ≥1.5." [ref=f1e294]
+    - paragraph [ref=f1e295]: Review the returned result before preparing the next recommendation. A column/phase switch creates another trial; it does not relabel the previous result. The default budget is three distinct screening conditions. Reinjection and wash checks have separate bounded retries.
+    - paragraph [ref=f1e296]: On success, continue to M4. If M6 later returns the sample to A, complete the newly requested A run and save a fresh M4 plan before starting B again.
+    - paragraph [ref=f1e297]:
+      - strong [ref=f1e298]: Defaults are not calibrations.
+      - text: Displayed numbers describe the bundled simulation rules. A sample uses its saved configuration; its on-screen method and limits take precedence over this reference guide.
+  - generic [ref=f1e299]:
+    - heading "M4 · Transfer to a preparative method" [level=2] [ref=f1e300]
+    - list [ref=f1e301]:
+      - listitem [ref=f1e302]:
+        - text: Open
+        - strong [ref=f1e303]: Method transfer
+        - text: from a qualified M3 result. Enter the preparative instrument's dwell volume; the app does not supply a default.
+      - listitem [ref=f1e304]: Review the recovery assumption (bundled default 80%). The content estimate comes from the accepted screening UV area fraction, which is a proxy, not a measured target mass fraction.
+      - listitem [ref=f1e305]: Calculate and inspect the paired column, scaled flow, gradient/initial hold, nominal load, injection volume, estimated injection count and crude requirement.
+      - listitem [ref=f1e306]: Accept the displayed assumptions and save the plan. A blocked material estimate requires review; a ready saved plan enables M5.
+    - paragraph [ref=f1e307]:
+      - text: Flow scales with column cross-sectional area. Gradient time scales with column length, with dwell compensation added as an initial hold where applicable. Reference single-injection load and maximum injection volume come directly from Method dictionary. Its preparative profiles are maintained by the user, without mandatory status labels. The first B load uses 1% of the reference.
+      - strong [ref=f1e308]: Max injection µL
+      - text: is editable in Method dictionary; seed defaults are 800 µL for 100 mm columns and 1200 µL for the 150 mm column;
+      - link "see the source basis" [ref=f1e309] [cursor=pointer]:
+        - /url: "#prep-defaults"
+      - text: . In M5,
+      - strong [ref=f1e310]: Change injection-volume limit / replan this unsubmitted load
+      - text: can override this plan's limit or explicitly adopt the latest dictionary settings, with a reason and confirmation. Completed runs are never rewritten. Larger planned loads still require their own purity qualification.
+    - paragraph [ref=f1e311]:
+      - strong [ref=f1e312]: Injection volume (mL) = planned load (mg) ÷ registered concentration (mg/mL).
+      - text: Estimated injection count is a planning value. M7 uses the cumulative low-confidence estimate for accepted qualified fractions to decide when production stops; the first physical mass record is the final pooled dry mass.
+  - generic [ref=f1e313]:
+    - heading "Preparative dictionary defaults · source basis" [level=2] [ref=f1e314]
+    - paragraph [ref=f1e315]: Reviewed 26 November 2026 for small-molecule reversed-phase purification. All profiles retain 21.2 mm ID and 5 µm particles. These editable values are total crude mass references and chromatographic volume limits.
+    - table [ref=f1e317]:
+      - rowgroup [ref=f1e318]:
+        - row [ref=f1e319]:
+          - columnheader "Columns" [ref=f1e320]
+          - columnheader "Length" [ref=f1e321]
+          - columnheader "Reference crude load" [ref=f1e322]
+          - columnheader "Max injection" [ref=f1e323]
+          - columnheader "First B load" [ref=f1e324]
+        - row [ref=f1e325]:
+          - cell "C01, C03–C06" [ref=f1e326]
+          - cell "100 mm" [ref=f1e327]
+          - cell "100 mg" [ref=f1e328]
+          - cell "800 µL" [ref=f1e329]
+          - cell "1 mg" [ref=f1e330]
+        - row [ref=f1e331]:
+          - cell "C02" [ref=f1e332]
+          - cell "150 mm" [ref=f1e333]
+          - cell "150 mg" [ref=f1e334]
+          - cell "1200 µL" [ref=f1e335]
+          - cell "1.5 mg" [ref=f1e336]
+    - paragraph [ref=f1e337]:
+      - link "Waters' preparative guide, section 7" [ref=f1e338] [cursor=pointer]:
+        - /url: https://www.waters.com/content/dam/waters/en/library/brochures/2024/waters-brochure-WatersOBDPreparativeColumnsOrderingInformation-720008381.pdf
+      - text: supplies dimensional mass estimates. Scaling its 19 mm ID examples to 21.2 mm gives approximately 112 / 168 mg for 100 / 150 mm lengths, rounded down here to 100 / 150 mg. The phase-specific true capacity is established by sample separation and fraction purity.
+    - paragraph [ref=f1e339]:
+      - link "Waters' strong-solvent volume guidance" [ref=f1e340] [cursor=pointer]:
+        - /url: https://www.waters.com/content/dam/waters/en/library/catalogs/2023/720007439en_chapter_5m.pdf
+      - text: and
+      - link "Phenomenex's 420 µL DMSO example on 21.2 × 50 mm" [ref=f1e341] [cursor=pointer]:
+        - /url: https://www.phenomenex.com/products/axia-preparative-lc-column
+      - text: give geometrically extrapolated volumes of about 840–872 µL / 1260–1307 µL for the two lengths. The application rounds down to 800 / 1200 µL as planning choices. They are not measured maxima for all six phases.
+    - paragraph [ref=f1e342]:
+      - link "Phenomenex's 2025-series loading tip" [ref=f1e343] [cursor=pointer]:
+        - /url: https://discover.phenomenex.com/preparative-lc-technical-tip-en-0625
+      - text: requires loading studies and fraction purity. Its 1% stationary-phase-mass rule differs from our first-injection policy. A
+      - link "2025 Waters DMSO study" [ref=f1e344] [cursor=pointer]:
+        - /url: https://www.waters.com/nextgen/dk/en/library/application-notes/2025/retention-without-compromise-waters-xselect-hss-t3-obd-preparative-column-for-polar-compounds.html
+      - text: uses at-column dilution for 2 mL injection; no such hardware is assumed here.
+    - paragraph [ref=f1e345]: At 10 mg/mL, 800 µL supplies only 8 mg crude. A 20 mg delivery target at the example 0.68 yield therefore takes five passing B injections. At a hypothetical 50 mg/mL, two can suffice within the same volume limit. Changing concentration requires real preparation and solubility review; the app does not silently change it. The installed injector may impose a smaller limit.
+  - generic [ref=f1e346]:
+    - heading "M5 · Preparation, collection and fraction purity" [level=2] [ref=f1e347]
+    - list [ref=f1e348]:
+      - listitem [ref=f1e349]: Initialize preparation with collector delay. The first B load is 1% of the preparative reference load in Method dictionary, capped by available sample, injection volume and remaining target need.
+      - listitem [ref=f1e350]: Review the automatic B load in mg and injection volume in µL. Before the first B submission, you may lower it or request a higher value within the dictionary reference/volume/target/material limits; every change requires a reason and is audited. Then enter the B vial position, collection rack and actual solution volume available, confirm preparation/loading, and submit mock B.
+      - listitem [ref=f1e351]: Review collected tube IDs, rack positions, volumes and collection times. Keep each source tube identifiable.
+      - listitem [ref=f1e352]: Prepare the requested aliquots and assign every pending tube to a unique C position. Confirm transfer and submit the mock purity batch.
+      - listitem [ref=f1e353]: Inspect each verdict and its expandable measurements. Confirm any requested signal retest. Once all tubes have terminal verdicts, continue to M6.
+    - paragraph [ref=f1e354]:
+      - strong [ref=f1e355]: Available solution volume is not injection volume.
+      - text: Enter the actual remaining solution in the vial. Entering a larger volume does not increase the requested injection, and no vial dead-volume allowance is included.
+    - paragraph [ref=f1e356]:
+      - strong [ref=f1e357]: Load (mg) = injection volume (µL) ÷ 1000 × registered concentration (mg/mL).
+      - text: Once the first B request is submitted, the load is fixed for that run and any collection retry.
+    - table [ref=f1e359]:
+      - rowgroup [ref=f1e360]:
+        - row [ref=f1e361]:
+          - columnheader "Verdict" [ref=f1e362]
+          - columnheader "Meaning" [ref=f1e363]
+          - columnheader "Next action" [ref=f1e364]
+        - row [ref=f1e365]:
+          - cell "Pass" [ref=f1e366]
+          - cell "Both UV220 and UV254 meet the registered purity target on both mock columns; default USP tailing is 0.8–1.8 and height is >300 to ≤2000 mAU." [ref=f1e367]
+          - cell "Keep the tube separate until M6 accepts the automatic planning estimate and pooling is confirmed." [ref=f1e368]
+        - row [ref=f1e369]:
+          - cell "Fail" [ref=f1e370]
+          - cell "Purity or USP tailing fails on at least one column/channel with usable signal." [ref=f1e371]
+          - cell "Hold separately; review the cause in M6. Do not include it in the qualified pool." [ref=f1e372]
+        - row [ref=f1e373]:
+          - cell "Retest" [ref=f1e374]
+          - cell "Signal is too low or saturated. Exactly 300 mAU is too low under the default acceptance rule." [ref=f1e375]
+          - 'cell "Confirm the requested adjustment: double injection for low signal, or twofold dilution for saturation. The default is one signal retest per tube." [ref=f1e376]'
+        - row [ref=f1e377]:
+          - cell "Indeterminate" [ref=f1e378]
+          - cell "Missing/invalid evidence, conflicting signals, incomplete tube analysis or persistent out-of-range signal." [ref=f1e379]
+          - cell "Keep isolated. M6 requires manual review and does not qualify this material." [ref=f1e380]
+        - row [ref=f1e381]:
+          - cell "Pending" [ref=f1e382]
+          - cell "No accepted purity result yet." [ref=f1e383]
+          - cell "Finish the C task or wait for the current run." [ref=f1e384]
+    - paragraph [ref=f1e385]: If B reports a UV peak but no MS-triggered collection, one reviewed retry is allowed by default. Inspect target ions/adducts, possible suppression, threshold, delay and solubility. The retry form permits collection-setting edits; theoretical target ions remain those saved in M1. Persistent no-collection stops at E10.
+    - paragraph [ref=f1e386]:
+      - text: Use
+      - strong [ref=f1e387]: Open printable results report
+      - text: for the saved method, criteria, tube verdicts and every purity attempt. Browser Print can save a PDF. Per-attempt JSON downloads retain the underlying synthetic measurements.
+  - generic [ref=f1e388]:
+    - heading "M6 · Estimate review and optimization" [level=2] [ref=f1e389]
+    - paragraph [ref=f1e390]:
+      - text: Open
+      - strong [ref=f1e391]: Optimization
+      - text: after completing M5. The app displays a low-confidence mass estimate for each passing tube; the operator does not dry the tubes or enter three recovered masses. Select a supported diagnosis, review the source purity evidence and estimate, then choose
+      - strong [ref=f1e392]: Save evaluation
+      - text: .
+    - paragraph [ref=f1e393]:
+      - strong [ref=f1e394]: Expected target = registered total-material concentration × actual injection volume × saved M4 target UV fraction × saved recovery assumption.
+      - text: Passing tubes share this planning estimate using collection volume, normalized final C peak height and minimum purity. It is not a calibrated assay or balance measurement.
+    - table [ref=f1e396]:
+      - rowgroup [ref=f1e397]:
+        - row [ref=f1e398]:
+          - columnheader "Reviewed result" [ref=f1e399]
+          - columnheader "App action" [ref=f1e400]
+          - columnheader "What to do" [ref=f1e401]
+        - row [ref=f1e402]:
+          - cell "Passing tubes, no unresolved failures" [ref=f1e403]
+          - cell "Count accepted material immediately. After the first passing initial run, plan the formal production load. Offer locking only after the formal candidate passes its own purity review, or when the initial run already meets the target." [ref=f1e404]
+          - cell "Review the calculated next load or lock the maximum qualified load in M7." [ref=f1e405]
+        - row [ref=f1e406]:
+          - cell "Only boundary tubes fail; inner material passes" [ref=f1e407]
+          - cell "“Edge impurities” can keep boundary tubes separate while the method progresses if recovery is adequate." [ref=f1e408]
+          - cell "Support the diagnosis with source evidence. Failed edge tubes never enter the qualified pool." [ref=f1e409]
+        - row [ref=f1e410]:
+          - cell "All tubes fail; reviewed overload" [ref=f1e411]
+          - cell "Halve the current load and repeat B/C." [ref=f1e412]
+          - cell "Choose “overload” only with supporting evidence; the app does not infer it from purity alone." [ref=f1e413]
+        - row [ref=f1e414]:
+          - cell "All tubes fail; reviewed coelution" [ref=f1e415]
+          - cell "First halve focused gradient slope and verify on A; repeated coelution requests the next untried permitted selectivity." [ref=f1e416]
+          - cell "Prepare the new A run, recalculate M4 after qualification, then repeat M5. Exhausted candidates stop at E08." [ref=f1e417]
+        - row [ref=f1e418]:
+          - cell "Passing material, low recovery" [ref=f1e419]
+          - cell "Review collection and repeat B/C." [ref=f1e420]
+          - cell "Check delay, m/z window, intensity threshold, target-ion suitability and solubility. The form exposes delay, window and threshold." [ref=f1e421]
+        - row [ref=f1e422]:
+          - cell "Indeterminate evidence, unsupported diagnosis or degradation" [ref=f1e423]
+          - cell "Stop for manual review; reported degradation is E11." [ref=f1e424]
+          - cell "Keep material identified and separate. There is no automatic override or inferred degradation identity." [ref=f1e425]
+    - paragraph [ref=f1e426]: The default optimization budget is two rounds across the workflow. Load reduction, gradient/selectivity changes and collection-review retries consume that budget; planning the first formal production candidate is not an optimization round. A further optimization request stops at E08. Each completed M5 session can be reviewed once, so a repeated click cannot count its estimate again.
+    - paragraph [ref=f1e427]:
+      - text: Choose
+      - strong [ref=f1e428]: Prepare next cycle
+      - text: after reviewing its parameters. Once the cycle is created, use the prominent
+      - strong [ref=f1e429]: Continue to M5
+      - text: button for B preparation, C transfer or instrument monitoring; an analytical-method change instead offers
+      - strong [ref=f1e430]: Continue to M3
+      - text: . The heading explains the pending task. Navigation does not submit an instrument automatically.
+  - generic [ref=f1e431]:
+    - heading "M7 · Method locking, production and delivery" [level=2] [ref=f1e432]
+    - list [ref=f1e433]:
+      - listitem [ref=f1e434]:
+        - strong [ref=f1e435]: Qualify while producing.
+        - text: The first load is 1% of the dictionary reference, capped by available sample, allowed injection volume and target need. After the initial run passes, plan a formal production candidate from the remaining target, dictionary reference, available crude and injection-volume limit. Its own C purity result must pass before locking; 1% is not a permanent production cap. Accepted passing material counts immediately; there is no separate pre-run.
+      - listitem [ref=f1e436]:
+        - strong [ref=f1e437]: Lock the method.
+        - text: After the formal candidate passes, choose
+        - strong [ref=f1e438]: Lock qualified production method
+        - text: . The saved record includes column, phase, flow, temperature, gradient/hold, maximum qualified load, collection target ions/settings and purity method.
+      - listitem [ref=f1e439]:
+        - strong [ref=f1e440]: Repeat preparation and testing.
+        - text: Choose
+        - strong [ref=f1e441]: Plan formal production load
+        - text: after the initial pass, or
+        - strong [ref=f1e442]: Start target-aware production run
+        - text: after locking; complete M5's B and C confirmations, then return to M6 to review the automatic estimate. Every collected tube requires purity testing. A final production load may be smaller than the locked maximum to match the remaining target.
+      - listitem [ref=f1e443]:
+        - strong [ref=f1e444]: Stop at the target.
+        - text: Once estimated qualified mass reaches the registered delivery amount, no additional production cycle is offered. The ledger shows estimated qualified/target mass, unreserved crude and optimization rounds.
+      - listitem [ref=f1e445]:
+        - strong [ref=f1e446]: Confirm pooling.
+        - text: Select unique qualified tubes, verify their source positions and enter a receiving vessel. Selected mass must reach the target. Failed, secondary and indeterminate tubes stay separate. Choose
+        - strong [ref=f1e447]: Record pooling
+        - text: only after the transfer confirmation.
+      - listitem [ref=f1e448]:
+        - strong [ref=f1e449]: Record drying and weighing.
+        - text: Heat-stable registration uses rotary evaporation; sensitive or unknown heat stability uses freeze drying under the simulation policy. Enter one final pooled dry mass and an evidence note. The dry mass must meet the target; it may differ from the low-confidence pool estimate.
+      - listitem [ref=f1e450]:
+        - strong [ref=f1e451]: Confirm salt form and delivery.
+        - text: Enter the same salt-form text as registration. For an acidic TFA-line method delivering a non-TFA form, confirm the additional salt conversion. Choose
+        - strong [ref=f1e452]: Record simulated delivery
+        - text: after the required confirmations.
+    - paragraph [ref=f1e453]: A reported RT drift or two consecutive locked-production injections without passing tubes stops at E12. Insufficient unreserved crude stops at E09. Submitted failed or cancelled B runs conservatively retain their reserved crude; there is no automatic refund.
+    - paragraph [ref=f1e454]: If drying leaves less than the delivery target, the app refuses completion. Shortfall recovery, secondary-fraction repurification and release of an escalated locked method need manual handling; there is no automatic repair or completion button.
+    - paragraph [ref=f1e455]:
+      - text: The
+      - strong [ref=f1e456]: Printable production report
+      - text: includes recovery reviews, qualified tube identities, locked method, pooling and delivery records, with links to source M5 purity reports. It is explicitly a simulation report, not a customer certificate or real chromatogram.
+  - generic [ref=f1e457]:
+    - heading "Saved records, reports and configuration" [level=2] [ref=f1e458]
+    - list [ref=f1e459]:
+      - listitem [ref=f1e460]:
+        - strong [ref=f1e461]: "Resume work:"
+        - text: reopen the sample from Saved samples. M3/M5 retrieve pending results when their pages are open. Leaving a page stops its browser polling; reopening resumes retrieval without requiring another submission.
+      - listitem [ref=f1e462]:
+        - strong [ref=f1e463]: "Trial history:"
+        - text: M3 and M5 list earlier trials, current recommendations and archived sessions. A recommendation with no run ID has not run; do not read it as a measured result.
+      - listitem [ref=f1e464]:
+        - strong [ref=f1e465]: "Sample export:"
+        - text: download JSON for the saved registration, configurations, decisions and instrument evidence, including M5 history and the production ledger. Exporting or opening a report does not rerun the experiment.
+      - listitem [ref=f1e466]:
+        - strong [ref=f1e467]: "Printing:"
+        - text: open the M5 results or M7 production report, then use browser Print / Save as PDF. Source report links require access to this local app.
+      - listitem [ref=f1e468]:
+        - strong [ref=f1e469]: "Rule configuration:"
+        - text: review or edit supported thresholds and routing rules, enter a change reason and publish a new version. Existing samples retain their original configuration. M2 comparison/replay does not replace a saved condition or rerun instruments.
+      - listitem [ref=f1e470]:
+        - strong [ref=f1e471]: "Method dictionary:"
+        - text: inspect columns, dimensions, mobile phases and reference methods. Publishing changes creates a version for new samples; existing samples retain their saved dictionary.
+      - listitem [ref=f1e472]:
+        - strong [ref=f1e473]: "Locked records:"
+        - text: "saved evaluations cannot be edited through this workflow. Review inputs before saving. A mock screening restart is not an undo: it archives the earlier session, and it is blocked while relevant runs are active or after production is locked."
+  - generic [ref=f1e474]:
+    - heading "When the workflow stops" [level=2] [ref=f1e475]
+    - paragraph [ref=f1e476]:
+      - text: Use the message and saved evidence to identify the cause. Validation failures leave the requested action unapplied. An
+      - strong [ref=f1e477]: ESCALATED
+      - text: sample needs manual review; exporting its evidence is still available.
+    - table [ref=f1e479]:
+      - rowgroup [ref=f1e480]:
+        - row [ref=f1e481]:
+          - columnheader "Message or code" [ref=f1e482]
+          - columnheader "Meaning" [ref=f1e483]
+          - columnheader "Next check" [ref=f1e484]
+        - row [ref=f1e485]:
+          - cell "E01 / identity conflict" [ref=f1e486]
+          - cell "Supplied identifiers fail to resolve or disagree." [ref=f1e487]
+          - cell "Correct the structure/identifier, stereochemistry or mass basis before confirmation." [ref=f1e488]
+        - row [ref=f1e489]:
+          - cell "E02 / property review blocked" [ref=f1e490]
+          - cell "Properties are missing, unsupported or fail review checks." [ref=f1e491]
+          - cell "Review pKa sites and both logD values; supply supported corrections or reviewed external values with a source." [ref=f1e492]
+        - row [ref=f1e493]:
+          - cell "E03" [ref=f1e494]
+          - cell "Screening-condition budget exhausted." [ref=f1e495]
+          - cell "Review previous conditions and results before a new experiment." [ref=f1e496]
+        - row [ref=f1e497]:
+          - cell "E04 / E05 / E06 / E07" [ref=f1e498]
+          - cell "Persistent weak UV / early elution / late-elution alternatives exhausted / no target after wash." [ref=f1e499]
+          - cell "Inspect peak assignment, preparation and the recorded analytical trials. These codes do not establish a chemical identity or degradation mechanism." [ref=f1e500]
+        - row [ref=f1e501]:
+          - cell "E08" [ref=f1e502]
+          - cell "Optimization budget exhausted or no permitted unused selectivity remains." [ref=f1e503]
+          - cell "Review the optimization history and candidate list manually." [ref=f1e504]
+        - row [ref=f1e505]:
+          - cell "E09" [ref=f1e506]
+          - cell "Estimated or remaining crude is insufficient." [ref=f1e507]
+          - cell "Compare registration, saved load and reserved injections. Changing declared vial volume does not add crude." [ref=f1e508]
+        - row [ref=f1e509]:
+          - cell "E10 / M5_NO_TARGET" [ref=f1e510]
+          - cell "Persistent UV without MS collection / no collected target without UV evidence." [ref=f1e511]
+          - cell "Inspect collection settings, target ions and source run evidence." [ref=f1e512]
+        - row [ref=f1e513]:
+          - cell "E11 / E12" [ref=f1e514]
+          - cell "Reported degradation / reported RT drift or two consecutive production injections without passing tubes." [ref=f1e515]
+          - cell "Pause the workflow and review the evidence; do not pool uncertain material." [ref=f1e516]
+        - row [ref=f1e517]:
+          - cell "DATA_REVIEW / METHOD_MISMATCH / instrument failure" [ref=f1e518]
+          - cell "Evidence is unusable, the returned method/source differs, or the instrument run failed." [ref=f1e519]
+          - cell "Inspect the stored request and result. Rejected evidence is not a passing result." [ref=f1e520]
+        - row [ref=f1e521]:
+          - cell "“Reload” / sample changed / HTTP 409" [ref=f1e522]
+          - cell "The page is stale, the action is already recorded, or its state gate is not met." [ref=f1e523]
+          - cell "Reopen the saved sample and inspect the current task. Do not repeatedly submit an old form." [ref=f1e524]
+        - row [ref=f1e525]:
+          - cell "Missing C positions or invalid final mass / HTTP 422" [ref=f1e526]
+          - cell "A required input is missing or inconsistent." [ref=f1e527]
+          - cell "Map each pending tube once to a distinct C position. Do not enter per-tube recovered mass. At delivery, enter one positive final pooled dry mass that meets the registered target." [ref=f1e528]
+        - row [ref=f1e529]:
+          - cell "Old Help content" [ref=f1e530]
+          - cell "An already-open or cached copy may predate the update." [ref=f1e531]
+          - cell "Reload the main app with ⌘⇧R on Mac (Ctrl+Shift+R elsewhere), then reopen Help." [ref=f1e532]
+    - paragraph [ref=f1e533]:
+      - strong [ref=f1e534]: "Practice scenarios:"
+      - text: C's
+      - code [ref=f1e535]: pass
+      - text: ","
+      - code [ref=f1e536]: fail
+      - text: and
+      - code [ref=f1e537]: mixed
+      - text: supply synthetic purity outcomes;
+      - code [ref=f1e538]: low_signal
+      - text: and
+      - code [ref=f1e539]: saturated
+      - text: exercise retests; persistent variants exercise indeterminate results;
+      - code [ref=f1e540]: partial
+      - text: leaves one tube incomplete. B's
+      - code [ref=f1e541]: no_collection
+      - text: and
+      - code [ref=f1e542]: no_target
+      - text: exercise collection stops. These choices test workflow behavior, not separation performance.
+  - generic [ref=f1e543]:
+    - heading "Workflow examples" [level=2] [ref=f1e544]
+    - paragraph [ref=f1e545]:
+      - text: For a field-by-field full pass—including dictionary-based first loading, repeat-load production, method locking, formal production, target-aware final loading, pooling and delivery—use the
+      - link [ref=f1e546] [cursor=pointer]:
+        - /url: /help-levonorgestrel.html
+        - strong [ref=f1e547]: Levonorgestrel M1–M7 complete workflow example
+      - text: . The rows below are smaller branch checks.
+    - paragraph [ref=f1e548]: Each row exercises one branch. Values in the last column are what the rules produce for that input.
+    - table [ref=f1e550]:
+      - rowgroup [ref=f1e551]:
+        - row [ref=f1e552]:
+          - columnheader "Branch" [ref=f1e553]
+          - columnheader "Compound and input" [ref=f1e554]
+          - columnheader "Expected" [ref=f1e555]
+        - row [ref=f1e556]:
+          - cell "Neutral, moderate" [ref=f1e557]
+          - cell [ref=f1e558]:
+            - text: Levonorgestrel
+            - generic [ref=f1e559]:
+              - code [ref=f1e560]: CC[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@H]34)[C@@H]1CC[C@@]2(O)C#C
+              - button "Copy" [ref=f1e561] [cursor=pointer]
+          - cell "Acidic line, C01, logD 3.88, no backups listed" [ref=f1e562]
+        - row [ref=f1e563]:
+          - cell "Identity conflict" [ref=f1e564]
+          - cell [ref=f1e565]:
+            - text: The same SMILES with the name
+            - code [ref=f1e566]: norethisterone
+          - 'cell "Blocked: 13-ethyl against 13-methyl" [ref=f1e567]'
+        - row [ref=f1e568]:
+          - cell "Stereo conflict" [ref=f1e569]
+          - cell [ref=f1e570]:
+            - text: Levonorgestrel SMILES without stereo marks, with CAS
+            - code [ref=f1e571]: 797-63-7
+          - cell "Blocked" [ref=f1e572]
+        - row [ref=f1e573]:
+          - cell "All identifiers agree" [ref=f1e574]
+          - cell [ref=f1e575]:
+            - text: "Hydrocodone: name"
+            - code [ref=f1e576]: hydrocodone
+            - text: ", CAS"
+            - code [ref=f1e577]: 125-29-1
+            - text: ", MW"
+            - code [ref=f1e578]: "299.37"
+          - cell "Basic line (base pKa 8.37), C01, moderate" [ref=f1e579]
+        - row [ref=f1e580]:
+          - cell "Stability override" [ref=f1e581]
+          - cell "Hydrocodone with base stability set to sensitive" [ref=f1e582]
+          - cell "Forced onto the acidic line" [ref=f1e583]
+        - row [ref=f1e584]:
+          - cell "Basic, late" [ref=f1e585]
+          - cell [ref=f1e586]:
+            - text: Toremifene, CAS
+            - code [ref=f1e587]: 89778-26-7
+          - cell "Basic line, backup C06" [ref=f1e588]
+        - row [ref=f1e589]:
+          - cell "Acidic, early" [ref=f1e590]
+          - cell [ref=f1e591]:
+            - text: Moniliformin
+            - generic [ref=f1e592]:
+              - code [ref=f1e593]: C1=C(C(=O)C1=O)O
+              - button "Copy" [ref=f1e594] [cursor=pointer]
+          - cell "Acidic line, backup C02" [ref=f1e595]
+        - row [ref=f1e596]:
+          - cell "Neutral, early" [ref=f1e597]
+          - cell [ref=f1e598]:
+            - text: Patulin, CAS
+            - code [ref=f1e599]: 149-29-1
+          - cell "Acidic line, logD −0.30, backup C02" [ref=f1e600]
+        - row [ref=f1e601]:
+          - cell "Late, aromatic" [ref=f1e602]
+          - cell [ref=f1e603]:
+            - text: Difenacoum, CAS
+            - code [ref=f1e604]: 56073-07-5
+          - cell "Backups C03 then C04 (5 aromatic rings)" [ref=f1e605]
+        - row [ref=f1e606]:
+          - cell "Late, non-aromatic" [ref=f1e607]
+          - cell [ref=f1e608]:
+            - text: Ergocalciferol, CAS
+            - code [ref=f1e609]: 50-14-6
+          - cell "Backups C04 then C03" [ref=f1e610]
+        - row [ref=f1e611]:
+          - cell "Several sites" [ref=f1e612]
+          - cell [ref=f1e613]:
+            - text: Nicotinic acid
+            - generic [ref=f1e614]:
+              - code [ref=f1e615]: C1=CC(=CN=C1)C(=O)O
+              - button "Copy" [ref=f1e616] [cursor=pointer]
+          - cell "No logD; M2 locked until reviewed values are entered" [ref=f1e617]
+        - row [ref=f1e618]:
+          - cell "No sites" [ref=f1e619]
+          - cell [ref=f1e620]:
+            - text: Trimethyl phosphate
+            - generic [ref=f1e621]:
+              - code [ref=f1e622]: COP(=O)(OC)OC
+              - button "Copy" [ref=f1e623] [cursor=pointer]
+          - cell "No logD; needs inline logD or import" [ref=f1e624]
+        - row [ref=f1e625]:
+          - cell "Sanity flag" [ref=f1e626]
+          - cell [ref=f1e627]:
+            - text: Tetracycline, CAS
+            - code [ref=f1e628]: 60-54-8
+          - cell "Flagged amine pKa; inline approval refused until corrected" [ref=f1e629]
+  - generic [ref=f1e630]:
+    - heading "Known limits" [level=2] [ref=f1e631]
+    - list [ref=f1e632]:
+      - listitem [ref=f1e633]:
+        - strong [ref=f1e634]: Thresholds are provisional.
+        - text: The pKa cut-offs (5 and 6), the logD band (0 to 5), TPSA 140 and the three-ring rule are all marked "to tune" in the configuration.
+      - listitem [ref=f1e635]:
+        - strong [ref=f1e636]: Zwitterions drawn with charges are not recognised.
+        - text: L-carnitine entered in its charged form is classed as neutral with one site at pKa 11.4; the carboxylate is missed. Review such compounds by hand.
+      - listitem [ref=f1e637]:
+        - strong [ref=f1e638]: logD uses a single-site model.
+        - text: That is why compounds with several ionisable sites get no automatic estimate.
+      - listitem [ref=f1e639]:
+        - strong [ref=f1e640]: The basic line is still marked "to confirm"
+        - text: in the rule set.
+      - listitem [ref=f1e641]:
+        - strong [ref=f1e642]: Simulation boundaries.
+        - text: There is no real instrument integration, automated failure diagnosis, balance import, physical pooling/drying, salt conversion, validated customer chromatogram or authenticated electronic signature. Fraction masses are low-confidence planning estimates; the operator-entered final pooled dry mass and diagnosis remain observations, not independently verified measurements.
+      - listitem [ref=f1e643]:
+        - strong [ref=f1e644]: Practise on a throwaway database.
+        - text: Start a second copy of the app with a separate data directory so test registrations do not mix with real samples.
+  - contentinfo [ref=f1e645]: "Guide verified 25 November 2026 for M1–M7, including the dictionary-based first qualification-production and target-aware M7 path. Numeric defaults may differ from a sample’s saved configuration. Historical identity-example verification: the levonorgestrel, hydrocodone and conflict rows, and one Gemini image reading. The toremifene, patulin, difenacoum, ergocalciferol and tetracycline rows were classified offline from their SMILES, so their CAS lookups were not exercised. Qwen and DeepSeek image recognition were not tested."

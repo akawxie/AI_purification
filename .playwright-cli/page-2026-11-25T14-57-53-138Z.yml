@@ -1,0 +1,409 @@
+- generic [ref=e1]:
+  - complementary [ref=e2]:
+    - link "Purification home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e4]:
+        - text: P
+        - generic [ref=e5]: •
+      - generic [ref=e6]:
+        - text: purification
+        - generic [ref=e7]: DECISION SYSTEM
+    - generic [ref=e8]:
+      - generic [ref=e9]: ⌘
+      - generic [ref=e10]:
+        - text: Lab workspace
+        - generic [ref=e11]: Chromatography · v0.5
+    - paragraph [ref=e13]: PURIFICATION WORKFLOW
+    - navigation "Modules" [ref=e14]:
+      - button "01 Sample registration Structure & properties" [ref=e15] [cursor=pointer]:
+        - generic [ref=e16]: "01"
+        - generic [ref=e17]:
+          - text: Sample registration
+          - generic [ref=e18]: Structure & properties
+      - button "02 First conditions Line & column selection" [disabled] [ref=e20] [cursor=pointer]:
+        - generic [ref=e21]: "02"
+        - generic [ref=e22]:
+          - text: First conditions
+          - generic [ref=e23]: Line & column selection
+      - button "03 Analytical screening Mock Instrument A" [disabled] [ref=e24] [cursor=pointer]:
+        - generic [ref=e25]: "03"
+        - generic [ref=e26]:
+          - text: Analytical screening
+          - generic [ref=e27]: Mock Instrument A
+      - button "04 Method transfer Preparative planning" [disabled] [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]: "04"
+        - generic [ref=e30]:
+          - text: Method transfer
+          - generic [ref=e31]: Preparative planning
+      - button "05 Prep & purity Mock B / C" [disabled] [ref=e32] [cursor=pointer]:
+        - generic [ref=e33]: "05"
+        - generic [ref=e34]:
+          - text: Prep & purity
+          - generic [ref=e35]: Mock B / C
+      - button "06 Optimization Evaluate & refine" [disabled] [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]: "06"
+        - generic [ref=e38]:
+          - text: Optimization
+          - generic [ref=e39]: Evaluate & refine
+      - button "07 Production & delivery Lock, pool & deliver" [disabled] [ref=e40] [cursor=pointer]:
+        - generic [ref=e41]: "07"
+        - generic [ref=e42]:
+          - text: Production & delivery
+          - generic [ref=e43]: Lock, pool & deliver
+    - generic [ref=e44]:
+      - generic [ref=e45]: Local development workspace
+      - generic [ref=e47]: M1–M7 available · simulated instruments and delivery.
+      - button "◷ Saved samples" [ref=e48] [cursor=pointer]
+  - generic [ref=e49]:
+    - banner [ref=e50]:
+      - generic [ref=e51]:
+        - text: Workspace /
+        - strong [ref=e52]: Purification setup
+      - generic [ref=e53]:
+        - generic [ref=e54]: ● Engine online
+        - button "Saved samples" [ref=e55] [cursor=pointer]: ◷
+        - link "Help" [ref=e56] [cursor=pointer]:
+          - /url: /help.html?v=complete-guide-levonorgestrel-20261124-1
+        - button "Method dictionary" [ref=e57] [cursor=pointer]
+        - button "Rule configuration" [ref=e58] [cursor=pointer]
+        - button "＋ New sample" [ref=e59] [cursor=pointer]
+        - generic "Local operator" [ref=e60]: LC
+    - main [ref=e61]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - paragraph [ref=e64]: M01 / EXPERIMENT SETUP
+          - heading "Sample registration" [level=1] [ref=e65]
+          - paragraph [ref=e66]: A clear starting point for your next purification.
+        - generic [ref=e67]:
+          - button "Clear" [ref=e68] [cursor=pointer]
+          - button "Load example ↗" [ref=e69] [cursor=pointer]
+      - generic [ref=e70]:
+        - generic [ref=e71]: ▤ Task configuration
+        - generic [ref=e72]: ♧ Execution & verification Not started
+      - navigation "Registration steps" [ref=e73]:
+        - button "1 Sample details Define the starting material" [ref=e74] [cursor=pointer]:
+          - generic [ref=e75]: "1"
+          - generic [ref=e76]:
+            - text: Sample details
+            - generic [ref=e77]: Define the starting material
+        - button "2 Structure review Resolve & check consistency" [disabled] [ref=e79]:
+          - generic [ref=e80]: "2"
+          - generic [ref=e81]:
+            - text: Structure review
+            - generic [ref=e82]: Resolve & check consistency
+        - button "3 Property profile Review the M1 output" [disabled] [ref=e84]:
+          - generic [ref=e85]: "3"
+          - generic [ref=e86]:
+            - text: Property profile
+            - generic [ref=e87]: Review the M1 output
+        - button "4 First conditions M2 · line & candidates" [disabled] [ref=e89]:
+          - generic [ref=e90]: "4"
+          - generic [ref=e91]:
+            - text: First conditions
+            - generic [ref=e92]: M2 · line & candidates
+      - generic [ref=e93]:
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e98]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: "01"
+                - heading "Experiment objective" [level=2] [ref=e101]
+              - generic [ref=e102]: "* Required"
+            - generic [ref=e103]:
+              - text: Task name Auto-filled
+              - textbox "Task name Auto-filled" [ref=e104]: Purification-2026-11-25-2256
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - heading "Identify your target compound" [level=3] [ref=e108]
+                - paragraph [ref=e109]: Start with any one identifier. Add others if you want to cross-check.
+              - generic [ref=e110]: At least one
+            - generic [ref=e111]:
+              - text: Structure SMILES or another identifier below
+              - textbox "Structure SMILES or another identifier below" [ref=e112]:
+                - /placeholder: Paste a SMILES string, e.g. CC(=O)Oc1ccccc1C(=O)O
+            - generic [ref=e113]:
+              - generic [ref=e114]:
+                - text: Compound name Optional
+                - textbox "Compound name Optional Resolved using OPSIN / PubChem" [ref=e115]:
+                  - /placeholder: Common or IUPAC name
+                - generic [ref=e116]: Resolved using OPSIN / PubChem
+              - generic [ref=e117]:
+                - text: CAS number Optional
+                - textbox "CAS number Optional Format and check digit are validated" [ref=e118]:
+                  - /placeholder: e.g. 50-78-2
+                - generic [ref=e119]: Format and check digit are validated
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - text: Molecular weight Optional
+                - generic [ref=e122]:
+                  - spinbutton "Molecular weight Optional Da" [ref=e123]
+                  - generic: Da
+              - generic [ref=e124]:
+                - text: Check weight against
+                - combobox "Check weight against" [ref=e125]:
+                  - option "Free parent · average MW" [selected]
+                  - option "Free parent · monoisotopic mass"
+                  - option "Submitted structure · average MW"
+            - generic [ref=e126]:
+              - text: Image recognition model
+              - combobox "Image recognition model Choose a model, then use Resolve & review. Manual correction takes priority over automatic recognition. Verify bonds and stereochemistry against the original image." [ref=e127]:
+                - option "gemini · gemini-3.5-flash-lite · Key configured (connection untested)" [selected]
+                - option "qwen · qwen3-vl-plus · Key configured (connection untested)"
+                - option "deepseek · deepseek-flash · Key configured (connection untested)"
+              - generic [ref=e128]: Choose a model, then use Resolve & review. Manual correction takes priority over automatic recognition. Verify bonds and stereochemistry against the original image.
+            - generic [ref=e129]:
+              - generic [ref=e130]: ⇧
+              - generic [ref=e131]:
+                - strong [ref=e132]: Add a structure image
+                - paragraph [ref=e133]: Drop an image, paste from clipboard, or browse files
+                - text: PNG, JPG or WebP · up to 5 MB · clear atom labels and bonds recommended
+              - button "browse files" [ref=e134]
+            - group [ref=e135]:
+              - generic "Manually transcribe or correct an image" [ref=e136] [cursor=pointer]
+            - generic [ref=e137]:
+              - generic [ref=e138]: ⌁
+              - text: Every supplied identifier must resolve to the same parent structure. A mismatch blocks confirmation.
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - generic [ref=e141]:
+                - generic [ref=e142]: "02"
+                - heading "Sample & delivery" [level=2] [ref=e143]
+              - generic [ref=e144]: Registration
+            - generic [ref=e145]:
+              - generic [ref=e146]:
+                - text: Salt form *
+                - textbox "Salt form *" [ref=e147]:
+                  - /placeholder: Free form, HCl, TFA…
+                  - text: Free form
+              - generic [ref=e148]:
+                - text: Crude loading amount *
+                - generic [ref=e149]:
+                  - spinbutton "Crude loading amount * mg" [ref=e150]: "100"
+                  - generic: mg
+            - generic [ref=e151]:
+              - generic [ref=e152]:
+                - text: Dissolution solvent *
+                - combobox "Dissolution solvent *" [ref=e153]: DMSO
+              - generic [ref=e154]:
+                - text: Concentration *
+                - generic [ref=e155]:
+                  - spinbutton "Concentration * mg/mL" [ref=e156]: "10"
+                  - generic: mg/mL
+            - generic [ref=e157]:
+              - generic [ref=e158]:
+                - text: Target purity *
+                - generic [ref=e159]:
+                  - spinbutton "Target purity * %" [ref=e160]: "95"
+                  - generic: "%"
+              - generic [ref=e161]:
+                - text: Delivery amount *
+                - generic [ref=e162]:
+                  - spinbutton "Delivery amount * mg" [ref=e163]: "20"
+                  - generic: mg
+            - heading "Stability assessment" [level=3] [ref=e165]
+            - paragraph [ref=e166]: Record known sensitivities. Unknown stays unknown for downstream review.
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - text: Acid
+                - combobox "Acid" [ref=e169]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=e170]:
+                - text: Base
+                - combobox "Base" [ref=e171]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=e172]:
+                - text: Heat
+                - combobox "Heat" [ref=e173]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=e174]:
+                - text: Light
+                - combobox "Light" [ref=e175]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+            - generic [ref=e176]:
+              - text: Sample notes Optional
+              - textbox "Sample notes Optional" [ref=e177]:
+                - /placeholder: Solubility observations, handling notes, or additional context
+        - complementary [ref=e178]:
+          - generic [ref=e179]:
+            - text: REGISTRATION STATUS
+            - generic [ref=e180]: ⌁
+            - heading "Start with your sample" [level=3] [ref=e181]
+            - paragraph [ref=e182]: Provide a structure, name, CAS number, or image to begin.
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: ○
+                - text: Sample information
+              - generic [ref=e186]:
+                - generic [ref=e187]: ○
+                - text: Input consistency
+              - generic [ref=e188]:
+                - generic [ref=e189]: ○
+                - text: Structure confirmation
+              - generic [ref=e190]:
+                - generic [ref=e191]: ○
+                - text: Property review
+          - generic [ref=e192]:
+            - generic [ref=e193]:
+              - generic [ref=e194]: ◇
+              - heading "One compound, one identity" [level=3] [ref=e195]
+            - paragraph [ref=e196]: Only one structure input is needed. When you add more, we compare all of them before you can continue.
+            - paragraph [ref=e198]:
+              - text: Properties and target ions use the
+              - strong [ref=e199]: free parent
+              - text: ", with recognized counterions removed."
+          - generic [ref=e200]:
+            - generic [ref=e201]: ◷
+            - generic [ref=e202]:
+              - strong [ref=e203]: Traceable by design
+              - paragraph [ref=e204]: Inputs, checks, confirmations, and calculator versions are saved with this sample.
+              - code [ref=e205]: Not saved yet
+    - contentinfo [ref=e206]:
+      - generic [ref=e207]: Unsaved registration
+      - generic [ref=e209]:
+        - button "Save registration" [ref=e210] [cursor=pointer]
+        - button "Resolve & review →" [ref=e211] [cursor=pointer]
+  - dialog [ref=e212]:
+    - generic [ref=e213]:
+      - heading "Saved samples" [level=2] [ref=e214]
+      - button "Close saved samples" [active] [ref=e215] [cursor=pointer]: ✕
+    - generic [ref=e216]:
+      - button "Aspirin · example registration S-6a89e53cd193 · EVALUATING · 11/25/2026, 10:36:37 PM" [ref=e217] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e218]: S-6a89e53cd193 · EVALUATING · 11/25/2026, 10:36:37 PM
+      - button "Aspirin · example registration S-1f904f4486c3 · REGISTERED · 11/25/2026, 10:32:15 PM" [ref=e219] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e220]: S-1f904f4486c3 · REGISTERED · 11/25/2026, 10:32:15 PM
+      - button "Aspirin · example registration S-e428308ab078 · EVALUATING · 11/25/2026, 1:32:22 AM" [ref=e221] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e222]: S-e428308ab078 · EVALUATING · 11/25/2026, 1:32:22 AM
+      - button "Aspirin · example registration S-272d6fff53d7 · EVALUATING · 11/24/2026, 12:33:01 AM" [ref=e223] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e224]: S-272d6fff53d7 · EVALUATING · 11/24/2026, 12:33:01 AM
+      - button "Aspirin · example registration S-0c96a4940212 · FOCUSING · 11/24/2026, 12:26:00 AM" [ref=e225] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e226]: S-0c96a4940212 · FOCUSING · 11/24/2026, 12:26:00 AM
+      - button "Aspirin · example registration S-f680f42df4d8 · SCREENING · 11/24/2026, 12:13:49 AM" [ref=e227] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e228]: S-f680f42df4d8 · SCREENING · 11/24/2026, 12:13:49 AM
+      - button "Aspirin · example registration S-92ea7414f517 · EVALUATING · 11/12/2026, 7:00:10 PM" [ref=e229] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e230]: S-92ea7414f517 · EVALUATING · 11/12/2026, 7:00:10 PM
+      - button "Purification-2026-11-11-2139 S-e220d4192733 · PURITY_TESTING · 11/11/2026, 11:03:53 PM" [ref=e231] [cursor=pointer]:
+        - text: Purification-2026-11-11-2139
+        - generic [ref=e232]: S-e220d4192733 · PURITY_TESTING · 11/11/2026, 11:03:53 PM
+      - button "Purification-2026-11-11-2106 S-100d84acd6ca · STRUCTURE_CONFIRMED · 11/11/2026, 9:07:23 PM" [ref=e233] [cursor=pointer]:
+        - text: Purification-2026-11-11-2106
+        - generic [ref=e234]: S-100d84acd6ca · STRUCTURE_CONFIRMED · 11/11/2026, 9:07:23 PM
+      - button "Purification-2026-11-11-2044 S-2a795835339c · STRUCTURE_CONFIRMED · 11/11/2026, 8:51:30 PM" [ref=e235] [cursor=pointer]:
+        - text: Purification-2026-11-11-2044
+        - generic [ref=e236]: S-2a795835339c · STRUCTURE_CONFIRMED · 11/11/2026, 8:51:30 PM
+      - button "Purification-2026-11-11-2038 S-983b1656523c · REGISTERED · 11/11/2026, 8:39:29 PM" [ref=e237] [cursor=pointer]:
+        - text: Purification-2026-11-11-2038
+        - generic [ref=e238]: S-983b1656523c · REGISTERED · 11/11/2026, 8:39:29 PM
+      - button "Purification-2026-11-11-1956 S-270934303a5d · EVALUATING · 11/11/2026, 8:11:27 PM" [ref=e239] [cursor=pointer]:
+        - text: Purification-2026-11-11-1956
+        - generic [ref=e240]: S-270934303a5d · EVALUATING · 11/11/2026, 8:11:27 PM
+      - button "Purification-2026-11-11-1956 S-4cba1eb8a964 · STRUCTURE_CONFIRMED · 11/11/2026, 7:56:43 PM" [ref=e241] [cursor=pointer]:
+        - text: Purification-2026-11-11-1956
+        - generic [ref=e242]: S-4cba1eb8a964 · STRUCTURE_CONFIRMED · 11/11/2026, 7:56:43 PM
+      - button "Purification-2026-11-11-1946 S-3096d296190c · STRUCTURE_CONFIRMED · 11/11/2026, 7:52:43 PM" [ref=e243] [cursor=pointer]:
+        - text: Purification-2026-11-11-1946
+        - generic [ref=e244]: S-3096d296190c · STRUCTURE_CONFIRMED · 11/11/2026, 7:52:43 PM
+      - button "Purification-2026-11-11-1944 S-d2436bc5f5a7 · STRUCTURE_CONFIRMED · 11/11/2026, 7:45:28 PM" [ref=e245] [cursor=pointer]:
+        - text: Purification-2026-11-11-1944
+        - generic [ref=e246]: S-d2436bc5f5a7 · STRUCTURE_CONFIRMED · 11/11/2026, 7:45:28 PM
+      - button "Purification-2026-11-11-1937 S-4b7c22f9e6b2 · REGISTERED · 11/11/2026, 7:37:23 PM" [ref=e247] [cursor=pointer]:
+        - text: Purification-2026-11-11-1937
+        - generic [ref=e248]: S-4b7c22f9e6b2 · REGISTERED · 11/11/2026, 7:37:23 PM
+      - button "Purification-2026-11-11-0032 S-b16dd071dc0e · STRUCTURE_CONFIRMED · 11/11/2026, 12:33:13 AM" [ref=e249] [cursor=pointer]:
+        - text: Purification-2026-11-11-0032
+        - generic [ref=e250]: S-b16dd071dc0e · STRUCTURE_CONFIRMED · 11/11/2026, 12:33:13 AM
+      - button "Purification-2026-11-11-0029 S-d17a70bdb30f · REGISTERED · 11/11/2026, 12:32:01 AM" [ref=e251] [cursor=pointer]:
+        - text: Purification-2026-11-11-0029
+        - generic [ref=e252]: S-d17a70bdb30f · REGISTERED · 11/11/2026, 12:32:01 AM
+      - button "Purification-2026-11-11-0029 S-9d64b977fd1f · REGISTERED · 11/11/2026, 12:29:36 AM" [ref=e253] [cursor=pointer]:
+        - text: Purification-2026-11-11-0029
+        - generic [ref=e254]: S-9d64b977fd1f · REGISTERED · 11/11/2026, 12:29:36 AM
+      - button "Purification-2026-11-11-0028 S-758d0c89baa5 · STRUCTURE_CONFIRMED · 11/11/2026, 12:29:04 AM" [ref=e255] [cursor=pointer]:
+        - text: Purification-2026-11-11-0028
+        - generic [ref=e256]: S-758d0c89baa5 · STRUCTURE_CONFIRMED · 11/11/2026, 12:29:04 AM
+      - button "Purification-2026-11-11-0025 S-728b277bc9cc · REGISTERED · 11/11/2026, 12:27:29 AM" [ref=e257] [cursor=pointer]:
+        - text: Purification-2026-11-11-0025
+        - generic [ref=e258]: S-728b277bc9cc · REGISTERED · 11/11/2026, 12:27:29 AM
+      - button "Purification-2026-11-11-0024 S-138e817bd245 · REGISTERED · 11/11/2026, 12:25:46 AM" [ref=e259] [cursor=pointer]:
+        - text: Purification-2026-11-11-0024
+        - generic [ref=e260]: S-138e817bd245 · REGISTERED · 11/11/2026, 12:25:46 AM
+      - button "Purification-2026-11-11-0023 S-7b8e8006efd2 · STRUCTURE_CONFIRMED · 11/11/2026, 12:24:17 AM" [ref=e261] [cursor=pointer]:
+        - text: Purification-2026-11-11-0023
+        - generic [ref=e262]: S-7b8e8006efd2 · STRUCTURE_CONFIRMED · 11/11/2026, 12:24:17 AM
+      - button "Purification-2026-11-11-0020 S-04090513bb48 · REGISTERED · 11/11/2026, 12:23:34 AM" [ref=e263] [cursor=pointer]:
+        - text: Purification-2026-11-11-0020
+        - generic [ref=e264]: S-04090513bb48 · REGISTERED · 11/11/2026, 12:23:34 AM
+      - button "Purification-2026-11-11-0018 S-522b09773713 · STRUCTURE_CONFIRMED · 11/11/2026, 12:19:45 AM" [ref=e265] [cursor=pointer]:
+        - text: Purification-2026-11-11-0018
+        - generic [ref=e266]: S-522b09773713 · STRUCTURE_CONFIRMED · 11/11/2026, 12:19:45 AM
+      - button "Aspirin · example registration S-5f7c5b7c936b · EVALUATING · 11/9/2026, 11:26:59 PM" [ref=e267] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e268]: S-5f7c5b7c936b · EVALUATING · 11/9/2026, 11:26:59 PM
+      - button "Aspirin · example registration S-fb8f6efbe305 · EVALUATING · 11/9/2026, 11:21:27 AM" [ref=e269] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e270]: S-fb8f6efbe305 · EVALUATING · 11/9/2026, 11:21:27 AM
+      - button "Aspirin · example registration S-7066a68e3129 · PREP_PLANNED · 11/8/2026, 3:41:47 PM" [ref=e271] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e272]: S-7066a68e3129 · PREP_PLANNED · 11/8/2026, 3:41:47 PM
+      - button "Aspirin · example registration S-d9522d1c9680 · PREP_PLANNED · 11/8/2026, 10:59:30 AM" [ref=e273] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e274]: S-d9522d1c9680 · PREP_PLANNED · 11/8/2026, 10:59:30 AM
+      - button "Aspirin · example registration S-99e95665fb3c · PREP_PLANNED · 11/8/2026, 10:44:08 AM" [ref=e275] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e276]: S-99e95665fb3c · PREP_PLANNED · 11/8/2026, 10:44:08 AM
+      - button "Aspirin · example registration S-937f9fec9c4c · SCREENING · 11/8/2026, 9:17:12 AM" [ref=e277] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e278]: S-937f9fec9c4c · SCREENING · 11/8/2026, 9:17:12 AM
+      - button "Aspirin · example registration S-25e6f3c20481 · SCREENING · 11/8/2026, 9:10:59 AM" [ref=e279] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e280]: S-25e6f3c20481 · SCREENING · 11/8/2026, 9:10:59 AM
+      - button "Aspirin · example registration S-5ed0840ebe34 · SCREENING · 11/8/2026, 8:19:38 AM" [ref=e281] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e282]: S-5ed0840ebe34 · SCREENING · 11/8/2026, 8:19:38 AM
+      - button "Aspirin · example registration S-f9ffa56779aa · PREP_PLANNED · 11/8/2026, 8:18:18 AM" [ref=e283] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e284]: S-f9ffa56779aa · PREP_PLANNED · 11/8/2026, 8:18:18 AM
+      - button "Aspirin · example registration S-b6ec840e82f1 · PREP_PLANNED · 11/8/2026, 7:59:36 AM" [ref=e285] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e286]: S-b6ec840e82f1 · PREP_PLANNED · 11/8/2026, 7:59:36 AM
+      - button "Aspirin · example registration S-c133b4c7c739 · STRUCTURE_CONFIRMED · 11/8/2026, 12:17:39 AM" [ref=e287] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e288]: S-c133b4c7c739 · STRUCTURE_CONFIRMED · 11/8/2026, 12:17:39 AM
+      - button "Aspirin · example registration S-a944c22cf418 · SCREENING · 11/8/2026, 12:09:24 AM" [ref=e289] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e290]: S-a944c22cf418 · SCREENING · 11/8/2026, 12:09:24 AM
+      - button "Aspirin · example registration S-89b794f0b249 · STRUCTURE_CONFIRMED · 11/8/2026, 12:01:22 AM" [ref=e291] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e292]: S-89b794f0b249 · STRUCTURE_CONFIRMED · 11/8/2026, 12:01:22 AM
+      - button "Aspirin · example registration S-279676f0f426 · STRUCTURE_CONFIRMED · 11/7/2026, 11:38:53 PM" [ref=e293] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e294]: S-279676f0f426 · STRUCTURE_CONFIRMED · 11/7/2026, 11:38:53 PM
+      - button "Aspirin · example registration S-5cbe7d969833 · STRUCTURE_CONFIRMED · 11/7/2026, 11:37:07 PM" [ref=e295] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e296]: S-5cbe7d969833 · STRUCTURE_CONFIRMED · 11/7/2026, 11:37:07 PM
+      - button "Aspirin · example registration S-23d01db4b315 · STRUCTURE_CONFIRMED · 11/7/2026, 5:50:01 PM" [ref=e297] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e298]: S-23d01db4b315 · STRUCTURE_CONFIRMED · 11/7/2026, 5:50:01 PM
+      - button "Aspirin · example registration S-d8a9b4428ac6 · REGISTERED · 11/7/2026, 5:02:59 PM" [ref=e299] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e300]: S-d8a9b4428ac6 · REGISTERED · 11/7/2026, 5:02:59 PM
+      - button "Aspirin · example registration S-389dabb0a75e · REGISTERED · 11/7/2026, 2:34:59 PM" [ref=e301] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e302]: S-389dabb0a75e · REGISTERED · 11/7/2026, 2:34:59 PM
+      - button "Aspirin · example registration S-b681e4ca66c3 · STRUCTURE_CONFIRMED · 11/7/2026, 2:34:44 PM" [ref=e303] [cursor=pointer]:
+        - text: Aspirin · example registration
+        - generic [ref=e304]: S-b681e4ca66c3 · STRUCTURE_CONFIRMED · 11/7/2026, 2:34:44 PM

@@ -15,6 +15,13 @@ function session(){
   return {id:'S1',status:'awaiting_b',runs:[],load:{run_kind:'prep_first',load_mg:5},
     plan:{method,calc_trace:{registration:{conc_mg_mL:10}}},purity_method:method,pending_items:[]};
 }
+test('locked production returns to M7 review while qualification belongs to M6',()=>{
+ const c=context();const data={sample:{decisions:[{module:'M7',output:{locked_method:{id:'L'}}}]},m5:{load:{run_kind:'production'}}};
+ assert.equal(c.m5ReviewModule(data),'M7');
+ data.m5.load.requires_qualification=true;assert.equal(c.m5ReviewModule(data),'M6');
+ data.m5.load.requires_qualification=false;data.sample.decisions.push({module:'M6',output:{locked_method:null}});
+ assert.equal(c.m5ReviewModule(data),'M6');
+});
 test('M5 history keeps completed, unrun, archived and submitted identities without mutations',()=>{
   const c=context();const s=session();const old=session();old.id='OLD';
   s.runs.push({submitted_run_id:'B1',request:{instrument:'B',method:s.plan.method,scenario:'pass',payload:{run_kind:'prep_first',injection_mL:.5}},response:{run_id:'WRONG',result:{fractions:[{}]}},accepted:false,decision:{error_code:'M5_METHOD_MISMATCH',reason:'Mismatch'}});

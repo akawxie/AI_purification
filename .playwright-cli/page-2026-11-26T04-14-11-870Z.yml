@@ -1,0 +1,189 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - link "Purification home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e4]:
+        - text: P
+        - generic [ref=e5]: •
+      - generic [ref=e6]:
+        - text: purification
+        - generic [ref=e7]: DECISION SYSTEM
+    - generic [ref=e8]:
+      - generic [ref=e9]: ⌘
+      - generic [ref=e10]:
+        - text: Lab workspace
+        - generic [ref=e11]: Chromatography · v0.5
+    - paragraph [ref=e13]: PURIFICATION WORKFLOW
+    - navigation "Modules" [ref=e14]:
+      - button "01 Sample registration Structure & properties" [ref=e15] [cursor=pointer]:
+        - generic [ref=e16]: "01"
+        - generic [ref=e17]:
+          - text: Sample registration
+          - generic [ref=e18]: Structure & properties
+      - button "02 First conditions Line & column selection" [ref=e20] [cursor=pointer]:
+        - generic [ref=e21]: "02"
+        - generic [ref=e22]:
+          - text: First conditions
+          - generic [ref=e23]: Line & column selection
+      - button "03 Analytical screening Mock Instrument A" [ref=e24] [cursor=pointer]:
+        - generic [ref=e25]: "03"
+        - generic [ref=e26]:
+          - text: Analytical screening
+          - generic [ref=e27]: Mock Instrument A
+      - button "04 Method transfer Preparative planning" [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]: "04"
+        - generic [ref=e30]:
+          - text: Method transfer
+          - generic [ref=e31]: Preparative planning
+      - button "05 Prep & purity Mock B / C" [ref=e32] [cursor=pointer]:
+        - generic [ref=e33]: "05"
+        - generic [ref=e34]:
+          - text: Prep & purity
+          - generic [ref=e35]: Mock B / C
+      - button "06 Optimization Evaluate & refine" [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]: "06"
+        - generic [ref=e38]:
+          - text: Optimization
+          - generic [ref=e39]: Evaluate & refine
+      - button "07 Production & delivery Lock, pool & deliver" [ref=e40] [cursor=pointer]:
+        - generic [ref=e41]: "07"
+        - generic [ref=e42]:
+          - text: Production & delivery
+          - generic [ref=e43]: Lock, pool & deliver
+    - generic [ref=e44]:
+      - generic [ref=e45]: Local development workspace
+      - generic [ref=e47]: M1–M7 available · simulated instruments and delivery.
+      - button "◷ Saved samples" [ref=e48] [cursor=pointer]
+  - generic [ref=e49]:
+    - banner [ref=e50]:
+      - generic [ref=e51]:
+        - text: Workspace /
+        - strong [ref=e52]: Purification setup
+      - generic [ref=e53]:
+        - generic [ref=e54]: ● Engine online
+        - button "Saved samples" [ref=e55] [cursor=pointer]: ◷
+        - link "Help" [ref=e56] [cursor=pointer]:
+          - /url: /help.html?v=load-edit-completion-20261126-1
+        - button "Method dictionary" [ref=e57] [cursor=pointer]
+        - button "Rule configuration" [ref=e58] [cursor=pointer]
+        - button "＋ New sample" [ref=e59] [cursor=pointer]
+        - generic "Local operator" [ref=e60]: LC
+    - main [ref=e61]:
+      - generic [ref=e63]:
+        - paragraph [ref=e64]: M06 / M07
+        - heading "Evaluation and production" [level=1] [ref=e221]
+        - paragraph [ref=e66]: Review recovery, qualify the load and track simulated delivery.
+      - generic [ref=e93]:
+        - generic [ref=e222]:
+          - paragraph [ref=e223]: M06 / M07 · EVALUATION TO DELIVERY
+          - heading "Production and delivery" [level=2] [ref=e224]
+          - paragraph [ref=e225]: Simulation only. Fraction masses are low-confidence planning estimates generated from registered concentration, injection volume, collection volume and chromatographic response. Only the final pooled dry mass is a physical weighing record.
+          - generic [ref=e226]:
+            - generic [ref=e227]:
+              - generic [ref=e228]: Estimated qualified / target (mg)
+              - strong [ref=e229]: 6.1200 / 10.00
+            - generic [ref=e230]:
+              - generic [ref=e231]: Unreserved crude (mg)
+              - strong [ref=e232]: "91.0000"
+            - generic [ref=e233]:
+              - generic [ref=e234]: Optimization rounds
+              - strong [ref=e235]: 0 / 2
+          - paragraph [ref=e236]: Next target-aware B/C cycle created; preparation and transfer confirmations remain required.
+          - 'heading "Next step: prepare and submit Instrument B" [level=3] [ref=e237]'
+          - paragraph [ref=e238]: The next cycle has been created, but no injection has been submitted. In M5, review the injection volume, enter the available vial volume and confirm preparation/loading. Complete B and then C before returning here for evaluation.
+          - button "Continue to M5 · prepare and submit Instrument B →" [ref=e239] [cursor=pointer]
+          - generic [ref=e240]:
+            - button "Open prep & purity" [ref=e241] [cursor=pointer]
+            - button "Open analytical screening" [ref=e242] [cursor=pointer]
+            - link "Printable production report ↗" [ref=e243] [cursor=pointer]:
+              - /url: /api/samples/S-77d6041f748e/m7/report
+          - heading "Qualified fraction ledger" [level=3] [ref=e244]
+          - table [ref=e246]:
+            - rowgroup [ref=e247]:
+              - row [ref=e248]:
+                - columnheader "Qualified tube" [ref=e249]
+                - columnheader "Rack / position" [ref=e250]
+                - columnheader "Estimated target mg" [ref=e251]
+                - columnheader "Confidence" [ref=e252]
+                - columnheader "Purity %" [ref=e253]
+            - rowgroup [ref=e254]:
+              - row [ref=e255]:
+                - cell "B-MOCK-ec6d52d18fc6-01" [ref=e256]
+                - cell "R1 / 1" [ref=e257]
+                - cell "0.2267" [ref=e258]
+                - cell "low" [ref=e259]
+                - cell "99.50" [ref=e260]
+              - row [ref=e261]:
+                - cell "B-MOCK-ec6d52d18fc6-02" [ref=e262]
+                - cell "R1 / 2" [ref=e263]
+                - cell "0.2267" [ref=e264]
+                - cell "low" [ref=e265]
+                - cell "99.50" [ref=e266]
+              - row [ref=e267]:
+                - cell "B-MOCK-ec6d52d18fc6-03" [ref=e268]
+                - cell "R1 / 3" [ref=e269]
+                - cell "0.2267" [ref=e270]
+                - cell "low" [ref=e271]
+                - cell "99.50" [ref=e272]
+              - row [ref=e273]:
+                - cell "B-MOCK-ad4244f47569-01" [ref=e274]
+                - cell "R1 / 1" [ref=e275]
+                - cell "1.8133" [ref=e276]
+                - cell "low" [ref=e277]
+                - cell "99.50" [ref=e278]
+              - row [ref=e279]:
+                - cell "B-MOCK-ad4244f47569-02" [ref=e280]
+                - cell "R1 / 2" [ref=e281]
+                - cell "1.8133" [ref=e282]
+                - cell "low" [ref=e283]
+                - cell "99.50" [ref=e284]
+              - row [ref=e285]:
+                - cell "B-MOCK-ad4244f47569-03" [ref=e286]
+                - cell "R1 / 3" [ref=e287]
+                - cell "1.8133" [ref=e288]
+                - cell "low" [ref=e289]
+                - cell "99.50" [ref=e290]
+          - paragraph [ref=e291]: 0 nonpassing tubes held separately. Passing tubes from qualification-production and production runs count toward the estimated delivery target.
+          - group [ref=e292]:
+            - generic "Evaluation history (2)" [ref=e293] [cursor=pointer]
+          - group [ref=e294]:
+            - generic "Locked method METHOD-a4d0dfaeca05" [ref=e295] [cursor=pointer]
+        - complementary [ref=e178]:
+          - generic [ref=e179]:
+            - text: REGISTRATION STATUS
+            - generic [ref=e180]: ✓
+            - heading "Evaluation and production" [level=3] [ref=e296]
+            - paragraph [ref=e182]: Next target-aware B/C cycle created; preparation and transfer confirmations remain required.
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: ✓
+                - text: Sample information
+              - generic [ref=e186]:
+                - generic [ref=e187]: ✓
+                - text: Input consistency
+              - generic [ref=e188]:
+                - generic [ref=e189]: ✓
+                - text: Structure confirmation
+              - generic [ref=e190]:
+                - generic [ref=e191]: ✓
+                - text: Property review
+          - generic [ref=e192]:
+            - generic [ref=e193]:
+              - generic [ref=e194]: ◇
+              - heading "One compound, one identity" [level=3] [ref=e195]
+            - paragraph [ref=e196]: Only one structure input is needed. When you add more, we compare all of them before you can continue.
+            - paragraph [ref=e198]:
+              - text: Properties and target ions use the
+              - strong [ref=e199]: free parent
+              - text: ", with recognized counterions removed."
+          - generic [ref=e200]:
+            - generic [ref=e201]: ◷
+            - generic [ref=e202]:
+              - strong [ref=e203]: Traceable by design
+              - paragraph [ref=e204]: Inputs, checks, confirmations, and calculator versions are saved with this sample.
+              - code [ref=e205]: S-77d6041f748e · revision 28
+    - contentinfo [ref=e206]:
+      - generic [ref=e207]: S-77d6041f748e · Saved locally
+      - generic [ref=e209]:
+        - button "← Evaluation" [ref=e298] [cursor=pointer]
+        - button "Export record ↓" [ref=e299] [cursor=pointer]

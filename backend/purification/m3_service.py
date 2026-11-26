@@ -19,6 +19,7 @@ class Start(BaseModel):
 class Submit(BaseModel):
     expected_revision:int
     uv_wavelength_nm:int | None=Field(default=None,ge=190,le=400)
+    injection_uL:float | None=Field(default=None,gt=0,le=100,allow_inf_nan=False)
     solution_prepared:bool
     vial_loaded:bool
     actual_volume_mL:float=Field(gt=0,le=100,allow_inf_nan=False)
@@ -79,7 +80,8 @@ class M3Service:
         if not session or session['status']!='awaiting_load' or s['revision']!=req.expected_revision or s['state'] not in ['SCREENING','FOCUSING']:raise HTTPException(409,'Reload the pending M3 method before submitting.')
         if not req.solution_prepared or not req.vial_loaded:raise HTTPException(409,'Confirm solution preparation and vial loading before submission.')
         if req.vial.conc_mg_mL!=1:raise HTTPException(422,'Mock screening uses the SOP 1 mg/mL normalization; prepare that concentration.')
-        if req.actual_volume_mL*1000<session['context']['injection_uL']:raise HTTPException(422,'Insufficient declared solution volume.')
+        injection=req.injection_uL if req.injection_uL is not None else session['context']['injection_uL']
+        if req.actual_volume_mL*1000<injection:raise HTTPException(422,'Insufficient declared solution volume for the selected injection.')
         if req.uv_wavelength_nm is not None:
             current=session['method'].get('detection',{})
             if current.get('target_basis')!='largest_uv_area':
@@ -90,7 +92,8 @@ class M3Service:
             session['method']['detection']=deepcopy(detection)
             session['screen_method']['detection']=deepcopy(detection)
             session['timing']['uv_wavelength_nm']=req.uv_wavelength_nm
-        ctx=session['context'];rid=str(uuid5(NAMESPACE_URL,f'{sid}/{session["id"]}/{req.expected_revision}'))
+        ctx=session['context'];ctx['injection_uL']=injection
+        rid=str(uuid5(NAMESPACE_URL,f'{sid}/{session["id"]}/{req.expected_revision}'))
         request=RunRequest(request_id=rid,sample_id=sid,run_kind=ctx['run_kind'],attempt_no=len(ctx['tried']),vial=req.vial,
              injection_uL=ctx['injection_uL'],method=session['method'],scenario=req.scenario)
         # Stable key permits recovery if interrupted between gateway submission and persistence.
@@ -98,7 +101,7 @@ class M3Service:
             self.store.guard(db,sid,req.expected_revision,s['state'])
             for kind in ['prepare_solution','load_to_A']:
                 task={'id':identifier('TASK'),'sample_id':sid,'type':kind,'status':'confirmed','confirmed_by':self.actor(),'confirmed_at':now(),
-                      'mock':True,'actual_concentration_mg_mL':req.vial.conc_mg_mL,'actual_volume_mL':req.actual_volume_mL,'position':req.vial.position,'request_id':rid}
+                      'mock':True,'actual_concentration_mg_mL':req.vial.conc_mg_mL,'actual_volume_mL':req.actual_volume_mL,'injection_uL':injection,'position':req.vial.position,'request_id':rid}
                 self.store.append(db,'tasks',sid,task)
             session.update(status='dispatching',pending_request=request.model_dump(mode='json'));self.persist(db,sid,session)
             self.store.decision(db,sid,s['config_id'],'CONFIRM_LOAD_A','Confirmed preparation and loading before mock dispatch.',{'request':request.model_dump(mode='json')},module='M3',engine_version=DEFAULTS['version'])

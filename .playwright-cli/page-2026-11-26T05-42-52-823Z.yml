@@ -1,0 +1,297 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - link "Purification home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e4]:
+        - text: P
+        - generic [ref=e5]: •
+      - generic [ref=e6]:
+        - text: purification
+        - generic [ref=e7]: DECISION SYSTEM
+    - generic [ref=e8]:
+      - generic [ref=e9]: ⌘
+      - generic [ref=e10]:
+        - text: Lab workspace
+        - generic [ref=e11]: Chromatography · v0.5
+    - paragraph [ref=e13]: PURIFICATION WORKFLOW
+    - navigation "Modules" [ref=e14]:
+      - button "01 Sample registration Structure & properties" [ref=e15] [cursor=pointer]:
+        - generic [ref=e16]: "01"
+        - generic [ref=e17]:
+          - text: Sample registration
+          - generic [ref=e18]: Structure & properties
+      - button "02 First conditions Line & column selection" [ref=e20] [cursor=pointer]:
+        - generic [ref=e21]: "02"
+        - generic [ref=e22]:
+          - text: First conditions
+          - generic [ref=e23]: Line & column selection
+      - button "03 Analytical screening Mock Instrument A" [ref=e24] [cursor=pointer]:
+        - generic [ref=e25]: "03"
+        - generic [ref=e26]:
+          - text: Analytical screening
+          - generic [ref=e27]: Mock Instrument A
+      - button "04 Method transfer Preparative planning" [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]: "04"
+        - generic [ref=e30]:
+          - text: Method transfer
+          - generic [ref=e31]: Preparative planning
+      - button "05 Prep & purity Mock B / C" [ref=e32] [cursor=pointer]:
+        - generic [ref=e33]: "05"
+        - generic [ref=e34]:
+          - text: Prep & purity
+          - generic [ref=e35]: Mock B / C
+      - button "06 Optimization Evaluate & refine" [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]: "06"
+        - generic [ref=e38]:
+          - text: Optimization
+          - generic [ref=e39]: Evaluate & refine
+      - button "07 Production & delivery Lock, pool & deliver" [ref=e40] [cursor=pointer]:
+        - generic [ref=e41]: "07"
+        - generic [ref=e42]:
+          - text: Production & delivery
+          - generic [ref=e43]: Lock, pool & deliver
+    - generic [ref=e44]:
+      - generic [ref=e45]: Local development workspace
+      - generic [ref=e47]: M1–M7 available · simulated instruments and delivery.
+      - button "◷ Saved samples" [ref=e48] [cursor=pointer]
+  - generic [ref=e49]:
+    - banner [ref=e50]:
+      - generic [ref=e51]:
+        - text: Workspace /
+        - strong [ref=e52]: Purification setup
+      - generic [ref=e53]:
+        - generic [ref=e54]: ● Engine online
+        - button "Saved samples" [ref=e55] [cursor=pointer]: ◷
+        - link "Help" [ref=e56] [cursor=pointer]:
+          - /url: /help.html?v=production-accounting-20261126-1
+        - button "Method dictionary" [ref=e57] [cursor=pointer]
+        - button "Rule configuration" [ref=e58] [cursor=pointer]
+        - button "＋ New sample" [ref=e59] [cursor=pointer]
+        - generic "Local operator" [ref=e60]: LC
+    - main [ref=e61]:
+      - generic [ref=e63]:
+        - paragraph [ref=e64]: M05 / INSTRUMENTS B + C
+        - heading "Prep and fraction purity" [level=1] [ref=e329]
+        - paragraph [ref=e66]: Collect fractions, track tubes and review purity evidence.
+      - generic [ref=e93]:
+        - generic [ref=e330]:
+          - paragraph [ref=e744]: M05 / PREP & PURITY
+          - heading "Preparation, collection and fraction testing" [level=2] [ref=e745]
+          - paragraph [ref=e746]: Simulation only. B/C runs and reports are synthetic; no real instrument is contacted and no customer purity chart is produced.
+          - heading "Instrument C · running" [level=3] [ref=e747]
+          - status [ref=e748]: Results will be retrieved automatically. Run C-MOCK-a97911c7f7af.
+          - status
+          - generic [ref=e749]:
+            - heading "Fraction review summary" [level=3] [ref=e750]
+            - generic [ref=e751]:
+              - generic [ref=e752]:
+                - generic [ref=e753]: Passing
+                - strong [ref=e754]: "0"
+              - generic [ref=e755]:
+                - generic [ref=e756]: Below criteria
+                - strong [ref=e757]: "0"
+              - generic [ref=e758]:
+                - generic [ref=e759]: Needs review
+                - strong [ref=e760]: "0"
+              - generic [ref=e761]:
+                - generic [ref=e762]: Retest required
+                - strong [ref=e763]: "0"
+              - generic [ref=e764]:
+                - generic [ref=e765]: Awaiting results
+                - strong [ref=e766]: "3"
+            - paragraph [ref=e767]: 3 collected tubes. M6 will generate a low-confidence planning mass estimate from the registered concentration, injection volume, fraction volume and final chromatographic response. Keep fractions separate until the evaluation decision.
+          - heading "Collected fractions and purity" [level=3] [ref=e768]
+          - paragraph [ref=e769]: Every tube must complete both mock columns. Both UV channels must reach 95.00%; USP tailing 0.80–1.80 and height >300.00 to ≤2000.00 mAU are required. All-column acceptance is a provisional policy.
+          - table [ref=e771]:
+            - rowgroup [ref=e772]:
+              - row [ref=e773]:
+                - columnheader "Tube / source position" [ref=e774]
+                - columnheader "Collection" [ref=e775]
+                - columnheader "Verdict" [ref=e776]
+                - columnheader "Evidence" [ref=e777]
+            - rowgroup [ref=e778]:
+              - row [ref=e779]:
+                - rowheader "B-MOCK-6b1a950b08f8-01 R1 / 1" [ref=e780]:
+                  - text: B-MOCK-6b1a950b08f8-01
+                  - generic [ref=e781]: R1 / 1
+                - cell "1.08–1.24 min 5.00 mL" [ref=e782]: 1.08–1.24 min5.00 mL
+                - cell "pending Awaiting purity testing" [ref=e783]:
+                  - strong [ref=e784]: pending
+                  - generic [ref=e785]: Awaiting purity testing
+                - cell "Awaiting C result" [ref=e786]
+              - row [ref=e787]:
+                - rowheader "B-MOCK-6b1a950b08f8-02 R1 / 2" [ref=e788]:
+                  - text: B-MOCK-6b1a950b08f8-02
+                  - generic [ref=e789]: R1 / 2
+                - cell "1.24–1.40 min 5.00 mL" [ref=e790]: 1.24–1.40 min5.00 mL
+                - cell "pending Awaiting purity testing" [ref=e791]:
+                  - strong [ref=e792]: pending
+                  - generic [ref=e793]: Awaiting purity testing
+                - cell "Awaiting C result" [ref=e794]
+              - row [ref=e795]:
+                - rowheader "B-MOCK-6b1a950b08f8-03 R1 / 3" [ref=e796]:
+                  - text: B-MOCK-6b1a950b08f8-03
+                  - generic [ref=e797]: R1 / 3
+                - cell "1.40–1.56 min 5.00 mL" [ref=e798]: 1.40–1.56 min5.00 mL
+                - cell "pending Awaiting purity testing" [ref=e799]:
+                  - strong [ref=e800]: pending
+                  - generic [ref=e801]: Awaiting purity testing
+                - cell "Awaiting C result" [ref=e802]
+          - link "Open printable results report ↗" [ref=e803] [cursor=pointer]:
+            - /url: /api/samples/S-888456c5abef/m5/sessions/M5-4064d35c2b92/report
+          - button "Export M5 evidence ↓" [ref=e804] [cursor=pointer]
+          - region "M5 trial history" [ref=e805]:
+            - heading "M5 trial history" [level=3] [ref=e806]
+            - paragraph [ref=e807]: Recommendations and their instrument results, oldest first. Earlier sessions are retained. Unrun recommendations have no measured result.
+            - table [ref=e809]:
+              - rowgroup [ref=e810]:
+                - row [ref=e811]:
+                  - columnheader "Trial" [ref=e812]
+                  - columnheader "Recommended method" [ref=e813]
+                  - columnheader "Instrument result" [ref=e814]
+                  - columnheader "Outcome" [ref=e815]
+              - rowgroup [ref=e816]:
+                - row [ref=e817]:
+                  - rowheader "1 M5-f5584fb6e731 · archived B-MOCK-57fe23e3e63c" [ref=e818]:
+                    - text: "1"
+                    - generic [ref=e819]: M5-f5584fb6e731 · archived
+                    - generic [ref=e820]: B-MOCK-57fe23e3e63c
+                  - 'cell "C01 · Kinetex EVO C18 M01 · Acidic qualification_production · load 1.0000 mg · injection 50.00 µL UV wavelength: 254 nm" [ref=e821]':
+                    - strong [ref=e822]: C01 · Kinetex EVO C18
+                    - generic [ref=e823]: M01 · Acidic
+                    - generic [ref=e824]: qualification_production · load 1.0000 mg · injection 50.00 µL
+                    - generic [ref=e825]: "UV wavelength: 254 nm"
+                    - group [ref=e826]:
+                      - generic "Method details" [ref=e827] [cursor=pointer]
+                  - 'cell "3 fractions collected Mock: pass" [ref=e828]':
+                    - text: 3 fractions collected
+                    - generic [ref=e829]: "Mock: pass"
+                  - cell "Recorded Every collected tube requires an aliquot and an explicit Instrument C position." [ref=e830]:
+                    - strong [ref=e831]: Recorded
+                    - generic [ref=e832]: Every collected tube requires an aliquot and an explicit Instrument C position.
+                - row [ref=e833]:
+                  - rowheader "2 M5-f5584fb6e731 · archived C-MOCK-51577b89fa2e" [ref=e834]:
+                    - text: "2"
+                    - generic [ref=e835]: M5-f5584fb6e731 · archived
+                    - generic [ref=e836]: C-MOCK-51577b89fa2e
+                  - 'cell "PC1+PC2 · Mock C18 + mock phenyl M01 · Acidic fraction_purity · injection 5.00 µL UV wavelength: 220 nm, 254 nm" [ref=e837]':
+                    - strong [ref=e838]: PC1+PC2 · Mock C18 + mock phenyl
+                    - generic [ref=e839]: M01 · Acidic
+                    - generic [ref=e840]: fraction_purity · injection 5.00 µL
+                    - generic [ref=e841]: "UV wavelength: 220 nm, 254 nm"
+                    - group [ref=e842]:
+                      - generic "Method details" [ref=e843] [cursor=pointer]
+                  - 'cell "3 tube results returned Mock: pass" [ref=e844]':
+                    - text: 3 tube results returned
+                    - generic [ref=e845]: "Mock: pass"
+                  - cell "Recorded All tubes have terminal verdicts; ready for M6 evaluation. No pooling performed." [ref=e846]:
+                    - strong [ref=e847]: Recorded
+                    - generic [ref=e848]: All tubes have terminal verdicts; ready for M6 evaluation. No pooling performed.
+                - row [ref=e849]:
+                  - rowheader "3 M5-352d66e5cd55 · archived B-MOCK-ed2e32e6aab7" [ref=e850]:
+                    - text: "3"
+                    - generic [ref=e851]: M5-352d66e5cd55 · archived
+                    - generic [ref=e852]: B-MOCK-ed2e32e6aab7
+                  - 'cell "C01 · Kinetex EVO C18 M01 · Acidic production · load 16.0000 mg · injection 800.00 µL UV wavelength: 254 nm" [ref=e853]':
+                    - strong [ref=e854]: C01 · Kinetex EVO C18
+                    - generic [ref=e855]: M01 · Acidic
+                    - generic [ref=e856]: production · load 16.0000 mg · injection 800.00 µL
+                    - generic [ref=e857]: "UV wavelength: 254 nm"
+                    - group [ref=e858]:
+                      - generic "Method details" [ref=e859] [cursor=pointer]
+                  - 'cell "3 fractions collected Mock: pass" [ref=e860]':
+                    - text: 3 fractions collected
+                    - generic [ref=e861]: "Mock: pass"
+                  - cell "Recorded Every collected tube requires an aliquot and an explicit Instrument C position." [ref=e862]:
+                    - strong [ref=e863]: Recorded
+                    - generic [ref=e864]: Every collected tube requires an aliquot and an explicit Instrument C position.
+                - row [ref=e865]:
+                  - rowheader "4 M5-352d66e5cd55 · archived C-MOCK-41a538a47726" [ref=e866]:
+                    - text: "4"
+                    - generic [ref=e867]: M5-352d66e5cd55 · archived
+                    - generic [ref=e868]: C-MOCK-41a538a47726
+                  - 'cell "PC1+PC2 · Mock C18 + mock phenyl M01 · Acidic fraction_purity · injection 5.00 µL UV wavelength: 220 nm, 254 nm" [ref=e869]':
+                    - strong [ref=e870]: PC1+PC2 · Mock C18 + mock phenyl
+                    - generic [ref=e871]: M01 · Acidic
+                    - generic [ref=e872]: fraction_purity · injection 5.00 µL
+                    - generic [ref=e873]: "UV wavelength: 220 nm, 254 nm"
+                    - group [ref=e874]:
+                      - generic "Method details" [ref=e875] [cursor=pointer]
+                  - 'cell "3 tube results returned Mock: pass" [ref=e876]':
+                    - text: 3 tube results returned
+                    - generic [ref=e877]: "Mock: pass"
+                  - cell "Recorded All tubes have terminal verdicts; ready for M6 evaluation. No pooling performed." [ref=e878]:
+                    - strong [ref=e879]: Recorded
+                    - generic [ref=e880]: All tubes have terminal verdicts; ready for M6 evaluation. No pooling performed.
+                - row [ref=e881]:
+                  - rowheader "5 M5-4064d35c2b92 B-MOCK-6b1a950b08f8" [ref=e882]:
+                    - text: "5"
+                    - generic [ref=e883]: M5-4064d35c2b92
+                    - generic [ref=e884]: B-MOCK-6b1a950b08f8
+                  - 'cell "C01 · Kinetex EVO C18 M01 · Acidic production · load 14.0000 mg · injection 700.00 µL UV wavelength: 254 nm" [ref=e885]':
+                    - strong [ref=e886]: C01 · Kinetex EVO C18
+                    - generic [ref=e887]: M01 · Acidic
+                    - generic [ref=e888]: production · load 14.0000 mg · injection 700.00 µL
+                    - generic [ref=e889]: "UV wavelength: 254 nm"
+                    - group [ref=e890]:
+                      - generic "Method details" [ref=e891] [cursor=pointer]
+                  - 'cell "3 fractions collected Mock: pass" [ref=e892]':
+                    - text: 3 fractions collected
+                    - generic [ref=e893]: "Mock: pass"
+                  - cell "Recorded Every collected tube requires an aliquot and an explicit Instrument C position." [ref=e894]:
+                    - strong [ref=e895]: Recorded
+                    - generic [ref=e896]: Every collected tube requires an aliquot and an explicit Instrument C position.
+                - row [ref=e897]:
+                  - rowheader "6 M5-4064d35c2b92 C-MOCK-a97911c7f7af" [ref=e898]:
+                    - text: "6"
+                    - generic [ref=e899]: M5-4064d35c2b92
+                    - generic [ref=e900]: C-MOCK-a97911c7f7af
+                  - 'cell "PC1+PC2 · Mock C18 + mock phenyl M01 · Acidic Instrument C · injection 5.00 µL UV wavelength: 220 nm, 254 nm" [ref=e901]':
+                    - strong [ref=e902]: PC1+PC2 · Mock C18 + mock phenyl
+                    - generic [ref=e903]: M01 · Acidic
+                    - generic [ref=e904]: Instrument C · injection 5.00 µL
+                    - generic [ref=e905]: "UV wavelength: 220 nm, 254 nm"
+                    - group [ref=e906]:
+                      - generic "Method details" [ref=e907] [cursor=pointer]
+                  - cell "Awaiting instrument result" [ref=e908]
+                  - cell [ref=e909]:
+                    - strong [ref=e910]: In progress
+        - complementary [ref=e178]:
+          - generic [ref=e179]:
+            - text: REGISTRATION STATUS
+            - generic [ref=e180]: ✓
+            - heading "M5 prep and purity" [level=3] [ref=e463]
+            - paragraph [ref=e182]: Every collected tube requires an aliquot and an explicit Instrument C position.
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: ✓
+                - text: Sample information
+              - generic [ref=e186]:
+                - generic [ref=e187]: ✓
+                - text: Input consistency
+              - generic [ref=e188]:
+                - generic [ref=e189]: ✓
+                - text: Structure confirmation
+              - generic [ref=e190]:
+                - generic [ref=e191]: ✓
+                - text: Property review
+          - generic [ref=e192]:
+            - generic [ref=e193]:
+              - generic [ref=e194]: ◇
+              - heading "One compound, one identity" [level=3] [ref=e195]
+            - paragraph [ref=e196]: Only one structure input is needed. When you add more, we compare all of them before you can continue.
+            - paragraph [ref=e198]:
+              - text: Properties and target ions use the
+              - strong [ref=e199]: free parent
+              - text: ", with recognized counterions removed."
+          - generic [ref=e200]:
+            - generic [ref=e201]: ◷
+            - generic [ref=e202]:
+              - strong [ref=e203]: Traceable by design
+              - paragraph [ref=e204]: Inputs, checks, confirmations, and calculator versions are saved with this sample.
+              - code [ref=e205]: S-888456c5abef · revision 33
+    - contentinfo [ref=e206]:
+      - generic [ref=e207]: S-888456c5abef · Saved locally
+      - generic [ref=e209]:
+        - button "← Method transfer" [ref=e465] [cursor=pointer]
+        - button "Export record ↓" [ref=e328] [cursor=pointer]

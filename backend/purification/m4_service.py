@@ -52,7 +52,14 @@ class M4Service:
             analytical['method_kind'] = 'focused'
             rules = module_rules(self.store.config(s['config_id']), 'M4', DEFAULTS)
             recovery = req.recovery_fraction if req.recovery_fraction is not None else rules['recovery_fraction']
-            plan = calculate(analytical, paired_column(analytical),
+            dictionary_config=self.store.config(s['config_id'])
+            dictionary_column=next(c for c in dictionary_config['dictionaries']['columns'] if c['column_id']==analytical['column_id'])
+            # Older sample snapshots have no prep profile; use the currently
+            # published profile for this new plan and save its version below.
+            if 'preparative' not in dictionary_column:
+                dictionary_config=self.store.config()
+                dictionary_column=next(c for c in dictionary_config['dictionaries']['columns'] if c['column_id']==analytical['column_id'])
+            plan = calculate(analytical, paired_column(analytical,dictionary_column),
                 {'analytical_dwell_mL': session['timing']['dwell_volume_mL'], 'prep_dwell_mL': req.prep_dwell_mL},
                 {k: s['registration'][k] for k in ['crude_mg', 'deliver_mg', 'conc_mg_mL', 'solvent']},
                 peak.get('area_pct') if peak else None, recovery, rules)
@@ -63,6 +70,7 @@ class M4Service:
                           'config_id': s['config_id'], 'property_set_id': session['property_set_id'],
                           'focused_verified': session['last_decision']['rule'] == 'FOCUSED_PASS', 'synthetic': True}
         plan['inputs'] = {'prep_dwell_mL': req.prep_dwell_mL, 'recovery_fraction': recovery}
+        plan['source']['prep_dictionary_config_id']=dictionary_config['config_version_id']
         return plan
 
     def save(self, sid, req):

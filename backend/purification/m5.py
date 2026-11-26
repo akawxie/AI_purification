@@ -1,13 +1,14 @@
-"""Pure M5 preparation and per-tube verdicts (SOP §6)."""
+"""Pure M5 preparation, automatic load selection and per-tube verdicts."""
 from copy import deepcopy
 from math import isfinite
+from .load_policy import plan_load
 
-RULES = {'version':'m5-1.1','tube_volume_mL':5,'low_load_fraction':.01,
-         'low_load_min_capacity_multiple':2,'height_min_exclusive':300,'height_max':2000,
+RULES = {'version':'m5-1.4','tube_volume_mL':5,
+         'height_min_exclusive':300,'height_max':2000,
          'tailing':[.8,1.8],'max_height_retests':1,'max_no_collection_retries':1,
          'purity_policy':'Every column and both UV channels must pass (provisional).',
          'boundary_policy':'Height exactly 300 mAU requires retest, consistent with >300 acceptance.',
-         'source':'SOP v0.1 §6; mock profiles and bounded dilution are implementation policies'}
+         'source':'Revised SOP §6; dictionary-based first-load selection and bounded dilution are provisional implementation policies'}
 PURITY_PROFILE = {'id':'C-MOCK-1','kind':'purity','instrument':'C','synthetic':True,
     'columns':[{'id':'PC1','name':'Mock C18','selectivity':'C18'},
                {'id':'PC2','name':'Mock phenyl','selectivity':'phenyl'}],
@@ -18,12 +19,14 @@ PURITY_PROFILE = {'id':'C-MOCK-1','kind':'purity','instrument':'C','synthetic':T
     'status':'Illustrative two-selectivity mock profile; not a validated customer purity method'}
 
 
-def initial_load(plan, crude_mg, low_load=True, rules=None):
-    r=rules or RULES
-    low=low_load and crude_mg>=r['low_load_min_capacity_multiple']*plan['load_mg']
-    return {'run_kind':'prep_first' if low else 'prep_full',
-            'load_mg':plan['load_mg']*(r['low_load_fraction'] if low else 1),
-            'low_load':low}
+def select_load(plan, available_crude_mg, remaining_target_mg, nominal_fraction, run_kind, rules=None, basis='method_dictionary',reviewed_max_load_mg=None):
+    return plan_load(plan,available_crude_mg,remaining_target_mg,nominal_fraction,run_kind,basis,reviewed_max_load_mg)
+
+
+def initial_load(plan, crude_mg, rules=None):
+    registration=plan['calc_trace']['registration']
+    return select_load(plan,crude_mg,registration['deliver_mg'],.01,
+                       'qualification_production',rules,'dictionary_first_1_percent')
 
 
 def tube_verdict(item, target_purity, columns, attempt=0, rules=None):

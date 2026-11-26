@@ -32,14 +32,17 @@ def test_published_values_drive_the_engines():
     assert decide(result, session, c, props(), STABLE, [])['rule'] == 'F1'
     t = c['dictionaries']['thresholds']
     t['screen_rt_min']['value'] = [.5, 1.8]; t['focus_window_pct']['value'] = [15, 5]
-    t['fraction_height_mAU']['value'] = [250, 1800]; t['low_load_min_multiple']['value'] = 4
+    t['fraction_height_mAU']['value'] = [250, 1800]
     session['rules'] = module_rules(c, 'M3', M3)
     assert (session['rules']['window_B_below'], session['rules']['window_B']) == (15, 5)
     assert decide(result, session, c, props(), STABLE, [])['rule'] == 'SCREEN_PASS'
     m5 = module_rules(c, 'M5', M5)
     assert (m5['height_min_exclusive'], m5['height_max']) == (250, 1800)
-    assert initial_load({'load_mg': 20}, 60, True, m5)['low_load'] is False
-    assert initial_load({'load_mg': 20}, 60, True, M5)['low_load'] is True
+    plan={'load_mg':20,'required_crude_mg':30,'source':{'focused_verified':False},
+          'method':{'mobile_phase_id':'M01','column':{'status':'original'}},'uncompensated_delay_min':0,
+          'calc_trace':{'registration':{'crude_mg':60,'deliver_mg':20,'conc_mg_mL':10},'area_pct':80,'recovery_fraction':.8}}
+    assert initial_load(plan,60,m5)['load_mg']==pytest.approx(.2)
+    assert initial_load(plan,60,M5)['load_mg']==pytest.approx(.2)
     assert M3['rt'] == [.8, 1.8]
 
 

@@ -32,6 +32,9 @@ def validate_config(config):
         if not isinstance(column.get('name'),str) or not column['name'].strip():raise ValueError('Column name is required.')
         dimensions=column.get('analytical_dimensions',{})
         if any(not finite(dimensions.get(k)) or dimensions[k]<=0 for k in ['id_mm','length_mm','particle_um']):raise ValueError('Positive column dimensions are required.')
+        if 'preparative' in column:
+            from .prep_dictionary import validate_profile
+            validate_profile(column['preparative'])
     for phase in phases.values():
         if any(not isinstance(phase.get(k),str) or not phase[k].strip() for k in ['name','a','b']):raise ValueError('Mobile-phase name and A/B composition are required.')
     patterns = set(); ids = []

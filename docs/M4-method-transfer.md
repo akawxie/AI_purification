@@ -15,17 +15,17 @@ One M4 decision is saved per M3 mock session. Restarting M3 preserves earlier pl
 ## Calculations and evidence
 
 - Flow = analytical flow × (prep ID / analytical ID)².
-- Nominal load = 0.5 mg × bed-volume ratio. The provisional analytical capacity applies only to 4.6 × 50 mm analytical columns.
+- Preparative reference load and maximum injection volume are read directly from the user-maintained preparative profile in Method dictionary. Flow and gradient timing still use geometric scaling; load does not depend on an assumed analytical-column capacity.
 - All focused-gradient timestamps, including wash, scale by prep length / analytical length, assuming equal porosity and equal linear velocity. M4 uses the final M3 focused gradient even when verification was skipped; a halved gradient remains halved.
 - Signed hold = (analytical dwell volume × bed-volume ratio − prep dwell volume) / prep flow. Positive values insert an initial isocratic hold; negative values add no hold and report the remaining delay.
-- Required crude = requested delivery / (target UV area fraction × assumed recovery). Injection count is rounded up at nominal loading; the final injection uses the remaining calculated load. This is not a production schedule or M5 low-load first-injection calculation.
+- Required crude = requested delivery / (target UV area fraction × assumed recovery). Injection count includes a first injection at 1% of reference load, followed by production bounded by reference load and maximum volume × concentration. It assumes all runs pass and the planning yield holds; M6 replans from accepted material.
 - E09 blocks a plan when required crude exceeds registered crude. Saving that verdict changes the sample to ESCALATED. Merely previewing it does not.
 
 Target content uses the uniquely assigned target peak in the passing screening run for the final condition and current session. A later focused-verification area does not overwrite this input. Missing, zero or invalid area percentage requires review rather than assuming a value. UV area fraction is a provisional mass-content proxy, not an assay.
 
-Column pairings are from SOP Appendix A: C01 and C03–C06 use 21.2 × 100 mm, 5 µm; C02 uses 21.2 × 150 mm, 5 µm. C03–C05 pairings require confirmation; C06 is proposed. Changed/unrecognized column names block automatic pairing. Original pairing labels do not establish availability or hardware validation.
+Seed column dimensions follow SOP Appendix A: C01 and C03–C06 use 21.2 × 100 mm, 5 µm; C02 uses 21.2 × 150 mm, 5 µm. The user-maintained preparative profile supplies the current dimensions, reference crude load and injection-volume limit. These values are resolved by column ID, so editing a display name does not invalidate the profile.
 
-M4 defaults have a separate engine version (`m4-1.0`), matching M3's approach for existing sample compatibility. Each saved plan freezes its rules, dimensions, inputs, source IDs and computed results. These defaults are not editable through the M2 configuration publisher. Published M2 configurations and historical decisions are not rewritten.
+M4 defaults have a separate engine version (`m4-1.1`), matching M3's approach for existing sample compatibility. Each saved plan freezes its rules, dimensions, inputs, source IDs and computed results. These defaults are not editable through the M2 configuration publisher. Published M2 configurations and historical decisions are not rewritten.
 
 ## API and persistence
 

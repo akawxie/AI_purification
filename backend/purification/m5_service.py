@@ -13,10 +13,10 @@ from .m5 import RULES, initial_load, purity_method, tube_verdict
 from .m5_report import render_report
 from .rule_catalog import module_rules
 from .instrument_bc import BCRequest
+from .load_policy import hard_load_limits, reviewed_load_ceiling
 
 
 class Start(RevisionRequest):
-    low_load_enabled: bool = True
     collector_delay_min: float = Field(ge=0,le=10)
     mz_window: float = Field(default=.5,gt=0,le=2)
     intensity_threshold: float | None = Field(default=None,ge=0,le=1e12)
@@ -28,6 +28,8 @@ class SubmitB(RevisionRequest):
     position: str = Field(min_length=1,max_length=80)
     rack: str = Field(min_length=1,max_length=80)
     actual_volume_mL: float = Field(gt=0,le=1000)
+    injection_volume_uL: float | None = Field(default=None,gt=0,le=1e6)
+    load_adjustment_reason: str = Field(default='',max_length=500)
     reviewed_collection: bool = False
     collector_delay_min: float | None = Field(default=None,ge=0,le=10)
     mz_window: float | None = Field(default=None,gt=0,le=2)
@@ -63,7 +65,37 @@ class M5Service:
         current=self.current(sid)
         sample=self.store.get(sid)
         return {'sample':sample,'method_dictionary':self.store.config(sample['config_id'])['dictionaries'],'m5':current,'history':self.history(sid),
-                'plan':self.m4.get(sid)['plan']}
+                'plan':self.m4.get(sid)['plan'],'load_replan_mode':self.replan_mode(sample,current),
+                'b_load_edit':self.b_load_edit(sample,current)}
+
+    def b_load_edit(self,sample,session):
+        if not session or session['status']!='awaiting_b':return None
+        editable=(sample['state']=='PREP_PLANNED' and not session['runs']
+                  and not session['reserved_crude_mg'] and not session['no_collection_retries']
+                  and not session.get('pending_request'))
+        workflow=next((d['output'] for d in reversed(sample['decisions']) if d['module'] in ['M6','M7']),{})
+        locked=workflow.get('locked_method')
+        available=max(0,sample['registration']['crude_mg']-sum(s['reserved_crude_mg'] for s in self.history(sample['id'])))
+        target=max(0,sample['registration']['deliver_mg']-sum(
+            f.get('estimated_target_mg',f.get('recovered_mg',0)) for f in workflow.get('qualified',{}).values()))
+        ceiling=reviewed_load_ceiling(session['load'],locked)
+        limits=hard_load_limits(session['plan'],available,ceiling)
+        trace=session['plan']['calc_trace']
+        return {**limits,'editable':editable,
+                'recommended_load_mg':session['load']['load_mg'],
+                'remaining_target_mg':target,
+                'estimated_yield_fraction':trace['area_pct']/100*trace['recovery_fraction'],
+                'qualification_load_mg':locked['load_mg'] if locked else None,
+                'reviewed_max_load_mg':ceiling}
+
+    def replan_mode(self,sample,session):
+        if sample['state']!='PREP_PLANNED' or not session or session['status']!='awaiting_b' or session['runs'] or session['reserved_crude_mg'] or session.get('pending_request'):return None
+        workflow=next((d['output'] for d in reversed(sample['decisions']) if d['module'] in ['M6','M7']),{})
+        if workflow.get('status') in ['pooled','delivered','escalate']:return None
+        prior_b=any(r.get('request',{}).get('instrument')=='B' for s in self.history(sample['id']) for r in s['runs'])
+        if not prior_b:return 'initial'
+        if workflow.get('qualified') and (session['load']['run_kind']=='production' or session['load'].get('requires_qualification')):return 'production'
+        return None
 
     def persist(self,db,sid,s):
         db.execute('INSERT INTO m5_sessions VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data',(s['id'],sid,json.dumps(s,allow_nan=False)))
@@ -87,7 +119,11 @@ class M5Service:
         if sample['state']!='PREP_PLANNED' or not plan or plan['status']!='ready' or self.current(sid):
             raise HTTPException(409,'Save a current ready M4 plan before starting a new M5 session.')
         rules=module_rules(self.store.config(sample['config_id']),'M5',RULES)
-        load=initial_load(plan,sample['registration']['crude_mg'],req.low_load_enabled,rules)
+        available=sample['registration']['crude_mg']-sum(x['reserved_crude_mg'] for x in self.history(sid))
+        load=initial_load(plan,available,rules)
+        if load['load_mg']<=0:raise HTTPException(409,'No positive target-aware load is available (E09).')
+        if not sample['properties'].get('target_ions'):
+            raise HTTPException(409,'Target ions are required before MS-guided collection.')
         s={'id':identifier('M5'),'plan_id':plan['id'],'config_id':sample['config_id'],'status':'awaiting_b',
            'rules':rules,'plan':deepcopy(plan),'purity_method':purity_method(plan['method']['mobile_phase_id']),
            'target_purity_pct':sample['registration']['target_purity_pct'],'load':load,'reserved_crude_mg':0,
@@ -113,7 +149,12 @@ class M5Service:
             self.confirm_task(db,sid,s,req.model_dump(exclude={'expected_revision'}))
             s.update(status='dispatching_'+instrument.lower(),pending_request=request.model_dump(mode='json'))
             db.execute('UPDATE samples SET state=? WHERE id=?',('PREP_RUNNING' if instrument=='B' else 'PURITY_TESTING',sid))
-            self.persist(db,sid,s);self.audit(db,sid,s,'DISPATCH_'+instrument,'Confirmed manual task; dispatch intent persisted.')
+            self.persist(db,sid,s)
+            adjustment=s.get('load',{}).get('operator_adjustment') if instrument=='B' else None
+            if adjustment:
+                self.audit(db,sid,s,'ADJUST_B_LOAD',
+                    f"Instrument B load changed from {adjustment['recommended_load_mg']:.6g} mg to {adjustment['adjusted_load_mg']:.6g} mg: {adjustment['reason']}")
+            self.audit(db,sid,s,'DISPATCH_'+instrument,'Confirmed manual task; dispatch intent persisted.')
         return self.dispatch(sid)
 
     def submit_b(self,sid,req):
@@ -126,12 +167,39 @@ class M5Service:
         if 'intensity_threshold' in req.model_fields_set:s['collection']['intensity_threshold']=req.intensity_threshold
         workflow=next((d['output'] for d in reversed(sample['decisions']) if d['module'] in ['M6','M7']),{})
         locked=workflow.get('locked_method')
-        if locked and (s['plan']['method']!=locked['method'] or s['load']['load_mg']!=locked['load_mg'] or s['collection']!=locked['collection'] or s['purity_method']!=locked['purity_method']):
+        if locked and (s['plan']['method']!=locked['method']
+                       or s['collection']!=locked['collection'] or s['purity_method']!=locked['purity_method']):
             raise HTTPException(409,'Production parameters must match the locked method before dispatch.')
-        concentration=sample['registration']['conc_mg_mL'];load=s['load']['load_mg'];volume=load/concentration
-        reserved=sum(x['reserved_crude_mg'] for x in self.history(sid))
-        if reserved+load>sample['registration']['crude_mg']+1e-9:raise HTTPException(409,'Insufficient unreserved crude for another injection (E09).')
-        if req.actual_volume_mL<volume:raise HTTPException(422,'Declared solution volume is below the required injection volume.')
+        concentration=sample['registration']['conc_mg_mL'];recommended_load=s['load']['load_mg']
+        recommended_volume_uL=recommended_load/concentration*1000
+        requested_volume_uL=req.injection_volume_uL if req.injection_volume_uL is not None else recommended_volume_uL
+        load=requested_volume_uL/1000*concentration
+        history=self.history(sid);reserved=sum(x['reserved_crude_mg'] for x in history)
+        limits=self.b_load_edit(sample,s)
+        volume=load/concentration
+        hard=hard_load_limits(s['plan'],max(0,sample['registration']['crude_mg']-reserved),
+                              reviewed_load_ceiling(s['load'],locked),req.actual_volume_mL)
+        if load>hard['max_load_mg']+1e-9:
+            if 'unreserved_material' in hard['binding_constraints']:
+                raise HTTPException(409,'Insufficient unreserved crude for another injection (E09).')
+            if 'vial_volume' in hard['binding_constraints']:
+                raise HTTPException(422,'Declared solution volume is below the required injection volume.')
+            raise HTTPException(422,f"Selected load exceeds the dictionary reference, injection-volume, sample or reviewed overload limit of {hard['max_load_mg']:.6g} mg ({hard['max_injection_uL']:.6g} µL). The remaining delivery target affects the recommendation only.")
+        adjusted=abs(load-recommended_load)>max(1e-9,recommended_load*1e-9)
+        if adjusted:
+            if not limits['editable']:
+                raise HTTPException(409,'This B cycle has already been submitted; collection retries retain its submitted load.')
+            reason=req.load_adjustment_reason.strip()
+            if not reason:raise HTTPException(422,'Enter a reason for changing the automatic Instrument B load.')
+            maximum=hard['max_load_mg']
+            direction='decrease' if load<recommended_load else 'increase_within_dictionary_limits'
+            s['load']={**s['load'],'load_mg':load,'load_fraction_of_nominal':load/s['plan']['load_mg'],
+                'operator_adjustment':{'direction':direction,'reason':reason,
+                    'recommended_load_mg':recommended_load,'recommended_injection_uL':recommended_volume_uL,
+                    'adjusted_load_mg':load,'adjusted_injection_uL':requested_volume_uL,
+                    'maximum_allowed_load_mg':maximum,'limit_check':hard,
+                    'estimated_target_mg':load*limits['estimated_yield_fraction'],
+                    'estimated_over_target_mg':max(0,load*limits['estimated_yield_fraction']-limits['remaining_target_mg'])}}
         request=BCRequest(request_id=uuid5(NAMESPACE_URL,f'{s["id"]}/B/{req.expected_revision}'),sample_id=sid,instrument='B',
             method=s['plan']['method'],scenario=req.scenario,payload={'run_kind':s['load']['run_kind'],
             'position':req.position,'rack':req.rack,'load_mg':load,'injection_mL':volume,

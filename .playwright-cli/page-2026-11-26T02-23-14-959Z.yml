@@ -1,0 +1,506 @@
+- generic [ref=e1]:
+  - complementary [ref=e2]:
+    - link "Purification home" [ref=e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e4]:
+        - text: P
+        - generic [ref=e5]: •
+      - generic [ref=e6]:
+        - text: purification
+        - generic [ref=e7]: DECISION SYSTEM
+    - generic [ref=e8]:
+      - generic [ref=e9]: ⌘
+      - generic [ref=e10]:
+        - text: Lab workspace
+        - generic [ref=e11]: Chromatography · v0.5
+    - paragraph [ref=e13]: PURIFICATION WORKFLOW
+    - navigation "Modules" [ref=e14]:
+      - button "01 Sample registration Structure & properties" [ref=e15] [cursor=pointer]:
+        - generic [ref=e16]: "01"
+        - generic [ref=e17]:
+          - text: Sample registration
+          - generic [ref=e18]: Structure & properties
+      - button "02 First conditions Line & column selection" [disabled] [ref=e20] [cursor=pointer]:
+        - generic [ref=e21]: "02"
+        - generic [ref=e22]:
+          - text: First conditions
+          - generic [ref=e23]: Line & column selection
+      - button "03 Analytical screening Mock Instrument A" [disabled] [ref=e24] [cursor=pointer]:
+        - generic [ref=e25]: "03"
+        - generic [ref=e26]:
+          - text: Analytical screening
+          - generic [ref=e27]: Mock Instrument A
+      - button "04 Method transfer Preparative planning" [disabled] [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]: "04"
+        - generic [ref=e30]:
+          - text: Method transfer
+          - generic [ref=e31]: Preparative planning
+      - button "05 Prep & purity Mock B / C" [disabled] [ref=e32] [cursor=pointer]:
+        - generic [ref=e33]: "05"
+        - generic [ref=e34]:
+          - text: Prep & purity
+          - generic [ref=e35]: Mock B / C
+      - button "06 Optimization Evaluate & refine" [disabled] [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]: "06"
+        - generic [ref=e38]:
+          - text: Optimization
+          - generic [ref=e39]: Evaluate & refine
+      - button "07 Production & delivery Lock, pool & deliver" [disabled] [ref=e40] [cursor=pointer]:
+        - generic [ref=e41]: "07"
+        - generic [ref=e42]:
+          - text: Production & delivery
+          - generic [ref=e43]: Lock, pool & deliver
+    - generic [ref=e44]:
+      - generic [ref=e45]: Local development workspace
+      - generic [ref=e47]: M1–M7 available · simulated instruments and delivery.
+      - button "◷ Saved samples" [ref=e48] [cursor=pointer]
+  - generic [ref=e49]:
+    - banner [ref=e50]:
+      - generic [ref=e51]:
+        - text: Workspace /
+        - strong [ref=e52]: Purification setup
+      - generic [ref=e53]:
+        - generic [ref=e54]: ● Engine online
+        - button "Saved samples" [ref=e55] [cursor=pointer]: ◷
+        - link "Help" [ref=e56] [cursor=pointer]:
+          - /url: /help.html?v=complete-guide-levonorgestrel-20261124-1
+        - button "Method dictionary" [ref=e57] [cursor=pointer]
+        - button "Rule configuration" [ref=e58] [cursor=pointer]
+        - button "＋ New sample" [ref=e59] [cursor=pointer]
+        - generic "Local operator" [ref=e60]: LC
+    - main [ref=e61]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - paragraph [ref=e64]: M01 / EXPERIMENT SETUP
+          - heading "Sample registration" [level=1] [ref=e65]
+          - paragraph [ref=e66]: A clear starting point for your next purification.
+        - generic [ref=e67]:
+          - button "Clear" [ref=e68] [cursor=pointer]
+          - button "Load example ↗" [ref=e69] [cursor=pointer]
+      - generic [ref=e70]:
+        - generic [ref=e71]: ▤ Task configuration
+        - generic [ref=e72]: ♧ Execution & verification Not started
+      - navigation "Registration steps" [ref=e73]:
+        - button "1 Sample details Define the starting material" [ref=e74] [cursor=pointer]:
+          - generic [ref=e75]: "1"
+          - generic [ref=e76]:
+            - text: Sample details
+            - generic [ref=e77]: Define the starting material
+        - button "2 Structure review Resolve & check consistency" [disabled] [ref=e79]:
+          - generic [ref=e80]: "2"
+          - generic [ref=e81]:
+            - text: Structure review
+            - generic [ref=e82]: Resolve & check consistency
+        - button "3 Property profile Review the M1 output" [disabled] [ref=e84]:
+          - generic [ref=e85]: "3"
+          - generic [ref=e86]:
+            - text: Property profile
+            - generic [ref=e87]: Review the M1 output
+        - button "4 First conditions M2 · line & candidates" [disabled] [ref=e89]:
+          - generic [ref=e90]: "4"
+          - generic [ref=e91]:
+            - text: First conditions
+            - generic [ref=e92]: M2 · line & candidates
+      - generic [ref=e93]:
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e98]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: "01"
+                - heading "Experiment objective" [level=2] [ref=e101]
+              - generic [ref=e102]: "* Required"
+            - generic [ref=e103]:
+              - text: Task name Auto-filled
+              - textbox "Task name Auto-filled" [ref=e104]: Purification-2026-11-26-1022
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - heading "Identify your target compound" [level=3] [ref=e108]
+                - paragraph [ref=e109]: Start with any one identifier. Add others if you want to cross-check.
+              - generic [ref=e110]: At least one
+            - generic [ref=e111]:
+              - text: Structure SMILES or another identifier below
+              - textbox "Structure SMILES or another identifier below" [ref=e112]:
+                - /placeholder: Paste a SMILES string, e.g. CC(=O)Oc1ccccc1C(=O)O
+            - generic [ref=e113]:
+              - generic [ref=e114]:
+                - text: Compound name Optional
+                - textbox "Compound name Optional Resolved using OPSIN / PubChem" [ref=e115]:
+                  - /placeholder: Common or IUPAC name
+                - generic [ref=e116]: Resolved using OPSIN / PubChem
+              - generic [ref=e117]:
+                - text: CAS number Optional
+                - textbox "CAS number Optional Format and check digit are validated" [ref=e118]:
+                  - /placeholder: e.g. 50-78-2
+                - generic [ref=e119]: Format and check digit are validated
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - text: Molecular weight Optional
+                - generic [ref=e122]:
+                  - spinbutton "Molecular weight Optional Da" [ref=e123]
+                  - generic: Da
+              - generic [ref=e124]:
+                - text: Check weight against
+                - combobox "Check weight against" [ref=e125]:
+                  - option "Free parent · average MW" [selected]
+                  - option "Free parent · monoisotopic mass"
+                  - option "Submitted structure · average MW"
+            - generic [ref=e126]:
+              - text: Image recognition model
+              - combobox "Image recognition model Choose a model, then use Resolve & review. Manual correction takes priority over automatic recognition. Verify bonds and stereochemistry against the original image." [ref=e127]:
+                - option "gemini · gemini-3.5-flash-lite · Key configured (connection untested)" [selected]
+                - option "qwen · qwen3-vl-plus · Key configured (connection untested)"
+                - option "deepseek · deepseek-flash · Key configured (connection untested)"
+              - generic [ref=e128]: Choose a model, then use Resolve & review. Manual correction takes priority over automatic recognition. Verify bonds and stereochemistry against the original image.
+            - generic [ref=e129]:
+              - generic [ref=e130]: ⇧
+              - generic [ref=e131]:
+                - strong [ref=e132]: Add a structure image
+                - paragraph [ref=e133]: Drop an image, paste from clipboard, or browse files
+                - text: PNG, JPG or WebP · up to 5 MB · clear atom labels and bonds recommended
+              - button "browse files" [ref=e134]
+            - group [ref=e135]:
+              - generic "Manually transcribe or correct an image" [ref=e136] [cursor=pointer]
+            - generic [ref=e137]:
+              - generic [ref=e138]: ⌁
+              - text: Every supplied identifier must resolve to the same parent structure. A mismatch blocks confirmation.
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - generic [ref=e141]:
+                - generic [ref=e142]: "02"
+                - heading "Sample & delivery" [level=2] [ref=e143]
+              - generic [ref=e144]: Registration
+            - generic [ref=e145]:
+              - generic [ref=e146]:
+                - text: Salt form *
+                - textbox "Salt form *" [ref=e147]:
+                  - /placeholder: Free form, HCl, TFA…
+                  - text: Free form
+              - generic [ref=e148]:
+                - text: Crude loading amount *
+                - generic [ref=e149]:
+                  - spinbutton "Crude loading amount * mg" [ref=e150]: "100"
+                  - generic: mg
+            - generic [ref=e151]:
+              - generic [ref=e152]:
+                - text: Dissolution solvent *
+                - combobox "Dissolution solvent *" [ref=e153]: DMSO
+              - generic [ref=e154]:
+                - text: Concentration *
+                - generic [ref=e155]:
+                  - spinbutton "Concentration * mg/mL" [ref=e156]: "10"
+                  - generic: mg/mL
+            - generic [ref=e157]:
+              - generic [ref=e158]:
+                - text: Target purity *
+                - generic [ref=e159]:
+                  - spinbutton "Target purity * %" [ref=e160]: "95"
+                  - generic: "%"
+              - generic [ref=e161]:
+                - text: Delivery amount *
+                - generic [ref=e162]:
+                  - spinbutton "Delivery amount * mg" [ref=e163]: "20"
+                  - generic: mg
+            - heading "Stability assessment" [level=3] [ref=e165]
+            - paragraph [ref=e166]: Record known sensitivities. Unknown stays unknown for downstream review.
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - text: Acid
+                - combobox "Acid" [ref=e169]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=e170]:
+                - text: Base
+                - combobox "Base" [ref=e171]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=e172]:
+                - text: Heat
+                - combobox "Heat" [ref=e173]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+              - generic [ref=e174]:
+                - text: Light
+                - combobox "Light" [ref=e175]:
+                  - option "Unknown" [selected]
+                  - option "Stable"
+                  - option "Sensitive"
+            - generic [ref=e176]:
+              - text: Sample notes Optional
+              - textbox "Sample notes Optional" [ref=e177]:
+                - /placeholder: Solubility observations, handling notes, or additional context
+        - complementary [ref=e178]:
+          - generic [ref=e179]:
+            - text: REGISTRATION STATUS
+            - generic [ref=e180]: ⌁
+            - heading "Start with your sample" [level=3] [ref=e181]
+            - paragraph [ref=e182]: Provide a structure, name, CAS number, or image to begin.
+            - generic [ref=e183]:
+              - generic [ref=e184]:
+                - generic [ref=e185]: ○
+                - text: Sample information
+              - generic [ref=e186]:
+                - generic [ref=e187]: ○
+                - text: Input consistency
+              - generic [ref=e188]:
+                - generic [ref=e189]: ○
+                - text: Structure confirmation
+              - generic [ref=e190]:
+                - generic [ref=e191]: ○
+                - text: Property review
+          - generic [ref=e192]:
+            - generic [ref=e193]:
+              - generic [ref=e194]: ◇
+              - heading "One compound, one identity" [level=3] [ref=e195]
+            - paragraph [ref=e196]: Only one structure input is needed. When you add more, we compare all of them before you can continue.
+            - paragraph [ref=e198]:
+              - text: Properties and target ions use the
+              - strong [ref=e199]: free parent
+              - text: ", with recognized counterions removed."
+          - generic [ref=e200]:
+            - generic [ref=e201]: ◷
+            - generic [ref=e202]:
+              - strong [ref=e203]: Traceable by design
+              - paragraph [ref=e204]: Inputs, checks, confirmations, and calculator versions are saved with this sample.
+              - code [ref=e205]: Not saved yet
+    - contentinfo [ref=e206]:
+      - generic [ref=e207]: Unsaved registration
+      - generic [ref=e209]:
+        - button "Save registration" [ref=e210] [cursor=pointer]
+        - button "Resolve & review →" [ref=e211] [cursor=pointer]
+  - dialog [ref=e212]:
+    - generic [ref=e213]:
+      - heading "Column & mobile-phase dictionary" [level=2] [ref=e214]
+      - button "Close" [active] [ref=e215] [cursor=pointer]
+    - paragraph [ref=e216]: Publish a new configuration version for future samples. Existing samples and mock restarts keep their saved version. IDs are stable rule references; changing a label does not install hardware or validate a solvent recipe.
+    - generic [ref=e217]:
+      - paragraph [ref=e218]: "Active version: CFG-ab94de185ab1"
+      - heading "Columns" [level=3] [ref=e219]
+      - table [ref=e221]:
+        - rowgroup [ref=e222]:
+          - row [ref=e223]:
+            - columnheader "ID" [ref=e224]
+            - columnheader "Name" [ref=e225]
+            - columnheader "ID mm" [ref=e226]
+            - columnheader "Length mm" [ref=e227]
+            - columnheader "Particles µm" [ref=e228]
+            - columnheader "pH min" [ref=e229]
+            - columnheader "pH max" [ref=e230]
+            - columnheader "Allowed lines" [ref=e231]
+        - rowgroup [ref=e232]:
+          - row [ref=e233]:
+            - cell "C01" [ref=e234]
+            - cell [ref=e235]:
+              - textbox [ref=e236]: Kinetex EVO C18
+            - cell [ref=e237]:
+              - spinbutton [ref=e238]: "4.6"
+            - cell [ref=e239]:
+              - spinbutton [ref=e240]: "50"
+            - cell [ref=e241]:
+              - spinbutton [ref=e242]: "2.6"
+            - cell [ref=e243]:
+              - spinbutton [ref=e244]: "1"
+            - cell [ref=e245]:
+              - spinbutton [ref=e246]: "12"
+            - cell [ref=e247]:
+              - textbox [ref=e248]: M01,M02
+          - row [ref=e249]:
+            - cell "C02" [ref=e250]
+            - cell [ref=e251]:
+              - textbox [ref=e252]: Luna Omega Polar C18
+            - cell [ref=e253]:
+              - spinbutton [ref=e254]: "4.6"
+            - cell [ref=e255]:
+              - spinbutton [ref=e256]: "50"
+            - cell [ref=e257]:
+              - spinbutton [ref=e258]: "3"
+            - cell [ref=e259]:
+              - spinbutton [ref=e260]: "1.5"
+            - cell [ref=e261]:
+              - spinbutton [ref=e262]: "8.5"
+            - cell [ref=e263]:
+              - textbox [ref=e264]: M01
+          - row [ref=e265]:
+            - cell "C03" [ref=e266]
+            - cell [ref=e267]:
+              - textbox [ref=e268]: Kinetex Phenyl-Hexyl
+            - cell [ref=e269]:
+              - spinbutton [ref=e270]: "4.6"
+            - cell [ref=e271]:
+              - spinbutton [ref=e272]: "50"
+            - cell [ref=e273]:
+              - spinbutton [ref=e274]: "2.6"
+            - cell [ref=e275]:
+              - spinbutton [ref=e276]: "1.5"
+            - cell [ref=e277]:
+              - spinbutton [ref=e278]: "8.5"
+            - cell [ref=e279]:
+              - textbox [ref=e280]: M01
+          - row [ref=e281]:
+            - cell "C04" [ref=e282]
+            - cell [ref=e283]:
+              - textbox [ref=e284]: Kinetex C8
+            - cell [ref=e285]:
+              - spinbutton [ref=e286]: "4.6"
+            - cell [ref=e287]:
+              - spinbutton [ref=e288]: "50"
+            - cell [ref=e289]:
+              - spinbutton [ref=e290]: "2.6"
+            - cell [ref=e291]:
+              - spinbutton [ref=e292]: "1.5"
+            - cell [ref=e293]:
+              - spinbutton [ref=e294]: "8.5"
+            - cell [ref=e295]:
+              - textbox [ref=e296]: M01
+          - row [ref=e297]:
+            - cell "C05" [ref=e298]
+            - cell [ref=e299]:
+              - textbox [ref=e300]: Gemini NX-C18
+            - cell [ref=e301]:
+              - spinbutton [ref=e302]: "4.6"
+            - cell [ref=e303]:
+              - spinbutton [ref=e304]: "50"
+            - cell [ref=e305]:
+              - spinbutton [ref=e306]: "3"
+            - cell [ref=e307]:
+              - spinbutton [ref=e308]: "1"
+            - cell [ref=e309]:
+              - spinbutton [ref=e310]: "12"
+            - cell [ref=e311]:
+              - textbox [ref=e312]: M01,M02
+          - row [ref=e313]:
+            - cell "C06" [ref=e314]
+            - cell [ref=e315]:
+              - textbox [ref=e316]: Gemini C6-Phenyl
+            - cell [ref=e317]:
+              - spinbutton [ref=e318]: "4.6"
+            - cell [ref=e319]:
+              - spinbutton [ref=e320]: "50"
+            - cell [ref=e321]:
+              - spinbutton [ref=e322]: "3"
+            - cell [ref=e323]:
+              - spinbutton [ref=e324]: "1"
+            - cell [ref=e325]:
+              - spinbutton [ref=e326]: "12"
+            - cell [ref=e327]:
+              - textbox [ref=e328]: M01,M02
+      - heading "Mobile phases" [level=3] [ref=e329]
+      - paragraph [ref=e330]: M01 pH 2.0 and M02 pH 10.5 are fixed in this version because those are the available logD prediction points. The mock gateway supports 50 mm analytical columns.
+      - table [ref=e332]:
+        - rowgroup [ref=e333]:
+          - row [ref=e334]:
+            - columnheader "ID" [ref=e335]
+            - columnheader "Name" [ref=e336]
+            - columnheader "A composition" [ref=e337]
+            - columnheader "B composition" [ref=e338]
+            - columnheader "pH" [ref=e339]
+        - rowgroup [ref=e340]:
+          - row [ref=e341]:
+            - cell "M01" [ref=e342]
+            - cell [ref=e343]:
+              - textbox [ref=e344]: Acidic
+            - cell [ref=e345]:
+              - textbox [ref=e346]: Water + 0.1% TFA
+            - cell [ref=e347]:
+              - textbox [ref=e348]: Acetonitrile + 0.1% TFA
+            - cell "2.00" [ref=e349]
+          - row [ref=e350]:
+            - cell "M02" [ref=e351]
+            - cell [ref=e352]:
+              - textbox [ref=e353]: Basic
+            - cell [ref=e354]:
+              - textbox [ref=e355]: Water + 0.1% ammonia
+            - cell [ref=e356]:
+              - textbox [ref=e357]: Acetonitrile
+            - cell "10.50" [ref=e358]
+      - heading "Preparative columns" [level=3] [ref=e359]
+      - paragraph [ref=e360]: Maintain reference single-injection load in mg of total crude and maximum injection volume. The first B injection uses 1% of reference load, capped by available sample and volume limits.
+      - table [ref=e362]:
+        - rowgroup [ref=e363]:
+          - row [ref=e364]:
+            - columnheader "Column" [ref=e365]
+            - columnheader "ID mm" [ref=e366]
+            - columnheader "Length mm" [ref=e367]
+            - columnheader "Particles µm" [ref=e368]
+            - columnheader "Reference load mg" [ref=e369]
+            - columnheader "Max injection µL" [ref=e370]
+        - rowgroup [ref=e371]:
+          - row [ref=e372]:
+            - cell "C01 · Kinetex EVO C18" [ref=e373]
+            - cell [ref=e374]:
+              - spinbutton [ref=e375]: "21.2"
+            - cell [ref=e376]:
+              - spinbutton [ref=e377]: "100"
+            - cell [ref=e378]:
+              - spinbutton [ref=e379]: "5"
+            - cell [ref=e380]:
+              - spinbutton [ref=e381]: "100"
+            - cell [ref=e382]:
+              - spinbutton [ref=e383]: "1000"
+          - row [ref=e384]:
+            - cell "C02 · Luna Omega Polar C18" [ref=e385]
+            - cell [ref=e386]:
+              - spinbutton [ref=e387]: "21.2"
+            - cell [ref=e388]:
+              - spinbutton [ref=e389]: "150"
+            - cell [ref=e390]:
+              - spinbutton [ref=e391]: "5"
+            - cell [ref=e392]:
+              - spinbutton [ref=e393]: "100"
+            - cell [ref=e394]:
+              - spinbutton [ref=e395]: "1000"
+          - row [ref=e396]:
+            - cell "C03 · Kinetex Phenyl-Hexyl" [ref=e397]
+            - cell [ref=e398]:
+              - spinbutton [ref=e399]: "21.2"
+            - cell [ref=e400]:
+              - spinbutton [ref=e401]: "100"
+            - cell [ref=e402]:
+              - spinbutton [ref=e403]: "5"
+            - cell [ref=e404]:
+              - spinbutton [ref=e405]: "100"
+            - cell [ref=e406]:
+              - spinbutton [ref=e407]: "1000"
+          - row [ref=e408]:
+            - cell "C04 · Kinetex C8" [ref=e409]
+            - cell [ref=e410]:
+              - spinbutton [ref=e411]: "21.2"
+            - cell [ref=e412]:
+              - spinbutton [ref=e413]: "100"
+            - cell [ref=e414]:
+              - spinbutton [ref=e415]: "5"
+            - cell [ref=e416]:
+              - spinbutton [ref=e417]: "100"
+            - cell [ref=e418]:
+              - spinbutton [ref=e419]: "1000"
+          - row [ref=e420]:
+            - cell "C05 · Gemini NX-C18" [ref=e421]
+            - cell [ref=e422]:
+              - spinbutton [ref=e423]: "21.2"
+            - cell [ref=e424]:
+              - spinbutton [ref=e425]: "100"
+            - cell [ref=e426]:
+              - spinbutton [ref=e427]: "5"
+            - cell [ref=e428]:
+              - spinbutton [ref=e429]: "100"
+            - cell [ref=e430]:
+              - spinbutton [ref=e431]: "1000"
+          - row [ref=e432]:
+            - cell "C06 · Gemini C6-Phenyl" [ref=e433]
+            - cell [ref=e434]:
+              - spinbutton [ref=e435]: "21.2"
+            - cell [ref=e436]:
+              - spinbutton [ref=e437]: "100"
+            - cell [ref=e438]:
+              - spinbutton [ref=e439]: "5"
+            - cell [ref=e440]:
+              - spinbutton [ref=e441]: "100"
+            - cell [ref=e442]:
+              - spinbutton [ref=e443]: "1000"
+    - generic [ref=e444]:
+      - text: Change reason
+      - textbox "Change reason" [ref=e445]
+    - button "Publish dictionary version" [ref=e446] [cursor=pointer]
+    - status

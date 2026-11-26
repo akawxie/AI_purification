@@ -14,7 +14,7 @@ def inputs(cid='C01'):
     return a,paired_column(a),{'analytical_dwell_mL':.15,'prep_dwell_mL':1}, {'crude_mg':100,'deliver_mg':20,'conc_mg_mL':50,'solvent':'DMSO'},80
 
 
-@pytest.mark.parametrize('cid,length,load', [('C01',100,21.2400756),('C02',150,31.8601134)])
+@pytest.mark.parametrize('cid,length,load', [('C01',100,100),('C02',150,150)])
 def test_sop_worked_examples_and_purity(cid,length,load):
     args=inputs(cid);before=copy.deepcopy(args);p=calculate(*args)
     assert args==before
@@ -22,7 +22,10 @@ def test_sop_worked_examples_and_purity(cid,length,load):
     assert p['load_mg']==pytest.approx(load)
     assert p['method']['gradient'][2]['t_min']-p['hold_min']==pytest.approx(5.6*length/50)
     assert p['required_crude_mg']==pytest.approx(31.25)
-    assert p['estimated_injections']==(2 if cid=='C01' else 1)
+    assert p['estimated_injections']==2
+    assert p['initial_load_mg']==load*.01
+    assert p['production_candidate_cap_mL']*1000<=args[1]['max_injection_uL']
+    assert p['load_policy']['basis']=='method_dictionary'
     assert p['method']['execution_enabled'] is False
 
 

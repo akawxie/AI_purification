@@ -1,6 +1,6 @@
 # M1–M7 local prototype (v0.7.0)
 
-M5 now runs the simulated preparation/collection/purity loop from a saved M4 plan. Confirm B preparation and loading, collect tracked tubes, confirm aliquots and C positions, then inspect per-tube purity verdicts and bounded signal retests. M5 includes a current-verdict summary and a printable saved-results report with all purity attempts and retests. M6 adds recovery review and bounded optimization. M7 adds load qualification, method locking, repeated B/C cycles, qualified-fraction pooling and simulated delivery. All A/B/C runs and report files are synthetic; no hardware is contacted.
+M5 now runs the simulated preparation/collection/purity loop from a saved M4 plan. It uses 1% of the user-maintained preparative reference load in Method dictionary, bounded by sample, injection-volume and target limits; there is no separate non-delivery pre-run. Confirm B preparation and loading, collect tracked tubes, confirm aliquots and C positions, then inspect per-tube purity verdicts and bounded signal retests. M6 generates a low-confidence fraction-mass estimate from registered concentration, actual injection, saved content/recovery assumptions and chromatographic evidence; no per-tube dried-mass entry is required. M7 locks the recipe, recalculates each production injection from dictionary limits and remaining need, pools qualified fractions and records one final pooled dry weight. All A/B/C runs and report files are synthetic; no hardware is contacted.
 
 - [Final prototype verification and release scope](docs/prototype-release-check.md)
 - [M6/M7 workflow, API, policies and remaining production work](docs/M6-M7-evaluation-production.md)
@@ -8,7 +8,7 @@ M5 now runs the simulated preparation/collection/purity loop from a saved M4 pla
 
 ## M4 preparative planning
 
-M4 now calculates and saves preparative plans from a passing M3 session. Open **Method transfer**, enter an explicit mock Instrument B dwell volume, review the recovery assumption, then calculate and save. The plan includes SOP column pairing, scaled flow/load/gradient, dwell compensation, injection-count and material estimates, and an exportable calculation trace. E09 flags insufficient estimated material. Plans remain simulation-only; M5 provides the mock execution workflow.
+M4 now calculates and saves preparative plans from a passing M3 session. Open **Method transfer**, enter an explicit mock Instrument B dwell volume, review the recovery assumption, then calculate and save. The plan includes SOP column pairing, scaled flow/gradient and dictionary reference load, dwell compensation, injection-count and material estimates, and an exportable calculation trace. E09 flags insufficient estimated material. Plans remain simulation-only; M5 provides the mock execution workflow.
 
 - [M4 calculation contract, verification and manual test steps](docs/M4-method-transfer.md)
 

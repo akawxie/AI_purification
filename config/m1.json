@@ -53,7 +53,7 @@
       "screen_tailing": {
         "value": [
           0.5,
-          2.0
+          2
         ],
         "status": "to_tune",
         "source": "SOP 4.2"
@@ -94,25 +94,10 @@
         "status": "to_tune",
         "source": "SOP 4.6.2"
       },
-      "analytical_capacity_mg": {
-        "value": 0.5,
-        "status": "to_tune",
-        "source": "SOP 4.6"
-      },
       "recovery_fraction": {
         "value": 0.8,
         "status": "to_tune",
         "source": "SOP 5.7"
-      },
-      "low_load_min_multiple": {
-        "value": 2,
-        "status": "to_tune",
-        "source": "SOP 6.1"
-      },
-      "low_load_fraction": {
-        "value": 0.01,
-        "status": "to_tune",
-        "source": "SOP 6.1"
       },
       "tube_volume_mL": {
         "value": 5,
@@ -163,6 +148,13 @@
           "id_mm": 4.6,
           "length_mm": 50,
           "particle_um": 2.6
+        },
+        "preparative": {
+          "id_mm": 21.2,
+          "length_mm": 100,
+          "particle_um": 5,
+          "reference_load_mg": 100,
+          "max_injection_uL": 800
         }
       },
       {
@@ -179,7 +171,14 @@
         "analytical_dimensions": {
           "id_mm": 4.6,
           "length_mm": 50,
-          "particle_um": 3.0
+          "particle_um": 3
+        },
+        "preparative": {
+          "id_mm": 21.2,
+          "length_mm": 150,
+          "particle_um": 5,
+          "reference_load_mg": 150,
+          "max_injection_uL": 1200
         }
       },
       {
@@ -197,6 +196,13 @@
           "id_mm": 4.6,
           "length_mm": 50,
           "particle_um": 2.6
+        },
+        "preparative": {
+          "id_mm": 21.2,
+          "length_mm": 100,
+          "particle_um": 5,
+          "reference_load_mg": 100,
+          "max_injection_uL": 800
         }
       },
       {
@@ -214,6 +220,13 @@
           "id_mm": 4.6,
           "length_mm": 50,
           "particle_um": 2.6
+        },
+        "preparative": {
+          "id_mm": 21.2,
+          "length_mm": 100,
+          "particle_um": 5,
+          "reference_load_mg": 100,
+          "max_injection_uL": 800
         }
       },
       {
@@ -231,7 +244,14 @@
         "analytical_dimensions": {
           "id_mm": 4.6,
           "length_mm": 50,
-          "particle_um": 3.0
+          "particle_um": 3
+        },
+        "preparative": {
+          "id_mm": 21.2,
+          "length_mm": 100,
+          "particle_um": 5,
+          "reference_load_mg": 100,
+          "max_injection_uL": 800
         }
       },
       {
@@ -249,7 +269,14 @@
         "analytical_dimensions": {
           "id_mm": 4.6,
           "length_mm": 50,
-          "particle_um": 3.0
+          "particle_um": 3
+        },
+        "preparative": {
+          "id_mm": 21.2,
+          "length_mm": 100,
+          "particle_um": 5,
+          "reference_load_mg": 100,
+          "max_injection_uL": 800
         }
       }
     ],
@@ -259,7 +286,7 @@
         "name": "Acidic",
         "a": "Water + 0.1% TFA",
         "b": "Acetonitrile + 0.1% TFA",
-        "ph": 2.0,
+        "ph": 2,
         "status": "original"
       },
       {

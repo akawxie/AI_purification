@@ -12,11 +12,10 @@ def completed(tmp_path,low=True,scenario='pass'):
     return c,u,v,app
 
 
-def review(c,u,v,diagnosis='none',factor=.9):
-    s=v['m5'];passing=[f for f in s['fractions'].values() if f['verdict']['status']=='pass']
+def review(c,u,v,diagnosis='none'):
+    s=v['m5']
     body={'expected_revision':v['sample']['revision'],'session_id':s['id'],
-          'masses':[{'tube_id':f['tube_id'],'recovered_mg':s['load']['load_mg']*factor/len(passing)} for f in passing],
-          'diagnosis':diagnosis,'evidence_note':'Synthetic balance observation and reviewed chromatograms','measurements_confirmed':True}
+          'diagnosis':diagnosis,'evidence_note':'Reviewed low-confidence plan estimate and purity chromatograms','estimate_reviewed':True}
     r=c.post(u.replace('/m5','/m6/review'),json=body)
     assert r.status_code==200,r.text
     return r.json(),body
@@ -28,22 +27,24 @@ def action(c,u,v,path,**kw):
     return r.json()
 
 
-def test_complete_low_load_qualification_production_pool_delivery(tmp_path):
+def test_dictionary_first_load_repeat_production_pool_delivery(tmp_path):
     c,u,v,app=completed(tmp_path)
-    v,body=review(c,u,v);assert v['workflow']['status']=='qualify_full'
+    first_load=v['m5']['load']['load_mg']
+    v,body=review(c,u,v);assert v['workflow']['status']=='ready_for_production'
+    assert v['workflow']['qualified_mass_mg']>0
     assert c.post(u.replace('/m5','/m6/review'),json=body).status_code==409
     assert c.post(u.replace('/m5','/m7/lock'),json={'expected_revision':v['sample']['revision']}).status_code==409
-    first=v['m5']['id']
     v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
-    assert v['m5']['id']!=first and v['m5']['load']['load_mg']==v['m5']['plan']['load_mg']
+    assert v['m5']['load']['requires_qualification'] and v['m5']['load']['load_mg']>first_load
     v=purity(c,u,collect(c,u,v));v,_=review(c,u,v)
     assert v['workflow']['status']=='ready_to_lock'
     v=action(c,u,v,'/m7/lock');locked=copy.deepcopy(v['workflow']['locked_method'])
-    for _ in range(15):
-        if v['workflow']['qualified_mass_mg']>=v['sample']['registration']['deliver_mg']:break
+    for _ in range(100):
+        if v['workflow']['qualified_mass_mg']+1e-9>=v['sample']['registration']['deliver_mg']:break
         v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
+        assert v['m5']['load']['load_mg']<=locked['load_mg']
         v=purity(c,u,collect(c,u,v));v,_=review(c,u,v)
-    assert v['workflow']['qualified_mass_mg']>=v['sample']['registration']['deliver_mg']
+    assert v['workflow']['qualified_mass_mg']+1e-9>=v['sample']['registration']['deliver_mg']
     assert v['workflow']['locked_method']==locked
     ids=list(v['workflow']['qualified']);revision=v['sample']['revision']
     bad={'expected_revision':revision,'tube_ids':ids+['FAIL-TUBE'],'vessel':'POOL-1','transfer_confirmed':True}
@@ -61,31 +62,40 @@ def test_complete_low_load_qualification_production_pool_delivery(tmp_path):
     assert c.post(u.replace('/m5','/m6/advance'),json={'expected_revision':v['sample']['revision'],'parameters_reviewed':True}).status_code==409
 
 
-def test_mass_validation_and_stale_reviews(tmp_path):
+def test_estimate_review_and_stale_revision(tmp_path):
     c,u,v,app=completed(tmp_path)
     _,body=review(c,u,v)
     body['expected_revision']+=1
     assert c.post(u.replace('/m5','/m6/review'),json=body).status_code==409
 
 
-@pytest.mark.parametrize('kind',['duplicate','missing','foreign','excess','nan'])
-def test_reject_invalid_mass_before_mutation(tmp_path,kind):
-    c,u,v,app=completed(tmp_path);s=v['m5'];ids=list(s['fractions'])
-    masses=[{'tube_id':k,'recovered_mg':0} for k in ids]
-    if kind=='duplicate':masses.append(masses[0])
-    if kind=='missing':masses.pop()
-    if kind=='foreign':masses[0]['tube_id']='foreign'
-    if kind=='excess':masses[0]['recovered_mg']=s['load']['load_mg']+1
-    if kind=='nan':masses[0]['recovered_mg']='NaN'
+def test_completed_m5_exposes_matching_m6_estimate_contract(tmp_path):
+    c,u,v,app=completed(tmp_path)
+    response=c.get(u.replace('/m5','/m6'))
+    assert response.status_code==200,response.text
+    data=response.json()
+    passing={tube_id for tube_id,fraction in data['m5']['fractions'].items()
+             if fraction['verdict']['status']=='pass'}
+    estimated={fraction['tube_id'] for fraction in data['mass_estimate']['fractions']}
+    assert data['contract_version']=='m6-1.5'
+    assert data['m5']['status']=='complete'
+    assert estimated==passing
+    assert len(estimated)==3
+    assert data['mass_estimate']['estimated_passing_mass_mg']>0
+
+
+def test_manual_fraction_masses_are_not_accepted(tmp_path):
+    c,u,v,app=completed(tmp_path);s=v['m5']
     before=c.get(u).json()
-    r=c.post(u.replace('/m5','/m6/review'),json={'expected_revision':v['sample']['revision'],'session_id':s['id'],'masses':masses,'evidence_note':'test','measurements_confirmed':True})
+    r=c.post(u.replace('/m5','/m6/review'),json={'expected_revision':v['sample']['revision'],'session_id':s['id'],
+        'masses':[{'tube_id':'manual','recovered_mg':1}],'evidence_note':'test','estimate_reviewed':True})
     assert r.status_code==422 and c.get(u).json()==before
 
 
 def test_low_recovery_limit_and_saved_evidence(tmp_path):
     c,u,v,app=completed(tmp_path,False)
     for n in range(3):
-        v,_=review(c,u,v,'low_recovery',.01)
+        v,_=review(c,u,v,'low_recovery')
         if n==2:break
         assert v['workflow']['rounds']==n+1
         v=action(c,u,v,'/m6/advance',parameters_reviewed=True,collector_delay_min=.2,mz_window=.4,intensity_threshold=500)
@@ -102,7 +112,7 @@ def test_escalation_excludes_mass(tmp_path,diagnosis,code):
 
 def test_boundary_fractions_separate_and_indeterminate_blocks(tmp_path):
     c,u,v,app=completed(tmp_path,False,'mixed');v,_=review(c,u,v,'edge_impurities')
-    assert v['workflow']['status']=='ready_to_lock' and len(v['workflow']['secondary'])==1
+    assert v['workflow']['status']=='ready_for_production' and len(v['workflow']['secondary'])==1
     assert len(v['workflow']['qualified'])==2
 
 
@@ -127,15 +137,23 @@ def test_optimization_routes_preserve_evidence(tmp_path,diagnosis,expected):
     history=c.get(u).json()['history'];assert next(s for s in history if s['id']==old['id'])==old
 
 
-def test_full_failure_half_qualification_and_locked_mutation(tmp_path):
-    c,u,v,app=completed(tmp_path);v,_=review(c,u,v)
+def test_passing_formal_load_locks_only_after_its_own_review_and_locked_mutation(tmp_path):
+    c,u,v,app=completed(tmp_path);first=v['m5']['load']['load_mg'];v,_=review(c,u,v)
+    assert v['workflow']['status']=='ready_for_production'
     v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
-    v=purity(c,u,collect(c,u,v),'mixed');v,_=review(c,u,v,factor=.01)
-    assert v['workflow']['status']=='qualify_half'
-    v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
-    assert v['m5']['load']['load_mg']==v['m5']['plan']['load_mg']/2
+    formal=v['m5']['load']['load_mg'];assert formal>first and not v['workflow']['locked_method']
     v=purity(c,u,collect(c,u,v));v,_=review(c,u,v)
     v=action(c,u,v,'/m7/lock')
+    assert v['workflow']['locked_method']['load_mg']==formal
+    # Controlled ledger fixture: leave a delivery remainder so the target-aware
+    # locked production branch and drift protection are exercised.
+    if v['workflow']['qualified_mass_mg']>=v['sample']['registration']['deliver_mg']:
+        w=copy.deepcopy(v['workflow'])
+        for item in w['qualified'].values():item['estimated_target_mg']*=.4
+        w.update(last_action='PRODUCE',status='produce')
+        with app.state.store.connect() as db:
+            app.state.store.decision(db,v['sample']['id'],v['sample']['config_id'],'PRODUCE','Controlled remaining-target fixture',w,module='M7')
+        v=c.get(u.replace('/m5','/m6')).json()
     v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
     from test_m5 import bbody
     bad=bbody(v,collector_delay_min=.9)
@@ -146,6 +164,24 @@ def test_full_failure_half_qualification_and_locked_mutation(tmp_path):
     v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
     v=purity(c,u,collect(c,u,v));v['m5']=fail_all(app,v);v,_=review(c,u,v,'unknown')
     assert v['workflow']['error_code']=='E12'
+
+
+def test_legacy_m5_rules_can_advance_after_review(tmp_path):
+    import json
+    c,u,v,app=completed(tmp_path)
+    legacy=copy.deepcopy(v['m5'])
+    legacy['rules']={'version':'m5-1.1','tube_volume_mL':5,'low_load_fraction':.01,
+        'height_min_exclusive':300,'height_max':2000,'tailing':[.8,1.8],
+        'max_height_retests':1,'max_no_collection_retries':1}
+    legacy['load']={'run_kind':'prep_first','load_mg':legacy['plan']['load_mg']*.01,'low_load':True}
+    with app.state.store.connect() as db:
+        db.execute('UPDATE m5_sessions SET data=? WHERE id=?',(json.dumps(legacy),legacy['id']))
+    v=c.get(u).json();v,_=review(c,u,v)
+    assert v['workflow']['status']=='ready_for_production'
+    v=action(c,u,v,'/m6/advance',parameters_reviewed=True)
+    assert v['sample']['state']=='PREP_PLANNED'
+    assert v['m5']['load']['load_mg']>legacy['load']['load_mg']
+    assert v['m5']['load']['requires_qualification']
 
 
 def test_gradient_return_can_requalify_and_create_new_m4(tmp_path):
