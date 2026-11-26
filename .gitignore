@@ -13,3 +13,11 @@ vendor/MolGpKa/
 ~$*
 .claude/
 
+# Reproducible verification artifacts; final reports stay in output/documents/.
+/.playwright-cli/
+/output/doc-qa/
+/output/playwright/
+/output/*-qa/
+/output/verification-data/
+/output/diagnosis-sample-id.txt
+
